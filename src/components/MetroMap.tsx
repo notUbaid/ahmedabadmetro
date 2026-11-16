@@ -714,7 +714,10 @@ export const MetroMap = () => {
         return;
       }
       lastTickAt = now;
-      if (!mapRef.current) return;
+      if (document.hidden || !mapRef.current) {
+        animationFrameId = requestAnimationFrame(animateTrains);
+        return;
+      }
 
       const positions = getCurrentTrainPositions();
       const existingIds = new Set(trainMarkersRef.current.keys());
