@@ -27,7 +27,9 @@ jobs:
       run: npm ci
 
     - name: Gate 1 - Strict TypeScript Check (Catches missing imports & unresolved identifiers)
-      run: npx tsc --noEmit
+      # The root tsconfig is a references-only solution file ("files": []), so a bare
+      # `tsc --noEmit` checks zero files. Each project must be checked explicitly.
+      run: npm run typecheck
 
     - name: Gate 2 - ESLint Validation (Catches undefined variables & React hook violations)
       run: npm run lint

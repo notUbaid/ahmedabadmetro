@@ -39,6 +39,43 @@ export interface GeolocationError {
   message: string;
 }
 
+// --- Consent-aware startup -------------------------------------------------------------
+// The map no longer fires a cold permission prompt on first load. It starts location only
+// when permission is already granted, when location worked on a previous visit, or when the
+// user asks (welcome "Let's go", Locate button). These helpers carry that signal.
+
+export const LOCATION_REQUEST_EVENT = 'ahm-request-location';
+const LOCATION_OK_KEY = 'ahm_location_ok';
+let locationRequested = false;
+
+/** Called from a user gesture (e.g. welcome CTA): asks the map to start location now. */
+export const requestLocationAccess = (): void => {
+  locationRequested = true;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(LOCATION_REQUEST_EVENT));
+  }
+};
+
+/** True if the user asked for location before the map mounted (event would have been missed). */
+export const wasLocationRequested = (): boolean => locationRequested;
+
+/** Remember that location worked, so later launches can start it without waiting for a tap. */
+export const markLocationWorked = (): void => {
+  try {
+    localStorage.setItem(LOCATION_OK_KEY, '1');
+  } catch {
+    // Storage unavailable — only costs an extra tap next launch
+  }
+};
+
+export const hasLocationWorkedBefore = (): boolean => {
+  try {
+    return localStorage.getItem(LOCATION_OK_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
 export const getBestUserLocation = (
   onSuccess: (coords: GeolocationCoords) => void,
   onError: (error: GeolocationError) => void,

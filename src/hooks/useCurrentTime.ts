@@ -20,6 +20,26 @@ function getMinInterval(): number {
   return min;
 }
 
+// Returning from the background: timers were throttled/paused, so countdowns are stale.
+// Push a fresh time to every listener immediately instead of waiting for the next tick.
+function refreshNow() {
+  const now = Date.now();
+  globalTime = getISTDate();
+  listeners.forEach(entry => {
+    entry.lastNotified = now;
+    entry.callback(globalTime);
+  });
+}
+
+let visibilityListenerAttached = false;
+function ensureVisibilityListener() {
+  if (visibilityListenerAttached || typeof document === 'undefined') return;
+  visibilityListenerAttached = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && listeners.size > 0) refreshNow();
+  });
+}
+
 function restartTimer() {
   if (timerId) {
     clearInterval(timerId);
@@ -46,9 +66,11 @@ function restartTimer() {
  * Pass 1000ms only inside active live tracking views.
  */
 export function useCurrentTime(intervalMs = 15000): Date {
-  const [time, setTime] = useState<Date>(() => globalTime);
+  // globalTime only advances while some listener's timer runs, so it can be stale on mount.
+  const [time, setTime] = useState<Date>(() => (globalTime = getISTDate()));
 
   useEffect(() => {
+    ensureVisibilityListener();
     setTime(globalTime);
     const entry: ListenerEntry = {
       callback: setTime,

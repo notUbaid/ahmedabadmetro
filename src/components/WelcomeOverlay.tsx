@@ -2,13 +2,20 @@ import { useState, useEffect } from 'react';
 import { X, Train, Clock, Search, Map } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t } from '@/lib/i18n';
+import { requestLocationAccess } from '@/lib/geolocation';
 
 export const WelcomeOverlay = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { language } = useLanguage();
 
   useEffect(() => {
-    const hasSeenWelcome = localStorage.getItem('hasSeenWelcome');
+    let hasSeenWelcome: string | null = null;
+    try {
+      hasSeenWelcome = localStorage.getItem('hasSeenWelcome');
+    } catch {
+      // Storage blocked (some WebViews / private modes): treat as seen rather than nag every launch
+      return;
+    }
     if (hasSeenWelcome) return;
 
     // Suppress welcome modal if user came in via a shared route, station, or deep link
@@ -42,8 +49,18 @@ export const WelcomeOverlay = () => {
   }, [isOpen]);
 
   const handleClose = () => {
-    localStorage.setItem('hasSeenWelcome', 'true');
+    try {
+      localStorage.setItem('hasSeenWelcome', 'true');
+    } catch {
+      // Ignore storage write errors
+    }
     setIsOpen(false);
+  };
+
+  // "Let's go" is the moment the location prompt makes sense: the user has just read what it's for.
+  const handleGetStarted = () => {
+    handleClose();
+    requestLocationAccess();
   };
 
   if (!isOpen) return null;
@@ -58,7 +75,7 @@ export const WelcomeOverlay = () => {
       <div className="bg-background rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative animate-in zoom-in-95 duration-300">
         <button 
           onClick={handleClose} 
-          aria-label="Close"
+          aria-label={t('common.close', language)}
           className="absolute top-4 right-4 p-2 bg-muted/50 hover:bg-muted rounded-full transition-colors z-10"
         >
           <X className="w-5 h-5" />
@@ -105,8 +122,8 @@ export const WelcomeOverlay = () => {
         </div>
 
         <div className="p-4 bg-muted/30 border-t border-border flex justify-center">
-          <button 
-            onClick={handleClose} 
+          <button
+            onClick={handleGetStarted}
             className="group w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 px-4 rounded-xl shadow-md transition-colors"
           >
             <span>{t('welcome.letsGo', language)}</span>

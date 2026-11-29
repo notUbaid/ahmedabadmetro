@@ -2,7 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <title>Kalupur Metro Station Timings, First & Last Train, Fare & Facilities | Ahmedabad Metro</title>
     <meta name="title" content="Kalupur Metro Station Timings, First & Last Train, Fare & Facilities | Ahmedabad Metro" />
     <meta name="description" content="Complete guide for Kalupur Metro Station on Blue Line (East-West Corridor). First train 06:41 AM, last train 11:25 PM. Fares, platforms, interchange, live schedule, and facilities." />
@@ -38,7 +46,7 @@
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" crossorigin href="/assets/index-VNbx61ZW.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Djw8EfVA.css">
     <style>
   :root {
     --brand-blue: #0066CC;
@@ -883,7 +891,7 @@
   
     </div>
     
-    <script type="module" crossorigin src="/assets/index-Kyi50t9O.js"></script>
+    <script type="module" crossorigin src="/assets/index-xlqU17CK.js"></script>
     
   </body>
 </html>

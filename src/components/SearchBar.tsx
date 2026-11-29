@@ -221,6 +221,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
   const containerRef = useRef<HTMLDivElement>(null);
   const isSelectedRef = useRef(false);
   const activeSearchIdRef = useRef(0);
+  const abortControllerRef = useRef<AbortController | null>(null);
   const [isOfflineExpanded, setIsOfflineExpanded] = useState(!navigator.onLine);
   const { language } = useLanguage();
 
@@ -293,12 +294,22 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
     const searchId = ++activeSearchIdRef.current;
     const cacheKey = `${language}:${isNearestIntent ? 'nearest:' : ''}${cleanedQuery}`;
 
+    // Cancel the previous keystroke's in-flight geocoding requests.
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+
     const cached = searchCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
       setResults(cached.results);
       setShowResults(true);
       return;
     }
+
+    const abortController = new AbortController();
+    abortControllerRef.current = abortController;
+    // Same 8s budget the geocoders used before a caller-supplied signal replaced their own timeout.
+    const abortTimer = setTimeout(() => abortController.abort(), 8000);
+    const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
 
     setIsLoading(true);
 
@@ -367,13 +378,14 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
         setShowResults(true);
       }
 
-      // 4. Query Pelias API using the stripped cleanedQuery (free of conversational filler)
-      const peliasResults = await searchPelias(cleanedQuery, abortController.signal);
+      // 4. Query Pelias API using the stripped cleanedQuery (free of conversational filler).
+      // Offline: skip the network entirely so the local index below answers instantly.
+      const peliasResults = isOnline ? await searchPelias(cleanedQuery, abortController.signal) : [];
       if (searchId !== activeSearchIdRef.current) return;
 
       // 5. Fallback to Nominatim if Pelias returns fewer than 3 results
       let nominatimResults: SearchResult[] = [];
-      if (peliasResults.length < 3) {
+      if (isOnline && peliasResults.length < 3) {
         nominatimResults = await searchNominatim(cleanedQuery, abortController.signal);
       }
       if (searchId !== activeSearchIdRef.current) return;
@@ -463,6 +475,18 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
 
       const finalResults = [...stationsList, ...others].slice(0, 8);
 
+      if (searchId !== activeSearchIdRef.current) return;
+
+      // Show results now (straight-line nearest station); walking-route refinement below can take seconds.
+      setResults(finalResults);
+      setShowResults(true);
+      setIsLoading(false);
+
+      if (!isOnline) {
+        searchCache.set(cacheKey, { results: finalResults, timestamp: Date.now() });
+        return;
+      }
+
       // Fetch actual walking distance for top 3 non-curated API results if needed
       let apiCallCount = 0;
       const resultsWithRealNearest = await Promise.all(finalResults.map(async (result) => {
@@ -494,8 +518,11 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
 
       if (searchId !== activeSearchIdRef.current) return;
 
-      setResults(resultsWithRealNearest);
-      setShowResults(true);
+      // Only swap in refined results if a nearest station actually changed (avoids resetting keyboard selection).
+      const changed = resultsWithRealNearest.some((r, i) => r !== finalResults[i]);
+      if (changed) {
+        setResults(resultsWithRealNearest);
+      }
     } catch (error) {
       console.error('Search failed:', error);
       if (searchId !== activeSearchIdRef.current) return;
@@ -509,11 +536,18 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
       setResults(localResults);
       setShowResults(true);
     } finally {
+      clearTimeout(abortTimer);
+      if (abortControllerRef.current === abortController) {
+        abortControllerRef.current = null;
+      }
       if (searchId === activeSearchIdRef.current) {
         setIsLoading(false);
       }
     }
   }, [metroStations, popularResults, language]);
+
+  // Abort any in-flight geocoding when the search bar unmounts.
+  useEffect(() => () => abortControllerRef.current?.abort(), []);
 
   useEffect(() => {
     const debounceTimeout = setTimeout(() => {
@@ -674,6 +708,9 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
             onFocus={handleFocus}
             placeholder={t('search.placeholder', language)}
             enterKeyHint="search"
+            role="combobox"
+            aria-label={t('search.placeholder', language)}
+            aria-expanded={Boolean((showResults && results.length > 0) || (showRecent && recentSearches.length > 0 && !query))}
             aria-autocomplete="list"
             aria-controls="search-results-list"
             aria-activedescendant={selectedIndex >= 0 ? `search-item-${selectedIndex}` : undefined}
@@ -683,6 +720,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
           {query && !isLoading && (
             <button
               onClick={clearSearch}
+              aria-label={t('common.close', language)}
               className="p-2 mr-1 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-muted rounded-lg transition-colors"
             >
               <X className="w-4 h-4 text-muted-foreground" />

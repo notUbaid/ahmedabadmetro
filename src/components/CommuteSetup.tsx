@@ -167,14 +167,17 @@ export const CommuteSetup = ({ isOpen, onClose }: CommuteSetupProps) => {
 
   return (
     <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div 
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="commute-setup-title"
         className="bg-background rounded-2xl shadow-2xl border border-border max-w-md w-full overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={e => e.stopPropagation()}
       >
         <div className="p-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ArrowLeftRight className="w-5 h-5 text-primary" />
-            <h2 className="font-semibold text-lg">{t('commute.setupTitle', language)}</h2>
+            <h2 id="commute-setup-title" className="font-semibold text-lg">{t('commute.setupTitle', language)}</h2>
           </div>
           <button 
             onClick={onClose}

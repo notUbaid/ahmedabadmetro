@@ -73,7 +73,10 @@ export const TrainDetailsDialog = ({
 
   return (
     <div className="fixed inset-0 z-[2100] flex items-end sm:items-center justify-center sm:p-4 bg-black/40 backdrop-blur-sm overflow-hidden" onClick={onClose}>
-      <div 
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="train-details-title"
         className="bg-background rounded-t-2xl sm:rounded-2xl shadow-2xl border border-border max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-2 sm:zoom-in-95 duration-200 safe-p-bottom"
         onClick={e => e.stopPropagation()}
       >
@@ -86,7 +89,7 @@ export const TrainDetailsDialog = ({
             <div className="flex items-center gap-3">
               <Train size={24} />
               <div>
-                <h2 className="font-bold text-lg">{t(`route.${line}Line` as Parameters<typeof t>[0], language)} {t('dialog.timetable', language)}</h2>
+                <h2 id="train-details-title" className="font-bold text-lg">{t(`route.${line}Line` as Parameters<typeof t>[0], language)} {t('dialog.timetable', language)}</h2>
                 <p className="text-sm text-white/80">{t('dialog.departs', language)} {schedule.startTime}</p>
               </div>
             </div>

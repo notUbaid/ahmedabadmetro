@@ -174,29 +174,29 @@ export function initPwaUpdate(): void {
           });
         });
 
+        // Returning to the app fires both visibilitychange and focus; at most one check a minute.
+        let lastUpdateCheckAt = 0;
+        const checkForUpdateThrottled = () => {
+          if (!navigator.onLine || !swRegistration) return;
+          const now = Date.now();
+          if (now - lastUpdateCheckAt < 60 * 1000) return;
+          lastUpdateCheckAt = now;
+          swRegistration.update().catch(() => {});
+        };
+
         // 1. Initial check for updates immediately on load
-        registration.update().catch(() => {});
+        checkForUpdateThrottled();
 
         // 2. Periodic background update check every 15 minutes
-        setInterval(() => {
-          if (navigator.onLine && swRegistration) {
-            swRegistration.update().catch(() => {});
-          }
-        }, 15 * 60 * 1000);
+        setInterval(checkForUpdateThrottled, 15 * 60 * 1000);
 
         // 3. Check for updates whenever user returns to the app / tab
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible' && navigator.onLine && swRegistration) {
-            swRegistration.update().catch(() => {});
-          }
+          if (document.visibilityState === 'visible') checkForUpdateThrottled();
         });
 
         // 4. Check on window focus
-        window.addEventListener('focus', () => {
-          if (navigator.onLine && swRegistration) {
-            swRegistration.update().catch(() => {});
-          }
-        });
+        window.addEventListener('focus', checkForUpdateThrottled);
       },
       onRegisterError(error) {
         console.error('Service Worker registration error:', error);

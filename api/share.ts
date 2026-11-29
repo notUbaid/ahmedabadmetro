@@ -114,7 +114,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         "addressCountry": "IN"
       }
     };
-  } else if (joinTrainRaw) {
+  } else if (validJoinTrain) {
     title = `🚆 Track Metro Live | Ahmedabad Metro`;
     description = `Track live metro progress and coordinate your journey in real time on AhmMetro.`;
   }
@@ -123,8 +123,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const proto = host.includes('localhost') ? 'http' : 'https';
   const appUrl = new URL(`${proto}://${host}/`);
 
-  if (origSlug) appUrl.searchParams.set('from', origSlug);
-  if (destSlug) appUrl.searchParams.set('to', destSlug);
+  // A shared journey (orig + dest + departure) must arrive as orig/dest/depMins — that is what
+  // opens the friend's-journey viewer in the app. from/to alone only opens the route planner.
+  const isSharedJourney = Boolean(origSlug && destSlug && validDepMins !== null);
+  if (origSlug) appUrl.searchParams.set(isSharedJourney ? 'orig' : 'from', origSlug);
+  if (destSlug) appUrl.searchParams.set(isSharedJourney ? 'dest' : 'to', destSlug);
   if (singleSlug && !origSlug && !destSlug) appUrl.searchParams.set('station', singleSlug);
   if (validDepMins !== null) appUrl.searchParams.set('depMins', validDepMins.toString());
   if (validJoinTrain) appUrl.searchParams.set('joinTrain', validJoinTrain);

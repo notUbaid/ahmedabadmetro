@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Menu, X, Route, Moon, Sun, Lightbulb, Coffee, CreditCard, Check, ArrowLeftRight, Download } from 'lucide-react';
 const TipsDialog = lazy(() => import('./TipsDialog').then(m => ({ default: m.TipsDialog })));
 const CommuteSetup = lazy(() => import('./CommuteSetup').then(m => ({ default: m.CommuteSetup })));
@@ -23,6 +23,26 @@ interface SideMenuProps {
   onOpenRoutePlanner: (origin?: string, destination?: string) => void;
 }
 
+const INSTALL_NUDGE_KEY = 'ahm_install_nudge_dismissed_at';
+const INSTALL_NUDGE_COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
+
+const shouldShowInstallNudge = (): boolean => {
+  try {
+    const dismissedAt = Number(localStorage.getItem(INSTALL_NUDGE_KEY) || 0);
+    return Date.now() - dismissedAt > INSTALL_NUDGE_COOLDOWN_MS;
+  } catch {
+    return false; // Can't remember a dismissal, so don't risk nagging every launch
+  }
+};
+
+const rememberInstallNudgeDismissed = () => {
+  try {
+    localStorage.setItem(INSTALL_NUDGE_KEY, String(Date.now()));
+  } catch {
+    // Ignore storage errors
+  }
+};
+
 const GooglePlayIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 512 512" fill="none">
     <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 59.9z" fill="#00E676"/>
@@ -43,6 +63,8 @@ export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
   const [isStandaloneApp, setIsStandaloneApp] = useState(false);
   const { hasMetroCard, setHasMetroCard } = useMetroCard();
   const { language, setLanguage } = useLanguage();
+  const languageRef = useRef(language);
+  languageRef.current = language;
   const commuteSettings = getCommuteSettings();
 
   useEffect(() => {
@@ -68,16 +90,22 @@ export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
       }
     }
 
+    // index.html applies the stored/system theme before first paint; mirror it into state here.
     const root = document.documentElement;
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem('theme');
+    } catch {
+      // Storage blocked: fall back to system preference
+    }
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const stored = localStorage.getItem('theme');
 
     if (stored === 'dark' || (!stored && prefersDark)) {
       root.classList.add('dark');
       setIsDark(true);
     }
 
-    let promptTimeout: NodeJS.Timeout;
+    let promptTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const handleBeforeInstallPrompt = (e: Event) => {
       const event = e as BeforeInstallPromptEvent;
@@ -85,25 +113,31 @@ export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
       setDeferredPrompt(event);
       setIsInstallable(true);
 
-      // Auto-prompt after 30 seconds of usage
+      // After 30s of use, offer install as a dismissible toast — never by hijacking the user's next tap.
+      if (promptTimeout || !shouldShowInstallNudge()) return;
       promptTimeout = setTimeout(() => {
-        const triggerPrompt = async () => {
-          document.removeEventListener('click', triggerPrompt);
-          document.removeEventListener('touchstart', triggerPrompt);
-          try {
-            await event.prompt();
-            const { outcome } = await event.userChoice;
-            if (outcome === 'accepted') {
-              setIsInstallable(false);
-            }
-            setDeferredPrompt(null);
-          } catch (err) {
-            console.log('Auto-prompt prevented by browser', err);
-          }
-        };
-        // Wait for the next user interaction to trigger it to satisfy browser requirements
-        document.addEventListener('click', triggerPrompt);
-        document.addEventListener('touchstart', triggerPrompt);
+        let installed = false;
+        toast(t('install.nudge', languageRef.current), {
+          duration: 12000,
+          action: {
+            label: t('menu.installApp', languageRef.current),
+            onClick: async () => {
+              try {
+                await event.prompt();
+                const { outcome } = await event.userChoice;
+                if (outcome === 'accepted') {
+                  installed = true;
+                  setIsInstallable(false);
+                }
+                setDeferredPrompt(null);
+              } catch (err) {
+                console.debug('Install prompt unavailable', err);
+              }
+            },
+          },
+          onDismiss: () => { if (!installed) rememberInstallNudgeDismissed(); },
+          onAutoClose: () => { if (!installed) rememberInstallNudgeDismissed(); },
+        });
       }, 30000);
     };
 
@@ -131,10 +165,13 @@ export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
 
     if (newIsDark) {
       root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
     } else {
       root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+    }
+    try {
+      localStorage.setItem('theme', newIsDark ? 'dark' : 'light');
+    } catch {
+      // Storage blocked: theme still applies for this session
     }
 
     setIsDark(newIsDark);

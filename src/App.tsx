@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import OfflineIndicator from "@/components/OfflineIndicator";
 import UpdateBanner from "@/components/UpdateBanner";
 import { MetroCardProvider } from "@/contexts/MetroCardContext";
@@ -66,27 +66,17 @@ function CanonicalHead() {
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      gcTime: 1000 * 60 * 30, // 30 minutes (formerly cacheTime)
-      retry: 1,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
-
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <LanguageProvider>
-      <MetroCardProvider>
+  <LanguageProvider>
+    <MetroCardProvider>
+      {/* Outside the boundary so a crash screen can still offer a waiting update / show toasts */}
+      <UpdateBanner />
+      <Sonner position="top-center" richColors />
+      <ErrorBoundary>
         <AppSplash />
         <WelcomeOverlay />
         <OutageApologyModal />
         <OfflineIndicator />
-        <UpdateBanner />
-        <Sonner position="top-center" richColors />
         <BrowserRouter>
           <CanonicalHead />
           <Suspense fallback={<AppSplash isSuspenseFallback />}>
@@ -110,10 +100,10 @@ const App = () => (
             </Routes>
           </Suspense>
         </BrowserRouter>
-        <Analytics />
-      </MetroCardProvider>
-    </LanguageProvider>
-  </QueryClientProvider>
+      </ErrorBoundary>
+      <Analytics />
+    </MetroCardProvider>
+  </LanguageProvider>
 );
 
 export default App;

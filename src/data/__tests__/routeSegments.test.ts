@@ -3,7 +3,7 @@ import staticRouteSegments from '../routeSegments.generated.json';
 import { stations } from '../metroData';
 
 describe('Route Segments Integrity & Alignment Verification', () => {
-  const segments = staticRouteSegments as Record<string, { geometry: [number, number][]; dists: number[]; totalDist: number }>;
+  const segments = staticRouteSegments as unknown as Record<string, { geometry: [number, number][]; dists: number[]; totalDist: number }>;
 
   it('contains precomputed segments for all adjacent station pairs in both directions', () => {
     expect(Object.keys(segments).length).toBe(104);

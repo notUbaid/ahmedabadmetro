@@ -5,6 +5,8 @@ import 'leaflet/dist/leaflet.css';
 import { stations, LINE_COLORS, Station } from '@/data/metroData';
 import { getCurrentTrainPositions, trainSchedules, lineStations, TrainPosition } from '@/data/timetable';
 import { findNearestByWalking, findClosestStations, getHaversineDistance, estimateWalkingTime } from '@/lib/walkingRoute';
+import { LOCATION_REQUEST_EVENT, wasLocationRequested, hasLocationWorkedBefore, markLocationWorked } from '@/lib/geolocation';
+import { addThemedTileLayer } from '@/lib/mapTiles';
 import { planRouteWithDeparture, PlannedRoute } from '@/lib/routePlanner';
 import { slugToStationId, parseRouteSlug } from '@/lib/seoRoutes';
 import { getCrowdLevel } from '@/lib/crowding';
@@ -13,7 +15,9 @@ import staticRouteSegments from '@/data/routeSegments.generated.json';
 import { cn } from '@/lib/utils';
 import SearchBar from './SearchBar';
 import BottomPanel from './BottomPanel';
-import RoutePlanner from './RoutePlanner';
+// Route planner UI is only needed once the user opens it: keep it out of the startup bundle.
+const loadRoutePlanner = () => import('./RoutePlanner');
+const RoutePlanner = React.lazy(loadRoutePlanner);
 const FriendsJourneyViewer = React.lazy(() => import('./FriendsJourneyViewer').then(m => ({ default: m.FriendsJourneyViewer })));
 import SideMenu from './SideMenu';
 const JoinRideDialog = React.lazy(() => import('./JoinRideDialog').then(m => ({ default: m.JoinRideDialog })));
@@ -66,6 +70,119 @@ const DEFAULT_TRAIN_THEME = {
   badgeColor: '#1D4ED8',
 };
 
+// Shared train artwork: one <symbol> per line in a single hidden sprite, so each train marker is a
+// 2-node <use> instead of ~60 SVG nodes with its own gradient copies. The sprite SVG is sized 0x0
+// rather than display:none, because gradients inside a display:none SVG don't render in Chrome.
+const TRAIN_SPRITE_ID = 'ahm-train-sprite';
+const trainSymbolId = (line: string) => `ahm-train-${LINE_TRAIN_THEMES[line] ? line : 'default'}`;
+
+const buildTrainSymbol = (id: string, theme: { lineColor: string; accentColor: string; badgeColor: string }) => `
+                <symbol id="${id}" viewBox="0 0 68 24" fill="none">
+                  <g>
+                    <!-- Car 3: Rear Driving Motor Car -->
+                    <path d="M 6.5 4.5 L 21 4.5 L 21 16.5 L 6.5 16.5 C 5 16.5 4 15 4 13.5 L 4 7.5 C 4 6 5 4.5 6.5 4.5 Z" fill="url(#ahm-train-bodyGrad)" stroke="#0F172A" stroke-width="0.8" />
+                    <rect x="5.5" y="4.5" width="15.5" height="2" fill="url(#ahm-train-roofGrad)" />
+                    <!-- Windows & Door Posts -->
+                    <rect x="7" y="7.5" width="13" height="4.5" rx="0.5" fill="#0F172A" />
+                    <rect x="7.8" y="8" width="4.8" height="3.5" rx="0.4" fill="#334155" />
+                    <rect x="14.2" y="8" width="4.8" height="3.5" rx="0.4" fill="#334155" />
+                    <line x1="13.5" y1="7.5" x2="13.5" y2="16.5" stroke="#94A3B8" stroke-width="0.5" opacity="0.6" />
+                    <!-- Livery Striping -->
+                    <line x1="4.8" y1="13.2" x2="21" y2="13.2" stroke="${theme.lineColor}" stroke-width="1.6" />
+                    <line x1="6.5" y1="6.5" x2="21" y2="6.5" stroke="${theme.accentColor}" stroke-width="0.6" />
+                    <!-- Rear Red Marker Taillights -->
+                    <circle cx="4.6" cy="7.8" r="0.85" fill="#EF4444" />
+                    <circle cx="4.6" cy="13.2" r="0.85" fill="#EF4444" />
+
+                    <!-- Coupler / Gangway Bellows 1 -->
+                    <rect x="21" y="6" width="2.5" height="9" rx="0.3" fill="#0F172A" />
+                    <line x1="22.2" y1="6" x2="22.2" y2="15" stroke="#334155" stroke-width="0.6" />
+
+                    <!-- Car 2: Intermediate Motor Car (Pantograph + HVAC) -->
+                    <rect x="23.5" y="4.5" width="18" height="12" rx="0.5" fill="url(#ahm-train-bodyGrad)" stroke="#0F172A" stroke-width="0.8" />
+                    <rect x="23.5" y="4.5" width="18" height="2" fill="url(#ahm-train-roofGrad)" />
+                    <!-- Rooftop HVAC Unit -->
+                    <rect x="26.5" y="2.7" width="12" height="1.8" rx="0.4" fill="#475569" stroke="#334155" stroke-width="0.3" />
+                    <line x1="28.5" y1="3.6" x2="36.5" y2="3.6" stroke="#94A3B8" stroke-width="0.5" stroke-dasharray="1.2,1" />
+                    <!-- Pantograph Collector Arm -->
+                    <line x1="31.5" y1="2.7" x2="33.5" y2="1.1" stroke="#64748B" stroke-width="0.75" />
+                    <line x1="33.5" y1="1.1" x2="36.5" y2="1.1" stroke="#CBD5E1" stroke-width="0.8" />
+                    <!-- Windows & Door Posts -->
+                    <rect x="24.5" y="7.5" width="16" height="4.5" rx="0.5" fill="#0F172A" />
+                    <rect x="25.2" y="8" width="4" height="3.5" rx="0.4" fill="#334155" />
+                    <rect x="30.5" y="8" width="4" height="3.5" rx="0.4" fill="#334155" />
+                    <rect x="35.8" y="8" width="4" height="3.5" rx="0.4" fill="#334155" />
+                    <line x1="30" y1="7.5" x2="30" y2="16.5" stroke="#94A3B8" stroke-width="0.5" opacity="0.6" />
+                    <line x1="35.3" y1="7.5" x2="35.3" y2="16.5" stroke="#94A3B8" stroke-width="0.5" opacity="0.6" />
+                    <!-- Livery Striping -->
+                    <line x1="23.5" y1="13.2" x2="41.5" y2="13.2" stroke="${theme.lineColor}" stroke-width="1.6" />
+                    <line x1="23.5" y1="6.5" x2="41.5" y2="6.5" stroke="${theme.accentColor}" stroke-width="0.6" />
+
+                    <!-- Coupler / Gangway Bellows 2 -->
+                    <rect x="41.5" y="6" width="2.5" height="9" rx="0.3" fill="#0F172A" />
+                    <line x1="42.7" y1="6" x2="42.7" y2="15" stroke="#334155" stroke-width="0.6" />
+
+                    <!-- Car 1: Lead Driving Motor Car (Aerodynamic Bullet Cab) -->
+                    <path d="M 44 4.5 L 54.5 4.5 Q 61.5 4.5 63.5 10.5 Q 61.5 16.5 54.5 16.5 L 44 16.5 Z" fill="url(#ahm-train-bodyGrad)" stroke="#0F172A" stroke-width="0.8" />
+                    <path d="M 44 4.5 L 53.5 4.5 Q 57.5 4.5 59.5 6.5 L 44 6.5 Z" fill="url(#ahm-train-roofGrad)" />
+                    <!-- Passenger Windows -->
+                    <rect x="45" y="7.5" width="6.5" height="4.5" rx="0.5" fill="#0F172A" />
+                    <rect x="45.6" y="8" width="5.2" height="3.5" rx="0.4" fill="#334155" />
+                    <!-- Aerodynamic Windshield Mask & Glass -->
+                    <path d="M 52.5 6.2 Q 59 6.8 61 10.5 Q 59 14.2 52.5 14.8 L 51.5 14.8 L 51.5 6.2 Z" fill="#0B132B" stroke="#0F172A" stroke-width="0.5" />
+                    <path d="M 53 7.2 Q 57.5 7.8 59 10.5 L 57 10.5 Q 55.5 8.8 53 8 Z" fill="url(#ahm-train-glassGrad)" opacity="0.85" />
+                    <!-- Destination Display Board -->
+                    <path d="M 54.5 5.5 Q 58 5.7 59.5 6.8 L 58.5 7.1 Q 57 6.2 54.5 6 Z" fill="${theme.badgeColor}" />
+                    <!-- Livery Striping along Nose Curve -->
+                    <path d="M 44 13.2 L 53.5 13.2 Q 59 13.2 62 10.5" stroke="${theme.lineColor}" stroke-width="1.6" fill="none" />
+                    <path d="M 44 6.5 L 53.5 6.5 Q 57 6.5 58.5 7.5" stroke="${theme.accentColor}" stroke-width="0.6" fill="none" />
+                    <!-- High-Intensity Xenon LED Headlights with White Cores -->
+                    <circle cx="61.8" cy="8.6" r="1.15" fill="#FEF08A" />
+                    <circle cx="61.8" cy="12.4" r="1.15" fill="#FEF08A" />
+                    <circle cx="61.8" cy="8.6" r="0.55" fill="#FFFFFF" />
+                    <circle cx="61.8" cy="12.4" r="0.55" fill="#FFFFFF" />
+
+                    <!-- Sleek Undercarriage Bogie Skirts -->
+                    <line x1="7" y1="16.9" x2="20" y2="16.9" stroke="#0F172A" stroke-width="0.9" />
+                    <line x1="24.5" y1="16.9" x2="40.5" y2="16.9" stroke="#0F172A" stroke-width="0.9" />
+                    <line x1="45" y1="16.9" x2="56" y2="16.9" stroke="#0F172A" stroke-width="0.9" />
+                  </g>
+                </symbol>`;
+
+const ensureTrainSprite = () => {
+  if (typeof document === 'undefined' || document.getElementById(TRAIN_SPRITE_ID)) return;
+  const themes: Record<string, { lineColor: string; accentColor: string; badgeColor: string }> = {
+    ...LINE_TRAIN_THEMES,
+    default: DEFAULT_TRAIN_THEME,
+  };
+  const symbols = Object.entries(themes)
+    .map(([line, theme]) => buildTrainSymbol(`ahm-train-${line}`, theme))
+    .join('');
+  const holder = document.createElement('div');
+  holder.innerHTML = `<svg id="${TRAIN_SPRITE_ID}" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+                  <defs>
+                    <linearGradient id="ahm-train-bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="35%" stop-color="#F8FAFC" />
+                      <stop offset="70%" stop-color="#E2E8F0" />
+                      <stop offset="100%" stop-color="#CBD5E1" />
+                    </linearGradient>
+                    <linearGradient id="ahm-train-roofGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.3" />
+                    </linearGradient>
+                    <linearGradient id="ahm-train-glassGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0F172A" />
+                      <stop offset="60%" stop-color="#1E293B" />
+                      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75" />
+                    </linearGradient>
+                  </defs>
+                  ${symbols}
+                </svg>`;
+  const sprite = holder.firstElementChild;
+  if (sprite) document.body.appendChild(sprite);
+};
+
 export const MetroMap = () => {
   const mapRef = useRef<L.Map | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -74,6 +191,7 @@ export const MetroMap = () => {
   const walkingRouteRef = useRef<L.Polyline | null>(null);
   const trainMarkersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayersRef = useRef<L.Layer[]>([]);
+  const lastFittedRouteKeyRef = useRef<string | null>(null);
   // Use a ref to store precise route segments between stations: "stationA-stationB" -> coordinates[]
   // Cache route geometry plus precomputed distances to avoid per-frame recomputation
   const routeSegmentsRef = useRef<Map<string, { geometry: [number, number][]; dists: number[]; totalDist: number }>>(
@@ -98,6 +216,23 @@ export const MetroMap = () => {
   const [isPanelExpanded, setIsPanelExpanded] = useState(true);
   const stationClickedRef = useRef(false);
   const [isRoutePlannerOpen, setIsRoutePlannerOpen] = useState(false);
+  const [hasOpenedRoutePlanner, setHasOpenedRoutePlanner] = useState(false);
+
+  useEffect(() => {
+    if (isRoutePlannerOpen) setHasOpenedRoutePlanner(true);
+  }, [isRoutePlannerOpen]);
+
+  // Warm the lazy route-planner chunk once the browser is idle, so the first tap opens instantly.
+  useEffect(() => {
+    const prefetch = () => { loadRoutePlanner().catch(() => {}); };
+    // Safari has no requestIdleCallback
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(prefetch, { timeout: 5000 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+    const timerId = setTimeout(prefetch, 3000);
+    return () => clearTimeout(timerId);
+  }, []);
   const [routePlannerDestination, setRoutePlannerDestination] = useState<string | undefined>(undefined);
   const [plannedRoute, setPlannedRoute] = useState<PlannedRoute | null>(null);
   const [activeTrainCount, setActiveTrainCount] = useState(0);
@@ -369,6 +504,7 @@ export const MetroMap = () => {
 
   // Handle location update (from locate button)
   const handleLocationUpdate = useCallback((lat: number, lng: number) => {
+    markLocationWorked();
     if (mapRef.current) {
       const isInsideServiceArea = lat >= 22.8 && lat <= 23.3 && lng >= 72.4 && lng <= 72.75;
       if (isInsideServiceArea) {
@@ -467,7 +603,11 @@ export const MetroMap = () => {
     routeLayersRef.current.forEach(layer => layer.remove());
     routeLayersRef.current = [];
 
-    if (!route || !mapRef.current) return;
+    if (!route) {
+      lastFittedRouteKeyRef.current = null;
+      return;
+    }
+    if (!mapRef.current) return;
 
     const map = mapRef.current;
 
@@ -666,9 +806,14 @@ export const MetroMap = () => {
       }
     });
 
-    // Fit map to show the route
-    const bounds = L.latLngBounds(uniqueStations.map(s => s.coordinates));
-    map.fitBounds(bounds, { padding: [80, 80] });
+    // Fit map to show the route — only for a new origin/destination. The planner re-plans the
+    // same journey as time passes (next train), and that must not yank a map the user has panned.
+    const odKey = `${route.origin.id}->${route.destination.id}`;
+    if (odKey !== lastFittedRouteKeyRef.current) {
+      lastFittedRouteKeyRef.current = odKey;
+      const bounds = L.latLngBounds(uniqueStations.map(s => s.coordinates));
+      map.fitBounds(bounds, { padding: [80, 80] });
+    }
   }, []);
 
   // Update route visualization when plannedRoute changes
@@ -701,21 +846,23 @@ export const MetroMap = () => {
 
   // Train animation - smooth real-time movement
   useEffect(() => {
-    let animationFrameId: number;
-    let lastTickAt = 0;
+    ensureTrainSprite();
+    let animationFrameId = 0;
+    let tickTimerId: ReturnType<typeof setTimeout> | undefined;
     let lastTrainCount = -1;
 
+    // ~5 Hz: trains move <0.5% of a segment per frame, so a timetable scan at 60-144 Hz is wasted.
+    // A timer lets the CPU idle between ticks (a bare rAF loop wakes every frame just to skip it);
+    // the rAF hop aligns DOM writes with a frame and is paused by the browser while hidden.
+    const scheduleNextTick = () => {
+      tickTimerId = setTimeout(() => {
+        animationFrameId = requestAnimationFrame(animateTrains);
+      }, 200);
+    };
+
     const animateTrains = () => {
-      // Trains move <0.5% of a segment per frame — recomputing positions at
-      // 60-144 Hz wastes a full timetable scan per frame. Throttle to ~5 Hz.
-      const now = Date.now();
-      if (now - lastTickAt < 200) {
-        animationFrameId = requestAnimationFrame(animateTrains);
-        return;
-      }
-      lastTickAt = now;
       if (document.hidden || !mapRef.current) {
-        animationFrameId = requestAnimationFrame(animateTrains);
+        scheduleNextTick();
         return;
       }
 
@@ -915,102 +1062,11 @@ export const MetroMap = () => {
 
           existingIds.delete(pos.id);
         } else {
-          // SLOW PATH: First time this train appears
-          const theme = LINE_TRAIN_THEMES[pos.line] || DEFAULT_TRAIN_THEME;
-
+          // SLOW PATH: First time this train appears (artwork comes from the shared sprite)
           const trainIconHtml = `
             <div class="train-marker-inner" style="position: relative; width: 68px; height: 24px; pointer-events: auto;">
-              <!-- Rotating 3-Car Articulated EMU Trainset -->
               <div class="train-icon-wrapper" style="width: 68px; height: 24px; transform: rotate(${smoothBearing - 90}deg) scale(${zoomScale}); will-change: transform;">
-                <svg width="68" height="24" viewBox="0 0 68 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="bodyGrad-${pos.id}" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#FFFFFF" />
-                      <stop offset="35%" stop-color="#F8FAFC" />
-                      <stop offset="70%" stop-color="#E2E8F0" />
-                      <stop offset="100%" stop-color="#CBD5E1" />
-                    </linearGradient>
-                    <linearGradient id="roofGrad-${pos.id}" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
-                      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.3" />
-                    </linearGradient>
-                    <linearGradient id="glassGrad-${pos.id}" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#0F172A" />
-                      <stop offset="60%" stop-color="#1E293B" />
-                      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75" />
-                    </linearGradient>
-                  </defs>
-
-                  <g>
-                    <!-- Car 3: Rear Driving Motor Car -->
-                    <path d="M 6.5 4.5 L 21 4.5 L 21 16.5 L 6.5 16.5 C 5 16.5 4 15 4 13.5 L 4 7.5 C 4 6 5 4.5 6.5 4.5 Z" fill="url(#bodyGrad-${pos.id})" stroke="#0F172A" stroke-width="0.8" />
-                    <rect x="5.5" y="4.5" width="15.5" height="2" fill="url(#roofGrad-${pos.id})" />
-                    <!-- Windows & Door Posts -->
-                    <rect x="7" y="7.5" width="13" height="4.5" rx="0.5" fill="#0F172A" />
-                    <rect x="7.8" y="8" width="4.8" height="3.5" rx="0.4" fill="#334155" />
-                    <rect x="14.2" y="8" width="4.8" height="3.5" rx="0.4" fill="#334155" />
-                    <line x1="13.5" y1="7.5" x2="13.5" y2="16.5" stroke="#94A3B8" stroke-width="0.5" opacity="0.6" />
-                    <!-- Livery Striping -->
-                    <line x1="4.8" y1="13.2" x2="21" y2="13.2" stroke="${theme.lineColor}" stroke-width="1.6" />
-                    <line x1="6.5" y1="6.5" x2="21" y2="6.5" stroke="${theme.accentColor}" stroke-width="0.6" />
-                    <!-- Rear Red Marker Taillights -->
-                    <circle cx="4.6" cy="7.8" r="0.85" fill="#EF4444" />
-                    <circle cx="4.6" cy="13.2" r="0.85" fill="#EF4444" />
-
-                    <!-- Coupler / Gangway Bellows 1 -->
-                    <rect x="21" y="6" width="2.5" height="9" rx="0.3" fill="#0F172A" />
-                    <line x1="22.2" y1="6" x2="22.2" y2="15" stroke="#334155" stroke-width="0.6" />
-
-                    <!-- Car 2: Intermediate Motor Car (Pantograph + HVAC) -->
-                    <rect x="23.5" y="4.5" width="18" height="12" rx="0.5" fill="url(#bodyGrad-${pos.id})" stroke="#0F172A" stroke-width="0.8" />
-                    <rect x="23.5" y="4.5" width="18" height="2" fill="url(#roofGrad-${pos.id})" />
-                    <!-- Rooftop HVAC Unit -->
-                    <rect x="26.5" y="2.7" width="12" height="1.8" rx="0.4" fill="#475569" stroke="#334155" stroke-width="0.3" />
-                    <line x1="28.5" y1="3.6" x2="36.5" y2="3.6" stroke="#94A3B8" stroke-width="0.5" stroke-dasharray="1.2,1" />
-                    <!-- Pantograph Collector Arm -->
-                    <line x1="31.5" y1="2.7" x2="33.5" y2="1.1" stroke="#64748B" stroke-width="0.75" />
-                    <line x1="33.5" y1="1.1" x2="36.5" y2="1.1" stroke="#CBD5E1" stroke-width="0.8" />
-                    <!-- Windows & Door Posts -->
-                    <rect x="24.5" y="7.5" width="16" height="4.5" rx="0.5" fill="#0F172A" />
-                    <rect x="25.2" y="8" width="4" height="3.5" rx="0.4" fill="#334155" />
-                    <rect x="30.5" y="8" width="4" height="3.5" rx="0.4" fill="#334155" />
-                    <rect x="35.8" y="8" width="4" height="3.5" rx="0.4" fill="#334155" />
-                    <line x1="30" y1="7.5" x2="30" y2="16.5" stroke="#94A3B8" stroke-width="0.5" opacity="0.6" />
-                    <line x1="35.3" y1="7.5" x2="35.3" y2="16.5" stroke="#94A3B8" stroke-width="0.5" opacity="0.6" />
-                    <!-- Livery Striping -->
-                    <line x1="23.5" y1="13.2" x2="41.5" y2="13.2" stroke="${theme.lineColor}" stroke-width="1.6" />
-                    <line x1="23.5" y1="6.5" x2="41.5" y2="6.5" stroke="${theme.accentColor}" stroke-width="0.6" />
-
-                    <!-- Coupler / Gangway Bellows 2 -->
-                    <rect x="41.5" y="6" width="2.5" height="9" rx="0.3" fill="#0F172A" />
-                    <line x1="42.7" y1="6" x2="42.7" y2="15" stroke="#334155" stroke-width="0.6" />
-
-                    <!-- Car 1: Lead Driving Motor Car (Aerodynamic Bullet Cab) -->
-                    <path d="M 44 4.5 L 54.5 4.5 Q 61.5 4.5 63.5 10.5 Q 61.5 16.5 54.5 16.5 L 44 16.5 Z" fill="url(#bodyGrad-${pos.id})" stroke="#0F172A" stroke-width="0.8" />
-                    <path d="M 44 4.5 L 53.5 4.5 Q 57.5 4.5 59.5 6.5 L 44 6.5 Z" fill="url(#roofGrad-${pos.id})" />
-                    <!-- Passenger Windows -->
-                    <rect x="45" y="7.5" width="6.5" height="4.5" rx="0.5" fill="#0F172A" />
-                    <rect x="45.6" y="8" width="5.2" height="3.5" rx="0.4" fill="#334155" />
-                    <!-- Aerodynamic Windshield Mask & Glass -->
-                    <path d="M 52.5 6.2 Q 59 6.8 61 10.5 Q 59 14.2 52.5 14.8 L 51.5 14.8 L 51.5 6.2 Z" fill="#0B132B" stroke="#0F172A" stroke-width="0.5" />
-                    <path d="M 53 7.2 Q 57.5 7.8 59 10.5 L 57 10.5 Q 55.5 8.8 53 8 Z" fill="url(#glassGrad-${pos.id})" opacity="0.85" />
-                    <!-- Destination Display Board -->
-                    <path d="M 54.5 5.5 Q 58 5.7 59.5 6.8 L 58.5 7.1 Q 57 6.2 54.5 6 Z" fill="${theme.badgeColor}" />
-                    <!-- Livery Striping along Nose Curve -->
-                    <path d="M 44 13.2 L 53.5 13.2 Q 59 13.2 62 10.5" stroke="${theme.lineColor}" stroke-width="1.6" fill="none" />
-                    <path d="M 44 6.5 L 53.5 6.5 Q 57 6.5 58.5 7.5" stroke="${theme.accentColor}" stroke-width="0.6" fill="none" />
-                    <!-- High-Intensity Xenon LED Headlights with White Cores -->
-                    <circle cx="61.8" cy="8.6" r="1.15" fill="#FEF08A" />
-                    <circle cx="61.8" cy="12.4" r="1.15" fill="#FEF08A" />
-                    <circle cx="61.8" cy="8.6" r="0.55" fill="#FFFFFF" />
-                    <circle cx="61.8" cy="12.4" r="0.55" fill="#FFFFFF" />
-
-                    <!-- Sleek Undercarriage Bogie Skirts -->
-                    <line x1="7" y1="16.9" x2="20" y2="16.9" stroke="#0F172A" stroke-width="0.9" />
-                    <line x1="24.5" y1="16.9" x2="40.5" y2="16.9" stroke="#0F172A" stroke-width="0.9" />
-                    <line x1="45" y1="16.9" x2="56" y2="16.9" stroke="#0F172A" stroke-width="0.9" />
-                  </g>
-                </svg>
+                <svg width="68" height="24" viewBox="0 0 68 24" fill="none" aria-hidden="true" focusable="false"><use href="#${trainSymbolId(pos.line)}" xlink:href="#${trainSymbolId(pos.line)}"></use></svg>
               </div>
             </div>
           `;
@@ -1096,13 +1152,16 @@ export const MetroMap = () => {
       });
       
       // Keep loop running
-      animationFrameId = requestAnimationFrame(animateTrains);
+      scheduleNextTick();
     };
-    
+
     // Start loop
     animationFrameId = requestAnimationFrame(animateTrains);
 
-    return () => cancelAnimationFrame(animationFrameId);
+    return () => {
+      clearTimeout(tickTimerId);
+      cancelAnimationFrame(animationFrameId);
+    };
   }, []);
 
   useEffect(() => {
@@ -1216,21 +1275,10 @@ longPressTimer = setTimeout(() => {
     map.getPane('labels')!.style.zIndex = '460';
     map.getPane('labels')!.style.pointerEvents = 'none'; // Labels shouldn't block clicks
 
-    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap',
-      maxNativeZoom: 19,
-      maxZoom: 22,
+    // Light: OSM. Dark: CARTO dark tiles (no CSS invert). Failed tiles fall back to another provider.
+    const disposeTiles = addThemedTileLayer(map, {
       updateWhenIdle: true, // Loads tiles when pan settles rather than thrashing on every touch subpixel
       keepBuffer: 3 // Keeps 49 tiles in memory instead of 625 tiles, saving massive RAM and GPU memory
-    }).addTo(map);
-
-    tileLayer.on('tileerror', (e: { tile: HTMLImageElement }) => {
-      const originalSrc = e.tile.src;
-      // Fallback to Carto Voyager tiles if OSM fails to load (prevents black chunks)
-      const fallbackUrl = originalSrc.replace('tile.openstreetmap.org', 'basemaps.cartocdn.com/rastertiles/voyager');
-      if (originalSrc !== fallbackUrl) {
-        e.tile.src = fallbackUrl;
-      }
     });
 
         // Render metro routes directly from staticRouteSegments (zero network latency, single source of track geometry)
@@ -1378,15 +1426,33 @@ longPressTimer = setTimeout(() => {
       }
     }
 
-    // Request user location with proactive initial fix and continuous watching for movement
+    // User location: started only when permission is already granted, when location worked on a
+    // previous visit, or when the user asks (welcome CTA / Locate button) — never as a cold
+    // permission prompt on first load. The watch is paused while the app is in the background.
+    let geoCleanup: (() => void) | null = null;
     if ('geolocation' in navigator) {
       let isFirstPosition = true;
-      let permissionToastShown = false;
+      let hasPosition = false;
+      let networkFitDone = false;
+      let geoStarted = false;
+      let geoDisposed = false;
       let lastStatePushAt = 0;
       let lastPushedLat = 0;
       let lastPushedLng = 0;
 
+      // Without a user position, show the whole network instead of the default city-centre view.
+      const fitNetworkIfNoTarget = () => {
+        if (networkFitDone || hasPosition || targetStationId || pathLow.startsWith('/route/')) return;
+        networkFitDone = true;
+        const allCoords = Object.values(stations).map(s => s.coordinates);
+        if (allCoords.length > 0) {
+          map.fitBounds(L.latLngBounds(allCoords), { padding: [50, 50] });
+        }
+      };
+
       const onPositionAcquired = (position: GeolocationPosition) => {
+        hasPosition = true;
+        markLocationWorked();
         const { latitude, longitude } = position.coords;
         if (!targetStationId) {
           handleLocationUpdate(latitude, longitude);
@@ -1396,80 +1462,127 @@ longPressTimer = setTimeout(() => {
         }
       };
 
-      // 1. Proactively query user location immediately on mount for instant nearest station display
-      navigator.geolocation.getCurrentPosition(
-        onPositionAcquired,
-        (err) => {
-          console.debug('Initial getCurrentPosition unavailable:', err.message);
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 180000,
+      const onWatchPosition = (position: GeolocationPosition) => {
+        const { latitude, longitude } = position.coords;
+
+        if (isFirstPosition) {
+          isFirstPosition = false;
+          onPositionAcquired(position);
+          return;
         }
-      );
 
-      // 2. Use watchPosition for continuous tracking (updates when user moves)
-      geoWatchIdRef.current = navigator.geolocation.watchPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
+        if (position.coords.accuracy > 30) {
+          const farMoved =
+            Math.abs(latitude - lastPushedLat) > 0.0005 ||
+            Math.abs(longitude - lastPushedLng) > 0.0005;
+          if (!farMoved) return;
+        }
 
-          if (isFirstPosition) {
-            isFirstPosition = false;
-            onPositionAcquired(position);
-            return;
+        const now = Date.now();
+        const movedEnough =
+          Math.abs(latitude - lastPushedLat) > 0.0001 ||
+          Math.abs(longitude - lastPushedLng) > 0.0001;
+        if (now - lastStatePushAt > 2000 && movedEnough) {
+          lastStatePushAt = now;
+          lastPushedLat = latitude;
+          lastPushedLng = longitude;
+          setUserLocation([latitude, longitude]);
+          if (userMarkerRef.current) {
+            userMarkerRef.current.setLatLng([latitude, longitude]);
           }
-
-          if (position.coords.accuracy > 30) {
-            const farMoved =
-              Math.abs(latitude - lastPushedLat) > 0.0005 ||
-              Math.abs(longitude - lastPushedLng) > 0.0005;
-            if (!farMoved) return;
+          if (userPulseRef.current) {
+            userPulseRef.current.setLatLng([latitude, longitude]);
           }
+        }
+      };
 
-          const now = Date.now();
-          const movedEnough =
-            Math.abs(latitude - lastPushedLat) > 0.0001 ||
-            Math.abs(longitude - lastPushedLng) > 0.0001;
-          if (now - lastStatePushAt > 2000 && movedEnough) {
-            lastStatePushAt = now;
-            lastPushedLat = latitude;
-            lastPushedLng = longitude;
-            setUserLocation([latitude, longitude]);
-            if (userMarkerRef.current) {
-              userMarkerRef.current.setLatLng([latitude, longitude]);
-            }
-            if (userPulseRef.current) {
-              userPulseRef.current.setLatLng([latitude, longitude]);
-            }
-          }
-        },
-        (error) => {
-          console.debug('Initial geolocation watch unavailable:', error.message);
+      const onWatchError = (error: GeolocationPositionError) => {
+        console.debug('Geolocation watch unavailable:', error.message);
+        fitNetworkIfNoTarget();
+      };
 
-          // Fit to all stations if location unavailable on startup
-          if (!permissionToastShown && !targetStationId) {
-            permissionToastShown = true;
-            const allCoords = Object.values(stations).map(s => s.coordinates);
-            if (allCoords.length > 0) {
-              map.fitBounds(L.latLngBounds(allCoords), { padding: [50, 50] });
-            }
-          }
-        },
-        { 
-          enableHighAccuracy: false, 
+      const startWatch = () => {
+        if (geoWatchIdRef.current !== null || geoDisposed) return;
+        geoWatchIdRef.current = navigator.geolocation.watchPosition(onWatchPosition, onWatchError, {
+          enableHighAccuracy: false,
           timeout: 12000,
           maximumAge: 300000
+        });
+      };
+
+      const stopWatch = () => {
+        if (geoWatchIdRef.current !== null) {
+          navigator.geolocation.clearWatch(geoWatchIdRef.current);
+          geoWatchIdRef.current = null;
         }
-      );
+      };
+
+      const startGeolocation = () => {
+        if (geoStarted || geoDisposed) return;
+        geoStarted = true;
+
+        // 1. Quick initial fix for instant nearest-station display
+        navigator.geolocation.getCurrentPosition(
+          onPositionAcquired,
+          (err) => {
+            console.debug('Initial getCurrentPosition unavailable:', err.message);
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 180000,
+          }
+        );
+
+        // 2. Continuous tracking while the app is visible
+        if (!document.hidden) startWatch();
+      };
+
+      const onVisibilityChange = () => {
+        if (!geoStarted) return;
+        if (document.hidden) stopWatch();
+        else startWatch();
+      };
+
+      let permissionStatus: PermissionStatus | null = null;
+      const onPermissionChange = () => {
+        if (permissionStatus?.state === 'granted') startGeolocation();
+      };
+
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      window.addEventListener(LOCATION_REQUEST_EVENT, startGeolocation);
+
+      if (wasLocationRequested() || hasLocationWorkedBefore() || !navigator.permissions?.query) {
+        // User already asked, location worked before (e.g. Android app with delegated permission),
+        // or no Permissions API to check — start as before.
+        startGeolocation();
+      } else {
+        navigator.permissions.query({ name: 'geolocation' as PermissionName })
+          .then((status) => {
+            if (geoDisposed) return;
+            permissionStatus = status;
+            if (status.state === 'granted') {
+              startGeolocation();
+            } else {
+              fitNetworkIfNoTarget();
+              status.addEventListener('change', onPermissionChange);
+            }
+          })
+          .catch(() => startGeolocation());
+      }
+
+      geoCleanup = () => {
+        geoDisposed = true;
+        stopWatch();
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        window.removeEventListener(LOCATION_REQUEST_EVENT, startGeolocation);
+        permissionStatus?.removeEventListener('change', onPermissionChange);
+      };
     }
 
     return () => {
-      // Clear geolocation watch
-      if (geoWatchIdRef.current !== null) {
-        navigator.geolocation.clearWatch(geoWatchIdRef.current);
-        geoWatchIdRef.current = null;
-      }
+      geoCleanup?.();
+      disposeTiles();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -1535,9 +1648,6 @@ longPressTimer = setTimeout(() => {
         .station-name.interchange {
           font-weight: 700;
           font-size: 11px;
-        }
-        .dark .leaflet-tile-pane {
-          filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
         }
         .dark .leaflet-container {
           background: hsl(222.2 84% 4.9%);
@@ -1657,17 +1767,22 @@ longPressTimer = setTimeout(() => {
         }}
       /></React.Suspense>
 
-      <RoutePlanner
-        isOpen={isRoutePlannerOpen}
-        onClose={handleCloseRoutePlanner}
-        onRouteChange={handleRouteChange}
-        initialOrigin={routePlannerOrigin}
-        initialDestination={routePlannerDestination}
-        isCoordinating={isCoordinating}
-        sharedSegments={friendsJourneyData?.segments}
-        friendDepMins={friendsJourneyData?.depMins}
-        nearestStation={nearestStation}
-      />
+      {/* Mounted on first open, then kept mounted so its state survives close/reopen as before */}
+      {(isRoutePlannerOpen || hasOpenedRoutePlanner) && (
+        <React.Suspense fallback={null}>
+          <RoutePlanner
+            isOpen={isRoutePlannerOpen}
+            onClose={handleCloseRoutePlanner}
+            onRouteChange={handleRouteChange}
+            initialOrigin={routePlannerOrigin}
+            initialDestination={routePlannerDestination}
+            isCoordinating={isCoordinating}
+            sharedSegments={friendsJourneyData?.segments}
+            friendDepMins={friendsJourneyData?.depMins}
+            nearestStation={nearestStation}
+          />
+        </React.Suspense>
+      )}
 
       <BottomPanel
         selectedStation={selectedStation}
@@ -1727,7 +1842,10 @@ longPressTimer = setTimeout(() => {
 
         return (
           <div className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-sm" onClick={() => setSelectedTrain(null)}>
-            <div 
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="train-popup-title"
               className="bg-background rounded-t-3xl sm:rounded-2xl shadow-2xl border border-border max-w-sm w-full overflow-hidden animate-in slide-in-from-bottom-5 sm:zoom-in-95 duration-200 safe-p-bottom"
               onClick={e => e.stopPropagation()}
             >
@@ -1745,7 +1863,7 @@ longPressTimer = setTimeout(() => {
                       <Train size={22} className="text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-lg leading-tight">
+                      <h3 id="train-popup-title" className="font-bold text-lg leading-tight">
                         {(() => {
                           const sched = trainSchedules.find(s => s.id === selectedTrain.id);
                           if (sched && sched.stations.length > 1) {
@@ -1837,7 +1955,11 @@ longPressTimer = setTimeout(() => {
                   }
                   return null;
                 })()}
-                
+
+                <p className="text-[11px] text-muted-foreground leading-snug">
+                  {t('map.scheduleBased', language)}
+                </p>
+
                 <div className="space-y-2 pt-1">
                   <button
                     onClick={() => {

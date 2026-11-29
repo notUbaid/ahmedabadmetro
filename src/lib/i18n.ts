@@ -313,9 +313,9 @@ const translations = {
     'joinRide.endOfLine': 'End of Line',
 
     // Map & Live Indicator
-    'map.metrosRunning': '{count} metros running',
+    'map.metrosRunning': '{count} metros running (scheduled)',
     'map.towards': 'towards',
-    'map.crowding': 'Crowding',
+    'map.crowding': 'Crowding (est.)',
     'map.shareJourney': 'Share This Journey',
     'map.viewMetroDetails': 'View Metro Details',
     'map.locateOnMap': 'Locate on Map',
@@ -342,7 +342,7 @@ const translations = {
     'welcome.feature1Title': 'Plan Your Journey',
     'welcome.feature1Desc': 'Get accurate timetable-based routes, fare details, and exact interchange wait times.',
     'welcome.feature2Title': 'Live Animated Map',
-    'welcome.feature2Desc': 'Watch metros move across the network in real-time, click on them to track and share.',
+    'welcome.feature2Desc': 'Watch metros move across the network as per the official timetable — tap one to track and share.',
     'welcome.feature3Title': 'Custom Times & Future Trips',
     'welcome.feature3Desc': 'Choose a specific departure or arrival time to plan your trips in advance effortlessly.',
     'welcome.letsGo': "Let's Go!",
@@ -350,6 +350,23 @@ const translations = {
     'apology.title': "We're Back! Sincere Apology",
     'apology.message': "AhmMetro was unavailable for some users over the past few days due to an unexpected stability issue. We sincerely apologize for the disruption to your commute.\n\nWe have completely resolved the issue, restored all live schedules, and upgraded our systems to ensure it won't happen again. Thank you for your patience and support!",
     'apology.action': 'Continue to Metro',
+    'apology.statusOk': 'All live timetables, fare calculators & tracking are operating normally.',
+    // Crash recovery screen (ErrorBoundary)
+    'error.title': 'Something went wrong',
+    'error.message': 'AhmMetro hit an unexpected problem. Reloading usually fixes it. Your saved stations and settings are safe.',
+    'error.reload': 'Reload',
+    'error.clearCache': 'Clear cache & reload',
+    // Install nudge (non-blocking toast)
+    'install.nudge': 'Install AhmMetro for one-tap access — works offline too.',
+    // Sharing
+    'common.share': 'Share',
+    'common.copyFailed': 'Failed to copy link',
+    'share.journeyTitle': 'Track my Metro journey!',
+    'share.journeyText': '🚆 Track my Ahmedabad Metro journey: {origin} ➔ {destination} (Departing {time})',
+    'share.rideText': "I'm riding the {line} from {origin} to {destination} (Departing at {time}). Track my metro live!",
+    'share.rideWhatsApp': '🚆 Track my Ahmedabad Metro live on the {line} ({origin} ➔ {destination}, Dep: {time})',
+    // Train positions come from the timetable, not GPS
+    'map.scheduleBased': 'Position based on the official timetable — real trains may run late.',
   },
   gu: {
     // General
@@ -660,9 +677,9 @@ const translations = {
     'joinRide.endOfLine': 'લાઇનનો અંત',
 
     // Map & Live Indicator
-    'map.metrosRunning': '{count} મેટ્રો દોડી રહી છે',
+    'map.metrosRunning': '{count} મેટ્રો દોડી રહી છે (સમયપત્રક મુજબ)',
     'map.towards': 'તરફ',
-    'map.crowding': 'ભીડ',
+    'map.crowding': 'ભીડ (અંદાજિત)',
     'map.shareJourney': 'આ મુસાફરી શેર કરો',
     'map.viewMetroDetails': 'મેટ્રો વિગતો જુઓ',
     'map.locateOnMap': 'નકશા પર શોધો',
@@ -689,7 +706,7 @@ const translations = {
     'welcome.feature1Title': 'મુસાફરીનું આયોજન કરો',
     'welcome.feature1Desc': 'સમયપત્રક આધારિત રૂટ, ભાડાની વિગતો અને ઇન્ટરચેન્જ માટે ચોક્કસ પ્રતીક્ષા સમય મેળવો.',
     'welcome.feature2Title': 'લાઇવ એનિમેટેડ નકશો',
-    'welcome.feature2Desc': 'નેટવર્ક પર રીઅલ-ટાઇમમાં મેટ્રો દોડતી જુઓ, ટ્રેક કરવા અને શેર કરવા માટે તેના પર ક્લિક કરો.',
+    'welcome.feature2Desc': 'સત્તાવાર સમયપત્રક મુજબ નેટવર્ક પર મેટ્રો દોડતી જુઓ, ટ્રેક કરવા અને શેર કરવા માટે તેના પર ટૅપ કરો.',
     'welcome.feature3Title': 'ચોક્કસ સમય અને ભાવિ મુસાફરી',
     'welcome.feature3Desc': 'પહેલેથી આયોજન કરવા માટે ચોક્કસ પ્રસ્થાન અથવા આગમન સમય પસંદ કરો.',
     'welcome.letsGo': 'ચાલો શરૂ કરીએ!',
@@ -697,6 +714,19 @@ const translations = {
     'apology.title': 'અમે પાછા આવી ગયા છીએ! દિલથી ક્ષમાયાચના',
     'apology.message': 'છેલ્લા થોડા દિવસોમાં તકનીકી ખામીને કારણે AhmMetro એપ કેટલાક વપરાશકર્તાઓ માટે બંધ રહી હતી. તમારા દૈનિક પ્રવાસમાં થયેલી અસુવિધા માટે અમે દિલથી માફી માંગીએ છીએ.\n\nઅમે આ સમસ્યાને સંપૂર્ણપણે સુધારી લીધી છે અને સિસ્ટમને વધુ મજબૂત બનાવી છે જેથી આવું ફરી ન બને. તમારી ધીરજ અને સાથ બદલ ખૂબ ખૂબ આભાર!',
     'apology.action': 'મેટ્રો તરફ આગળ વધો',
+    'apology.statusOk': 'બધા સમયપત્રક, ભાડા કેલ્ક્યુલેટર અને ટ્રૅકિંગ સામાન્ય રીતે કાર્યરત છે.',
+    'error.title': 'કંઈક ખોટું થયું',
+    'error.message': 'AhmMetro માં અણધારી સમસ્યા આવી. ફરી લોડ કરવાથી સામાન્ય રીતે ઠીક થઈ જાય છે. તમારા સાચવેલા સ્ટેશન અને સેટિંગ્સ સુરક્ષિત છે.',
+    'error.reload': 'ફરી લોડ કરો',
+    'error.clearCache': 'કેશ સાફ કરી ફરી લોડ કરો',
+    'install.nudge': 'એક ટૅપમાં ખોલવા માટે AhmMetro ઇન્સ્ટોલ કરો — ઑફલાઇન પણ ચાલે છે.',
+    'common.share': 'શેર કરો',
+    'common.copyFailed': 'લિંક કોપી કરી શકાઈ નહીં',
+    'share.journeyTitle': 'મારી મેટ્રો મુસાફરી ટ્રૅક કરો!',
+    'share.journeyText': '🚆 મારી અમદાવાદ મેટ્રો મુસાફરી ટ્રૅક કરો: {origin} ➔ {destination} (પ્રસ્થાન {time})',
+    'share.rideText': 'હું {line} પર {origin} થી {destination} જઈ રહ્યો/રહી છું (પ્રસ્થાન {time}). મારી મેટ્રો ટ્રૅક કરો!',
+    'share.rideWhatsApp': '🚆 {line} પર મારી અમદાવાદ મેટ્રો ટ્રૅક કરો ({origin} ➔ {destination}, પ્રસ્થાન: {time})',
+    'map.scheduleBased': 'સ્થાન સત્તાવાર સમયપત્રક પર આધારિત છે — વાસ્તવિક ટ્રેન મોડી પડી શકે છે.',
   },
   hi: {
     // General
@@ -1007,9 +1037,9 @@ const translations = {
     'joinRide.endOfLine': 'लाइन का अंत',
 
     // Map & Live Indicator
-    'map.metrosRunning': '{count} मेट्रो चल रही हैं',
+    'map.metrosRunning': '{count} मेट्रो चल रही हैं (समय-सारणी अनुसार)',
     'map.towards': 'की ओर',
-    'map.crowding': 'भीड़',
+    'map.crowding': 'भीड़ (अनुमानित)',
     'map.shareJourney': 'यह यात्रा साझा करें',
     'map.viewMetroDetails': 'मेट्रो विवरण देखें',
     'map.locateOnMap': 'नक्शे पर देखें',
@@ -1036,7 +1066,7 @@ const translations = {
     'welcome.feature1Title': 'अपनी यात्रा की योजना बनाएं',
     'welcome.feature1Desc': 'समय सारणी आधारित सटीक रूट, किराया विवरण और इंटरचेंज का सटीक प्रतीक्षा समय पाएं।',
     'welcome.feature2Title': 'लाइव एनिमेटेड मैप',
-    'welcome.feature2Desc': 'नेटवर्क पर रियल-टाइम में मेट्रो को चलते देखें, ट्रैक और शेयर करने के लिए क्लिक करें।',
+    'welcome.feature2Desc': 'आधिकारिक समय-सारणी के अनुसार नेटवर्क पर मेट्रो को चलते देखें, ट्रैक और शेयर करने के लिए टैप करें।',
     'welcome.feature3Title': 'कस्टम समय और अग्रिम यात्रा',
     'welcome.feature3Desc': 'आसानी से अग्रिम यात्रा की योजना बनाने के लिए विशिष्ट प्रस्थान या आगमन समय चुनें।',
     'welcome.letsGo': 'शुरू करें!',
@@ -1044,6 +1074,19 @@ const translations = {
     'apology.title': 'हम वापस आ गए हैं! हमारी दिल से माफ़ी',
     'apology.message': 'पिछले कुछ दिनों में तकनीकी समस्या के कारण AhmMetro ऐप कुछ उपयोगकर्ताओं के लिए बंद रहा था। आपकी दैनिक यात्रा में हुई असुविधा के लिए हम दिल से क्षमा चाहते हैं।\n\nहमने इस समस्या को पूरी तरह से ठीक कर दिया है और भविष्य में ऐसा न हो इसके लिए हमारे सिस्टम को और मजबूत किया है। आपके धैर्य और विश्वास के लिए बहुत-बहुत धन्यवाद!',
     'apology.action': 'मेट्रो पर जाएं',
+    'apology.statusOk': 'सभी समय-सारणी, किराया कैलकुलेटर और ट्रैकिंग सामान्य रूप से काम कर रहे हैं।',
+    'error.title': 'कुछ गड़बड़ हो गई',
+    'error.message': 'AhmMetro में एक अनपेक्षित समस्या आई। दोबारा लोड करने से आमतौर पर ठीक हो जाता है। आपके सहेजे गए स्टेशन और सेटिंग्स सुरक्षित हैं।',
+    'error.reload': 'दोबारा लोड करें',
+    'error.clearCache': 'कैश साफ़ करके दोबारा लोड करें',
+    'install.nudge': 'एक टैप में खोलने के लिए AhmMetro इंस्टॉल करें — ऑफ़लाइन भी चलता है।',
+    'common.share': 'शेयर करें',
+    'common.copyFailed': 'लिंक कॉपी नहीं हो सका',
+    'share.journeyTitle': 'मेरी मेट्रो यात्रा ट्रैक करें!',
+    'share.journeyText': '🚆 मेरी अहमदाबाद मेट्रो यात्रा ट्रैक करें: {origin} ➔ {destination} (प्रस्थान {time})',
+    'share.rideText': 'मैं {line} से {origin} से {destination} जा रहा/रही हूँ (प्रस्थान {time})। मेरी मेट्रो ट्रैक करें!',
+    'share.rideWhatsApp': '🚆 {line} पर मेरी अहमदाबाद मेट्रो ट्रैक करें ({origin} ➔ {destination}, प्रस्थान: {time})',
+    'map.scheduleBased': 'स्थिति आधिकारिक समय-सारणी पर आधारित है — असली ट्रेन देर से चल सकती है।',
   }
 };
 

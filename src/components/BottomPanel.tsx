@@ -62,7 +62,8 @@ export const BottomPanel = React.memo(({
   // Service day window at this station — stable across the day, so no time dep.
   const serviceWindow = useMemo(() => (station ? getServiceWindow(station.id) : null), [station]);
 
-  // Auto-refresh upcoming metros and Last Metro warnings every 10 seconds
+  // Auto-refresh upcoming metros and Last Metro warnings every 10 seconds, and immediately whenever
+  // the shared clock jumps (e.g. app brought back from the background).
   useEffect(() => {
     if (station) {
       setUpcomingMetros(getUpcomingTrains(station.id, 3, language));
@@ -73,7 +74,7 @@ export const BottomPanel = React.memo(({
       }, 10000);
       return () => clearInterval(interval);
     }
-  }, [station, language]);
+  }, [station, language, currentTime]);
 
   // Calculate live "minutes away" based on current time
   const getLiveMinutesAway = (arrivalTime: string): number => {

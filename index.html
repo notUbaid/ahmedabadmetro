@@ -2,7 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Apply saved/system theme before first paint (avoids a light flash for dark-mode users) -->
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     
     <!-- AI/LLM Discoverability -->
     <link rel="help" type="text/plain" href="/llms.txt" />
@@ -12,7 +21,6 @@
     <title>AhmMetro — Ahmedabad Metro Route Planner, Live Timings & Fare Calculator</title>
     <meta name="title" content="AhmMetro — Ahmedabad Metro Route Planner, Live Timings & Fare Calculator" />
     <meta name="description" content="Plan your Ahmedabad Metro journey with live train tracking, real-time arrival times, interactive metro map, official fare calculator, and offline support. Covers Blue Line, Red Line, Green Line & Purple Line — all 53 operational stations including GIFT City, Gandhinagar, GNLU, Thaltej, Vastral, Motera Stadium & Mahatma Mandir." />
-    <meta name="keywords" content="next metro from gnlu to thaltej, thaltej to gnlu metro timings, gnlu to thaltej metro route, thaltej to gnlu metro fare, gnlu to thaltej first metro, gnlu to thaltej last train, gnlu to thaltej gam metro, thaltej to gnlu timetable, gnlu thaltej metro schedule, gnlu to thaltej ticket price, Ahmedabad Metro, Ahmedabad Metro Route, Ahmedabad Metro Map, Ahmedabad Metro Timing, Ahmedabad Metro Fare, Ahmedabad Metro Stations, Ahmedabad Metro App, Ahmedabad Metro Play Store, Gujarat Metro, GMRC, MEGA Metro, Metro Train Ahmedabad, Ahmedabad Metro Blue Line, Ahmedabad Metro Red Line, Ahmedabad Metro Green Line, Ahmedabad Metro Purple Line, AhmMetro Route Planner, Ahmedabad Metro Live Tracking, Ahmedabad Metro Schedule 2025, Ahmedabad Metro Schedule 2026, Ahmedabad Metro Ticket Price, AhmMetro, અમદાવાદ મેટ્રો, મેટ્રો રૂટ, મેટ્રો ભાડું, અહમદાબાદ, અમદાવાદ મેટ્રો સમય પત્રક, અમદાવાદ મેટ્રો એપ, જીએનએલયુ થી થલતેજ મેટ્રો, થલતેજ થી જીએનએલયુ મેટ્રો સમય, अहमदाबाद मेट्रो, मेट्रो रूट, मेट्रो का किराया, मेट्रो टाइम टेबल, जीएनएलयू से थलतेज मेट्रो, थलतेज से जीएनएलयू मेट्रो टाइम, GIFT City Metro, Gandhinagar Metro, APMC to Koteshwar, Thaltej to Vastral, Mahatma Mandir Metro, Motera Stadium Metro" />
     <meta name="author" content="AhmMetro" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     
@@ -1773,10 +1781,6 @@
       <h3>Where can I download the AhmMetro Android app?</h3>
       <p>You can install the AhmMetro app directly from the Google Play Store (Package: ahmedabadmetro.site). It offers 100% offline timetable lookup, official fare calculations, live train tracking animations, and GPS nearest station discovery across all 53 stations.</p>
     </article>
-        </section>
-
-        <section id="regional-keywords">
-          <p>AhmMetro Route Planner | અમદાવાદ મેટ્રો | અમદાવાદ મેટ્રો એપ | અમદાવાદ મેટ્રો સમય પત્રક | કાલુપુર થી મોટેરા સ્ટેડિયમ મેટ્રો | થલતેજ થી જીએનએલયુ મેટ્રો સમય | જીએનએલયુ થી થલતેજ મેટ્રો સમય | અમદાવાદ મેટ્રો ભાડું | ગિફ્ટ સિટી મેટ્રો | ગાંધીનગર મેટ્રો | अहमदाबाद मेट्रो | अहमदाबाद मेट्रो रूट और किराया | कालूपुर से मोटेरा स्टेडियम मेट्रो | थलतेज से जीएनएलयू मेट्रो टाइम | जीएनएलयू से थलतेज मेट्रो | गिफ्ट सिटी मेट्रो | गांधीनगर मेट्रो</p>
         </section>
       </div>
       <!-- SEO_CRAWLABLE_CONTENT_END -->

@@ -13,7 +13,10 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     VitePWA({
-      registerType: "autoUpdate",
+      // "prompt": a new deploy waits instead of taking over and reloading the page mid-use
+      // (losing a planned route). UpdateBanner asks the user; otherwise it activates on the next
+      // cold start. Old pages also keep their own precached lazy chunks until then.
+      registerType: "prompt",
       injectRegister: null,
       manifest: {
         id: "/",
@@ -85,7 +88,10 @@ export default defineConfig(({ mode }) => ({
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any,
       workbox: {
-        globPatterns: ["index.html", "assets/**/*.{js,css}", "*.{ico,png,svg,woff2,geojson,webmanifest}"],
+        // Control the page on first install (so runtime caching starts immediately). Updates still
+        // wait for the user, because skipWaiting stays off in prompt mode.
+        clientsClaim: true,
+        globPatterns:["index.html", "assets/**/*.{js,css}", "*.{ico,png,svg,woff2,geojson,webmanifest}"],
         // Exclude social previews, SEO verification, and search crawler SSG HTML pages from offline precache
         globIgnores: [
           "**/og-image*",
@@ -123,7 +129,8 @@ export default defineConfig(({ mode }) => ({
         navigateFallbackDenylist: [/^\/api/],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/.*\.tile\.openstreetmap\.org\/.*/i,
+            // Optional a/b/c subdomain: tiles now come from the single tile.openstreetmap.org host
+            urlPattern: /^https:\/\/([a-c]\.)?tile\.openstreetmap\.org\//i,
             handler: "CacheFirst",
             options: {
               cacheName: "osm-tiles",
@@ -178,6 +185,9 @@ export default defineConfig(({ mode }) => ({
     },
   },
   assetsInclude: ["**/*.geojson"],
+  // Emit imported JSON (the 660 KB timetable) as JSON.parse("...") — V8 parses that much faster
+  // than an equivalent object literal, which helps startup on low-end phones.
+  json: { stringify: true },
   build: {
     modulePreload: false,
     rollupOptions: {

@@ -13,7 +13,7 @@ export const AppSplash: React.FC<AppSplashProps> = ({ isSuspenseFallback = false
   const [phase, setPhase] = useState<'animating' | 'exiting' | 'finished'>('animating');
   const [statusText, setStatusText] = useState('Connecting Network...');
   const startTimeRef = useRef<number>(Date.now());
-  const minDurationMs = 750; // Guaranteed minimum presence so the motion is felt but remains snappy
+  const minDurationMs = 0; // Exit as soon as the map is ready — no artificial wait before users can act
   const maxTimeoutMs = 2500; // Hard timeout safety net
 
   const triggerExit = useCallback(() => {

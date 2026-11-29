@@ -51,7 +51,7 @@
 - **Status**: ✅ **PASSED**
 - **Description**: Complete test suite and build verification:
   - `npx vitest run`: 17 test files passed, 133/133 tests passed.
-  - `npx tsc --noEmit`: 0 errors.
+  - `npm run typecheck` (app + api + vite config projects): 0 errors. Note: a bare `npx tsc --noEmit` checks zero files because the root tsconfig is references-only.
   - `npm run build`: Exit code 0, 1,470+ static HTML pages pre-rendered into `dist/`.
 
 

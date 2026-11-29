@@ -5,6 +5,11 @@ import { t } from '@/lib/i18n';
 
 export const APOLOGY_STORAGE_KEY = 'ahm_outage_apology_dismissed_nov2026';
 
+// The apology is about a specific November 2026 outage; after this date nobody should see it.
+export const APOLOGY_EXPIRES_AT = Date.parse('2026-12-15T00:00:00+05:30');
+
+export const isApologyWindowOpen = (now: number = Date.now()): boolean => now < APOLOGY_EXPIRES_AT;
+
 /**
  * Checks whether the current user is an existing/returning user
  * based on presence of pre-existing storage items.
@@ -46,6 +51,7 @@ export const OutageApologyModal = () => {
   useEffect(() => {
     try {
       if (typeof window === 'undefined' || !window.localStorage) return;
+      if (!isApologyWindowOpen()) return;
 
       const hasDismissed = localStorage.getItem(APOLOGY_STORAGE_KEY);
       if (hasDismissed === 'true') {
@@ -132,7 +138,7 @@ export const OutageApologyModal = () => {
 
           <div className="p-3 bg-muted/40 rounded-xl border border-border/50 flex items-center gap-2.5 text-xs text-foreground font-medium mt-3">
             <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span>All live timetables, fare calculators & tracking are operating normally.</span>
+            <span>{t('apology.statusOk', language)}</span>
           </div>
         </div>
 

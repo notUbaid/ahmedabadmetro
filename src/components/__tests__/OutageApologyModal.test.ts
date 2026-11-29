@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { isReturningUser, APOLOGY_STORAGE_KEY } from '../OutageApologyModal';
+import { isReturningUser, APOLOGY_STORAGE_KEY, isApologyWindowOpen } from '../OutageApologyModal';
 
 describe('OutageApologyModal & isReturningUser logic', () => {
   let storageMock: Record<string, string> = {};
@@ -63,5 +63,12 @@ describe('OutageApologyModal & isReturningUser logic', () => {
 
   it('storage key is defined properly', () => {
     expect(APOLOGY_STORAGE_KEY).toBe('ahm_outage_apology_dismissed_nov2026');
+  });
+
+  it('only shows the apology until mid-December 2026 (IST)', () => {
+    expect(isApologyWindowOpen(Date.parse('2026-12-01T10:00:00+05:30'))).toBe(true);
+    expect(isApologyWindowOpen(Date.parse('2026-12-14T23:59:00+05:30'))).toBe(true);
+    expect(isApologyWindowOpen(Date.parse('2026-12-15T00:00:00+05:30'))).toBe(false);
+    expect(isApologyWindowOpen(Date.parse('2027-03-01T09:00:00+05:30'))).toBe(false);
   });
 });

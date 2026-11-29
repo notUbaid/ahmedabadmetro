@@ -9,11 +9,14 @@ import { popularPlaces } from '@/data/popularPlaces';
 import { parseSearchIntent, scoreSearchMatch, matchCuratedPlaces } from '@/lib/searchUtils';
 import { planRoute, planRouteWithDeparture, PlannedRoute, RouteStep, getStationOptions, getOrganizedStations, getAvailableDepartures, findCommonTrainRoute } from '@/lib/routePlanner';
 import { cn, getISTDate, getISTTimeComponents } from '@/lib/utils';
+import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { useMetroCard } from '@/contexts/MetroCardContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
 import { toast } from 'sonner';
 import { track } from '@vercel/analytics';
+
+const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
 // Parse time string "HH:MM" to minutes since midnight
 const parseTimeToMinutes = (time: string): number => {
@@ -22,6 +25,21 @@ const parseTimeToMinutes = (time: string): number => {
 };
 
 export type StationWithLandmark = Station & { matchedLandmark?: string };
+
+// Same trip (same trains and times)? Used to keep the route object stable on clock-driven re-plans.
+const isSameJourney = (a: PlannedRoute | null, b: PlannedRoute | null): boolean =>
+  a === b || (
+    !!a && !!b &&
+    a.origin.id === b.origin.id &&
+    a.destination.id === b.destination.id &&
+    a.departureMinutes === b.departureMinutes &&
+    a.arrivalMinutes === b.arrivalMinutes &&
+    a.departureTime === b.departureTime &&
+    a.arrivalTime === b.arrivalTime &&
+    a.dayType === b.dayType &&
+    a.fare === b.fare &&
+    a.steps.length === b.steps.length
+  );
 
 interface StationDropdownProps {
   isSearching: boolean;
@@ -171,7 +189,15 @@ export const RoutePlanner = React.memo(({
   const [selectedDay, setSelectedDay] = useState<DaySelection>('today');
   const [showScheduleDropdown, setShowScheduleDropdown] = useState(false);
 
-  const { dayOfWeek: todayDayOfWeek } = useMemo(() => getISTTimeComponents(), []);
+  // Minute clock while open (hourly when closed) so "next train" and "today" don't go stale.
+  const plannerNow = useCurrentTime(isOpen ? 60000 : 3600000);
+  const [todayDayOfWeek, setTodayDayOfWeek] = useState(() => getISTTimeComponents().dayOfWeek);
+  useEffect(() => {
+    // Only roll the day over while visible: a re-plan while closed would redraw a route on the map.
+    if (!isOpen) return;
+    const { dayOfWeek } = getISTTimeComponents();
+    setTodayDayOfWeek(prev => (prev === dayOfWeek ? prev : dayOfWeek));
+  }, [isOpen, plannerNow]);
   const tomorrowDayOfWeek = (todayDayOfWeek + 1) % 7;
 
   const getDayShortName = (dayIdx: number, lang: string) => {
@@ -295,15 +321,30 @@ export const RoutePlanner = React.memo(({
   const [availableDepartures, setAvailableDepartures] = useState<ReturnType<typeof getAvailableDepartures>>([]);
   const [route, setRoute] = useState<PlannedRoute | null>(null);
 
+  // "Today, next train" depends on the clock: re-plan each minute while open so a departed train
+  // isn't shown as the next one. Pinned departures and other days don't depend on the clock.
+  const liveMinuteKey = isOpen && selectedDay === 'today' && selectedDepartureIdx === null && !internalIsCoordinating
+    ? Math.floor(plannerNow.getTime() / 60000)
+    : 0;
+  const lastPlanInputsRef = useRef<unknown[] | null>(null);
+
   // Get all available departures for this route and compute the route based on target day/schedule
   useEffect(() => {
     if (!origin || !destination || origin === destination) {
+      lastPlanInputsRef.current = null;
       setAvailableDepartures([]);
       setRoute(null);
       return;
     }
 
-    setIsCalculating(true);
+    // Same inputs as last run => only the clock moved: refresh silently (no skeleton, no analytics,
+    // and keep the same route object when the plan is unchanged so the map isn't redrawn).
+    const planInputs = [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, targetDayType, selectedDay];
+    const previousInputs = lastPlanInputsRef.current;
+    const isClockRefresh = !!previousInputs && planInputs.every((value, i) => value === previousInputs[i]);
+    lastPlanInputsRef.current = planInputs;
+
+    if (!isClockRefresh) setIsCalculating(true);
     const timeoutId = setTimeout(() => {
       try {
         const departures = getAvailableDepartures(origin, destination, targetDayType);
@@ -339,12 +380,16 @@ export const RoutePlanner = React.memo(({
             selectedDay === 'today' ? undefined : (departures[0]?.departureMinutes ?? 360)
           );
         }
-        setRoute(newRoute);
-        if (newRoute) {
-          try {
-            track('route_search', { origin, destination, dayType: targetDayType });
-          } catch {
-            // Ignore analytics error in dev/offline
+        if (isClockRefresh) {
+          setRoute(prevRoute => (isSameJourney(prevRoute, newRoute) ? prevRoute : newRoute));
+        } else {
+          setRoute(newRoute);
+          if (newRoute) {
+            try {
+              track('route_search', { origin, destination, dayType: targetDayType });
+            } catch {
+              // Ignore analytics error in dev/offline
+            }
           }
         }
       } catch (e) {
@@ -357,7 +402,7 @@ export const RoutePlanner = React.memo(({
     }, 10);
 
     return () => clearTimeout(timeoutId);
-  }, [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, targetDayType, selectedDay]);
+  }, [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, targetDayType, selectedDay, liveMinuteKey]);
 
   // Create unique departure times list
   const uniqueDepartureTimes = useMemo(() => {
@@ -566,11 +611,36 @@ export const RoutePlanner = React.memo(({
     setShowDestDropdown(false);
   };
 
+  // Link through /api/share so chat apps get a rich preview; it redirects people into the app.
+  const getJourneyShareUrl = (depMins: number) =>
+    `${window.location.origin}/api/share?orig=${encodeURIComponent(origin)}&dest=${encodeURIComponent(destination)}&depMins=${encodeURIComponent(depMins.toString())}`;
+
+  const getJourneyShareText = () =>
+    t('share.journeyText', language)
+      .replace('{origin}', getStationName(stations[origin], language) || origin)
+      .replace('{destination}', getStationName(stations[destination], language) || destination)
+      .replace('{time}', route?.departureTime ?? '');
+
   const handleShareRide = async () => {
     if (!route || !route.departureTime) return;
 
     // Use the actual departure time from the route being displayed, not from dropdown index
     const depMins = route.departureMinutes ?? parseTimeToMinutes(route.departureTime);
+
+    // Native share sheet first (WhatsApp, Telegram, SMS…); copy the link only where it isn't available.
+    if (canNativeShare) {
+      try {
+        await navigator.share({
+          title: t('share.journeyTitle', language),
+          text: getJourneyShareText(),
+          url: getJourneyShareUrl(depMins),
+        });
+        return;
+      } catch (err) {
+        if ((err as DOMException)?.name === 'AbortError') return; // User closed the sheet
+        // Any other failure: fall back to copying the link below
+      }
+    }
 
     try {
       const url = new URL(window.location.href);
@@ -611,7 +681,7 @@ export const RoutePlanner = React.memo(({
         toast.success(t('dialog.copied', language));
         setTimeout(() => setIsCopied(false), 2000);
       } else {
-        toast.error('Failed to copy link');
+        toast.error(t('common.copyFailed', language));
       }
     } catch (err) {
       console.error('Failed to copy link', err);
@@ -621,10 +691,7 @@ export const RoutePlanner = React.memo(({
   const handleWhatsAppShare = () => {
     if (!route || !route.departureTime) return;
     const depMins = route.departureMinutes ?? parseTimeToMinutes(route.departureTime);
-    const originName = getStationName(stations[origin], language) || origin;
-    const destName = getStationName(stations[destination], language) || destination;
-    const shareUrl = `${window.location.origin}/api/share?orig=${encodeURIComponent(origin)}&dest=${encodeURIComponent(destination)}&depMins=${encodeURIComponent(depMins.toString())}`;
-    const text = `🚆 Track my Ahmedabad Metro journey: ${originName} ➔ ${destName} (Departing ${route.departureTime})\n${shareUrl}`;
+    const text = `${getJourneyShareText()}\n${getJourneyShareUrl(depMins)}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -863,18 +930,23 @@ export const RoutePlanner = React.memo(({
       />
 
       {/* Panel */}
-      <div className="relative w-full max-w-md max-h-[90vh] glass-panel rounded-t-3xl sm:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] overflow-hidden flex flex-col safe-p-bottom">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="route-planner-title"
+        className="relative w-full max-w-md max-h-[90vh] glass-panel rounded-t-3xl sm:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] overflow-hidden flex flex-col safe-p-bottom"
+      >
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border">
           <div className="flex items-center gap-2">
             <Route className="w-5 h-5 text-primary" />
-            <h2 className="font-semibold text-lg">
+            <h2 id="route-planner-title" className="font-semibold text-lg">
               {internalIsCoordinating ? t('route.coordinateFriend', language) : t('route.planJourney', language)}
             </h2>
           </div>
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('common.close', language)}
             className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-muted transition-colors"
           >
             <X className="w-5 h-5" />
@@ -1417,7 +1489,7 @@ export const RoutePlanner = React.memo(({
                     ) : (
                       <>
                         <Share2 className="w-3.5 h-3.5" />
-                        {t('dialog.copyLink', language)}
+                        {canNativeShare ? t('common.share', language) : t('dialog.copyLink', language)}
                       </>
                     )}
                   </button>

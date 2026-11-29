@@ -10,6 +10,8 @@ export interface WalkingRoute {
 }
 
 // In-memory cache to prevent redundant network requests and provide instantaneous response
+const FOOT_ROUTER_BASE = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';
+
 const routeCache = new Map<string, { route: WalkingRoute; timestamp: number }>();
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_CACHE_ENTRIES = 60;
@@ -58,13 +60,14 @@ export const fetchWalkingRoute = async (
   }
 
   // Pedestrian routing service endpoints in order of priority:
-  // 1. OSRM Public Foot Routing (free, CORS-enabled, real OpenStreetMap pedestrian network)
-  // 2. OpenStreetMap DE Foot Routing Mirror (robust secondary mirror)
-  // 3. Vercel Serverless ORS Proxy (if deployed with ORS_API_KEY)
+  // 1. FOSSGIS OSRM foot profile (free, CORS-enabled, real OpenStreetMap pedestrian network)
+  // 2. Vercel Serverless ORS proxy, foot-walking profile (if deployed with ORS_API_KEY)
+  // 3. Public OSRM demo — last resort only: it serves the CAR profile whatever the URL says
+  //    (verified: /foot/ and /driving/ return identical routes), so paths follow car roads.
   const endpoints = [
-    `https://router.project-osrm.org/route/v1/foot/${userLng},${userLat};${stationLng},${stationLat}?overview=full&geometries=geojson`,
-    `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${userLng},${userLat};${stationLng},${stationLat}?overview=full&geometries=geojson`,
-    `/api/walking-route?startLng=${userLng}&startLat=${userLat}&endLng=${stationLng}&endLat=${stationLat}`
+    `${FOOT_ROUTER_BASE}/${userLng},${userLat};${stationLng},${stationLat}?overview=full&geometries=geojson`,
+    `/api/walking-route?startLng=${userLng}&startLat=${userLat}&endLng=${stationLng}&endLat=${stationLat}`,
+    `https://router.project-osrm.org/route/v1/foot/${userLng},${userLat};${stationLng},${stationLat}?overview=full&geometries=geojson`
   ];
 
   for (const url of endpoints) {
@@ -97,7 +100,7 @@ export const fetchWalkingRoute = async (
               const offsetDist = 70; // 70 meters
               const offsetLat = userLat + (offsetDist / 111320) * Math.sin(inlandAngle);
               const offsetLng = userLng + (offsetDist / (111320 * Math.cos(userLat * Math.PI / 180))) * Math.cos(inlandAngle);
-              const offsetUrl = `https://router.project-osrm.org/route/v1/foot/${offsetLng},${offsetLat};${stationLng},${stationLat}?overview=full&geometries=geojson`;
+              const offsetUrl = `${FOOT_ROUTER_BASE}/${offsetLng},${offsetLat};${stationLng},${stationLat}?overview=full&geometries=geojson`;
               const offsetRes = await fetch(offsetUrl, { signal: AbortSignal.timeout(2500) });
               if (offsetRes.ok) {
                 const offsetData = await offsetRes.json();

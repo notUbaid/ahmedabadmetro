@@ -26,10 +26,10 @@ A small serverless layer on Vercel handles the few things that genuinely need a 
 | :--- | :--- |
 | **Network** | 53 stations · 4 lines · 3 interchanges |
 | **Timetable** | 725 generated train schedules · 2,756 pre-rendered route pairs (Mon–Fri / Saturday / Sunday) |
-| **Tests** | 133 test cases across 17 Vitest suites, run on every push/PR |
+| **Tests** | 155 test cases across 20 Vitest suites, gated on every push/PR (`tsc`, `eslint`, `vitest`, production build) |
 | **Offline** | Full routing, fares, timetables, and a ~3,500-place landmark index |
 | **Languages** | English, Gujarati (ગુજરાતી), Hindi (हिन्दी) |
-| **Platforms** | Web (PWA, installable) and Android (Trusted Web Activity, Google Play) |
+| **Platforms & Scale** | Web (PWA, installable) and Android (Trusted Web Activity live on Google Play, v16) — **4,000+ monthly visits** |
 
 ---
 
@@ -100,7 +100,7 @@ Legacy per-line fare matrices (Blue-only, Red-only, Blue↔Red) are retained in 
 
 ## Features
 
-- **Route planning** — `src/lib/routePlanner.ts` runs an earliest-arrival Dijkstra search seeded by real departure times pulled from the generated timetable, not a static shortest-path over the line graph. It returns per-leg boarding/alighting times, interchange walk allowances, a `routeConfidence` flag (`timetable` / `estimated` / `mixed`) so the UI can be honest about when it fell back to an estimate, and a bus-bridge fallback between GNLU and PDEU/GIFT City for edge cases outside normal train service.
+- **Route planning** — `src/lib/routePlanner.ts` runs an earliest-arrival Dijkstra search seeded by real departure times pulled from the generated timetable, paired with a direct-train fast-path and station-indexed lookup (`~0.34ms` direct departure queries). It returns per-leg boarding/alighting times, interchange walk allowances, a `routeConfidence` flag (`timetable` / `estimated` / `mixed`) so the UI can be honest about when it fell back to an estimate, and a bus-bridge fallback between GNLU and PDEU/GIFT City for edge cases outside normal train service.
 - **Live train position simulation** — trains are animated across the map using the same generated schedule the planner uses (`calculateJourneyProgress`). This is a timetable-driven simulation, not a GPS/AVL feed — GMRC does not currently publish one — and the app doesn't claim otherwise.
 - **Fare calculator** — exact station-to-station fares from the 53×53 matrix above, with Smart Card discount toggling instantly across the whole UI via `MetroCardContext`.
 - **Crowding model** — `src/lib/crowding.ts` classifies expected crowd level (`low` / `moderate` / `heavy`) from time of day, weekday vs. weekend, and line segment, with explicit hand-tuned rules for the GIFT City corridor (e.g. heavy load leaving GIFT City in the evening, easing after Old High Court).
@@ -201,7 +201,7 @@ ahmedabadmetro/
 │   │   └── __tests__/
 │   ├── hooks/                          # useNominatimSearch, useCurrentTime, use-mobile
 │   ├── lib/                            # routePlanner, crowding, geolocation, i18n, utils
-│   │   └── __tests__/                  # 10 Vitest suites / 82 test cases
+│   │   └── __tests__/                  # Vitest unit, reliability, and performance suites
 │   ├── pages/                          # Index (single page), NotFound
 │   ├── App.tsx                         # Providers, router, lazy-loaded route tree
 │   └── main.tsx
@@ -279,21 +279,22 @@ Without an ORS key, everything except walking-path drawing (route planning, fare
 
 ## Testing
 
-The suite covers business logic rather than UI snapshots — 82 test cases across 10 files:
+The suite covers business logic, timetable integrity, map tiles, and component module smoke checks — **155 test cases across 20 files**:
 
 - Timetable deduplication, integrity verification, and service-window boundaries
-- Route planner: `calculateFare`, `planRoute`, co-commute intercept logic, and shared-link journey progress
+- Route planner: `calculateFare`, `planRoute`, `getAvailableDepartures` fast-path, co-commute intercept logic, and shared-link journey progress
 - Crowding rules, including the GIFT City corridor bell-curve and peak/weekend classification
 - Daily commute storage triggers and edge cases (corrupted storage, missing settings)
+- Outage recovery notice logic and UI component module smoke tests
 - Geolocation service and Nominatim search fetching
-- Utility functions (`cn`, `minutesUntil`, `getISTDate`)
+- Utility functions (`cn`, `minutesUntil`, `getISTDate`, `getISTTimeComponents`)
 
 ```bash
 npm test                      # watch mode, for local development
 npx vitest run --coverage     # single pass with coverage — what CI runs
 ```
 
-CI (`.github/workflows/test.yml`) runs on every push and pull request to `main`/`master`, installs on Node 20, runs `vitest run --coverage`, and uploads the coverage report as a build artifact.
+CI (`.github/workflows/test.yml`) runs on every push and pull request to `main`/`master` through 4 strict gates: `tsc --noEmit`, `eslint .`, `vitest run --coverage`, and `npm run build` (uploading the coverage artifact).
 
 ---
 

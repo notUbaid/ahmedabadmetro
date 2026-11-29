@@ -224,6 +224,18 @@ All colors MUST be HSL.
 body {
   overscroll-behavior-y: none;
   -webkit-overflow-scrolling: touch;
+  /* Pinch-zoom stays available (accessibility); only accidental double-tap zoom is disabled */
+  touch-action: manipulation;
+}
+
+/* iOS zooms the page into any focused input under 16px now that pinch-zoom is allowed.
+   -webkit-touch-callout is only supported on iOS, so other platforms keep their sizes. */
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* Ensure bottom sheets don't have visual glitches on iOS */

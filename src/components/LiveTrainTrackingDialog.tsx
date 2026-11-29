@@ -3,6 +3,7 @@ import { X, Share2, Copy, Check, ChevronDown, MapPin, Train, Clock, ArrowRight }
 import { stations, LINE_COLORS } from '@/data/metroData';
 import { trainSchedules } from '@/data/timetable';
 import L from 'leaflet';
+import { addThemedTileLayer } from '@/lib/mapTiles';
 import { cn, getISTDate } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
@@ -28,6 +29,7 @@ export const LiveTrainTrackingDialog = ({
   const selectedRouteLineRef = useRef<L.Polyline | null>(null);
   const startMarkerRef = useRef<L.Marker | null>(null);
   const endMarkerRef = useRef<L.Marker | null>(null);
+  const disposeTilesRef = useRef<(() => void) | null>(null);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [copied, setCopied] = useState(false);
 
@@ -123,11 +125,7 @@ export const LiveTrainTrackingDialog = ({
         attributionControl: true
       }).setView([23.0225, 72.5714], 12);
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxNativeZoom: 19,
-        maxZoom: 22,
-      }).addTo(mapRef.current);
+      disposeTilesRef.current = addThemedTileLayer(mapRef.current);
     }
 
     // Full Route Background Line
@@ -148,6 +146,8 @@ export const LiveTrainTrackingDialog = ({
     }
 
     return () => {
+      disposeTilesRef.current?.();
+      disposeTilesRef.current = null;
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -301,13 +301,20 @@ export const LiveTrainTrackingDialog = ({
     return `${window.location.origin}/api/share?orig=${encodeURIComponent(orig)}&dest=${encodeURIComponent(dest)}&depMins=${encodeURIComponent(fromDepMins.toString())}`;
   };
 
+  const fillShareTemplate = (template: string) =>
+    template
+      .replace('{line}', lineTitle)
+      .replace('{origin}', originName)
+      .replace('{destination}', destName)
+      .replace('{time}', minutesToTime(fromDepMins));
+
   const handleShare = async () => {
     const shareUrl = getShareUrl();
 
     if (navigator.share) {
       navigator.share({
-        title: `Track my Metro journey!`,
-        text: `I'm riding the ${lineTitle} from ${originName} to ${destName} (Departing at ${minutesToTime(fromDepMins)}). Track my metro live!`,
+        title: t('share.journeyTitle', language),
+        text: fillShareTemplate(t('share.rideText', language)),
         url: shareUrl
       }).catch(() => {});
     } else {
@@ -317,30 +324,35 @@ export const LiveTrainTrackingDialog = ({
 
   const handleCopyLink = () => {
     const shareUrl = getShareUrl();
-    navigator.clipboard.writeText(shareUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {});
   };
 
   const handleWhatsAppShare = () => {
     const shareUrl = getShareUrl();
-    const text = `🚆 Track my Ahmedabad Metro live on the ${lineTitle} (${originName} ➔ ${destName}, Dep: ${minutesToTime(fromDepMins)})\n${shareUrl}`;
+    const text = `${fillShareTemplate(t('share.rideWhatsApp', language))}\n${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
     <div className="fixed inset-0 z-[2100] flex items-end md:items-center justify-center md:p-4 bg-black/40 backdrop-blur-sm" onClick={onClose}>
-      <div 
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="live-tracking-title"
         className="bg-background rounded-t-3xl md:rounded-3xl shadow-2xl border border-border w-full md:max-w-2xl max-h-[92vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 md:zoom-in-95 duration-200 safe-p-bottom"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div 
+        <div
           className="p-4 text-white flex items-center justify-between flex-shrink-0"
           style={{ backgroundColor: LINE_COLORS[line as keyof typeof LINE_COLORS] || '#0066CC' }}
         >
           <div>
-            <h2 className="font-bold text-lg flex items-center gap-2">
+            <h2 id="live-tracking-title" className="font-bold text-lg flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
               {t('dialog.liveTracking', language)}
             </h2>
@@ -349,7 +361,7 @@ export const LiveTrainTrackingDialog = ({
           <button 
             onClick={onClose}
             className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-white/20 rounded-full transition-colors"
-            aria-label="Close"
+            aria-label={t('common.close', language)}
           >
             <X size={20} />
           </button>
