@@ -688,12 +688,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
       "fixed left-4 right-16 sm:right-4 z-[1001] max-w-md sm:mx-auto pointer-events-none safe-m-top transition-all duration-300",
       isOfflineExpanded ? "top-12" : "top-4"
     )}>
-      <div 
-        className="relative pointer-events-auto"
-        role="combobox"
-        aria-expanded={showResults || showRecent}
-        aria-haspopup="listbox"
-      >
+      <div className="relative pointer-events-auto">
         <div className="flex items-center bg-background/70 backdrop-blur-md rounded-xl shadow-lg border border-border overflow-hidden">
           <Search className="w-5 h-5 text-muted-foreground ml-3 flex-shrink-0" />
           <input

@@ -26,7 +26,7 @@ A small serverless layer on Vercel handles the few things that genuinely need a 
 | :--- | :--- |
 | **Network** | 53 stations · 4 lines · 3 interchanges |
 | **Timetable** | 725 generated train schedules · 2,756 pre-rendered route pairs (Mon–Fri / Saturday / Sunday) |
-| **Tests** | 155 test cases across 20 Vitest suites, gated on every push/PR (`tsc`, `eslint`, `vitest`, production build) |
+| **Tests** | 159 test cases across 20 Vitest suites, gated on every push/PR (`tsc`, `eslint`, `vitest`, production build) |
 | **Offline** | Full routing, fares, timetables, and a ~3,500-place landmark index |
 | **Languages** | English, Gujarati (ગુજરાતી), Hindi (हिन्दी) |
 | **Platforms & Scale** | Web (PWA, installable) and Android (Trusted Web Activity live on Google Play, v16) — **4,000+ monthly visits** |
@@ -279,7 +279,7 @@ Without an ORS key, everything except walking-path drawing (route planning, fare
 
 ## Testing
 
-The suite covers business logic, timetable integrity, map tiles, and component module smoke checks — **155 test cases across 20 files**:
+The suite covers business logic, timetable integrity, map tiles, PWA update lifecycle, and component smoke checks — **159 test cases across 20 files**:
 
 - Timetable deduplication, integrity verification, and service-window boundaries
 - Route planner: `calculateFare`, `planRoute`, `getAvailableDepartures` fast-path, co-commute intercept logic, and shared-link journey progress

@@ -3,7 +3,7 @@ import { X, Share2, Copy, Check, ChevronDown, MapPin, Train, Clock, ArrowRight }
 import { stations, LINE_COLORS } from '@/data/metroData';
 import { trainSchedules } from '@/data/timetable';
 import L from 'leaflet';
-import { addThemedTileLayer } from '@/lib/mapTiles';
+import { addBaseTileLayer } from '@/lib/mapTiles';
 import { cn, getISTDate } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
@@ -29,7 +29,6 @@ export const LiveTrainTrackingDialog = ({
   const selectedRouteLineRef = useRef<L.Polyline | null>(null);
   const startMarkerRef = useRef<L.Marker | null>(null);
   const endMarkerRef = useRef<L.Marker | null>(null);
-  const disposeTilesRef = useRef<(() => void) | null>(null);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [copied, setCopied] = useState(false);
 
@@ -125,7 +124,7 @@ export const LiveTrainTrackingDialog = ({
         attributionControl: true
       }).setView([23.0225, 72.5714], 12);
 
-      disposeTilesRef.current = addThemedTileLayer(mapRef.current);
+      addBaseTileLayer(mapRef.current);
     }
 
     // Full Route Background Line
@@ -146,8 +145,6 @@ export const LiveTrainTrackingDialog = ({
     }
 
     return () => {
-      disposeTilesRef.current?.();
-      disposeTilesRef.current = null;
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;

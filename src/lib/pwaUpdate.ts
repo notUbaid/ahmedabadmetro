@@ -13,6 +13,11 @@ let updateSWFn: ((reloadPage?: boolean) => Promise<void>) | null = null;
 let swRegistration: ServiceWorkerRegistration | null = null;
 let isUpdateAvailableState = false;
 let isInitialized = false;
+let userInitiatedUpdate = false;
+let hasReloaded = false;
+let knownController: ServiceWorker | null = null;
+let fallbackReloadTimer: ReturnType<typeof setTimeout> | null = null;
+let updateCheckIntervalId: ReturnType<typeof setInterval> | null = null;
 const listeners = new Set<UpdateCallback>();
 
 function notifyListeners(hasUpdate: boolean) {
@@ -24,6 +29,73 @@ function notifyListeners(hasUpdate: boolean) {
       console.error('Error in PWA update listener:', err);
     }
   });
+}
+
+function clearFallbackReloadTimer() {
+  if (fallbackReloadTimer !== null) {
+    clearTimeout(fallbackReloadTimer);
+    fallbackReloadTimer = null;
+  }
+}
+
+function triggerReloadOnce(forceBypassThrottle = false): void {
+  if (typeof window === 'undefined' || hasReloaded) return;
+
+  if (!forceBypassThrottle && typeof sessionStorage !== 'undefined') {
+    try {
+      const now = Date.now();
+      const lastReload = Number(sessionStorage.getItem('ahm_pwa_reload_time') || '0');
+      if (now - lastReload < 6000) {
+        return;
+      }
+      sessionStorage.setItem('ahm_pwa_reload_time', String(now));
+    } catch {
+      // Ignore storage errors
+    }
+  } else if (typeof sessionStorage !== 'undefined') {
+    try {
+      sessionStorage.removeItem('ahm_pwa_reload_time');
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  clearFallbackReloadTimer();
+  hasReloaded = true;
+  notifyListeners(false);
+  window.location.reload();
+}
+
+function activateWaitingWorker(worker: ServiceWorker): void {
+  try {
+    worker.addEventListener?.('statechange', () => {
+      if (worker.state === 'activated' && userInitiatedUpdate) {
+        triggerReloadOnce(true);
+      }
+    });
+  } catch {
+    // Ignore listener attachment errors in restricted environments
+  }
+  worker.postMessage({ type: 'SKIP_WAITING' });
+}
+
+/**
+ * Resets module state between isolated unit tests.
+ */
+export function resetPwaUpdateForTests(): void {
+  clearFallbackReloadTimer();
+  if (updateCheckIntervalId !== null) {
+    clearInterval(updateCheckIntervalId);
+    updateCheckIntervalId = null;
+  }
+  updateSWFn = null;
+  swRegistration = null;
+  isUpdateAvailableState = false;
+  isInitialized = false;
+  userInitiatedUpdate = false;
+  hasReloaded = false;
+  knownController = null;
+  listeners.clear();
 }
 
 /**
@@ -51,39 +123,83 @@ export function isUpdateAvailable(): boolean {
 export function applyUpdate(targetRegistration?: ServiceWorkerRegistration | null): void {
   if (typeof window === 'undefined') return;
 
-  const reloadWithCacheBust = () => {
-    if (typeof sessionStorage !== 'undefined') {
-      try {
-        sessionStorage.removeItem('ahm_pwa_reload_time');
-      } catch {
-        // Ignore storage errors
-      }
-    }
-    window.location.reload();
+  userInitiatedUpdate = true;
+  hasReloaded = false;
+
+  const scheduleFallbackReload = (delayMs = 1500) => {
+    clearFallbackReloadTimer();
+    fallbackReloadTimer = setTimeout(() => {
+      fallbackReloadTimer = null;
+      triggerReloadOnce(true);
+    }, delayMs);
   };
 
   const reg = targetRegistration || swRegistration;
 
+  if (reg?.waiting) {
+    activateWaitingWorker(reg.waiting);
+
+    if (updateSWFn) {
+      try {
+        Promise.resolve(updateSWFn(true)).catch(() => {
+          triggerReloadOnce(true);
+        });
+      } catch {
+        triggerReloadOnce(true);
+      }
+    }
+
+    if (!isInitialized && !updateSWFn) {
+      triggerReloadOnce(true);
+    } else {
+      scheduleFallbackReload(1500);
+    }
+    return;
+  }
+
   if (updateSWFn) {
-    updateSWFn(true).catch(() => {
-      reloadWithCacheBust();
-    });
-  } else if (reg?.waiting) {
-    reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-    reloadWithCacheBust();
-  } else if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    try {
+      Promise.resolve(updateSWFn(true)).catch(() => {
+        triggerReloadOnce(true);
+      });
+    } catch {
+      triggerReloadOnce(true);
+    }
+  }
+
+  if (
+    typeof navigator !== 'undefined' &&
+    'serviceWorker' in navigator &&
+    typeof navigator.serviceWorker.getRegistration === 'function'
+  ) {
+    scheduleFallbackReload(1500);
     navigator.serviceWorker
       .getRegistration()
       .then((activeReg) => {
         if (activeReg?.waiting) {
-          activeReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          swRegistration = activeReg;
+          activateWaitingWorker(activeReg.waiting);
+          return;
         }
+        if (activeReg?.installing) {
+          scheduleFallbackReload(4000);
+          const installing = activeReg.installing;
+          installing.addEventListener?.('statechange', () => {
+            if (installing.state === 'installed' && activeReg.waiting) {
+              activateWaitingWorker(activeReg.waiting);
+            } else if (installing.state === 'activated') {
+              triggerReloadOnce(true);
+            }
+          });
+          return;
+        }
+        triggerReloadOnce(true);
       })
-      .finally(() => {
-        reloadWithCacheBust();
+      .catch(() => {
+        triggerReloadOnce(true);
       });
   } else {
-    reloadWithCacheBust();
+    triggerReloadOnce(true);
   }
 }
 
@@ -148,8 +264,13 @@ export function initPwaUpdate(): void {
   isInitialized = true;
 
   try {
+    knownController = navigator.serviceWorker.controller ?? null;
+
     updateSWFn = registerSW({
       immediate: true,
+      onNeedRefresh() {
+        notifyListeners(true);
+      },
       onRegistered(registration) {
         if (!registration) return;
         swRegistration = registration;
@@ -167,7 +288,7 @@ export function initPwaUpdate(): void {
           installingWorker.addEventListener('statechange', () => {
             if (installingWorker.state === 'installed') {
               // If there's an existing active controller, this is an update
-              if (navigator.serviceWorker.controller) {
+              if (navigator.serviceWorker.controller || knownController) {
                 notifyListeners(true);
               }
             }
@@ -188,7 +309,8 @@ export function initPwaUpdate(): void {
         checkForUpdateThrottled();
 
         // 2. Periodic background update check every 15 minutes
-        setInterval(checkForUpdateThrottled, 15 * 60 * 1000);
+        if (updateCheckIntervalId !== null) clearInterval(updateCheckIntervalId);
+        updateCheckIntervalId = setInterval(checkForUpdateThrottled, 15 * 60 * 1000);
 
         // 3. Check for updates whenever user returns to the app / tab
         document.addEventListener('visibilitychange', () => {
@@ -203,31 +325,16 @@ export function initPwaUpdate(): void {
       },
     });
 
-    // Guard against reload on first install (when page initially had no controller)
-    const hadInitialController = Boolean(navigator.serviceWorker.controller);
-    let hasReloaded = false;
-
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      // If there was no controller when the page loaded, this is just the initial SW claiming clients.
-      // Do NOT reload the page on first install!
-      if (!hadInitialController) return;
-      if (hasReloaded) return;
+      const prevController = knownController;
+      knownController = navigator.serviceWorker.controller ?? null;
 
-      const now = Date.now();
-      if (typeof sessionStorage !== 'undefined') {
-        try {
-          const lastReload = Number(sessionStorage.getItem('ahm_pwa_reload_time') || '0');
-          if (now - lastReload < 6000) {
-            return;
-          }
-          sessionStorage.setItem('ahm_pwa_reload_time', String(now));
-        } catch {
-          // Ignore storage errors in restricted contexts
-        }
+      // Initial install via clientsClaim transitions null -> SW without an update.
+      if (!prevController && !userInitiatedUpdate && !isUpdateAvailableState) {
+        return;
       }
 
-      hasReloaded = true;
-      window.location.reload();
+      triggerReloadOnce(userInitiatedUpdate);
     });
   } catch (err) {
     console.error('Failed to initialize PWA updater:', err);

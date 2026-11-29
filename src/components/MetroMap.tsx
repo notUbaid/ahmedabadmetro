@@ -6,7 +6,7 @@ import { stations, LINE_COLORS, Station } from '@/data/metroData';
 import { getCurrentTrainPositions, trainSchedules, lineStations, TrainPosition } from '@/data/timetable';
 import { findNearestByWalking, findClosestStations, getHaversineDistance, estimateWalkingTime } from '@/lib/walkingRoute';
 import { LOCATION_REQUEST_EVENT, wasLocationRequested, hasLocationWorkedBefore, markLocationWorked } from '@/lib/geolocation';
-import { addThemedTileLayer } from '@/lib/mapTiles';
+import { addBaseTileLayer } from '@/lib/mapTiles';
 import { planRouteWithDeparture, PlannedRoute } from '@/lib/routePlanner';
 import { slugToStationId, parseRouteSlug } from '@/lib/seoRoutes';
 import { getCrowdLevel } from '@/lib/crowding';
@@ -1275,8 +1275,8 @@ longPressTimer = setTimeout(() => {
     map.getPane('labels')!.style.zIndex = '460';
     map.getPane('labels')!.style.pointerEvents = 'none'; // Labels shouldn't block clicks
 
-    // Light: OSM. Dark: CARTO dark tiles (no CSS invert). Failed tiles fall back to another provider.
-    const disposeTiles = addThemedTileLayer(map, {
+    // OSM tiles (single host); failed tiles fall back to the keyless HOT style.
+    addBaseTileLayer(map, {
       updateWhenIdle: true, // Loads tiles when pan settles rather than thrashing on every touch subpixel
       keepBuffer: 3 // Keeps 49 tiles in memory instead of 625 tiles, saving massive RAM and GPU memory
     });
@@ -1582,7 +1582,6 @@ longPressTimer = setTimeout(() => {
 
     return () => {
       geoCleanup?.();
-      disposeTiles();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -1648,6 +1647,11 @@ longPressTimer = setTimeout(() => {
         .station-name.interchange {
           font-weight: 700;
           font-size: 11px;
+        }
+        /* Dark map = inverted OSM tiles. A real dark tile set would be cheaper on the GPU, but the
+           free keyless option (CARTO) now serves "API KEY REQUIRED" watermarks. */
+        .dark .leaflet-tile-pane {
+          filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
         }
         .dark .leaflet-container {
           background: hsl(222.2 84% 4.9%);

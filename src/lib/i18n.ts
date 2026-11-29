@@ -200,7 +200,7 @@ const translations = {
     'update.action': 'Update Now',
     'update.checking': 'Checking for updates...',
     'update.latest': 'You are on the latest version of AhmMetro.',
-    'update.updating': 'Updating to latest version...',
+    'update.updating': 'Updating...',
     'update.failed': 'Could not check for updates. Please try again.',
 
     // Panel extras
@@ -565,7 +565,7 @@ const translations = {
     'update.action': 'અત્યારે અપડેટ કરો',
     'update.checking': 'અપડેટ્સ તપાસી રહ્યાં છીએ...',
     'update.latest': 'તમે AhmMetro ની નવીનતમ આવૃત્તિનો ઉપયોગ કરી રહ્યા છો.',
-    'update.updating': 'નવી આવૃત્તિ પર અપડેટ થઈ રહ્યું છે...',
+    'update.updating': 'અપડેટ થઈ રહ્યું છે...',
     'update.failed': 'અપડેટ તપાસવામાં નિષ્ફળ. કૃપા કરીને ફરી પ્રયાસ કરો.',
 
     // Panel extras
@@ -925,7 +925,7 @@ const translations = {
     'update.action': 'अभी अपडेट करें',
     'update.checking': 'अपडेट की जांच हो रही है...',
     'update.latest': 'आप AhmMetro के नवीनतम संस्करण का उपयोग कर रहे हैं।',
-    'update.updating': 'नवीनतम संस्करण में अपडेट हो रहा है...',
+    'update.updating': 'अपडेट हो रहा है...',
     'update.failed': 'अपडेट की जांच करने में असमर्थ। कृपया पुनः प्रयास करें।',
 
     // Panel extras
