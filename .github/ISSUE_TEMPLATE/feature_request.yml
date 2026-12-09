@@ -1,0 +1,43 @@
+name: Feature Request
+description: Suggest a new capability or UX improvement for AhmMetro commuters.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea to make AhmMetro more useful for Ahmedabad and Gandhinagar metro commuters.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the App
+      options:
+        - Route Planner & Fares
+        - Coordinate Journey / Shared Links
+        - Live Train Tracking & Simulation
+        - Interactive Map & Landmarks
+        - Station Details, Gates & Timetables
+        - Accessibility & Translations (en / gu / hi)
+        - Developer Experience / Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Commute Need
+      description: What situation or friction does this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should the feature work from a commuter's perspective?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or Additional Context
+      description: Any mockups, edge cases, or constraints (e.g., offline support, mobile layout).

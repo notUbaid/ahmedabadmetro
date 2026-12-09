@@ -1,0 +1,63 @@
+name: Bug Report
+description: Report a bug, UI glitch, routing error, or PWA issue in AhmMetro.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! **Do not report security vulnerabilities here** — use [GitHub Security Advisories](https://github.com/notUbaid/ahmedabadmetro/security/advisories/new) or see `SECURITY.md`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear and concise summary of the bug.
+      placeholder: e.g., Selecting a departure chip re-triggers the initial scroll animation...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, origin/destination stations, or shared URL parameters if applicable.
+      placeholder: |
+        1. Open Plan Route
+        2. Select 'Old High Court' to 'Kalupur'
+        3. Tap ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+      description: What did you expect to see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Platform / Environment
+      options:
+        - Desktop Browser
+        - Mobile Browser
+        - Installed PWA
+        - Android App (Google Play TWA)
+        - Local Dev Server
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: App Language
+      options:
+        - English (en)
+        - Gujarati (gu)
+        - Hindi (hi)
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots, Browser Version, or Console Errors
+      description: Any relevant console errors, viewport width, or screenshots.
+      placeholder: Browser / OS version, time of day (IST), or screenshot...

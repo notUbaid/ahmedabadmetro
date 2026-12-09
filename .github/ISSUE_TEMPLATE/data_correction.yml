@@ -1,0 +1,43 @@
+name: Data & Timetable Correction
+description: Report an outdated train time, fare, station gate, interchange detail, or translation issue.
+title: "[Data]: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help keep AhmMetro accurate against official Gujarat Metro Rail Corporation (GMRC) publications.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Data Category
+      options:
+        - Timetable / First & Last Metro / Frequency
+        - Official Fare Matrix
+        - Station Gates, Parking, or Nearby Landmarks
+        - Line Topology / Interchange Info
+        - Translation (Gujarati / Hindi / English)
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Affected Station(s) or Line
+      placeholder: e.g., Blue Line — Old High Court to Vastral Gam
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Current vs. Correct Value
+      description: State what AhmMetro currently shows and what it should be.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official Source or Effective Date
+      description: Link or reference to the official GMRC timetable, tariff PDF, or station signage photo/date.
+      placeholder: e.g., GMRC revised timetable effective YYYY-MM-DD (https://www.gujaratmetrorail.com/...)
+    validations:
+      required: true

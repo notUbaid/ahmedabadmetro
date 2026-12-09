@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/notUbaid/ahmedabadmetro/security/advisories/new
+    about: Never open a public issue for security bugs. Submit a private GitHub Security Advisory instead.
+  - name: Support & Triage Guide
+    url: https://github.com/notUbaid/ahmedabadmetro/blob/main/SUPPORT.md
+    about: Guidance on issue triage, data attribution, and official GMRC support channels.
+  - name: Contributing Guidelines
+    url: https://github.com/notUbaid/ahmedabadmetro/blob/main/CONTRIBUTING.md
+    about: Read local setup, CI gates, and domain rules before opening a pull request.

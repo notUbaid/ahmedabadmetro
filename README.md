@@ -6,9 +6,10 @@
 
 [![Live App](https://img.shields.io/badge/Production-ahmedabadmetro.site-0066CC?style=flat-square)](https://www.ahmedabadmetro.site/)
 [![Google Play](https://img.shields.io/badge/Google_Play-Install-34A853?style=flat-square&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=ahmedabadmetro.site)
+[![CI](https://github.com/notUbaid/ahmedabadmetro/actions/workflows/test.yml/badge.svg)](https://github.com/notUbaid/ahmedabadmetro/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-[Live App](https://www.ahmedabadmetro.site/) · [Google Play](https://play.google.com/store/apps/details?id=ahmedabadmetro.site) · [Report an Issue](https://github.com/notUbaid/ahmedabadmetro/issues)
+[Live App](https://www.ahmedabadmetro.site/) · [Google Play](https://play.google.com/store/apps/details?id=ahmedabadmetro.site) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Report an Issue](https://github.com/notUbaid/ahmedabadmetro/issues/new/choose)
 
 </div>
 
@@ -26,7 +27,7 @@ A small serverless layer on Vercel handles the few things that genuinely need a 
 | :--- | :--- |
 | **Network** | 53 stations · 4 lines · 3 interchanges |
 | **Timetable** | 725 generated train schedules · 2,756 pre-rendered route pairs (Mon–Fri / Saturday / Sunday) |
-| **Tests** | 159 test cases across 20 Vitest suites, gated on every push/PR (`tsc`, `eslint`, `vitest`, production build) |
+| **Tests** | 163 test cases across 20 Vitest suites, gated on every push/PR (`typecheck`, `eslint`, `vitest`, production build) |
 | **Offline** | Full routing, fares, timetables, and a ~3,500-place landmark index |
 | **Languages** | English, Gujarati (ગુજરાતી), Hindi (हिन्दी) |
 | **Platforms & Scale** | Web (PWA, installable) and Android (Trusted Web Activity live on Google Play, v16) — **4,000+ monthly visits** |
@@ -127,8 +128,8 @@ flowchart TB
         UI --> SW
     end
     subgraph Edge["Vercel Serverless Functions"]
-        Nom["/api/nominatim<br/>throttled + cached proxy"]
-        ORSGeo["/api/ors-geocode<br/>Pelias geocoding proxy"]
+        Nom["/api/nominatim<br/>rewrite → /api/geocode"]
+        ORSGeo["/api/ors-geocode<br/>rewrite → /api/geocode"]
         Walk["/api/walking-route<br/>foot-routing proxy"]
         Share["/api/share<br/>bot-aware OG card renderer"]
     end
@@ -155,7 +156,7 @@ The build separates vendor, mapping, and data chunks (`vite.config.ts` → `buil
 | **Framework** | React 18, TypeScript 5.8 |
 | **Build tool** | Vite 5 (SWC plugin), Terser minification |
 | **Routing** | React Router 6 |
-| **Server state** | TanStack Query 5 |
+| **State management** | React Context (`LanguageContext`, `MetroCardContext`) & URL search state |
 | **Styling** | Tailwind CSS 3, tailwind-merge, tailwindcss-animate |
 | **UI primitives** | Hand-built components; Sonner for toasts (the only shadcn/ui-derived piece actually in use — Radix primitives are not a dependency) |
 | **Maps** | Leaflet + GeoJSON route geometry |
@@ -173,8 +174,7 @@ The build separates vendor, mapping, and data chunks (`vite.config.ts` → `buil
 ```text
 ahmedabadmetro/
 ├── api/                                # Vercel serverless functions
-│   ├── nominatim.ts                    # Throttled + cached OSM Nominatim proxy
-│   ├── ors-geocode.ts                  # OpenRouteService Pelias geocoding proxy
+│   ├── geocode.ts                      # Local transit matcher, ORS Pelias & throttled Nominatim proxy
 │   ├── walking-route.ts                # OpenRouteService foot-routing proxy
 │   └── share.ts                        # Bot-aware OG/Twitter card renderer
 ├── public/
@@ -216,14 +216,13 @@ ahmedabadmetro/
 
 ## Serverless API Layer
 
-Four Vercel functions exist specifically to keep upstream API keys and rate limits out of the browser:
+Three Vercel functions (with compatibility rewrites in `vercel.json`) keep upstream API keys and rate limits out of the browser:
 
 | Endpoint | Query params | Upstream | Notes |
 | :--- | :--- | :--- | :--- |
-| `/api/nominatim` | `q` | OSM Nominatim | Enforces OSM's 1 req/sec policy with a server-side throttle, 1-hour in-memory cache (bounded to 200 entries), 5s upstream timeout, `s-maxage=86400` CDN cache header |
-| `/api/ors-geocode` | `text` | OpenRouteService (Pelias) | Origin allowlist instead of wildcard CORS, results biased to a 20 km circle around Ahmedabad, 1-hour cache |
-| `/api/walking-route` | `startLng`, `startLat`, `endLng`, `endLat` | OpenRouteService Directions (foot-walking) | Strict numeric-coordinate validation, 8s timeout, origin allowlist |
-| `/api/share` | `orig`, `dest`, `depMins`, `joinTrain` | — | Detects social/crawler user agents (Facebook, Twitter, WhatsApp, Telegram, Slack, LinkedIn, Discord, Googlebot, Bingbot, Applebot) and serves an OpenGraph/Twitter-Card HTML page for rich previews; real visitors are 302-redirected straight into the app |
+| `/api/geocode` *(rewrites: `/api/nominatim`, `/api/ors-geocode`)* | `q` or `text`, optional `format=nominatim` | Local station matcher → OpenRouteService (Pelias) → OSM Nominatim | Origin allowlist, 25 km ORS search circle, Ahmedabad–Gandhinagar bounded Nominatim fallback (~1 req/sec throttle), 1-hour in-memory cache, `s-maxage=86400` CDN cache header |
+| `/api/walking-route` | `startLng`, `startLat`, `endLng`, `endLat` | OpenRouteService Directions (foot-walking) | Strict numeric coordinate & Ahmedabad–Gandhinagar bounding-box validation, 8s timeout, origin allowlist |
+| `/api/share` | `orig`/`from`, `dest`/`to`, `station`/`st`, `depMins`, `joinTrain` | — | Detects social/crawler user agents and serves OpenGraph/Twitter-Card HTML + JSON-LD; real visitors are 302-redirected directly into the app |
 
 `ORS_API_KEY` is read only inside these functions and is never bundled into client JavaScript — see [Deployment](#deployment).
 
@@ -268,18 +267,20 @@ Without an ORS key, everything except walking-path drawing (route planning, fare
 | Command | Runs | Purpose |
 | :--- | :--- | :--- |
 | `npm run dev` | `vite` | Dev server on port 5000 |
+| `npm run typecheck` | `tsc --noEmit` (`tsconfig.app/api/node.json`) | Strict TypeScript verification across app, API, and Node configs |
 | `npm run seo:generate` | `node --experimental-strip-types scripts/generateSeoAndLlms.js` | Re-generate `llms*.txt`, `sitemap.xml`, `robots.txt`, and sync crawlable semantic HTML |
-| `npm run build` | `npm run seo:generate && vite build` | Full production build with automated SEO synchronization to `dist/` |
+| `npm run build` | `npm run typecheck && npm run seo:generate && vite build && node --experimental-strip-types scripts/generateStaticPages.js` | Typecheck + SEO/static HTML generation + Vite bundle to `dist/` |
 | `npm run build:dev` | `vite build --mode development` | Unminified build, useful for debugging a production-only issue |
 | `npm run preview` | `vite preview` | Serve the built `dist/` locally |
 | `npm run lint` | `eslint .` | Lint the codebase |
 | `npm test` | `vitest` | Run the Vitest suite in watch mode |
+| `npm run ci` | `npm run typecheck && eslint . && vitest run` | Run full local typecheck, lint, and single-run test gate |
 
 ---
 
 ## Testing
 
-The suite covers business logic, timetable integrity, map tiles, PWA update lifecycle, and component smoke checks — **159 test cases across 20 files**:
+The suite covers business logic, timetable integrity, map tiles, PWA update lifecycle, and component smoke checks — **163 test cases across 20 files**:
 
 - Timetable deduplication, integrity verification, and service-window boundaries
 - Route planner: `calculateFare`, `planRoute`, `getAvailableDepartures` fast-path, co-commute intercept logic, and shared-link journey progress
@@ -358,9 +359,10 @@ AhmMetro is engineered for discoverability across search engines (Google Search,
 
 ## Security
 
-- Global headers set in `vercel.json`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Permissions-Policy` that allows geolocation for the app itself while blocking camera and microphone outright.
-- Third-party API keys are read only from server-side environment variables inside `/api/*` functions and are never included in the client bundle.
-- The geocoding and walking-route functions restrict CORS to an explicit origin allowlist rather than `*`.
+- Global headers set in `vercel.json`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Permissions-Policy` that allows geolocation for the app itself while blocking camera and microphone outright.
+- Third-party API keys (`ORS_API_KEY`) are read only from server-side environment variables inside `/api/*` functions and are never included in the client bundle.
+- `/api/geocode` and `/api/walking-route` restrict CORS to an explicit origin allowlist and enforce Ahmedabad–Gandhinagar geographic bounds; `/api/share` allowlists station slugs and HTML-escapes dynamic fields.
+- To report a security issue privately, please follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
 
 ---
 
@@ -374,14 +376,14 @@ This is an independent, community-built project. It is not affiliated with, endo
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/notUbaid/ahmedabadmetro](https://github.com/notUbaid/ahmedabadmetro). Before opening a PR:
+Contributions, bug reports, timetable/fare corrections, and translations (`en`, `gu`, `hi`) are welcome — please read [CONTRIBUTING.md](CONTRIBUTING.md), follow the [Code of Conduct](CODE_OF_CONDUCT.md), and use the [Support & Triage Guide](SUPPORT.md) or [issue forms](https://github.com/notUbaid/ahmedabadmetro/issues/new/choose). Before opening a PR:
 
 ```bash
-npm run lint
+npm run ci
 npx vitest run --coverage
 ```
 
-CI re-runs the same check on every push and PR to `main`/`master` — keep it green. If a change touches fare, timetable, or station data, please note the GMRC source or effective date in the PR description so it stays traceable.
+CI re-runs typecheck, ESLint, Vitest with coverage, and the production build on every push and PR to `main`/`master` (see [`.github/workflows/test.yml`](.github/workflows/test.yml)) — keep it green, and complete [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md). If a change touches fare, timetable, or station data, cite the official GMRC source or effective date so it stays traceable.
 
 ---
 
