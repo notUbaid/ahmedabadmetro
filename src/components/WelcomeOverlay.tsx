@@ -3,6 +3,7 @@ import { X, Train, Clock, Search, Map } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t } from '@/lib/i18n';
 import { requestLocationAccess } from '@/lib/geolocation';
+import { resolveSeoPathname } from '@/lib/seoRoutes';
 
 export const WelcomeOverlay = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,18 +19,18 @@ export const WelcomeOverlay = () => {
     }
     if (hasSeenWelcome) return;
 
-    // Suppress welcome modal if user came in via a shared route, station, or deep link
-    const pathname = window.location.pathname;
+    // Suppress welcome modal if user entered via any deep-link, shared journey, or SEO guide route
+    const { isDeepLinkPath } = resolveSeoPathname(window.location.pathname);
     const searchParams = new URLSearchParams(window.location.search);
     const isDeepLink = 
-      pathname.includes('/station/') || 
-      pathname.includes('/route/') || 
+      isDeepLinkPath ||
       searchParams.has('orig') || 
       searchParams.has('from') || 
       searchParams.has('dest') || 
       searchParams.has('to') || 
       searchParams.has('station') || 
       searchParams.has('st') || 
+      searchParams.has('line') ||
       searchParams.has('joinTrain');
 
     if (!isDeepLink) {
@@ -81,12 +82,12 @@ export const WelcomeOverlay = () => {
           <X className="w-5 h-5" />
         </button>
         
-        <div className="bg-primary/10 p-6 text-center border-b border-primary/20">
-          <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/30">
-            <Train className="w-8 h-8 text-primary-foreground" />
+        <div className="bg-muted/30 p-6 text-center border-b border-border">
+          <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <Train className="w-7 h-7 text-primary-foreground" />
           </div>
           <h2 id="welcome-title" className="text-2xl font-bold text-foreground">{t('welcome.title', language)}</h2>
-          <p className="text-muted-foreground mt-2 text-sm">{t('welcome.subtitle', language)}</p>
+          <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{t('welcome.subtitle', language)}</p>
         </div>
 
         <div className="p-6 space-y-4">
@@ -124,10 +125,10 @@ export const WelcomeOverlay = () => {
         <div className="p-4 bg-muted/30 border-t border-border flex justify-center">
           <button
             onClick={handleGetStarted}
-            className="group w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 px-4 rounded-xl shadow-md transition-colors"
+            className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-4 rounded-xl shadow-sm transition-colors"
           >
             <span>{t('welcome.letsGo', language)}</span>
-            <Train className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-110" />
+            <Train className="w-4 h-4" />
           </button>
         </div>
       </div>

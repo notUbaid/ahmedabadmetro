@@ -112,6 +112,13 @@ export default defineConfig(({ mode }) => ({
           "**/routes/**",
           "**/stations/**",
           "**/timings/**",
+          "**/stadium/**",
+          "**/gift-city/**",
+          "**/live/**",
+          "**/gandhinagar/**",
+          "**/.well-known/**",
+          "**/gu/**",
+          "**/hi/**",
           "station/**",
           "line/**",
           "route/**",
@@ -123,10 +130,16 @@ export default defineConfig(({ mode }) => ({
           "parking/**",
           "routes/**",
           "stations/**",
-          "timings/**"
+          "timings/**",
+          "stadium/**",
+          "gift-city/**",
+          "live/**",
+          "gandhinagar/**",
+          "gu/**",
+          "hi/**"
         ],
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api/],
+        navigateFallbackDenylist: [/^\/api/, /^\/\.well-known/, /\/llms(-full)?\.txt$/],
         runtimeCaching: [
           {
             // Optional a/b/c subdomain: tiles now come from the single tile.openstreetmap.org host
@@ -189,7 +202,23 @@ export default defineConfig(({ mode }) => ({
   // than an equivalent object literal, which helps startup on low-end phones.
   json: { stringify: true },
   build: {
-    modulePreload: false,
+    modulePreload: {
+      polyfill: false,
+      resolveDependencies: (_filename, deps) =>
+        deps.filter(
+          (dep) =>
+            !dep.includes('RoutePlanner') &&
+            !dep.includes('FriendsJourneyViewer') &&
+            !dep.includes('JoinRideDialog') &&
+            !dep.includes('TipsDialog') &&
+            !dep.includes('CommuteSetup') &&
+            !dep.includes('TrainDetailsDialog') &&
+            !dep.includes('LiveTrainTrackingDialog') &&
+            !dep.includes('TransitGuideDrawer') &&
+            !dep.includes('localPlaces') &&
+            !dep.includes('NotFound')
+        ),
+    },
     rollupOptions: {
       output: {
         manualChunks: {

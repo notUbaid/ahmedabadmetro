@@ -159,8 +159,8 @@ export const METRO_LINES: Record<MetroLineKey, MetroLineInfo> = {
     terminalB: 'Mahatma Mandir',
     stationCount: 20,
     distanceKm: 28.2,
-    operatingHours: '07:33 AM – 08:10 PM',
-    headway: '15–20 mins regular headway',
+    operatingHours: '06:40 AM – 10:03 PM (Sector 1: 06:56 AM – 09:46 PM)',
+    headway: 'Every 15–25 mins (Gandhinagar corridor)',
   },
   purple: {
     key: 'purple',
@@ -178,6 +178,142 @@ export const METRO_LINES: Record<MetroLineKey, MetroLineInfo> = {
   },
 };
 
+export type SeoLanguage = 'en' | 'gu' | 'hi';
+
+export const SEO_LANGUAGES: readonly SeoLanguage[] = ['en', 'gu', 'hi'];
+
+export type GuideRouteKey =
+  | 'map'
+  | 'stations'
+  | 'routes'
+  | 'fare'
+  | 'timings'
+  | 'airport'
+  | 'parking'
+  | 'interchange'
+  | 'stadium'
+  | 'gift-city';
+
+export const STATIC_GUIDE_SLUGS = [
+  'map',
+  'stations',
+  'routes',
+  'route',
+  'live',
+  'gandhinagar',
+  'fare',
+  'fare-chart',
+  'timings',
+  'airport',
+  'parking',
+  'interchange',
+  'stadium',
+  'gift-city',
+] as const;
+
+/**
+ * Strips optional /gu or /hi language prefix from a pathname.
+ */
+export function extractLangFromPathname(pathname: string): {
+  lang: SeoLanguage;
+  cleanPath: string;
+} {
+  const raw = (pathname || '/').trim();
+  const normalized = raw.startsWith('/') ? raw : `/${raw}`;
+  const lower = normalized.toLowerCase();
+
+  for (const code of ['gu', 'hi'] as const) {
+    if (lower === `/${code}` || lower === `/${code}/`) {
+      return { lang: code, cleanPath: '/' };
+    }
+    if (lower.startsWith(`/${code}/`)) {
+      const rest = normalized.slice(code.length + 1) || '/';
+      return { lang: code, cleanPath: rest.startsWith('/') ? rest : `/${rest}` };
+    }
+  }
+
+  return { lang: 'en', cleanPath: normalized };
+}
+
+/**
+ * Resolves high-intent SEO paths to localized language, guide sheet, line key,
+ * station ID, or route origin/destination pair.
+ */
+export function resolveSeoPathname(pathname: string): {
+  lang: SeoLanguage;
+  cleanPath: string;
+  guideKey: GuideRouteKey | null;
+  lineKey: MetroLineKey | null;
+  stationId: string | null;
+  routePair: { fromId: string; toId: string } | null;
+  isDeepLinkPath: boolean;
+} {
+  const { lang, cleanPath } = extractLangFromPathname(pathname);
+  const pathLow = cleanPath.toLowerCase().replace(/\/+$/, '') || '/';
+
+  let guideKey: GuideRouteKey | null = null;
+  let lineKey: MetroLineKey | null = null;
+  let stationId: string | null = null;
+  let routePair: { fromId: string; toId: string } | null = null;
+
+  if (pathLow.startsWith('/station/')) {
+    const slug = pathLow.slice('/station/'.length);
+    stationId = slugToStationId(slug);
+  } else if (pathLow.startsWith('/route/')) {
+    const slug = pathLow.slice('/route/'.length);
+    routePair = parseRouteSlug(slug);
+  } else if (pathLow.startsWith('/line/')) {
+    const slug = pathLow.slice('/line/'.length);
+    lineKey = slugToLineKey(slug);
+  } else if (pathLow === '/routes' || pathLow === '/route') {
+    guideKey = 'routes';
+  } else if (pathLow === '/stations') {
+    guideKey = 'stations';
+  } else if (pathLow === '/map') {
+    guideKey = 'map';
+  } else if (pathLow === '/fare' || pathLow === '/fare-chart') {
+    guideKey = 'fare';
+  } else if (pathLow === '/timings') {
+    guideKey = 'timings';
+  } else if (pathLow === '/airport') {
+    guideKey = 'airport';
+    stationId = 'koteshwar_road';
+  } else if (pathLow === '/parking') {
+    guideKey = 'parking';
+  } else if (pathLow === '/interchange') {
+    guideKey = 'interchange';
+    stationId = 'old_high_court';
+  } else if (pathLow === '/stadium') {
+    guideKey = 'stadium';
+    stationId = 'motera_stadium';
+  } else if (pathLow === '/gift-city') {
+    guideKey = 'gift-city';
+    stationId = 'gift_city';
+    lineKey = 'purple';
+  } else if (pathLow === '/live' || pathLow === '/live-tracking' || pathLow === '/running-status') {
+    guideKey = 'map';
+  } else if (pathLow === '/gandhinagar') {
+    lineKey = 'green';
+  }
+
+  const isDeepLinkPath =
+    pathLow !== '/' &&
+    (pathLow.startsWith('/station/') ||
+      pathLow.startsWith('/route/') ||
+      pathLow.startsWith('/line/') ||
+      (STATIC_GUIDE_SLUGS as readonly string[]).includes(pathLow.slice(1)));
+
+  return {
+    lang,
+    cleanPath,
+    guideKey,
+    lineKey,
+    stationId,
+    routePair,
+    isDeepLinkPath,
+  };
+}
+
 export function slugToLineKey(slug: string): MetroLineKey | null {
   const norm = slug.toLowerCase().replace(/-line$/, '');
   if (norm === 'yellow' || norm === 'green') {
@@ -187,4 +323,56 @@ export function slugToLineKey(slug: string): MetroLineKey | null {
     return norm as MetroLineKey;
   }
   return null;
+}
+
+const SEO_DISPLAY_NAME_OVERRIDES: Record<string, string> = {
+  'Sector-1': 'Sector 1',
+  'Sector-10A': 'Sector 10A',
+  'S P Stadium': 'SP Stadium',
+};
+
+/**
+ * Formats station names to match natural commuter search queries (e.g. "Sector-1" -> "Sector 1").
+ */
+export function formatSeoStationName(name: string): string {
+  return SEO_DISPLAY_NAME_OVERRIDES[name] || name;
+}
+
+/**
+ * Shared title, meta description, and H1 builder used identically across static HTML (SSG)
+ * and hydrated React (CanonicalHead / RouteSeoLanding) so Googlebot sees 1:1 parity.
+ */
+export function buildRouteSeoMeta(
+  fromName: string,
+  toName: string,
+  info: {
+    travelTimeMins: number;
+    stopsCount: number;
+    distanceKm: string;
+    fare: number;
+    discountFare: string;
+    firstTrain: string;
+    lastTrain: string;
+    interchange?: string | null;
+  }
+): {
+  fromSeo: string;
+  toSeo: string;
+  title: string;
+  description: string;
+  h1: string;
+} {
+  const fromSeo = formatSeoStationName(fromName);
+  const toSeo = formatSeoStationName(toName);
+
+  const fullTitle = `${fromSeo} to ${toSeo} Metro Time, Fare & Route | AhmMetro`;
+  const title =
+    fullTitle.length <= 63
+      ? fullTitle
+      : `${fromSeo} to ${toSeo} Metro Time & Fare | AhmMetro`;
+
+  const description = `${fromSeo} to ${toSeo} Metro takes ~${info.travelTimeMins} mins (${info.stopsCount} stops, ~${info.distanceKm} km). Fare ₹${info.fare} (₹${info.discountFare} Card). First train ${info.firstTrain}, last ${info.lastTrain}.`;
+  const h1 = `${fromSeo} to ${toSeo} Metro Time, Route & Fare`;
+
+  return { fromSeo, toSeo, title, description, h1 };
 }

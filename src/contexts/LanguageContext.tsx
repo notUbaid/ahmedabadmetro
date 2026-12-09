@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Language } from '@/lib/i18n';
+import { extractLangFromPathname } from '@/lib/seoRoutes';
 
 interface LanguageContextType {
   language: Language;
@@ -11,6 +12,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en';
+
+    // Respect localized SEO entry paths (/gu/* or /hi/*) before falling back to stored preference
+    const { lang: pathLang } = extractLangFromPathname(window.location.pathname);
+    if (pathLang !== 'en') {
+      return pathLang;
+    }
+
     try {
       const savedLang = localStorage.getItem('app-language') as Language;
       if (savedLang === 'en' || savedLang === 'gu' || savedLang === 'hi') {
@@ -21,6 +29,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
     return 'en';
   });
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+    }
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);

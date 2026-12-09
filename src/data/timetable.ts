@@ -6,7 +6,7 @@ import { getISTDate, getISTMinutes, getISTTimeComponents, minutesUntil } from '@
 import timetableFromExcelData from './timetableFromExcel.generated.json';
 
 import { stations } from './metroData';
-import { t, Language, getStationName } from '@/lib/i18n';
+import { t, type Language, getStationName } from '@/lib/i18n';
 
 export interface TrainSchedule {
   id: string;

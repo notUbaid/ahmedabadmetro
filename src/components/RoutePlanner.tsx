@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import {
   Route, ArrowRight, Clock, Train,
   ChevronDown, ChevronUp, MapPin, ArrowDownUp, X,
-  CircleDot, Circle, Bus, Share2, Check, Info, Locate, Sparkles, Calendar
+  CircleDot, Circle, Bus, Share2, Check, Info, Locate, Calendar, ArrowLeftRight
 } from 'lucide-react';
 import { stations, Station, LINE_COLORS } from '@/data/metroData';
 import { popularPlaces } from '@/data/popularPlaces';
@@ -801,23 +801,27 @@ export const RoutePlanner = React.memo(({
                   </span>
                 )}
                 {step.station.id === 'gnlu' && (
-                  <span className="text-[11px] bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-medium">
-                    ⚡ {t('route.gnluShuttle', language)}
+                  <span className="text-[11px] bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                    <Train className="w-3 h-3" />
+                    {t('route.gnluShuttle', language)}
                   </span>
                 )}
                 {(step.station.id === 'koteshwar_road' || step.station.id === 'motera_stadium') && (
-                  <span className="text-[11px] bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-medium">
-                    ⇄ {t('route.platformTransfer', language)}
+                  <span className="text-[11px] bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                    <ArrowLeftRight className="w-3 h-3" />
+                    {t('route.platformTransfer', language)}
                   </span>
                 )}
                 {step.trainTime && (
-                  <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium">
-                    🕐 {step.trainTime}
+                  <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1 tabular-nums">
+                    <Clock className="w-3 h-3" />
+                    {step.trainTime}
                   </span>
                 )}
                 {step.isDirect && (
-                  <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full font-medium">
-                    ✓ {t('route.directMetro', language)}
+                  <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                    <Check className="w-3 h-3" />
+                    {t('route.directMetro', language)}
                   </span>
                 )}
               </div>
@@ -871,8 +875,9 @@ export const RoutePlanner = React.memo(({
             <div className="flex-1 pb-4">
               <p className="font-semibold">{getStationName(step.station, language)}</p>
               <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-sm text-amber-600 dark:text-amber-400 font-medium">
-                  🔄 {t('route.changeTo', language)}{' '}
+                <p className="text-sm text-amber-600 dark:text-amber-400 font-medium inline-flex items-center gap-1.5 flex-wrap">
+                  <ArrowLeftRight className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>{t('route.changeTo', language)}</span>
                   <span
                     className="px-1.5 py-0.5 rounded text-white text-xs"
                     style={{ backgroundColor: getLineColor(step.line) }}
@@ -891,18 +896,21 @@ export const RoutePlanner = React.memo(({
                   </span>
                 )}
                 {step.station.id === 'gnlu' && (
-                  <span className="text-[11px] bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-medium">
-                    ⚡ {t('route.gnluShuttle', language)}
+                  <span className="text-[11px] bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                    <Train className="w-3 h-3" />
+                    {t('route.gnluShuttle', language)}
                   </span>
                 )}
                 {(step.station.id === 'koteshwar_road' || step.station.id === 'motera_stadium') && (
-                  <span className="text-[11px] bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-medium">
-                    ⇄ {t('route.platformTransfer', language)}
+                  <span className="text-[11px] bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                    <ArrowLeftRight className="w-3 h-3" />
+                    {t('route.platformTransfer', language)}
                   </span>
                 )}
                 {step.trainTime && (
-                  <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium">
-                    🕐 {step.trainTime}
+                  <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1 tabular-nums">
+                    <Clock className="w-3 h-3" />
+                    {step.trainTime}
                   </span>
                 )}
               </div>
@@ -1025,19 +1033,6 @@ export const RoutePlanner = React.memo(({
             <X className="w-5 h-5" />
           </button>
         </div>
-
-        {/* Late Night Alert */}
-        {getISTDate().getHours() >= 23 || getISTDate().getHours() < 6 ? (
-          <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-3 flex items-start gap-3">
-            <Clock className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
-            <div>
-              <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">{t('route.outsideHours', language)}</p>
-              <p className="text-xs text-amber-600/90 dark:text-amber-500/90 mt-0.5">
-                {t('route.outsideHoursDesc', language)}
-              </p>
-            </div>
-          </div>
-        ) : null}
 
         {/* Coordination Status */}
         {internalIsCoordinating && (
@@ -1279,8 +1274,7 @@ export const RoutePlanner = React.memo(({
           {/* Quick Hub Station Chips */}
           {(!origin || !destination) && (
             <div className="pt-1">
-              <p className="text-[11px] font-semibold text-muted-foreground mb-1.5 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-amber-500" />
+              <p className="text-[11px] font-semibold text-muted-foreground mb-1.5">
                 {t('route.quickHubs', language)}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -1491,17 +1485,20 @@ export const RoutePlanner = React.memo(({
                   <ArrowRight className="w-4 h-4 text-muted-foreground" />
                   <span className="text-sm font-medium">{getStationName(route.destination, language)}</span>
                   {route.isDirect ? (
-                    <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full font-medium ml-2">
-                      ✓ {t('route.directTrain', language)}
+                    <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                      <Check className="w-3 h-3" />
+                      {t('route.directTrain', language)}
                     </span>
                   ) : route.interchangeCount > 0 ? (
-                    <span className="text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 px-2 py-0.5 rounded-full font-medium ml-2">
-                      ⇄ {t('route.platformTransfer', language)}
+                    <span className="text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                      <ArrowLeftRight className="w-3 h-3" />
+                      {t('route.platformTransfer', language)}
                     </span>
                   ) : null}
                   {route.hasBusSegment && (
-                    <span className="text-xs bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-full font-medium ml-2">
-                      🚌 {t('route.includesBus', language)}
+                    <span className="text-xs bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                      <Bus className="w-3 h-3" />
+                      {t('route.includesBus', language)}
                     </span>
                   )}
                 </div>
@@ -1511,12 +1508,9 @@ export const RoutePlanner = React.memo(({
               {route.departureTime && route.arrivalTime && availableDepartures.length > 0 && !internalIsCoordinating && (
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{t('route.availableMetros', language)}</p>
-                    <span className="text-[10px] text-primary font-semibold bg-primary/10 px-2 py-0.5 rounded-full">
-                      {scheduleIndicatorText}
-                    </span>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t('route.availableMetros', language)}</p>
                   </div>
-                  <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+                  <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-hide">
                     {uniqueDepartureTimes.map((dep) => {
                       const isSelected = route.departureTime === dep.departureTime;
                       return (
@@ -1525,18 +1519,18 @@ export const RoutePlanner = React.memo(({
                           ref={isSelected ? activeTrainRef : null}
                           onClick={() => handleSelectDeparture(dep.departureTime)}
                           className={cn(
-                            "flex-shrink-0 flex flex-col items-center justify-center min-w-[90px] min-h-[44px] p-2.5 rounded-2xl border transition-all",
+                            "flex-shrink-0 flex flex-col items-center justify-center min-w-[88px] min-h-[44px] p-2.5 rounded-2xl border transition-colors",
                             isSelected 
-                              ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20 scale-[1.02]" 
+                              ? "bg-primary text-primary-foreground border-primary shadow-sm" 
                               : "bg-background border-border hover:border-primary/50 hover:bg-muted/50"
                           )}
                         >
-                          <span className="font-black text-lg leading-none mb-1">{dep.departureTime}</span>
-                          <span className={cn("text-[9px] uppercase tracking-wider font-bold mb-1.5", isSelected ? "text-primary-foreground/90" : "text-muted-foreground")}>
+                          <span className="font-bold text-base leading-none mb-1 tabular-nums">{dep.departureTime}</span>
+                          <span className={cn("text-[10px] font-medium mb-1.5 tabular-nums", isSelected ? "text-primary-foreground/90" : "text-muted-foreground")}>
                             {t('route.arrShort', language)} {dep.arrivalTime}
                           </span>
                           <div className={cn(
-                            "text-[9px] uppercase font-black tracking-widest px-2 py-0.5 rounded-full", 
+                            "text-[10px] font-semibold px-2 py-0.5 rounded-full", 
                             isSelected 
                               ? "bg-primary-foreground/20 text-primary-foreground" 
                               : dep.interchangeCount === 0 
@@ -1554,42 +1548,12 @@ export const RoutePlanner = React.memo(({
                 </div>
               )}
 
-              <div className="flex items-center gap-4 text-sm flex-wrap">
+              <div className="flex items-center gap-3 text-sm flex-wrap tabular-nums">
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-primary" />
                   <span className="font-semibold">{route.totalTime} min</span>
                 </div>
 
-                {route.routeConfidence && (
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={cn(
-                        'text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider',
-                        route.routeConfidence === 'timetable'
-                          ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
-                          : route.routeConfidence === 'mixed'
-                            ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
-                            : 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400'
-                      )}
-                    >
-                      {route.routeConfidence === 'timetable'
-                        ? t('route.confTimetable', language)
-                        : route.routeConfidence === 'mixed'
-                          ? t('route.confMixed', language)
-                          : t('common.estimated', language)
-                      }
-                    </span>
-                  </div>
-                )}
-
-                <div className="text-xs text-muted-foreground w-full bg-muted/50 p-2 rounded border border-border mt-1">
-                  <p className="font-medium text-foreground mb-1 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-primary" /> {t('route.noteApprox', language)}</p>
-                  {route.routeConfidence === 'timetable'
-                    ? t('route.noteTimetable', language)
-                    : route.routeConfidence === 'mixed'
-                      ? t('route.noteMixed', language)
-                      : t('route.noteEstimates', language)}
-                </div>
                 <div className="flex items-center gap-1.5">
                   <Train className="w-4 h-4 text-primary" />
                   <span>{route.totalStations} {t(route.totalStations === 1 ? 'route.station' : 'route.stations', language)}</span>
@@ -1606,12 +1570,26 @@ export const RoutePlanner = React.memo(({
                     <span>{t('route.plusBus', language)}</span>
                   </div>
                 )}
-                {route.interchangeCount === 0 && (
-                  <div className="flex items-center gap-1.5 text-green-600 dark:text-green-400">
-                    <span>{t('route.noInterchange', language)}</span>
-                  </div>
+                {route.routeConfidence && (
+                  <span
+                    className={cn(
+                      'text-[11px] font-semibold px-2 py-0.5 rounded-full',
+                      route.routeConfidence === 'timetable'
+                        ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
+                        : route.routeConfidence === 'mixed'
+                          ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
+                          : 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400'
+                    )}
+                  >
+                    {route.routeConfidence === 'timetable'
+                      ? t('route.confTimetable', language)
+                      : route.routeConfidence === 'mixed'
+                        ? t('route.confMixed', language)
+                        : t('common.estimated', language)
+                    }
+                  </span>
                 )}
-                <div className="flex items-center gap-1.5 text-primary font-bold border-l border-border pl-4">
+                <div className="flex items-center gap-1.5 text-primary font-bold sm:border-l sm:border-border sm:pl-3 ml-auto">
                   <span className="text-sm flex items-center gap-1">
                     ₹{getDiscountedFare(route.fare)}
                     {hasMetroCard && (
@@ -1622,6 +1600,27 @@ export const RoutePlanner = React.memo(({
                   </span>
                 </div>
               </div>
+
+              <p className="text-xs text-muted-foreground mt-2.5 flex items-start gap-1.5 leading-relaxed">
+                <Info className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-muted-foreground" />
+                <span>
+                  {route.routeConfidence === 'timetable'
+                    ? t('route.noteTimetable', language)
+                    : route.routeConfidence === 'mixed'
+                      ? t('route.noteMixed', language)
+                      : t('route.noteEstimates', language)}
+                </span>
+              </p>
+
+              {(getISTDate().getHours() >= 23 || getISTDate().getHours() < 6) && (
+                <div className="mt-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 flex items-start gap-2 text-xs">
+                  <Clock className="w-3.5 h-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-amber-700 dark:text-amber-400">
+                    <strong className="font-semibold">{t('route.outsideHours', language)}:</strong>{' '}
+                    {t('route.outsideHoursDesc', language)}
+                  </span>
+                </div>
+              )}
 
               {/* Share Buttons */}
               {route.steps[0].trainId && (

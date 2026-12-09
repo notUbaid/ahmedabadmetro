@@ -51,8 +51,6 @@ export const BottomPanel = React.memo(({
   userLocation,
   searchedLocation,
 }: BottomPanelProps) => {
-  const [upcomingMetros, setUpcomingMetros] = useState<ReturnType<typeof getUpcomingTrains>>([]);
-  const [lastTrainWarnings, setLastTrainWarnings] = useState<ReturnType<typeof getLastTrainWarnings>>([]);
   const [isLocating, setIsLocating] = useState(false);
   const currentTime = useCurrentTime();
   const { language } = useLanguage();
@@ -62,19 +60,18 @@ export const BottomPanel = React.memo(({
   // Service day window at this station — stable across the day, so no time dep.
   const serviceWindow = useMemo(() => (station ? getServiceWindow(station.id) : null), [station]);
 
-  // Auto-refresh upcoming metros and Last Metro warnings every 10 seconds, and immediately whenever
-  // the shared clock jumps (e.g. app brought back from the background).
-  useEffect(() => {
-    if (station) {
-      setUpcomingMetros(getUpcomingTrains(station.id, 3, language));
-      setLastTrainWarnings(getLastTrainWarnings(station.id, language));
-      const interval = setInterval(() => {
-        setUpcomingMetros(getUpcomingTrains(station.id, 3, language));
-        setLastTrainWarnings(getLastTrainWarnings(station.id, language));
-      }, 10000);
-      return () => clearInterval(interval);
-    }
-  }, [station, language, currentTime]);
+  // Compute upcoming metros & warnings synchronously via useMemo to eliminate 1-frame empty-to-filled CLS.
+  const refreshBucket = Math.floor(currentTime.getTime() / 10000);
+  const upcomingMetros = useMemo(
+    () => (station ? getUpcomingTrains(station.id, 3, language) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [station, language, refreshBucket]
+  );
+  const lastTrainWarnings = useMemo(
+    () => (station ? getLastTrainWarnings(station.id, language) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [station, language, refreshBucket]
+  );
 
   // Calculate live "minutes away" based on current time
   const getLiveMinutesAway = (arrivalTime: string): number => {
@@ -202,7 +199,7 @@ export const BottomPanel = React.memo(({
       </button>
 
       {/* Panel container */}
-      <div className="glass-panel rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] border-t pointer-events-auto safe-p-bottom transition-all duration-500 cubic-bezier(0.32, 0.72, 0, 1) will-change-transform transform-gpu">
+      <div className="glass-panel rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] border-t pointer-events-auto safe-p-bottom transition-transform duration-300 ease-out will-change-transform transform-gpu">
         {/* Always visible header - clickable to expand/collapse and swipeable */}
         <div
           className="px-4 pt-3 pb-3 cursor-pointer active:bg-muted/30 transition-colors select-none"
@@ -462,7 +459,7 @@ export const BottomPanel = React.memo(({
                       return (
                         <div
                           key={`${train.arrivalTime}-${train.destination}`}
-                          className="flex items-center justify-between p-2.5 bg-gradient-to-r from-muted/30 to-muted/20 hover:from-muted/40 hover:to-muted/30 rounded-xl transition-all shadow-xs border border-border/40"
+                          className="flex items-center justify-between p-2.5 bg-muted/30 hover:bg-muted/45 rounded-xl transition-colors border border-border/40"
                         >
                           {/* Destination & Direction */}
                           <div className="flex items-center gap-2.5 flex-1 min-w-0 mr-2">
@@ -500,7 +497,7 @@ export const BottomPanel = React.memo(({
                             </div>
                             <div className={`text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded-md mt-0.5 text-center leading-none ${
                               liveMinutes === 0
-                                ? 'bg-green-500/20 text-green-700 dark:text-green-300 font-semibold animate-pulse'
+                                ? 'bg-green-500/20 text-green-700 dark:text-green-300 font-semibold'
                                 : liveMinutes <= 2
                                   ? 'bg-green-500/15 text-green-700 dark:text-green-300 font-semibold'
                                   : liveMinutes <= 5

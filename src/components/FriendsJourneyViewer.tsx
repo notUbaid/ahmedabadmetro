@@ -12,7 +12,7 @@ import {
   CircleDot,
   Locate,
   Info,
-  Sparkles,
+  Users,
 } from 'lucide-react';
 import { stations, LINE_COLORS, Station } from '@/data/metroData';
 import {
@@ -78,6 +78,7 @@ export const FriendsJourneyViewer = ({
 
   const [nowDate, setNowDate] = useState<Date>(() => getISTDate());
   const [showAllStops, setShowAllStops] = useState(false);
+  const [isCoordinateOpen, setIsCoordinateOpen] = useState(false);
 
   // Coordination inputs (your origin & destination)
   const [userOrigin, setUserOrigin] = useState<string>('');
@@ -142,6 +143,7 @@ export const FriendsJourneyViewer = ({
     if (lastDataKeyRef.current !== dataKey) {
       lastDataKeyRef.current = dataKey;
       hasAutoPrefilledOriginRef.current = false;
+      setIsCoordinateOpen(false);
       setCustomDest(data.dest);
       const destSt = stations[data.dest];
       setDestSearch(destSt ? getStationName(destSt, language) : '');
@@ -214,8 +216,11 @@ export const FriendsJourneyViewer = ({
       .map(s => ({ trainId: s.trainId!, stations: s.allStations || [] }));
   }, [data?.segments, route]);
 
-  // Live instant coordination preview for the selected origin & destination
+  // Live instant coordination preview for the selected origin & destination (computed only while expanded)
   const coordinationPreview = useMemo(() => {
+    if (!isCoordinateOpen) {
+      return { status: 'collapsed' as const };
+    }
     if (!data || !route || !userOrigin || !customDest) {
       return { status: 'need_origin' as const };
     }
@@ -250,7 +255,7 @@ export const FriendsJourneyViewer = ({
       status: friendCompleted ? ('friend_completed' as const) : ('no_overlap' as const),
       fallbackRoute,
     };
-  }, [data, route, userOrigin, customDest, sharedSegments, currentMinsWhole, effectiveDayType]);
+  }, [isCoordinateOpen, data, route, userOrigin, customDest, sharedSegments, currentMinsWhole, effectiveDayType]);
 
   if (!isOpen || !data) return null;
 
@@ -622,18 +627,38 @@ export const FriendsJourneyViewer = ({
             </div>
           )}
 
-          {/* Coordinate Your Ride Section */}
-          <div className="bg-muted/30 border border-border/80 rounded-2xl p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {t('friendsJourney.coordinateTitle', language)}
-              </h3>
-              {customDest === data.dest && (
-                <span className="text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                  {t('friendsJourney.sameAsFriend', language)}
-                </span>
-              )}
-            </div>
+          {/* Optional Coordinate Your Ride Disclosure */}
+          {!isCoordinateOpen ? (
+            <button
+              type="button"
+              onClick={() => setIsCoordinateOpen(true)}
+              aria-expanded="false"
+              className="w-full px-3.5 py-2.5 rounded-2xl border border-border/70 bg-muted/20 hover:bg-muted/45 transition-colors flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Users className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                <span className="truncate">{t('friendsJourney.coordinateCta', language)}</span>
+              </span>
+              <ChevronDown className="w-4 h-4 flex-shrink-0" />
+            </button>
+          ) : (
+            <div className="bg-muted/30 border border-border/80 rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsCoordinateOpen(false)}
+                  aria-expanded="true"
+                  className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                >
+                  <span>{t('friendsJourney.coordinateTitle', language)}</span>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                </button>
+                {customDest === data.dest && (
+                  <span className="text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                    {t('friendsJourney.sameAsFriend', language)}
+                  </span>
+                )}
+              </div>
 
             {/* Your Starting Station */}
             <div className="space-y-1.5">
@@ -794,7 +819,7 @@ export const FriendsJourneyViewer = ({
             {/* Live Instant Coordination Preview */}
             {coordinationPreview.status === 'need_origin' && (
               <div className="bg-background/70 border border-border/70 rounded-xl p-3 flex items-center gap-2.5 text-xs text-muted-foreground">
-                <Sparkles className="w-4 h-4 text-primary flex-shrink-0" />
+                <Info className="w-4 h-4 text-primary flex-shrink-0" />
                 <span>{t('friendsJourney.selectOriginPrompt', language)}</span>
               </div>
             )}
@@ -822,7 +847,12 @@ export const FriendsJourneyViewer = ({
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground tabular-nums">
-                  {t('friendsJourney.rideTogetherStops', language).replace(
+                  {t(
+                    coordinationPreview.overlap.sharedStopsCount === 1
+                      ? 'friendsJourney.rideTogetherStop'
+                      : 'friendsJourney.rideTogetherStops',
+                    language
+                  ).replace(
                     '{count}',
                     String(coordinationPreview.overlap.sharedStopsCount)
                   )}
@@ -892,6 +922,7 @@ export const FriendsJourneyViewer = ({
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
+          )}
         </div>
       </div>
     </div>

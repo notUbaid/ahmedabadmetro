@@ -19,6 +19,8 @@
     <meta name="google-play-app" content="app-id=ahmedabadmetro.site" />
     <link rel="alternate" href="android-app://ahmedabadmetro.site/https/www.ahmedabadmetro.site/" />
     <link rel="alternate" hreflang="en-IN" href="https://www.ahmedabadmetro.site/station/doordarshan-kendra" />
+    <link rel="alternate" hreflang="gu-IN" href="https://www.ahmedabadmetro.site/gu/station/doordarshan-kendra" />
+    <link rel="alternate" hreflang="hi-IN" href="https://www.ahmedabadmetro.site/hi/station/doordarshan-kendra" />
     <link rel="alternate" hreflang="x-default" href="https://www.ahmedabadmetro.site/station/doordarshan-kendra" />
     
     <meta property="og:type" content="website" />
@@ -40,13 +42,8 @@
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
     <meta name="theme-color" content="#0066CC" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" crossorigin href="/assets/index-CDJ7dfin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" crossorigin href="/assets/index-BHlNg-9T.css">
     <style>
   :root {
     --brand-blue: #0066CC;
@@ -63,8 +60,16 @@
     --border-color: #1E293B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  @font-face {
+    font-family: 'Outfit Fallback';
+    src: local('Roboto'), local('Segoe UI'), local('Arial');
+    size-adjust: 100%;
+    ascent-override: 98%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+  }
   body {
-    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-primary);
     line-height: 1.6;
@@ -462,7 +467,10 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TransitStop",
+  "@type": [
+    "TransitStop",
+    "TrainStation"
+  ],
   "name": "Doordarshan Kendra Metro Station",
   "alternateName": [
     "દૂરદર્શન કેન્દ્ર",
@@ -536,7 +544,7 @@
       "name": "What is the ticket fare from Doordarshan Kendra Metro Station?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Metro fares from Doordarshan Kendra start at ₹5 for adjacent stations and max out at ₹30 for long-distance journeys across the network. Commuters using a GMRC Smart Card or NCMC card receive a 10% discount on every trip."
+        "text": "Metro fares from Doordarshan Kendra start at ₹5 for adjacent stations and cap at ₹40 for long-distance inter-city journeys between Ahmedabad and Gandhinagar. Commuters using a GMRC Smart Card or NCMC card receive a 10% discount on every trip."
       }
     },
     {
@@ -568,6 +576,8 @@
           <a href="/fare">Fare Calculator</a>
           <a href="/timings">Timings</a>
           <a href="/airport">Airport Guide</a>
+          <a href="/stadium">Stadium</a>
+          <a href="/gift-city">GIFT City</a>
           <a href="/parking">Parking</a>
           <a href="/interchange">Interchange</a>
         </nav>
@@ -623,15 +633,21 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Peak Frequency</div>
-          <div class="stat-val">5–7 min</div>
+          <div class="stat-val" style="font-size:1.4rem;">5–7 min</div>
           <div class="stat-sub">Off-peak: 10–15 min</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Ticket Fare Range</div>
-          <div class="stat-val">₹5 – ₹30</div>
+          <div class="stat-val">₹5 – ₹40</div>
           <div class="stat-sub">10% Off with Smart Card</div>
         </div>
       </section>
+
+      <div style="background: rgba(30, 41, 59, 0.45); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.15rem 1.4rem; margin-bottom: 1.75rem;">
+        <h2 style="font-size:1.05rem;font-weight:700;color:#F8FAFC;margin-bottom:0.5rem;">Entry / Exit Gates &amp; Nearby Landmarks</h2>
+        <p style="color:#CBD5E1;font-size:0.9rem;margin-bottom:0.4rem;">Gate 1: Doordarshan Tower & Drive-In Cinema &nbsp;|&nbsp; Gate 2: Sardar Patel Colony</p>
+        <p style="color:#94A3B8;font-size:0.86rem;"><strong>Landmarks:</strong> Doordarshan Kendra, SAL Hospital, Drive-In Cinema, Helmet Circle approach</p>
+      </div>
 
       <h2 class="section-title">🕒 Train Timings &amp; Daily Schedule</h2>
       <div class="table-wrapper">
@@ -650,8 +666,8 @@
               <td><strong>Monday to Saturday (Weekday)</strong></td>
               <td>06:24 AM</td>
               <td>11:42 PM</td>
-              <td>Every 5–7 minutes</td>
-              <td>~396 trips/day</td>
+              <td>5–7 min</td>
+              <td>~222 trips/day</td>
             </tr>
             <tr>
               <td><strong>Sunday &amp; Public Holidays</strong></td>
@@ -667,85 +683,15 @@
       <h2 class="section-title">🗺️ Popular Routes &amp; Fares from Doordarshan Kendra</h2>
       <div class="route-cards-grid">
         
-          <a href="/route/doordarshan-kendra-to-thaltej-gam" class="route-card">
+          <a href="/route/doordarshan-kendra-to-kalupur" class="route-card">
             <div class="route-card-header">
-              <span class="route-dest">to Thaltej Gam</span>
-              <span class="route-fare">₹5</span>
+              <span class="route-dest">to Kalupur</span>
+              <span class="route-fare">₹15</span>
             </div>
             <div class="route-details">
-              <span>⏱️ ~6 mins</span>
+              <span>⏱️ ~21 mins</span>
               <span>•</span>
-              <span>🚉 3 stops</span>
-              <span>•</span>
-              <span style="color:#38BDF8;">View Route →</span>
-            </div>
-          </a>
-        
-          <a href="/route/doordarshan-kendra-to-thaltej" class="route-card">
-            <div class="route-card-header">
-              <span class="route-dest">to Thaltej</span>
-              <span class="route-fare">₹5</span>
-            </div>
-            <div class="route-details">
-              <span>⏱️ ~6 mins</span>
-              <span>•</span>
-              <span>🚉 3 stops</span>
-              <span>•</span>
-              <span style="color:#38BDF8;">View Route →</span>
-            </div>
-          </a>
-        
-          <a href="/route/doordarshan-kendra-to-gurukul-road" class="route-card">
-            <div class="route-card-header">
-              <span class="route-dest">to Gurukul Road</span>
-              <span class="route-fare">₹5</span>
-            </div>
-            <div class="route-details">
-              <span>⏱️ ~6 mins</span>
-              <span>•</span>
-              <span>🚉 3 stops</span>
-              <span>•</span>
-              <span style="color:#38BDF8;">View Route →</span>
-            </div>
-          </a>
-        
-          <a href="/route/doordarshan-kendra-to-gujarat-university" class="route-card">
-            <div class="route-card-header">
-              <span class="route-dest">to Gujarat University</span>
-              <span class="route-fare">₹5</span>
-            </div>
-            <div class="route-details">
-              <span>⏱️ ~6 mins</span>
-              <span>•</span>
-              <span>🚉 3 stops</span>
-              <span>•</span>
-              <span style="color:#38BDF8;">View Route →</span>
-            </div>
-          </a>
-        
-          <a href="/route/doordarshan-kendra-to-commerce-six-road" class="route-card">
-            <div class="route-card-header">
-              <span class="route-dest">to Commerce Six Road</span>
-              <span class="route-fare">₹10</span>
-            </div>
-            <div class="route-details">
-              <span>⏱️ ~6 mins</span>
-              <span>•</span>
-              <span>🚉 3 stops</span>
-              <span>•</span>
-              <span style="color:#38BDF8;">View Route →</span>
-            </div>
-          </a>
-        
-          <a href="/route/doordarshan-kendra-to-sp-stadium" class="route-card">
-            <div class="route-card-header">
-              <span class="route-dest">to S P Stadium</span>
-              <span class="route-fare">₹10</span>
-            </div>
-            <div class="route-details">
-              <span>⏱️ ~8 mins</span>
-              <span>•</span>
-              <span>🚉 4 stops</span>
+              <span>🚉 8 stops</span>
               <span>•</span>
               <span style="color:#38BDF8;">View Route →</span>
             </div>
@@ -757,7 +703,7 @@
               <span class="route-fare">₹10</span>
             </div>
             <div class="route-details">
-              <span>⏱️ ~15 mins</span>
+              <span>⏱️ ~11 mins</span>
               <span>•</span>
               <span>🚉 5 stops</span>
               <span>•</span>
@@ -765,43 +711,127 @@
             </div>
           </a>
         
-          <a href="/route/doordarshan-kendra-to-shahpur" class="route-card">
+          <a href="/route/doordarshan-kendra-to-thaltej" class="route-card">
             <div class="route-card-header">
-              <span class="route-dest">to Shahpur</span>
-              <span class="route-fare">₹10</span>
+              <span class="route-dest">to Thaltej</span>
+              <span class="route-fare">₹5</span>
             </div>
             <div class="route-details">
-              <span>⏱️ ~12 mins</span>
+              <span>⏱️ ~2 mins</span>
               <span>•</span>
-              <span>🚉 6 stops</span>
+              <span>🚉 1 stops</span>
               <span>•</span>
               <span style="color:#38BDF8;">View Route →</span>
             </div>
           </a>
         
-          <a href="/route/doordarshan-kendra-to-gheekanta" class="route-card">
+          <a href="/route/doordarshan-kendra-to-sector-1" class="route-card">
             <div class="route-card-header">
-              <span class="route-dest">to Gheekanta</span>
-              <span class="route-fare">₹15</span>
+              <span class="route-dest">to Sector-1</span>
+              <span class="route-fare">₹30</span>
             </div>
             <div class="route-details">
-              <span>⏱️ ~14 mins</span>
+              <span>⏱️ ~61 mins</span>
               <span>•</span>
-              <span>🚉 7 stops</span>
+              <span>🚉 25 stops</span>
               <span>•</span>
               <span style="color:#38BDF8;">View Route →</span>
             </div>
           </a>
         
-          <a href="/route/doordarshan-kendra-to-kalupur" class="route-card">
+          <a href="/route/doordarshan-kendra-to-mahatma-mandir" class="route-card">
             <div class="route-card-header">
-              <span class="route-dest">to Kalupur</span>
+              <span class="route-dest">to Mahatma Mandir</span>
+              <span class="route-fare">₹35</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~78 mins</span>
+              <span>•</span>
+              <span>🚉 32 stops</span>
+              <span>•</span>
+              <span style="color:#38BDF8;">View Route →</span>
+            </div>
+          </a>
+        
+          <a href="/route/doordarshan-kendra-to-gift-city" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">to GIFT City</span>
+              <span class="route-fare">₹30</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~61 mins</span>
+              <span>•</span>
+              <span>🚉 22 stops</span>
+              <span>•</span>
+              <span style="color:#38BDF8;">View Route →</span>
+            </div>
+          </a>
+        
+          <a href="/route/doordarshan-kendra-to-motera-stadium" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">to Motera Stadium</span>
+              <span class="route-fare">₹20</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~32 mins</span>
+              <span>•</span>
+              <span>🚉 12 stops</span>
+              <span>•</span>
+              <span style="color:#38BDF8;">View Route →</span>
+            </div>
+          </a>
+        
+          <a href="/route/doordarshan-kendra-to-gnlu" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">to GNLU</span>
+              <span class="route-fare">₹30</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~50 mins</span>
+              <span>•</span>
+              <span>🚉 20 stops</span>
+              <span>•</span>
+              <span style="color:#38BDF8;">View Route →</span>
+            </div>
+          </a>
+        
+          <a href="/route/doordarshan-kendra-to-sabarmati" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">to Sabarmati</span>
+              <span class="route-fare">₹20</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~29 mins</span>
+              <span>•</span>
+              <span>🚉 11 stops</span>
+              <span>•</span>
+              <span style="color:#38BDF8;">View Route →</span>
+            </div>
+          </a>
+        
+          <a href="/route/doordarshan-kendra-to-vastral-gam" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">to Vastral Gam</span>
+              <span class="route-fare">₹25</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~42 mins</span>
+              <span>•</span>
+              <span>🚉 15 stops</span>
+              <span>•</span>
+              <span style="color:#38BDF8;">View Route →</span>
+            </div>
+          </a>
+        
+          <a href="/route/doordarshan-kendra-to-apmc" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">to APMC</span>
               <span class="route-fare">₹15</span>
             </div>
             <div class="route-details">
-              <span>⏱️ ~16 mins</span>
+              <span>⏱️ ~28 mins</span>
               <span>•</span>
-              <span>🚉 8 stops</span>
+              <span>🚉 11 stops</span>
               <span>•</span>
               <span style="color:#38BDF8;">View Route →</span>
             </div>
@@ -820,7 +850,7 @@
         <details class="faq-card">
           <summary>What is the metro ticket fare from Doordarshan Kendra?</summary>
           <div class="faq-body">
-            Official GMRC ticket fares from Doordarshan Kendra range from ₹5 for the shortest distance up to ₹30 for maximum distance journeys. Passengers paying with a GMRC Smart Card or RuPay NCMC card receive an automatic 10% discount on each ride.
+            Official GMRC ticket fares from Doordarshan Kendra range from ₹5 for the shortest distance up to ₹40 for full-network inter-city journeys. Passengers paying with a GMRC Smart Card or RuPay NCMC card receive an automatic 10% discount on each ride.
           </div>
         </details>
         <details class="faq-card">
@@ -854,9 +884,13 @@
         <div class="footer-col">
           <h4>Essential Commuter Guides</h4>
           <ul>
+            <li><a href="/live">Live Metro Tracking &amp; Status</a></li>
+            <li><a href="/gandhinagar">Ahmedabad to Gandhinagar Metro</a></li>
             <li><a href="/fare">Official Metro Fare Slabs</a></li>
             <li><a href="/timings">Network Operating Timetable</a></li>
             <li><a href="/airport">Ahmedabad Metro to Airport</a></li>
+            <li><a href="/stadium">Narendra Modi Stadium Guide</a></li>
+            <li><a href="/gift-city">GIFT City &amp; PDEU Shuttle</a></li>
             <li><a href="/parking">Metro Parking Rates &amp; Stations</a></li>
             <li><a href="/interchange">Interchange Guide (Old High Court)</a></li>
           </ul>
@@ -880,7 +914,10 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.</div>
+        <div>
+          <div style="margin-bottom:0.5rem;"><a href="/">English</a> · <a href="/gu">ગુજરાતી</a> · <a href="/hi">हिन्दी</a></div>
+          © 2026 AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.
+        </div>
         <div>
           <a href="/privacy.html" style="margin-right: 1rem;">Privacy Policy</a>
           <a href="/sitemap.xml">XML Sitemap</a>
@@ -891,7 +928,7 @@
   
     </div>
     
-    <script type="module" crossorigin src="/assets/index-Ch-0z6hQ.js"></script>
+    <script type="module" crossorigin src="/assets/index-D4EdT9aU.js"></script>
     
   </body>
 </html>

@@ -102,7 +102,14 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-blue-500/20 selection:text-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse,
+    .animate-ping {
+      animation: none !important;
+    }
   }
 }
 

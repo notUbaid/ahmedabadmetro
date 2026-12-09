@@ -40,8 +40,10 @@ twa-package/
 *.apk
 
 
-# Pre-rendered static route directories (generated in dist/ during build)
+# Pre-rendered static route & localized directories (generated in dist/ during build)
 public/route/
+public/gu/
+public/hi/
 bun.lockb
 
 .git_corrupt/

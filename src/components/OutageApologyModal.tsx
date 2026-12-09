@@ -110,14 +110,14 @@ export const OutageApologyModal = () => {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Header with gentle badge */}
-        <div className="bg-gradient-to-b from-primary/15 to-transparent p-6 pb-4 text-center">
+        {/* Header */}
+        <div className="bg-muted/30 border-b border-border/60 p-6 pb-4 text-center">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 mb-3">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>{t('apology.badge', language)}</span>
           </div>
 
-          <div className="w-14 h-14 bg-primary/20 text-primary rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-primary/20 border border-primary/30">
+          <div className="w-14 h-14 bg-primary/15 text-primary rounded-2xl flex items-center justify-center mx-auto mb-3 border border-primary/20">
             <Train className="w-7 h-7" />
           </div>
 

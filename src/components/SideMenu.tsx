@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { Menu, X, Route, Moon, Sun, Lightbulb, Coffee, CreditCard, Check, ArrowLeftRight, Download } from 'lucide-react';
+import { Menu, X, Route, Moon, Sun, Lightbulb, Coffee, CreditCard, Check, ArrowLeftRight, Download, Compass } from 'lucide-react';
 const TipsDialog = lazy(() => import('./TipsDialog').then(m => ({ default: m.TipsDialog })));
 const CommuteSetup = lazy(() => import('./CommuteSetup').then(m => ({ default: m.CommuteSetup })));
 import { useMetroCard } from '@/contexts/MetroCardContext';
@@ -21,6 +21,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 interface SideMenuProps {
   onOpenRoutePlanner: (origin?: string, destination?: string) => void;
+  onOpenGuide?: (guideKey: 'fare' | 'timings' | 'airport' | 'parking' | 'interchange' | 'stadium' | 'gift-city' | 'stations') => void;
 }
 
 const INSTALL_NUDGE_KEY = 'ahm_install_nudge_dismissed_at';
@@ -52,7 +53,7 @@ const GooglePlayIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   </svg>
 );
 
-export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
+export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isTipsOpen, setIsTipsOpen] = useState(false);
   const [isCommuteOpen, setIsCommuteOpen] = useState(false);
@@ -226,6 +227,17 @@ export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
       customIconColor: 'text-yellow-600 dark:text-yellow-400',
       customBgColor: 'bg-yellow-500/15'
     },
+    ...(onOpenGuide ? [{
+      icon: Compass,
+      label: t('menu.guides', language),
+      onClick: () => {
+        setIsOpen(false);
+        onOpenGuide('fare');
+      },
+      description: t('menu.guidesDesc', language),
+      customIconColor: 'text-sky-600 dark:text-sky-400',
+      customBgColor: 'bg-sky-500/15'
+    }] : []),
     {
       icon: Lightbulb,
       label: t('menu.tips', language),
@@ -393,8 +405,8 @@ export const SideMenu = ({ onOpenRoutePlanner }: SideMenuProps) => {
       </div>
 
       <Suspense fallback={null}>
-        <TipsDialog isOpen={isTipsOpen} onOpenChange={setIsTipsOpen} />
-        <CommuteSetup isOpen={isCommuteOpen} onClose={() => setIsCommuteOpen(false)} />
+        {isTipsOpen && <TipsDialog isOpen={isTipsOpen} onOpenChange={setIsTipsOpen} />}
+        {isCommuteOpen && <CommuteSetup isOpen={isCommuteOpen} onClose={() => setIsCommuteOpen(false)} />}
       </Suspense>
     </>
   );

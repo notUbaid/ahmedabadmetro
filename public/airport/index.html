@@ -19,6 +19,8 @@
     <meta name="google-play-app" content="app-id=ahmedabadmetro.site" />
     <link rel="alternate" href="android-app://ahmedabadmetro.site/https/www.ahmedabadmetro.site/" />
     <link rel="alternate" hreflang="en-IN" href="https://www.ahmedabadmetro.site/airport" />
+    <link rel="alternate" hreflang="gu-IN" href="https://www.ahmedabadmetro.site/gu/airport" />
+    <link rel="alternate" hreflang="hi-IN" href="https://www.ahmedabadmetro.site/hi/airport" />
     <link rel="alternate" hreflang="x-default" href="https://www.ahmedabadmetro.site/airport" />
     
     <meta property="og:type" content="website" />
@@ -40,13 +42,8 @@
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
     <meta name="theme-color" content="#0066CC" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" crossorigin href="/assets/index-CDJ7dfin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" crossorigin href="/assets/index-BHlNg-9T.css">
     <style>
   :root {
     --brand-blue: #0066CC;
@@ -63,8 +60,16 @@
     --border-color: #1E293B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  @font-face {
+    font-family: 'Outfit Fallback';
+    src: local('Roboto'), local('Segoe UI'), local('Arial');
+    size-adjust: 100%;
+    ascent-override: 98%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+  }
   body {
-    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-primary);
     line-height: 1.6;
@@ -497,7 +502,7 @@
       "name": "Which is the nearest operational metro station to Ahmedabad Airport?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The closest operational metro station to Ahmedabad Airport is Koteshwar Road Metro Station (approximately 6.8 km away on the Red/Green corridor), followed by Motera Stadium Metro Station (approximately 7.5 km away). From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes."
+        "text": "The closest operational metro station to Ahmedabad Airport is Koteshwar Road Metro Station (approximately 6.8 km away on the Red/Yellow corridor), followed by Motera Stadium Metro Station (approximately 7.5 km away). From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes."
       }
     },
     {
@@ -545,6 +550,8 @@
           <a href="/fare">Fare Calculator</a>
           <a href="/timings">Timings</a>
           <a href="/airport">Airport Guide</a>
+          <a href="/stadium">Stadium</a>
+          <a href="/gift-city">GIFT City</a>
           <a href="/parking">Parking</a>
           <a href="/interchange">Interchange</a>
         </nav>
@@ -569,7 +576,7 @@
         </div>
         <h1>How to Reach Ahmedabad Airport by Metro (2026)</h1>
         <p class="hero-desc">
-          Verified guide for air travelers traveling to or from Sardar Vallabhbhai Patel International Airport (AMD / SVPIA). Because direct airport metro tracks are currently under construction as part of GMRC Phase 2A, air travelers connect via the nearest operational Red/Green Line stations and last-mile feeder options.
+          Verified guide for air travelers traveling to or from Sardar Vallabhbhai Patel International Airport (AMD / SVPIA). Because direct airport metro tracks are currently under construction as part of GMRC Phase 2A, air travelers connect via the nearest operational Red/Yellow Line stations and last-mile feeder options.
         </p>
       </section>
 
@@ -611,7 +618,7 @@
           <tbody>
             <tr>
               <td><a href="/station/koteshwar-road"><strong>Koteshwar Road</strong></a> (Closest)</td>
-              <td>Red &amp; Green Lines</td>
+              <td>Red &amp; Yellow Lines</td>
               <td><strong>6.8 km</strong></td>
               <td>12 – 15 mins</td>
               <td>Metered Auto-Rickshaw, Uber Auto / Ola Auto, App Cabs</td>
@@ -662,8 +669,8 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">From Gandhinagar / GIFT City</div>
-          <div class="stat-val" style="font-size:1.15rem;">Green Line Direct</div>
-          <div class="stat-sub">Take Green Line directly south towards Koteshwar Road. Quickest connection for Gandhinagar and Secretariat flyers.</div>
+          <div class="stat-val" style="font-size:1.15rem;">Yellow Line Direct</div>
+          <div class="stat-sub">Take Yellow Line directly south towards Koteshwar Road. Quickest connection for Gandhinagar and Secretariat flyers.</div>
         </div>
       </div>
 
@@ -685,7 +692,7 @@
         <details class="faq-card">
           <summary>Which is the nearest operational metro station to Ahmedabad Airport?</summary>
           <div class="faq-body">
-            The closest operational metro station to Ahmedabad Airport is <strong>Koteshwar Road Metro Station (6.8 km away)</strong>, followed by <strong>Motera Stadium Metro Station (7.5 km away)</strong> on the Red/Green corridor. From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes.
+            The closest operational metro station to Ahmedabad Airport is <strong>Koteshwar Road Metro Station (6.8 km away)</strong>, followed by <strong>Motera Stadium Metro Station (7.5 km away)</strong> on the Red/Yellow corridor. From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes.
           </div>
         </details>
         <details class="faq-card">
@@ -725,9 +732,13 @@
         <div class="footer-col">
           <h4>Essential Commuter Guides</h4>
           <ul>
+            <li><a href="/live">Live Metro Tracking &amp; Status</a></li>
+            <li><a href="/gandhinagar">Ahmedabad to Gandhinagar Metro</a></li>
             <li><a href="/fare">Official Metro Fare Slabs</a></li>
             <li><a href="/timings">Network Operating Timetable</a></li>
             <li><a href="/airport">Ahmedabad Metro to Airport</a></li>
+            <li><a href="/stadium">Narendra Modi Stadium Guide</a></li>
+            <li><a href="/gift-city">GIFT City &amp; PDEU Shuttle</a></li>
             <li><a href="/parking">Metro Parking Rates &amp; Stations</a></li>
             <li><a href="/interchange">Interchange Guide (Old High Court)</a></li>
           </ul>
@@ -751,7 +762,10 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.</div>
+        <div>
+          <div style="margin-bottom:0.5rem;"><a href="/">English</a> · <a href="/gu">ગુજરાતી</a> · <a href="/hi">हिन्दी</a></div>
+          © 2026 AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.
+        </div>
         <div>
           <a href="/privacy.html" style="margin-right: 1rem;">Privacy Policy</a>
           <a href="/sitemap.xml">XML Sitemap</a>
@@ -762,7 +776,7 @@
   
     </div>
     
-    <script type="module" crossorigin src="/assets/index-Ch-0z6hQ.js"></script>
+    <script type="module" crossorigin src="/assets/index-D4EdT9aU.js"></script>
     
   </body>
 </html>

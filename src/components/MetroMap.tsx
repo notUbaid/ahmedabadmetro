@@ -8,7 +8,7 @@ import { findNearestByWalking, findClosestStations, getHaversineDistance, estima
 import { LOCATION_REQUEST_EVENT, wasLocationRequested, hasLocationWorkedBefore, markLocationWorked } from '@/lib/geolocation';
 import { addBaseTileLayer } from '@/lib/mapTiles';
 import { planRouteWithDeparture, PlannedRoute, getDayType } from '@/lib/routePlanner';
-import { slugToStationId, parseRouteSlug } from '@/lib/seoRoutes';
+import { resolveSeoPathname, slugToLineKey, MetroLineKey } from '@/lib/seoRoutes';
 import { getCrowdLevel } from '@/lib/crowding';
 import { getCommuteSettings, shouldShowCommuteCard, markCommuteCardShown } from '@/lib/commuteStorage';
 import staticRouteSegments from '@/data/routeSegments.generated.json';
@@ -19,6 +19,8 @@ import BottomPanel from './BottomPanel';
 const loadRoutePlanner = () => import('./RoutePlanner');
 const RoutePlanner = React.lazy(loadRoutePlanner);
 const FriendsJourneyViewer = React.lazy(() => import('./FriendsJourneyViewer').then(m => ({ default: m.FriendsJourneyViewer })));
+const TransitGuideDrawer = React.lazy(() => import('./TransitGuideDrawer').then(m => ({ default: m.TransitGuideDrawer })));
+import type { ActiveGuideTab } from './TransitGuideDrawer';
 import SideMenu from './SideMenu';
 const JoinRideDialog = React.lazy(() => import('./JoinRideDialog').then(m => ({ default: m.JoinRideDialog })));
 import { CommuteCard } from './CommuteCard';
@@ -199,6 +201,8 @@ export const MetroMap = () => {
   );
   const latestPositionsRef = useRef<Map<string, TrainPosition>>(new Map());
   const stationLabelsRef = useRef<Map<string, L.Marker>>(new Map());
+  const stationMarkersRef = useRef<Map<string, L.Marker>>(new Map());
+  const lineLayersRef = useRef<Map<MetroLineKey, L.GeoJSON>>(new Map());
   const trainBearingsRef = useRef<Map<string, number>>(new Map());
   const trainRotatorsRef = useRef<Map<string, HTMLElement>>(new Map());
   const selectedTrainIdRef = useRef<string | null>(null);
@@ -217,21 +221,33 @@ export const MetroMap = () => {
   const stationClickedRef = useRef(false);
   const [isRoutePlannerOpen, setIsRoutePlannerOpen] = useState(false);
   const [hasOpenedRoutePlanner, setHasOpenedRoutePlanner] = useState(false);
+  const [activeGuide, setActiveGuide] = useState<ActiveGuideTab | null>(null);
+  const [activeLineKey, setActiveLineKey] = useState<MetroLineKey | null>(null);
 
   useEffect(() => {
     if (isRoutePlannerOpen) setHasOpenedRoutePlanner(true);
   }, [isRoutePlannerOpen]);
 
-  // Warm the lazy route-planner chunk once the browser is idle, so the first tap opens instantly.
+  // Warm the lazy route-planner chunk well after initial interaction budget (~10s idle), so startup stays lightweight.
   useEffect(() => {
     const prefetch = () => { loadRoutePlanner().catch(() => {}); };
-    // Safari has no requestIdleCallback
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(prefetch, { timeout: 5000 });
-      return () => window.cancelIdleCallback(idleId);
-    }
-    const timerId = setTimeout(prefetch, 3000);
-    return () => clearTimeout(timerId);
+    let idleId: number | undefined;
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+    const arm = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(prefetch, { timeout: 12000 });
+      } else {
+        fallbackTimer = setTimeout(prefetch, 8000);
+      }
+    };
+    const delayTimer = setTimeout(arm, 4000);
+    return () => {
+      clearTimeout(delayTimer);
+      if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
+    };
   }, []);
   const [routePlannerDestination, setRoutePlannerDestination] = useState<string | undefined>(undefined);
   const [plannedRoute, setPlannedRoute] = useState<PlannedRoute | null>(null);
@@ -265,6 +281,36 @@ export const MetroMap = () => {
   useEffect(() => {
     selectedTrainIdRef.current = selectedTrain?.id ?? null;
   }, [selectedTrain]);
+
+  // Highlight selected metro line on the map when inspecting /line/:slug or via Quick Guide
+  useEffect(() => {
+    const layers = lineLayersRef.current;
+    if (layers.size === 0) return;
+
+    layers.forEach((layer, key) => {
+      if (activeLineKey) {
+        layer.setStyle(
+          key === activeLineKey
+            ? { weight: 6.5, opacity: 1 }
+            : { weight: 4, opacity: 0.22 }
+        );
+        if (key === activeLineKey) {
+          layer.bringToFront();
+        }
+      } else {
+        layer.setStyle({ weight: 5, opacity: 0.85 });
+      }
+    });
+
+    if (activeLineKey && mapRef.current && lineStations[activeLineKey]?.length) {
+      const coords = lineStations[activeLineKey]
+        .map(id => stations[id]?.coordinates)
+        .filter((c): c is [number, number] => Boolean(c));
+      if (coords.length > 0) {
+        mapRef.current.fitBounds(L.latLngBounds(coords), { padding: [55, 55], animate: true });
+      }
+    }
+  }, [activeLineKey]);
 
   // Commute card state
   const [commuteCard, setCommuteCard] = useState<{
@@ -333,37 +379,42 @@ export const MetroMap = () => {
       }
     }
 
-    // Support both clean SEO paths (/station/:slug, /route/:slug) and query params (?station=, ?from=&to=)
-    const pathname = window.location.pathname.toLowerCase();
-    let stationIdFromPath: string | null = null;
-    let routeFromPath: { fromId: string; toId: string } | null = null;
+    // Support clean SEO paths (/station/:slug, /route/:slug, /line/:slug, guides & /gu|/hi prefixes) and query params
+    const seoResolved = resolveSeoPathname(window.location.pathname);
+    const lineFromQuery = slugToLineKey(params.get('line') || '');
+    const effectiveLineKey = seoResolved.lineKey || lineFromQuery;
 
-    if (pathname.startsWith('/station/')) {
-      const slug = pathname.replace(/^\/station\//, '').replace(/\/$/, '');
-      stationIdFromPath = slugToStationId(slug);
-    } else if (pathname.startsWith('/route/')) {
-      const slug = pathname.replace(/^\/route\//, '').replace(/\/$/, '');
-      routeFromPath = parseRouteSlug(slug);
-    } else if (pathname === '/routes' || pathname === '/routes/' || pathname === '/route' || pathname === '/route/') {
+    if (seoResolved.guideKey === 'routes') {
       setIsRoutePlannerOpen(true);
       setIsPanelExpanded(false);
-    } else if (pathname === '/stations' || pathname === '/stations/') {
-      setIsPanelExpanded(true);
-    } else if (pathname === '/interchange' || pathname === '/interchange/') {
-      stationIdFromPath = 'old_high_court';
-    } else if (pathname === '/airport' || pathname === '/airport/') {
-      stationIdFromPath = 'koteshwar_road';
+    } else if (seoResolved.guideKey && seoResolved.guideKey !== 'map') {
+      setActiveGuide(seoResolved.guideKey);
+      setIsPanelExpanded(false);
     }
 
-    const routeFrom = routeFromPath ? routeFromPath.fromId : (params.get('from') || params.get('origin'));
-    const routeTo = routeFromPath ? routeFromPath.toId : (params.get('to') || params.get('destination'));
+    if (effectiveLineKey) {
+      setActiveLineKey(effectiveLineKey);
+      setIsPanelExpanded(false);
+    }
+
+    const routeFrom = seoResolved.routePair
+      ? seoResolved.routePair.fromId
+      : (params.get('from') || params.get('origin'));
+    const routeTo = seoResolved.routePair
+      ? seoResolved.routePair.toId
+      : (params.get('to') || params.get('destination'));
     if (routeFrom && routeTo && stations[routeFrom] && stations[routeTo]) {
       setRoutePlannerOrigin(routeFrom);
       setRoutePlannerDestination(routeTo);
       setIsRoutePlannerOpen(true);
       setIsPanelExpanded(false);
+    } else if (seoResolved.stationId && stations[seoResolved.stationId]) {
+      setSelectedStation(stations[seoResolved.stationId]);
+      if (!seoResolved.guideKey && !effectiveLineKey) {
+        setIsPanelExpanded(true);
+      }
     } else {
-      const stationParam = stationIdFromPath || params.get('station') || params.get('st');
+      const stationParam = params.get('station') || params.get('st');
       if (stationParam && stations[stationParam]) {
         setSelectedStation(stations[stationParam]);
         setIsPanelExpanded(true);
@@ -451,7 +502,7 @@ export const MetroMap = () => {
     }
   }, []);
 
-  // Update station labels when language changes
+  // Update station labels and accessible names when language changes
   useEffect(() => {
     stationLabelsRef.current.forEach((marker, stationId) => {
       const station = stations[stationId];
@@ -459,11 +510,17 @@ export const MetroMap = () => {
         const isHub = station.isInterchange || ['apmc', 'thaltej_gam', 'vastral_gam', 'mahatma_mandir', 'gift_city', 'kalupur'].includes(station.id);
         const labelIcon = L.divIcon({
           className: `station-label ${isHub ? 'hub-label' : ''}`,
-          html: `<div class="station-name ${station.isUnderground ? 'underground' : ''} ${station.isInterchange ? 'interchange' : ''}">${getStationName(station, language)}</div>`,
+          html: `<div aria-hidden="true" class="station-name ${station.isUnderground ? 'underground' : ''} ${station.isInterchange ? 'interchange' : ''}">${getStationName(station, language)}</div>`,
           iconSize: [100, 20],
           iconAnchor: [50, -10],
         });
         marker.setIcon(labelIcon);
+      }
+    });
+    stationMarkersRef.current.forEach((marker, stationId) => {
+      const station = stations[stationId];
+      if (station) {
+        marker.getElement()?.setAttribute('aria-label', `${getStationName(station, language)} Metro Station`);
       }
     });
   }, [language]);
@@ -592,9 +649,15 @@ export const MetroMap = () => {
           iconSize: [14, 14],
           iconAnchor: [7, 7]
         });
-        searchedLocationMarkerRef.current = L.marker([lat, lng], { icon }).addTo(mapRef.current);
+        searchedLocationMarkerRef.current = L.marker([lat, lng], {
+          icon,
+          interactive: false,
+          keyboard: false,
+        }).addTo(mapRef.current);
       }
 
+      setActiveGuide(null);
+      setActiveLineKey(null);
       setSearchedLocation([lat, lng]);
       updateNearestStation(lat, lng);
       setSelectedStation(null);
@@ -602,18 +665,24 @@ export const MetroMap = () => {
     }
   }, [updateNearestStation]);
 
-  // Handle station selection from search
+    // Handle station selection from search
   const handleStationSelect = useCallback((stationId: string) => {
     const station = stations[stationId];
     if (station && mapRef.current) {
-      setSelectedStation(station);
-      setIsPanelExpanded(true);
-      mapRef.current.setView(station.coordinates, 15);
-      try {
-        track('station_tap', { stationId: station.id, stationName: station.name, source: 'search' });
-      } catch {
-        // Ignore analytics in dev/offline
-      }
+      React.startTransition(() => {
+        setActiveGuide(null);
+        setActiveLineKey(null);
+        setSelectedStation(station);
+        setIsPanelExpanded(true);
+      });
+      requestAnimationFrame(() => {
+        mapRef.current?.setView(station.coordinates, 15);
+        try {
+          track('station_tap', { stationId: station.id, stationName: station.name, source: 'search' });
+        } catch {
+          // Ignore analytics in dev/offline
+        }
+      });
     }
   }, []);
 
@@ -780,6 +849,8 @@ export const MetroMap = () => {
     const originMarker = L.marker(route.origin.coordinates, {
       pane: 'routeHighlight',
       icon: originIcon,
+      interactive: false,
+      keyboard: false,
       zIndexOffset: 100
     }).addTo(map);
     routeLayersRef.current.push(originMarker);
@@ -800,6 +871,8 @@ export const MetroMap = () => {
     const destMarker = L.marker(route.destination.coordinates, {
       pane: 'routeHighlight',
       icon: destIcon,
+      interactive: false,
+      keyboard: false,
       zIndexOffset: 100
     }).addTo(map);
     routeLayersRef.current.push(destMarker);
@@ -820,6 +893,8 @@ export const MetroMap = () => {
         const interchangeMarker = L.marker(step.station.coordinates, {
           pane: 'routeHighlight',
           icon: intIcon,
+          interactive: false,
+          keyboard: false,
           zIndexOffset: 90
         }).addTo(map);
         routeLayersRef.current.push(interchangeMarker);
@@ -1117,12 +1192,14 @@ export const MetroMap = () => {
             }
             const currentPos = latestPositionsRef.current.get(pos.id);
             if (currentPos) {
-              setSelectedTrain({
-                id: currentPos.id,
-                line: currentPos.line,
-                destination: currentPos.destination,
-                fromStationId: currentPos.fromStationId,
-                toStationId: currentPos.toStationId
+              React.startTransition(() => {
+                setSelectedTrain({
+                  id: currentPos.id,
+                  line: currentPos.line,
+                  destination: currentPos.destination,
+                  fromStationId: currentPos.fromStationId,
+                  toStationId: currentPos.toStationId
+                });
               });
             }
           };
@@ -1138,12 +1215,14 @@ export const MetroMap = () => {
           // Add click handler to show share popup
           marker.on('click', handleClick);
 
-          // Attach DOM click listener and set initial rotation after marker is added to DOM
+          // Attach DOM click listener and accessible label after marker is added to DOM
           requestAnimationFrame(() => {
             const el = marker.getElement();
             if (el) {
               el.style.cursor = 'pointer';
               el.style.pointerEvents = 'auto';
+              const lineName = t(`route.${pos.line}Line` as Parameters<typeof t>[0], languageRef.current);
+              el.setAttribute('aria-label', `${lineName} train towards ${pos.destination}`);
 
               const wrapper = el.querySelector('.train-icon-wrapper') as HTMLElement | null;
               if (wrapper) {
@@ -1206,20 +1285,27 @@ export const MetroMap = () => {
     // Add zoom control to bottom right
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    // Dynamic zoom state for decluttering station labels and sizing trains
+    // Dynamic zoom state for decluttering station labels and sizing trains.
+    // Non-hub labels are deferred until zoom >= 13 so startup avoids mounting 40 invisible DOM markers.
+    const nonHubLabelsLayer = L.layerGroup();
+    const pendingNonHubLabels: L.Marker[] = [];
+    let nonHubLabelsAttached = false;
+    let activeZoomTier = '';
     const updateZoomState = () => {
       const currentZoom = map.getZoom();
       const el = mapContainerRef.current;
       if (!el) return;
-      if (currentZoom <= 12) {
-        el.classList.add('map-zoom-low');
-        el.classList.remove('map-zoom-mid', 'map-zoom-high');
-      } else if (currentZoom <= 14) {
-        el.classList.add('map-zoom-mid');
-        el.classList.remove('map-zoom-low', 'map-zoom-high');
-      } else {
-        el.classList.add('map-zoom-high');
-        el.classList.remove('map-zoom-low', 'map-zoom-mid');
+      const nextTier = currentZoom <= 12 ? 'low' : currentZoom <= 14 ? 'mid' : 'high';
+      if (nextTier !== activeZoomTier) {
+        activeZoomTier = nextTier;
+        el.classList.toggle('map-zoom-low', nextTier === 'low');
+        el.classList.toggle('map-zoom-mid', nextTier === 'mid');
+        el.classList.toggle('map-zoom-high', nextTier === 'high');
+      }
+      if (currentZoom > 12 && !nonHubLabelsAttached && pendingNonHubLabels.length > 0) {
+        nonHubLabelsAttached = true;
+        pendingNonHubLabels.forEach((lbl) => nonHubLabelsLayer.addLayer(lbl));
+        nonHubLabelsLayer.addTo(map);
       }
     };
     map.on('zoomend', updateZoomState);
@@ -1346,13 +1432,21 @@ longPressTimer = setTimeout(() => {
       }).addTo(map);
     };
 
-    addRouteLayer(blueFeatures, LINE_COLORS.blue);
-    addRouteLayer(purpleFeatures, LINE_COLORS.purple);
-    addRouteLayer(redFeatures, LINE_COLORS.red);
+    const blueLayer = addRouteLayer(blueFeatures, LINE_COLORS.blue);
+    if (blueLayer) lineLayersRef.current.set('blue', blueLayer);
+    const purpleLayer = addRouteLayer(purpleFeatures, LINE_COLORS.purple);
+    if (purpleLayer) lineLayersRef.current.set('purple', purpleLayer);
+    const redLayer = addRouteLayer(redFeatures, LINE_COLORS.red);
+    if (redLayer) lineLayersRef.current.set('red', redLayer);
     const greenLayer = addRouteLayer(greenFeatures, LINE_COLORS.green);
+    if (greenLayer) lineLayersRef.current.set('green', greenLayer);
     greenLayer?.bringToFront();
 
-    // Draw station markers
+    // Draw station markers in one batched LayerGroup to avoid repeated layout passes during mount
+    const stationsGroup = L.layerGroup();
+    const hubLabelsGroup = L.layerGroup();
+    const createdStationNodes: { marker: L.Marker; station: Station }[] = [];
+
     Object.values(stations).forEach(station => {
       const color = getStationColor(station);
       const isInterchange = station.isInterchange;
@@ -1374,13 +1468,17 @@ longPressTimer = setTimeout(() => {
       const marker = L.marker(station.coordinates, {
         pane: 'stations',
         icon: stationIcon,
+        alt: `${station.name} Metro Station`,
         zIndexOffset: station.isInterchange ? 50 : 0
-      }).addTo(map);
+      });
+      stationsGroup.addLayer(marker);
+      stationMarkersRef.current.set(station.id, marker);
+      createdStationNodes.push({ marker, station });
 
-      // Station label
+      // Station label (visual overlay only; interactive button is the station marker above)
       const labelIcon = L.divIcon({
         className: `station-label ${isHub ? 'hub-label' : ''}`,
-        html: `<div class="station-name ${station.isUnderground ? 'underground' : ''} ${station.isInterchange ? 'interchange' : ''}">${getStationName(station, language)}</div>`,
+        html: `<div aria-hidden="true" class="station-name ${station.isUnderground ? 'underground' : ''} ${station.isInterchange ? 'interchange' : ''}">${getStationName(station, language)}</div>`,
         iconSize: [100, 20],
         iconAnchor: [50, -8],
       });
@@ -1389,29 +1487,46 @@ longPressTimer = setTimeout(() => {
         pane: 'labels',
         icon: labelIcon,
         interactive: false,
-      }).addTo(map);
+        keyboard: false,
+      });
+
+      if (isHub || map.getZoom() > 12) {
+        hubLabelsGroup.addLayer(labelMarker);
+      } else {
+        pendingNonHubLabels.push(labelMarker);
+      }
 
       stationLabelsRef.current.set(station.id, labelMarker);
 
-      // Click handler
+      // Click handler — immediate visual state + deferred map pan for low INP
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
         if ('vibrate' in navigator) {
           navigator.vibrate(30);
         }
         stationClickedRef.current = true;
-        setSelectedStation(station);
-        setIsPanelExpanded(true);
-        map.setView(station.coordinates, 15);
-        if (window.innerWidth <= 768) {
-          map.panBy([0, 95], { animate: true });
-        }
-        try {
-          track('station_tap', { stationId: station.id, stationName: station.name, source: 'map_marker' });
-        } catch {
-          // Ignore analytics in dev/offline
-        }
+        React.startTransition(() => {
+          setSelectedStation(station);
+          setIsPanelExpanded(true);
+        });
+        requestAnimationFrame(() => {
+          map.setView(station.coordinates, 15);
+          if (window.innerWidth <= 768) {
+            map.panBy([0, 95], { animate: true });
+          }
+          try {
+            track('station_tap', { stationId: station.id, stationName: station.name, source: 'map_marker' });
+          } catch {
+            // Ignore analytics in dev/offline
+          }
+        });
       });
+    });
+
+    stationsGroup.addTo(map);
+    hubLabelsGroup.addTo(map);
+    createdStationNodes.forEach(({ marker, station }) => {
+      marker.getElement()?.setAttribute('aria-label', `${getStationName(station, languageRef.current)} Metro Station`);
     });
 
     // Notify startup splash that map and stations are mounted and ready
@@ -1419,25 +1534,24 @@ longPressTimer = setTimeout(() => {
       window.dispatchEvent(new CustomEvent('ahm-map-ready'));
     }
 
-    // If a specific station or route was requested via URL/path, center map on it
+    // If a specific station, route, or line was requested via URL/path, focus map cleanly
     const urlParams = new URLSearchParams(window.location.search);
-    let targetStationId = urlParams.get('station') || urlParams.get('st');
-    const pathLow = window.location.pathname.toLowerCase();
-    if (!targetStationId && pathLow.startsWith('/station/')) {
-      const slug = pathLow.replace(/^\/station\//, '').replace(/\/$/, '');
-      targetStationId = slugToStationId(slug);
-    } else if (!targetStationId && (pathLow === '/interchange' || pathLow === '/interchange/')) {
-      targetStationId = 'old_high_court';
-    } else if (!targetStationId && (pathLow === '/airport' || pathLow === '/airport/')) {
-      targetStationId = 'koteshwar_road';
-    }
+    const seoInitial = resolveSeoPathname(window.location.pathname);
+    const targetStationId = urlParams.get('station') || urlParams.get('st') || seoInitial.stationId;
+    const targetLineKey = slugToLineKey(urlParams.get('line') || '') || seoInitial.lineKey;
 
-    if (targetStationId && stations[targetStationId]) {
+    if (targetLineKey && lineStations[targetLineKey]?.length) {
+      const lineCoords = lineStations[targetLineKey]
+        .map(id => stations[id]?.coordinates)
+        .filter((c): c is [number, number] => Boolean(c));
+      if (lineCoords.length > 0) {
+        map.fitBounds(L.latLngBounds(lineCoords), { padding: [55, 55] });
+      }
+    } else if (targetStationId && stations[targetStationId]) {
       map.setView(stations[targetStationId].coordinates, 15);
-    } else if (pathLow.startsWith('/route/')) {
-      const slug = pathLow.replace(/^\/route\//, '').replace(/\/$/, '');
-      const parsed = parseRouteSlug(slug);
-      if (parsed && stations[parsed.fromId] && stations[parsed.toId]) {
+    } else if (seoInitial.routePair) {
+      const parsed = seoInitial.routePair;
+      if (stations[parsed.fromId] && stations[parsed.toId]) {
         const bounds = L.latLngBounds([
           stations[parsed.fromId].coordinates,
           stations[parsed.toId].coordinates,
@@ -1462,7 +1576,7 @@ longPressTimer = setTimeout(() => {
 
       // Without a user position, show the whole network instead of the default city-centre view.
       const fitNetworkIfNoTarget = () => {
-        if (networkFitDone || hasPosition || targetStationId || pathLow.startsWith('/route/')) return;
+        if (networkFitDone || hasPosition || targetStationId || targetLineKey || seoInitial.routePair) return;
         networkFitDone = true;
         const allCoords = Object.values(stations).map(s => s.coordinates);
         if (allCoords.length > 0) {
@@ -1625,12 +1739,14 @@ longPressTimer = setTimeout(() => {
   }, []);
 
   const handleOpenRoutePlanner = useCallback(() => {
+    setActiveGuide(null);
+    setActiveLineKey(null);
     setIsRoutePlannerOpen(true);
     setIsPanelExpanded(false);
   }, []);
 
   return (
-    <div className="w-full h-full absolute inset-0">
+    <main className="w-full h-full absolute inset-0" aria-label="Ahmedabad Metro live map and route planner">
       <style>{`
         .station-label {
           background: transparent;
@@ -1753,17 +1869,28 @@ longPressTimer = setTimeout(() => {
       <div ref={mapContainerRef} className="w-full h-full" style={{ pointerEvents: 'auto' }} />
 
       <SearchBar onLocationSelect={handleLocationSelect} onStationSelect={handleStationSelect} />
-      <SideMenu onOpenRoutePlanner={(origin, destination) => {
-        if (origin && destination) {
-          setRoutePlannerOrigin(origin);
-          setRoutePlannerDestination(destination);
-        } else {
-          // Default the journey start to the user's nearest station.
-          setRoutePlannerOrigin(nearestStation?.id);
-          setRoutePlannerDestination(undefined);
-        }
-        setIsRoutePlannerOpen(true);
-      }} />
+      <SideMenu
+        onOpenRoutePlanner={(origin, destination) => {
+          setActiveGuide(null);
+          setActiveLineKey(null);
+          if (origin && destination) {
+            setRoutePlannerOrigin(origin);
+            setRoutePlannerDestination(destination);
+          } else {
+            // Default the journey start to the user's nearest station.
+            setRoutePlannerOrigin(nearestStation?.id);
+            setRoutePlannerDestination(undefined);
+          }
+          setIsRoutePlannerOpen(true);
+        }}
+        onOpenGuide={(guide) => {
+          setIsRoutePlannerOpen(false);
+          setIsFriendsViewerOpen(false);
+          setActiveLineKey(null);
+          setActiveGuide(guide);
+          setIsPanelExpanded(false);
+        }}
+      />
 
       {/* Active Metros indicator */}
       {activeTrainCount > 0 && (
@@ -1821,28 +1948,30 @@ longPressTimer = setTimeout(() => {
         </div>
       )}
 
-      <React.Suspense fallback={null}><FriendsJourneyViewer
-        isOpen={isFriendsViewerOpen}
-        onMinimize={() => setIsFriendsViewerOpen(false)}
-        onClose={() => {
-          setIsFriendsViewerOpen(false);
-          setFriendsJourneyData(null);
-          setPlannedRoute(null);
-        }}
-        data={friendsJourneyData}
-        nearestStation={nearestStation}
-        onCoordinate={(customDest, customOrigin) => {
-          setIsFriendsViewerOpen(false);
-          setIsCoordinating(true);
-          setRoutePlannerDestination(customDest || friendsJourneyData?.dest);
-          if (customOrigin) {
-            setRoutePlannerOrigin(customOrigin);
-          } else if (nearestStation) {
-            setRoutePlannerOrigin(nearestStation.id);
-          }
-          setIsRoutePlannerOpen(true);
-        }}
-      /></React.Suspense>
+      {(friendsJourneyData || isFriendsViewerOpen) && (
+        <React.Suspense fallback={null}><FriendsJourneyViewer
+          isOpen={isFriendsViewerOpen}
+          onMinimize={() => setIsFriendsViewerOpen(false)}
+          onClose={() => {
+            setIsFriendsViewerOpen(false);
+            setFriendsJourneyData(null);
+            setPlannedRoute(null);
+          }}
+          data={friendsJourneyData}
+          nearestStation={nearestStation}
+          onCoordinate={(customDest, customOrigin) => {
+            setIsFriendsViewerOpen(false);
+            setIsCoordinating(true);
+            setRoutePlannerDestination(customDest || friendsJourneyData?.dest);
+            if (customOrigin) {
+              setRoutePlannerOrigin(customOrigin);
+            } else if (nearestStation) {
+              setRoutePlannerOrigin(nearestStation.id);
+            }
+            setIsRoutePlannerOpen(true);
+          }}
+        /></React.Suspense>
+      )}
 
       {/* Mounted on first open, then kept mounted so its state survives close/reopen as before */}
       {(isRoutePlannerOpen || hasOpenedRoutePlanner) && (
@@ -1877,30 +2006,74 @@ longPressTimer = setTimeout(() => {
         </React.Suspense>
       )}
 
-      <BottomPanel
-        selectedStation={selectedStation}
-        nearestStation={nearestStation}
-        distance={selectedStation ? null : nearestDistance}
-        walkingTime={selectedStation ? null : nearestWalkingTime}
-        onClose={handleClosePanel}
-        isExpanded={isPanelExpanded}
-        onToggleExpand={handleToggleExpand}
-        onLocate={handleLocationUpdate}
-        onPlanRoute={handlePlanRouteFromStation}
-        onOpenRoutePlanner={handleOpenRoutePlanner}
-        userLocation={userLocation}
-        searchedLocation={searchedLocation}
-      />
+      {!(activeGuide || activeLineKey) && (
+        <BottomPanel
+          selectedStation={selectedStation}
+          nearestStation={nearestStation}
+          distance={selectedStation ? null : nearestDistance}
+          walkingTime={selectedStation ? null : nearestWalkingTime}
+          onClose={handleClosePanel}
+          isExpanded={isPanelExpanded}
+          onToggleExpand={handleToggleExpand}
+          onLocate={handleLocationUpdate}
+          onPlanRoute={handlePlanRouteFromStation}
+          onOpenRoutePlanner={handleOpenRoutePlanner}
+          userLocation={userLocation}
+          searchedLocation={searchedLocation}
+        />
+      )}
 
-      <React.Suspense fallback={null}><JoinRideDialog
-        isOpen={joinRide.isOpen}
-        onClose={() => setJoinRide(prev => ({ ...prev, isOpen: false }))}
-        trainId={joinRide.trainId}
-        initialDestination={joinRide.destination}
-        onNavigate={() => {
-          setJoinRide(prev => ({ ...prev, isOpen: false }));
-        }}
-      /></React.Suspense>
+      {(activeGuide || activeLineKey) && (
+        <React.Suspense fallback={null}>
+          <TransitGuideDrawer
+            activeGuide={activeGuide}
+            activeLineKey={activeLineKey}
+            onSelectGuide={(guide) => {
+              setActiveLineKey(null);
+              setActiveGuide(guide);
+            }}
+            onSelectLine={(line) => {
+              setActiveLineKey(line);
+              if (line) setActiveGuide(null);
+            }}
+            onSelectStation={(stationId) => {
+              const st = stations[stationId];
+              if (!st) return;
+              setActiveGuide(null);
+              setActiveLineKey(null);
+              setSelectedStation(st);
+              setIsPanelExpanded(true);
+              if (mapRef.current) {
+                mapRef.current.setView(st.coordinates, 15, { animate: true });
+              }
+            }}
+            onPlanRoute={(originId, destId) => {
+              setActiveGuide(null);
+              setActiveLineKey(null);
+              setRoutePlannerOrigin(originId || nearestStation?.id);
+              setRoutePlannerDestination(destId);
+              setIsRoutePlannerOpen(true);
+              setIsPanelExpanded(false);
+            }}
+            onClose={() => {
+              setActiveGuide(null);
+              setActiveLineKey(null);
+            }}
+          />
+        </React.Suspense>
+      )}
+
+      {joinRide.isOpen && (
+        <React.Suspense fallback={null}><JoinRideDialog
+          isOpen={joinRide.isOpen}
+          onClose={() => setJoinRide(prev => ({ ...prev, isOpen: false }))}
+          trainId={joinRide.trainId}
+          initialDestination={joinRide.destination}
+          onNavigate={() => {
+            setJoinRide(prev => ({ ...prev, isOpen: false }));
+          }}
+        /></React.Suspense>
+      )}
 
       {/* Commute Card */}
       {commuteCard?.show && (
@@ -2082,31 +2255,35 @@ longPressTimer = setTimeout(() => {
       })()}
 
       {/* Metro Details Dialog */}
-      <React.Suspense fallback={null}>{selectedTrain && (
-        <TrainDetailsDialog
-          isOpen={trainDetailsDialogOpen}
-          onClose={() => {
-            setTrainDetailsDialogOpen(false);
-            setSelectedTrain(null);
-          }}
-          trainId={selectedTrain.id}
-          line={selectedTrain.line as 'blue' | 'red' | 'green' | 'purple'}
-        />
-      )}</React.Suspense>
+      {selectedTrain && trainDetailsDialogOpen && (
+        <React.Suspense fallback={null}>
+          <TrainDetailsDialog
+            isOpen={trainDetailsDialogOpen}
+            onClose={() => {
+              setTrainDetailsDialogOpen(false);
+              setSelectedTrain(null);
+            }}
+            trainId={selectedTrain.id}
+            line={selectedTrain.line as 'blue' | 'red' | 'green' | 'purple'}
+          />
+        </React.Suspense>
+      )}
 
       {/* Live Metro Tracking Dialog */}
-      <React.Suspense fallback={null}>{selectedTrain && (
-        <LiveTrainTrackingDialog
-          isOpen={liveTrackingDialogOpen}
-          onClose={() => {
-            setLiveTrackingDialogOpen(false);
-            setSelectedTrain(null);
-          }}
-          trainId={selectedTrain.id}
-          line={selectedTrain.line as 'blue' | 'red' | 'green' | 'purple'}
-        />
-      )}</React.Suspense>
-    </div>
+      {selectedTrain && liveTrackingDialogOpen && (
+        <React.Suspense fallback={null}>
+          <LiveTrainTrackingDialog
+            isOpen={liveTrackingDialogOpen}
+            onClose={() => {
+              setLiveTrackingDialogOpen(false);
+              setSelectedTrain(null);
+            }}
+            trainId={selectedTrain.id}
+            line={selectedTrain.line as 'blue' | 'red' | 'green' | 'purple'}
+          />
+        </React.Suspense>
+      )}
+    </main>
   );
 };
 

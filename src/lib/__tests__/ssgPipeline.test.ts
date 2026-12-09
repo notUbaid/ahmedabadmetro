@@ -56,6 +56,11 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         expect(html).toContain('TransitStop');
         expect(html).toContain('FAQPage');
         expect(html).toContain('BreadcrumbList');
+        expect(html).toContain('Entry / Exit Gates');
+        expect(html).toContain(`hreflang="gu-IN" href="https://www.ahmedabadmetro.site/gu/station/${slug}"`);
+        expect(html).toContain(`hreflang="hi-IN" href="https://www.ahmedabadmetro.site/hi/station/${slug}"`);
+        const fontOccurrences = (html.match(/fonts\.googleapis\.com\/css2/g) || []).length;
+        expect(fontOccurrences).toBeLessThanOrEqual(1);
         expect(html).not.toContain('// TODO');
         expect(html).not.toContain('/* rest of code');
 
@@ -78,7 +83,7 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
 
       expect(generatedRoutes.length).toBeGreaterThanOrEqual(70);
 
-      // Verify sample high-volume commuter routes
+      // Verify sample high-volume commuter routes including Gandhinagar <-> Ahmedabad
       const sampleRoutes = [
         'thaltej-to-vastral-gam',
         'kalupur-to-motera-stadium',
@@ -87,6 +92,7 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         'gnlu-to-gift-city',
         'old-high-court-to-motera-stadium',
         'apmc-to-motera-stadium',
+        'sector-1-to-thaltej',
       ];
 
       for (const routeSlug of sampleRoutes) {
@@ -97,17 +103,20 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         const html = fs.readFileSync(routeFile, 'utf8');
         expect(html.length).toBeGreaterThan(2000);
         expect(html).toContain('TrainTrip');
+        expect(html).toContain('WebPage');
+        expect(html).toContain('data-speakable="true"');
         expect(html).toContain('FAQPage');
         expect(html).toContain(`https://www.ahmedabadmetro.site/route/${routeSlug}`);
         expect(html).toContain('Paper Token Fare');
         expect(html).toContain('Smart Card Fare');
 
-        // Verify high-intent user title format: "Ahmedabad Metro: ... to ... Route, Fare & Stations"
-        expect(html).toMatch(/<title>Ahmedabad Metro: .* to .* Route, Fare & Stations \| AhmMetro<\/title>/);
+        // Verify query-matched non-truncated title format
+        expect(html).toMatch(/<title>.* to .* Metro Time(?:, Fare & Route| & Fare) \| AhmMetro<\/title>/);
 
-        // Verify stop-by-stop station timeline is present
+        // Verify stop-by-stop station timeline and related internal route links
         expect(html).toContain('timeline-dot');
         expect(html).toContain('timeline-content');
+        expect(html).toContain('Related &amp; Popular Metro Routes');
       }
     });
   });
@@ -147,6 +156,10 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         { path: 'fare', titleKeyword: 'Ahmedabad Metro Fare', canonical: '/fare' },
         { path: 'fare-chart', titleKeyword: 'Ahmedabad Metro Fare', canonical: '/fare-chart' },
         { path: 'timings', titleKeyword: 'Ahmedabad Metro Timings', canonical: '/timings' },
+        { path: 'stadium', titleKeyword: 'Narendra Modi Stadium', canonical: '/stadium' },
+        { path: 'gift-city', titleKeyword: 'GIFT City', canonical: '/gift-city' },
+        { path: 'live', titleKeyword: 'Ahmedabad Metro Live Tracking', canonical: '/live' },
+        { path: 'gandhinagar', titleKeyword: 'Ahmedabad to Gandhinagar Metro', canonical: '/gandhinagar' },
       ];
 
       for (const page of guidePages) {
@@ -164,6 +177,29 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         expect(html).toContain(page.titleKeyword);
         expect(html).toContain(`https://www.ahmedabadmetro.site${page.canonical}`);
       }
+      // Verify localized Gujarati and Hindi SSG pages in dist/
+      if (hasDist) {
+        const localizedChecks = [
+          { rel: 'gu/station/kalupur/index.html', lang: 'gu', canonical: '/gu/station/kalupur' },
+          { rel: 'hi/station/kalupur/index.html', lang: 'hi', canonical: '/hi/station/kalupur' },
+          { rel: 'gu/stadium/index.html', lang: 'gu', canonical: '/gu/stadium' },
+          { rel: 'hi/gift-city/index.html', lang: 'hi', canonical: '/hi/gift-city' },
+          { rel: 'gu/line/yellow-line/index.html', lang: 'gu', canonical: '/gu/line/yellow-line' },
+          { rel: 'hi/route/kalupur-to-motera-stadium/index.html', lang: 'hi', canonical: '/hi/route/kalupur-to-motera-stadium' },
+          { rel: 'gu/live/index.html', lang: 'gu', canonical: '/gu/live' },
+          { rel: 'hi/gandhinagar/index.html', lang: 'hi', canonical: '/hi/gandhinagar' },
+        ];
+        for (const item of localizedChecks) {
+          const p = path.join(DIST_DIR, item.rel);
+          expect(fs.existsSync(p), `localized dist file missing: ${item.rel}`).toBe(true);
+          const content = fs.readFileSync(p, 'utf8');
+          expect(content).toContain(`<html lang="${item.lang}">`);
+          expect(content).toContain(`https://www.ahmedabadmetro.site${item.canonical}`);
+          expect(content).toContain('hreflang="en-IN"');
+          expect(content).toContain('hreflang="gu-IN"');
+          expect(content).toContain('hreflang="hi-IN"');
+        }
+      }
     });
   });
 
@@ -177,6 +213,9 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/station/kalupur</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/station/motera-stadium</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/route/sector-1-to-thaltej</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gu/route/sector-1-to-thaltej</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/hi/route/sector-1-to-thaltej</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/line/blue-line</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/line/yellow-line</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/map</loc>');
@@ -188,6 +227,14 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/airport</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/parking</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/interchange</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/stadium</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gift-city</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/live</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gandhinagar</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gu/station/kalupur</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/hi/station/kalupur</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gu/stadium</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/hi/gift-city</loc>');
 
       // Verify no legacy query parameter canonicals in sitemap
       expect(sitemapXml).not.toContain('<loc>https://www.ahmedabadmetro.site/?station=');
@@ -203,6 +250,30 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
       expect(robotsTxt).toContain('User-agent: GPTBot');
       expect(robotsTxt).toContain('User-agent: PerplexityBot');
       expect(robotsTxt).toContain('Sitemap: https://www.ahmedabadmetro.site/sitemap.xml');
+    });
+
+    it('should serve valid llms.txt Markdown links, valid ARD manifest, and parity-accurate /timings content', () => {
+      const llmsPath = path.join(PUBLIC_DIR, 'llms.txt');
+      expect(fs.existsSync(llmsPath)).toBe(true);
+      const llmsTxt = fs.readFileSync(llmsPath, 'utf8');
+      expect(llmsTxt).toMatch(/^# AhmMetro/m);
+      const mdLinks = llmsTxt.match(/\[[^\]]+\]\(https:\/\/[^)]+\)/g) || [];
+      expect(mdLinks.length).toBeGreaterThanOrEqual(10);
+      expect(llmsTxt).toContain('https://www.ahmedabadmetro.site/live');
+      expect(llmsTxt).toContain('https://www.ahmedabadmetro.site/gandhinagar');
+
+      const ardPath = path.join(PUBLIC_DIR, '.well-known', 'ard.json');
+      expect(fs.existsSync(ardPath)).toBe(true);
+      const ard = JSON.parse(fs.readFileSync(ardPath, 'utf8'));
+      expect(Array.isArray(ard.entries)).toBe(true);
+
+      const timingsPath = path.join(DIST_DIR, 'timings', 'index.html');
+      if (fs.existsSync(timingsPath)) {
+        const timingsHtml = fs.readFileSync(timingsPath, 'utf8');
+        expect(timingsHtml).not.toContain('07:33 AM');
+        expect(timingsHtml).toContain('06:56 AM');
+        expect(timingsHtml).toContain('06:41 AM');
+      }
     });
   });
 });

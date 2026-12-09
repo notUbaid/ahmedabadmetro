@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
-import { Search, X, Loader2, MapPin, Train, Building2, Landmark, Clock, SearchX, Sparkles } from 'lucide-react';
+import { Search, X, Loader2, MapPin, Train, Building2, Landmark, Clock, SearchX, Navigation } from 'lucide-react';
 import { stations } from '@/data/metroData';
 import { popularPlaces, getPlaceLabel } from '@/data/popularPlaces';
 import { cn } from '@/lib/utils';
@@ -630,7 +630,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
 
   const getIcon = (result: SearchResult) => {
     if (result.isNearestRecommendation) {
-      return <Sparkles className="w-4 h-4 text-primary animate-pulse" />;
+      return <Navigation className="w-4 h-4 text-primary" />;
     }
     switch (result.type) {
       case 'station':

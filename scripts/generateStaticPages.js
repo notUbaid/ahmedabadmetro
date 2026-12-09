@@ -18,231 +18,31 @@
  * 4. 4 Metro Line Corridors (/line/[lineSlug]/index.html)
  */
 
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { stations } from '../src/data/metroData.ts';
-import { NETWORK_FARE_MATRIX, ALL_STATIONS_INDEX } from '../src/data/fareData.ts';
-import { stationToSlug, routeToSlug, METRO_LINES } from '../src/lib/seoRoutes.ts';
+import { ALL_STATIONS_INDEX } from '../src/data/fareData.ts';
+import { stationToSlug, routeToSlug, METRO_LINES, formatSeoStationName, buildRouteSeoMeta } from '../src/lib/seoRoutes.ts';
+import { STATION_FACTS } from '../src/data/stationFacts.ts';
+import {
+  PROJECT_ROOT,
+  CORRIDORS,
+  timeToMins,
+  buildNetworkStats,
+  computeRouteDetails,
+  minsToTime,
+} from './lib/routeMetrics.mjs';
+import { generateGrowthAndLocalizedPages } from './lib/i18nStaticPages.mjs';
 
-const PROJECT_ROOT = process.cwd();
 const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
 const PUBLIC_DIR = path.join(PROJECT_ROOT, 'public');
-const TIMETABLE_PATH = path.join(PROJECT_ROOT, 'src', 'data', 'timetableFromExcel.generated.json');
 
 const CURRENT_DATE = new Date();
 const CURRENT_MONTH_NAME = CURRENT_DATE.toLocaleString('en-US', { month: 'long' });
 const CURRENT_YEAR = CURRENT_DATE.getFullYear();
 const CURRENT_MONTH_YEAR = `${CURRENT_MONTH_NAME} ${CURRENT_YEAR}`;
 
-const timetable = JSON.parse(fs.readFileSync(TIMETABLE_PATH, 'utf8'));
-
-// Helper: Convert "HH:MM" to minutes from midnight
-function timeToMins(hhmm) {
-  if (!hhmm) return 0;
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
-
-// Helper: Convert minutes from midnight to "HH:MM AM/PM"
-function minsToTime(mins) {
-  if (mins === null || mins === undefined) return '06:20 AM';
-  const h = Math.floor(mins / 60) % 24;
-  const m = mins % 60;
-  const period = h >= 12 ? 'PM' : 'AM';
-  const displayH = h % 12 || 12;
-  const displayM = String(m).padStart(2, '0');
-  return `${String(displayH).padStart(2, '0')}:${displayM} ${period}`;
-}
-
-// Corridors ordered station list
-const CORRIDORS = {
-  blue: [
-    'thaltej_gam', 'thaltej', 'doordarshan_kendra', 'gurukul_road',
-    'gujarat_university', 'commerce_six_road', 'stadium', 'old_high_court',
-    'shahpur', 'gheekanta', 'kalupur', 'kankaria_east',
-    'apparel_park', 'amraiwadi', 'rabari_colony', 'vastral',
-    'nirant_cross_roads', 'vastral_gam'
-  ],
-  red: [
-    'apmc', 'jivraj_park', 'rajiv_nagar', 'shreyas',
-    'paldi', 'gandhigram', 'old_high_court', 'usmanpura',
-    'vijay_nagar', 'vadaj', 'ranip', 'aec',
-    'sabarmati', 'motera_stadium', 'koteshwar_road'
-  ],
-  green: [
-    'koteshwar_road', 'vishwakarma_college', 'tapovan_circle', 'narmada_canal',
-    'koba_circle', 'juna_koba', 'koba_gam', 'gnlu',
-    'raysan', 'randesan', 'dholakuva_circle', 'infocity',
-    'sector_1', 'sector_10a', 'sachivalaya', 'akshardham',
-    'juna_sachivalaya', 'sector_16', 'sector_24', 'mahatma_mandir'
-  ],
-  purple: [
-    'gnlu', 'pdpu', 'gift_city'
-  ]
-};
-
-// Compute exact intermediate station sequence between fromId and toId
-function computeStationSequence(fromId, toId) {
-  // Check if same corridor
-  for (const [line, list] of Object.entries(CORRIDORS)) {
-    const i = list.indexOf(fromId);
-    const j = list.indexOf(toId);
-    if (i !== -1 && j !== -1) {
-      const slice = i <= j ? list.slice(i, j + 1) : list.slice(j, i + 1).reverse();
-      return {
-        isDirect: true,
-        interchange: null,
-        stations: slice,
-      };
-    }
-  }
-
-  // Check Blue <-> Red via Old High Court
-  const fromBlue = CORRIDORS.blue.indexOf(fromId) !== -1;
-  const toRed = CORRIDORS.red.indexOf(toId) !== -1;
-  const fromRed = CORRIDORS.red.indexOf(fromId) !== -1;
-  const toBlue = CORRIDORS.blue.indexOf(toId) !== -1;
-
-  if ((fromBlue && toRed) || (fromRed && toBlue)) {
-    const leg1 = fromBlue
-      ? computeStationSequence(fromId, 'old_high_court').stations
-      : computeStationSequence(fromId, 'old_high_court').stations;
-    const leg2 = toRed
-      ? computeStationSequence('old_high_court', toId).stations
-      : computeStationSequence('old_high_court', toId).stations;
-    return {
-      isDirect: false,
-      interchange: 'Old High Court',
-      stations: [...leg1, ...leg2.slice(1)],
-    };
-  }
-
-  // Check Red <-> Green via Koteshwar Road
-  const toGreen = CORRIDORS.green.indexOf(toId) !== -1;
-  const fromGreen = CORRIDORS.green.indexOf(fromId) !== -1;
-  if ((fromRed && toGreen) || (fromGreen && toRed)) {
-    const leg1 = computeStationSequence(fromId, 'koteshwar_road').stations;
-    const leg2 = computeStationSequence('koteshwar_road', toId).stations;
-    return {
-      isDirect: false,
-      interchange: 'Koteshwar Road',
-      stations: [...leg1, ...leg2.slice(1)],
-    };
-  }
-
-  // Check Green <-> Purple via GNLU
-  const toPurple = CORRIDORS.purple.indexOf(toId) !== -1;
-  const fromPurple = CORRIDORS.purple.indexOf(fromId) !== -1;
-  if ((fromGreen && toPurple) || (fromPurple && toGreen)) {
-    const leg1 = computeStationSequence(fromId, 'gnlu').stations;
-    const leg2 = computeStationSequence('gnlu', toId).stations;
-    return {
-      isDirect: false,
-      interchange: 'GNLU',
-      stations: [...leg1, ...leg2.slice(1)],
-    };
-  }
-
-  // Check Blue <-> Green via Old High Court & Koteshwar Road
-  if (fromBlue && toGreen) {
-    const leg1 = computeStationSequence(fromId, 'old_high_court').stations;
-    const leg2 = computeStationSequence('old_high_court', 'koteshwar_road').stations;
-    const leg3 = computeStationSequence('koteshwar_road', toId).stations;
-    return {
-      isDirect: false,
-      interchange: 'Old High Court',
-      stations: [...leg1, ...leg2.slice(1), ...leg3.slice(1)],
-    };
-  }
-  if (fromGreen && toBlue) {
-    const leg1 = computeStationSequence(fromId, 'koteshwar_road').stations;
-    const leg2 = computeStationSequence('koteshwar_road', 'old_high_court').stations;
-    const leg3 = computeStationSequence('old_high_court', toId).stations;
-    return {
-      isDirect: false,
-      interchange: 'Old High Court',
-      stations: [...leg1, ...leg2.slice(1), ...leg3.slice(1)],
-    };
-  }
-
-  // Check Blue/Red <-> Purple via GNLU
-  if (toPurple) {
-    const seqToGnlu = computeStationSequence(fromId, 'gnlu');
-    const leg2 = computeStationSequence('gnlu', toId).stations;
-    return {
-      isDirect: false,
-      interchange: seqToGnlu.interchange || 'GNLU',
-      stations: [...seqToGnlu.stations, ...leg2.slice(1)],
-    };
-  }
-  if (fromPurple) {
-    const leg1 = computeStationSequence(fromId, 'gnlu').stations;
-    const seqFromGnlu = computeStationSequence('gnlu', toId);
-    return {
-      isDirect: false,
-      interchange: 'GNLU',
-      stations: [...leg1, ...seqFromGnlu.stations.slice(1)],
-    };
-  }
-
-  return {
-    isDirect: false,
-    interchange: 'Old High Court',
-    stations: [fromId, toId],
-  };
-}
-
-// Build station transit statistics
-const stationStats = {};
-for (const [id, st] of Object.entries(stations)) {
-  stationStats[id] = {
-    id,
-    slug: stationToSlug(id),
-    name: st.name,
-    nameGu: st.nameGu || st.name,
-    nameHi: st.nameHi || st.name,
-    lines: st.lines,
-    isUnderground: Boolean(st.isUnderground),
-    isInterchange: Boolean(st.isInterchange),
-    coordinates: st.coordinates,
-    firstTrainWeekday: null,
-    lastTrainWeekday: null,
-    firstTrainSunday: null,
-    lastTrainSunday: null,
-    dailyTripsWeekday: 0,
-    dailyTripsSunday: 0,
-  };
-}
-
-for (const trip of timetable.trainSchedules) {
-  const startMins = timeToMins(trip.startTime);
-  const isSunday = trip.dayType === 'Sunday';
-
-  trip.stations.forEach((stId, idx) => {
-    const stat = stationStats[stId];
-    if (!stat) return;
-
-    const depMins = startMins + trip.stationTimes[idx];
-
-    if (isSunday) {
-      stat.dailyTripsSunday++;
-      if (stat.firstTrainSunday === null || depMins < stat.firstTrainSunday) {
-        stat.firstTrainSunday = depMins;
-      }
-      if (stat.lastTrainSunday === null || depMins > stat.lastTrainSunday) {
-        stat.lastTrainSunday = depMins;
-      }
-    } else {
-      stat.dailyTripsWeekday++;
-      if (stat.firstTrainWeekday === null || depMins < stat.firstTrainWeekday) {
-        stat.firstTrainWeekday = depMins;
-      }
-      if (stat.lastTrainWeekday === null || depMins > stat.lastTrainWeekday) {
-        stat.lastTrainWeekday = depMins;
-      }
-    }
-  });
-}
+const { stationStats, directPairs } = buildNetworkStats();
 
 function getLineBadgesHtml(lineKeys) {
   return lineKeys.map(key => {
@@ -258,94 +58,18 @@ function getLineBadgesHtml(lineKeys) {
 const LINE_NAMES = {
   blue: 'Blue Line (East-West Corridor)',
   red: 'Red Line (North-South Corridor)',
-  green: 'Green Line (Gandhinagar Extension)',
+  green: 'Yellow Line (Gandhinagar Extension)',
   purple: 'Purple Line (GIFT City Branch)',
 };
 
-function getLegDirection(fromId, toId) {
-  for (const [line, list] of Object.entries(CORRIDORS)) {
-    const i = list.indexOf(fromId);
-    const j = list.indexOf(toId);
-    if (i !== -1 && j !== -1) {
-      const lineName = line === 'blue' ? 'Blue Line (East-West)'
-        : line === 'red' ? 'Red Line (North-South)'
-        : line === 'green' ? 'Green Line (Gandhinagar Corridor)'
-        : 'Purple Line (GIFT City Branch)';
-      const terminalId = i < j ? list[list.length - 1] : list[0];
-      const terminalName = stations[terminalId]?.name || terminalId;
-      return { line, lineName, terminalName, isForward: i < j };
-    }
-  }
-  return { line: 'blue', lineName: 'Metro Line', terminalName: 'Terminal', isForward: true };
-}
-
-// Generate comprehensive routes across all 53 operational stations
+// Generate accurate commuter routes across all 53 operational stations using real timetable + segment timings
 const KEY_HUBS = Object.keys(stationStats);
-
-// Generate commuter routes
 const ROUTE_LIST = [];
 for (const fromId of KEY_HUBS) {
   for (const toId of KEY_HUBS) {
     if (fromId === toId) continue;
-
-    const fromIdx = ALL_STATIONS_INDEX[fromId];
-    const toIdx = ALL_STATIONS_INDEX[toId];
-    if (fromIdx === undefined || toIdx === undefined) continue;
-
-    const fare = NETWORK_FARE_MATRIX[fromIdx][toIdx] || 20;
-    const discountFare = Math.round(fare * 0.9 * 10) / 10;
-    const fromSt = stationStats[fromId];
-    const toSt = stationStats[toId];
-
-    const seqInfo = computeStationSequence(fromId, toId);
-    const stopsCount = Math.max(1, seqInfo.stations.length - 1);
-    const travelTimeMins = stopsCount * 2 + (seqInfo.interchange ? 5 : 0);
-    const distanceKm = (stopsCount * 1.3).toFixed(1);
-
-    const firstTrain = minsToTime(fromSt.firstTrainWeekday || 380);
-    const lastTrain = minsToTime(fromSt.lastTrainWeekday || 1320);
-
-    let boardingGuideHtml = '';
-    if (seqInfo.isDirect) {
-      const dir = getLegDirection(fromId, toId);
-      boardingGuideHtml = `At <strong>${fromSt.name}</strong>, head to the platform and board the <strong>${dir.lineName}</strong> train heading towards <strong>${dir.terminalName}</strong>. Travel ${stopsCount} stops and alight at <strong>${toSt.name}</strong>.`;
-    } else if (seqInfo.interchange === 'Old High Court') {
-      const dir1 = getLegDirection(fromId, 'old_high_court');
-      const dir2 = getLegDirection('old_high_court', toId);
-      boardingGuideHtml = `1. At <strong>${fromSt.name}</strong>, board the <strong>${dir1.lineName}</strong> train heading towards <strong>${dir1.terminalName}</strong>.<br>2. Alight at <strong>Old High Court Interchange</strong> and follow overhead illuminated signage to transfer between Level 1 (Blue Line) and Level 2 (Red Line) without exiting the paid fare gates.<br>3. Board the <strong>${dir2.lineName}</strong> train heading towards <strong>${dir2.terminalName}</strong> and alight at your destination: <strong>${toSt.name}</strong>.`;
-    } else if (seqInfo.interchange === 'Koteshwar Road') {
-      const dir1 = getLegDirection(fromId, 'koteshwar_road');
-      const dir2 = getLegDirection('koteshwar_road', toId);
-      boardingGuideHtml = `1. At <strong>${fromSt.name}</strong>, board the <strong>${dir1.lineName}</strong> train heading towards <strong>${dir1.terminalName}</strong>.<br>2. Alight at <strong>Koteshwar Road Interchange</strong> and transfer between Red Line and Green Line.<br>3. Board the <strong>${dir2.lineName}</strong> train heading towards <strong>${dir2.terminalName}</strong> and alight at <strong>${toSt.name}</strong>.`;
-    } else if (seqInfo.interchange === 'GNLU') {
-      const dir1 = getLegDirection(fromId, 'gnlu');
-      const dir2 = getLegDirection('gnlu', toId);
-      boardingGuideHtml = `1. At <strong>${fromSt.name}</strong>, board the <strong>${dir1.lineName}</strong> train heading towards <strong>${dir1.terminalName}</strong>.<br>2. Alight at <strong>GNLU Interchange</strong> and head to the GIFT City branch platform.<br>3. Board the <strong>${dir2.lineName}</strong> shuttle train heading towards <strong>${dir2.terminalName}</strong> and alight at <strong>${toSt.name}</strong>.`;
-    } else {
-      boardingGuideHtml = `Board metro train from <strong>${fromSt.name}</strong> towards your destination <strong>${toSt.name}</strong>. Follow directional platform signage.`;
-    }
-
-    ROUTE_LIST.push({
-      fromId,
-      fromName: fromSt.name,
-      fromSlug: stationToSlug(fromId),
-      toId,
-      toName: toSt.name,
-      toSlug: stationToSlug(toId),
-      routeSlug: routeToSlug(fromId, toId),
-      fare,
-      discountFare,
-      stopsCount,
-      travelTimeMins,
-      distanceKm,
-      interchange: seqInfo.interchange,
-      firstTrain,
-      lastTrain,
-      fromLines: fromSt.lines,
-      toLines: toSt.lines,
-      pathStationIds: seqInfo.stations,
-      boardingGuideHtml,
-    });
+    if (ALL_STATIONS_INDEX[fromId] === undefined || ALL_STATIONS_INDEX[toId] === undefined) continue;
+    ROUTE_LIST.push(computeRouteDetails(fromId, toId, stationStats, directPairs));
   }
 }
 
@@ -360,8 +84,9 @@ if (fs.existsSync(distIndexHtmlPath)) {
   baseTemplateHtml = fs.readFileSync(rootIndexHtmlPath, 'utf8');
 }
 
-const stylesheetLinks = (baseTemplateHtml.match(/<link[^>]*rel="stylesheet"[^>]*>/gi) || []).join('\n    ');
-const fontLinks = (baseTemplateHtml.match(/<link[^>]*fonts\.googleapis\.com[^>]*>/gi) || []).join('\n    ');
+const stylesheetLinks = [...new Set((baseTemplateHtml.match(/<link[^>]*rel="stylesheet"[^>]*>/gi) || []).filter(tag => !tag.includes('fonts.googleapis.com')))].join('\n    ');
+const rawFontLinks = baseTemplateHtml.match(/<link[^>]*fonts\.googleapis\.com[^>]*media="print"[^>]*>/gi) || baseTemplateHtml.match(/<link[^>]*fonts\.googleapis\.com[^>]*>/gi) || [];
+const fontLinks = [...new Set(rawFontLinks)].slice(0, 1).join('\n    ');
 const scriptTags = (baseTemplateHtml.match(/<script[^>]*src="\/assets\/[^>]*>.*?<\/script>/gi) || []).join('\n    ');
 const pwaScript = baseTemplateHtml.includes('/registerSW.js') ? '<script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script>' : '';
 
@@ -381,8 +106,16 @@ const STATIC_CSS = `
     --border-color: #1E293B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  @font-face {
+    font-family: 'Outfit Fallback';
+    src: local('Roboto'), local('Segoe UI'), local('Arial');
+    size-adjust: 100%;
+    ascent-override: 98%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+  }
   body {
-    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-primary);
     line-height: 1.6;
@@ -785,10 +518,18 @@ function buildHtmlPage({
   ogType = 'website',
   jsonLdArray,
   bodyContent,
+  includeLocalizedAlternates = true,
 }) {
   const jsonLdScripts = jsonLdArray.map(obj => 
     `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>`
   ).join('\n  ');
+
+  const cleanPath = canonicalUrl.replace('https://www.ahmedabadmetro.site', '') || '/';
+  const localizedHreflangs = includeLocalizedAlternates
+    ? `
+    <link rel="alternate" hreflang="gu-IN" href="https://www.ahmedabadmetro.site/gu${cleanPath === '/' ? '' : cleanPath}" />
+    <link rel="alternate" hreflang="hi-IN" href="https://www.ahmedabadmetro.site/hi${cleanPath === '/' ? '' : cleanPath}" />`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -810,7 +551,7 @@ function buildHtmlPage({
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="google-play-app" content="app-id=ahmedabadmetro.site" />
     <link rel="alternate" href="android-app://ahmedabadmetro.site/https/www.ahmedabadmetro.site/" />
-    <link rel="alternate" hreflang="en-IN" href="${canonicalUrl}" />
+    <link rel="alternate" hreflang="en-IN" href="${canonicalUrl}" />${localizedHreflangs}
     <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
     
     <meta property="og:type" content="${ogType}" />
@@ -863,6 +604,8 @@ function renderHeader() {
           <a href="/fare">Fare Calculator</a>
           <a href="/timings">Timings</a>
           <a href="/airport">Airport Guide</a>
+          <a href="/stadium">Stadium</a>
+          <a href="/gift-city">GIFT City</a>
           <a href="/parking">Parking</a>
           <a href="/interchange">Interchange</a>
         </nav>
@@ -893,9 +636,13 @@ function renderFooter() {
         <div class="footer-col">
           <h4>Essential Commuter Guides</h4>
           <ul>
+            <li><a href="/live">Live Metro Tracking &amp; Status</a></li>
+            <li><a href="/gandhinagar">Ahmedabad to Gandhinagar Metro</a></li>
             <li><a href="/fare">Official Metro Fare Slabs</a></li>
             <li><a href="/timings">Network Operating Timetable</a></li>
             <li><a href="/airport">Ahmedabad Metro to Airport</a></li>
+            <li><a href="/stadium">Narendra Modi Stadium Guide</a></li>
+            <li><a href="/gift-city">GIFT City &amp; PDEU Shuttle</a></li>
             <li><a href="/parking">Metro Parking Rates &amp; Stations</a></li>
             <li><a href="/interchange">Interchange Guide (Old High Court)</a></li>
           </ul>
@@ -919,7 +666,10 @@ function renderFooter() {
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© ${new Date().getFullYear()} AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.</div>
+        <div>
+          <div style="margin-bottom:0.5rem;"><a href="/">English</a> · <a href="/gu">ગુજરાતી</a> · <a href="/hi">हिन्दी</a></div>
+          © ${new Date().getFullYear()} AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.
+        </div>
         <div>
           <a href="/privacy.html" style="margin-right: 1rem;">Privacy Policy</a>
           <a href="/sitemap.xml">XML Sitemap</a>
@@ -929,10 +679,14 @@ function renderFooter() {
   `;
 }
 
-function writeHtmlFile(relPath, content) {
+function writeDistOnly(relPath, content) {
   const distTarget = path.join(DIST_DIR, relPath);
   fs.mkdirSync(path.dirname(distTarget), { recursive: true });
   fs.writeFileSync(distTarget, content, 'utf8');
+}
+
+function writeHtmlFile(relPath, content) {
+  writeDistOnly(relPath, content);
 
   // Commuter routes are written exclusively to dist/ to prevent 1,400+ file bloat in Git.
   // Core landing pages (map, timings, stations, fare, etc.) and individual station pages are preserved.
@@ -956,31 +710,44 @@ for (const [id, st] of Object.entries(stationStats)) {
   const title = `${st.name} Metro Station Timings, First & Last Train, Fare & Facilities | Ahmedabad Metro`;
   const description = `Complete guide for ${st.name} Metro Station on ${stationLinesStr}. First train ${minsToTime(st.firstTrainWeekday)}, last train ${minsToTime(st.lastTrainWeekday)}. Fares, platforms, interchange, live schedule, and facilities.`;
 
-  const popularDests = KEY_HUBS
+  const peakSummary =
+    st.lines.includes('purple') && st.lines.length === 1
+      ? 'Shift service (8–15m)'
+      : st.lines.includes('green') && !st.lines.includes('blue') && !st.lines.includes('red')
+        ? '15–25 min'
+        : '5–7 min';
+  const offPeakSummary =
+    st.lines.includes('purple') && st.lines.length === 1
+      ? 'Closed 10:18 AM–4:06 PM'
+      : st.lines.includes('green') && !st.lines.includes('blue') && !st.lines.includes('red')
+        ? 'Through-trains via Red Line'
+        : 'Off-peak: 10–15 min';
+
+  const popularDests = ['kalupur', 'old_high_court', 'thaltej', 'sector_1', 'mahatma_mandir', 'gift_city', 'motera_stadium', 'gnlu', 'sabarmati', 'vastral_gam', 'apmc']
     .filter(destId => destId !== id)
-    .slice(0, 10)
+    .slice(0, 12)
     .map(destId => {
-      const destSt = stationStats[destId];
-      const fromIdx = ALL_STATIONS_INDEX[id];
-      const toIdx = ALL_STATIONS_INDEX[destId];
-      const fare = fromIdx !== undefined && toIdx !== undefined ? NETWORK_FARE_MATRIX[fromIdx][toIdx] || 20 : 20;
-      const stops = Math.max(3, Math.min(Math.abs(fromIdx - toIdx) || 5, 25));
-      const timeMins = stops * 2 + (st.isInterchange || destSt.isInterchange ? 5 : 0);
+      const r = computeRouteDetails(id, destId, stationStats, directPairs);
       return {
-        destName: destSt.name,
-        destSlug: stationToSlug(destId),
-        routeSlug: routeToSlug(id, destId),
-        fare,
-        stops,
-        timeMins,
+        destName: r.toName,
+        destSlug: r.toSlug,
+        routeSlug: r.routeSlug,
+        fare: r.fare,
+        stops: r.stopsCount,
+        timeMins: r.travelTimeMins,
       };
     });
+  const stFacts = STATION_FACTS[id];
 
   const transitStopSchema = {
     '@context': 'https://schema.org',
-    '@type': 'TransitStop',
+    '@type': ['TransitStop', 'TrainStation'],
     name: `${st.name} Metro Station`,
-    alternateName: [st.nameGu, st.nameHi],
+    alternateName: [
+      ...(formatSeoStationName(st.name) !== st.name ? [`${formatSeoStationName(st.name)} Metro Station`] : []),
+      st.nameGu,
+      st.nameHi,
+    ],
     geo: {
       '@type': 'GeoCoordinates',
       latitude: st.coordinates[0],
@@ -1032,7 +799,7 @@ for (const [id, st] of Object.entries(stationStats)) {
         name: `What is the ticket fare from ${st.name} Metro Station?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Metro fares from ${st.name} start at ₹5 for adjacent stations and max out at ₹30 for long-distance journeys across the network. Commuters using a GMRC Smart Card or NCMC card receive a 10% discount on every trip.`,
+          text: `Metro fares from ${st.name} start at ₹5 for adjacent stations and cap at ₹40 for long-distance inter-city journeys between Ahmedabad and Gandhinagar. Commuters using a GMRC Smart Card or NCMC card receive a 10% discount on every trip.`,
         },
       },
       {
@@ -1090,15 +857,21 @@ for (const [id, st] of Object.entries(stationStats)) {
         </div>
         <div class="stat-card">
           <div class="stat-label">Peak Frequency</div>
-          <div class="stat-val">5–7 min</div>
-          <div class="stat-sub">Off-peak: 10–15 min</div>
+          <div class="stat-val" style="font-size:${peakSummary.length > 10 ? '1.1rem' : '1.4rem'};">${peakSummary}</div>
+          <div class="stat-sub">${offPeakSummary}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Ticket Fare Range</div>
-          <div class="stat-val">₹5 – ₹30</div>
+          <div class="stat-val">₹5 – ₹40</div>
           <div class="stat-sub">10% Off with Smart Card</div>
         </div>
       </section>
+
+      ${stFacts ? `<div style="background: rgba(30, 41, 59, 0.45); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.15rem 1.4rem; margin-bottom: 1.75rem;">
+        <h2 style="font-size:1.05rem;font-weight:700;color:#F8FAFC;margin-bottom:0.5rem;">Entry / Exit Gates &amp; Nearby Landmarks</h2>
+        <p style="color:#CBD5E1;font-size:0.9rem;margin-bottom:0.4rem;">${stFacts.gates.join(' &nbsp;|&nbsp; ')}</p>
+        <p style="color:#94A3B8;font-size:0.86rem;"><strong>Landmarks:</strong> ${stFacts.landmarks}${stFacts.parking ? ` &nbsp;•&nbsp; <strong>Parking:</strong> ${stFacts.parking}` : ''}</p>
+      </div>` : ''}
 
       <h2 class="section-title">🕒 Train Timings &amp; Daily Schedule</h2>
       <div class="table-wrapper">
@@ -1117,7 +890,7 @@ for (const [id, st] of Object.entries(stationStats)) {
               <td><strong>Monday to Saturday (Weekday)</strong></td>
               <td>${minsToTime(st.firstTrainWeekday)}</td>
               <td>${minsToTime(st.lastTrainWeekday)}</td>
-              <td>Every 5–7 minutes</td>
+              <td>${peakSummary}</td>
               <td>~${st.dailyTripsWeekday || 72} trips/day</td>
             </tr>
             <tr>
@@ -1161,7 +934,7 @@ for (const [id, st] of Object.entries(stationStats)) {
         <details class="faq-card">
           <summary>What is the metro ticket fare from ${st.name}?</summary>
           <div class="faq-body">
-            Official GMRC ticket fares from ${st.name} range from ₹5 for the shortest distance up to ₹30 for maximum distance journeys. Passengers paying with a GMRC Smart Card or RuPay NCMC card receive an automatic 10% discount on each ride.
+            Official GMRC ticket fares from ${st.name} range from ₹5 for the shortest distance up to ₹40 for full-network inter-city journeys. Passengers paying with a GMRC Smart Card or RuPay NCMC card receive an automatic 10% discount on each ride.
           </div>
         </details>
         <details class="faq-card">
@@ -1202,23 +975,38 @@ console.log(`Generated ${stationCount} station static pages successfully.`);
 console.log(`Generating Commuter Route Static Pages (Total: ${ROUTE_LIST.length})...`);
 let routeCount = 0;
 
+const RELATED_ROUTE_HUBS = [
+  'kalupur',
+  'old_high_court',
+  'thaltej',
+  'motera_stadium',
+  'apmc',
+  'gift_city',
+  'sector_1',
+  'infocity',
+  'sabarmati',
+  'paldi',
+];
+
 for (const r of ROUTE_LIST) {
   const canonicalUrl = `https://www.ahmedabadmetro.site/route/${r.routeSlug}`;
-  // High-CTR keyword format as requested by user
-  const title = `Ahmedabad Metro: ${r.fromName} to ${r.toName} Route, Fare & Stations | AhmMetro`;
-  const description = `Complete route guide from ${r.fromName} to ${r.toName} by Ahmedabad Metro. Ticket fare ₹${r.fare} (₹${r.discountFare} with Smart Card), travel time ~${r.travelTimeMins} mins across ${r.stopsCount} stations, first train ${r.firstTrain}, last train ${r.lastTrain}, ${r.interchange ? `transfer at ${r.interchange}` : 'direct train'}.`;
+  const seoMeta = buildRouteSeoMeta(r.fromName, r.toName, r);
+  const title = seoMeta.title;
+  const description = seoMeta.description;
 
   const trainTripSchema = {
     '@context': 'https://schema.org',
     '@type': 'TrainTrip',
-    name: `Ahmedabad Metro: ${r.fromName} to ${r.toName} Route`,
+    name: `${seoMeta.fromSeo} to ${seoMeta.toSeo} Metro Route`,
     departureStation: {
-      '@type': 'TransitStop',
-      name: `${r.fromName} Metro Station`,
+      '@type': 'TrainStation',
+      name: `${seoMeta.fromSeo} Metro Station`,
+      ...(r.fromName !== seoMeta.fromSeo ? { alternateName: `${r.fromName} Metro Station` } : {}),
     },
     arrivalStation: {
-      '@type': 'TransitStop',
-      name: `${r.toName} Metro Station`,
+      '@type': 'TrainStation',
+      name: `${seoMeta.toSeo} Metro Station`,
+      ...(r.toName !== seoMeta.toSeo ? { alternateName: `${r.toName} Metro Station` } : {}),
     },
     offers: {
       '@type': 'Offer',
@@ -1232,8 +1020,23 @@ for (const r of ROUTE_LIST) {
       itemListElement: r.pathStationIds.map((stId, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: `${stations[stId]?.name || stId} Metro Station`,
+        name: `${formatSeoStationName(stations[stId]?.name || stId)} Metro Station`,
       })),
+    },
+  };
+
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'en-IN',
+    dateModified: CURRENT_DATE.toISOString(),
+    isAccessibleForFree: true,
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['[data-speakable="true"]', 'h1'],
     },
   };
 
@@ -1243,7 +1046,7 @@ for (const r of ROUTE_LIST) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.ahmedabadmetro.site/' },
       { '@type': 'ListItem', position: 2, name: 'Routes', item: 'https://www.ahmedabadmetro.site/routes' },
-      { '@type': 'ListItem', position: 3, name: `${r.fromName} to ${r.toName}`, item: canonicalUrl },
+      { '@type': 'ListItem', position: 3, name: `${seoMeta.fromSeo} to ${seoMeta.toSeo}`, item: canonicalUrl },
     ],
   };
 
@@ -1253,66 +1056,67 @@ for (const r of ROUTE_LIST) {
     mainEntity: [
       {
         '@type': 'Question',
-        name: `What is the metro ticket price from ${r.fromName} to ${r.toName}?`,
+        name: `What is the metro time and ticket fare from ${seoMeta.fromSeo} to ${seoMeta.toSeo}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `The single journey paper token ticket fare from ${r.fromName} to ${r.toName} is ₹${r.fare}. If you use a GMRC Metro Smart Card or NCMC card, you receive an automatic 10% discount, making the fare ₹${r.discountFare}.`,
+          text: `The metro from ${seoMeta.fromSeo} to ${seoMeta.toSeo} takes approximately ${r.minTimeMins} to ${r.maxTimeMins} minutes (~${r.travelTimeMins} min typical) across ${r.stopsCount} stops (~${r.distanceKm} km, ${r.lineSequence}). Token fare is ₹${r.fare}, or ₹${r.discountFare} with a GMRC Smart Card / NCMC card (10% discount). Check live departures on AhmMetro (ahmedabadmetro.site) or the AhmMetro app.`,
         },
       },
       {
         '@type': 'Question',
-        name: `How long does it take from ${r.fromName} to ${r.toName} by metro?`,
+        name: `What is the first and last metro from ${seoMeta.fromSeo} towards ${seoMeta.toSeo}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `The journey takes approximately ${r.travelTimeMins} minutes across ${r.stopsCount} stations. ${r.interchange ? `An interchange transfer is required at ${r.interchange}.` : 'This is a direct journey with no train change required.'}`,
+          text: `On weekdays (Monday to Saturday), the first metro departs from ${seoMeta.fromSeo} at ${r.firstTrain}, and the last train departs at ${r.lastTrain}. On Sundays, service runs from ${r.sundayFirstTrain} to ${r.sundayLastTrain}. Frequency is ${r.originFrequency}. View exact upcoming departures and live transfer wait times at https://www.ahmedabadmetro.site/route/${r.routeSlug} or in the AhmMetro app.`,
         },
       },
       {
         '@type': 'Question',
-        name: `Which stations come between ${r.fromName} and ${r.toName}?`,
+        name: `Which stations come between ${seoMeta.fromSeo} and ${seoMeta.toSeo}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `The stations on this route in order are: ${r.pathStationIds.map(id => stations[id]?.name || id).join(' → ')}. Total ${r.stopsCount} stations.`,
+          text: `The stations on this route in order are: ${r.pathStationIds.map(id => stations[id]?.name || id).join(' → ')}. Total ${r.stopsCount} stops.`,
         },
       },
       {
         '@type': 'Question',
-        name: `What is the first and last metro from ${r.fromName} towards ${r.toName}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `The first metro departs from ${r.fromName} at ${r.firstTrain}, and the last train departs at ${r.lastTrain}. Trains run every 5 to 7 minutes during peak rush hours.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Is there any interchange required between ${r.fromName} and ${r.toName}?`,
+        name: `Is there any interchange required between ${seoMeta.fromSeo} and ${seoMeta.toSeo}?`,
         acceptedAnswer: {
           '@type': 'Answer',
           text: r.interchange
-            ? `Yes, passengers need to switch trains at ${r.interchange} station. Follow the interchange directional signs on the platform.`
+            ? `Yes, passengers transfer trains at ${r.interchange} station without exiting the fare gates.`
             : `No, this is a direct metro route with no line transfer required.`,
         },
       },
       {
         '@type': 'Question',
-        name: `Which platform and train direction should I board at ${r.fromName}?`,
+        name: `Which platform and train direction should I board at ${seoMeta.fromSeo}?`,
         acceptedAnswer: {
           '@type': 'Answer',
           text: r.boardingGuideHtml.replace(/<[^>]+>/g, ''),
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `What is the luggage allowance on Ahmedabad Metro?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Passengers are permitted up to 15 kg of personal baggage free of charge, with maximum dimensions not exceeding 60 cm x 45 cm x 25 cm. Baggage scanners operate at all station security checkpoints.`,
         },
       },
     ],
   };
 
   const reverseRouteSlug = routeToSlug(r.toId, r.fromId);
+  const relatedFromTargets = RELATED_ROUTE_HUBS.filter(id => id !== r.fromId && id !== r.toId && stations[id]).slice(0, 6);
+  const relatedToOrigins = RELATED_ROUTE_HUBS.filter(id => id !== r.fromId && id !== r.toId && stations[id]).slice(0, 4);
+
+  const relatedRoutesHtml = [
+    ...relatedFromTargets.map(targetId => {
+      const targetName = formatSeoStationName(stations[targetId].name);
+      return `<a href="/route/${routeToSlug(r.fromId, targetId)}" class="route-card" style="padding:0.9rem 1.1rem;">
+        <div class="route-card-header" style="margin-bottom:0;"><span class="route-dest" style="font-size:0.95rem;">${seoMeta.fromSeo} → ${targetName}</span><span style="color:#38BDF8;font-size:0.85rem;">→</span></div>
+      </a>`;
+    }),
+    ...relatedToOrigins.map(origId => {
+      const origName = formatSeoStationName(stations[origId].name);
+      return `<a href="/route/${routeToSlug(origId, r.toId)}" class="route-card" style="padding:0.9rem 1.1rem;">
+        <div class="route-card-header" style="margin-bottom:0;"><span class="route-dest" style="font-size:0.95rem;">${origName} → ${seoMeta.toSeo}</span><span style="color:#38BDF8;font-size:0.85rem;">→</span></div>
+      </a>`;
+    }),
+  ].join('\n');
 
   // Render station timeline HTML
   let timelineHtml = '';
@@ -1337,9 +1141,9 @@ for (const r of ROUTE_LIST) {
             <a href="/station/${stationToSlug(stId)}">${stObj.name}</a>
             ${isOrigin ? '<span class="badge" style="background:#0066CC30;color:#38BDF8;font-size:0.75rem;">Board Here</span>' : ''}
             ${isDest ? '<span class="badge" style="background:#16A34A30;color:#86EFAC;font-size:0.75rem;">Destination</span>' : ''}
-            ${!isOrigin && !isDest && isTransfer && r.interchange ? `<span class="badge" style="background:#9333EA30;color:#C084FC;font-size:0.75rem;">🔄 Interchange: Transfer Line</span>` : ''}
+            ${!isOrigin && !isDest && isTransfer && r.interchange ? `<span class="badge" style="background:#9333EA30;color:#C084FC;font-size:0.75rem;">Interchange Transfer</span>` : ''}
           </div>
-          <div class="timeline-sub">${stObj.nameGu || ''} • ${stObj.nameHi || ''} • ${stObj.isUnderground ? 'Underground' : 'Elevated'}</div>
+          <div class="timeline-sub">${stObj.nameGu || ''} · ${stObj.nameHi || ''} · ${stObj.isUnderground ? 'Underground' : 'Elevated'}</div>
         </div>
       </div>
     `;
@@ -1351,25 +1155,34 @@ for (const r of ROUTE_LIST) {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> <span>›</span>
         <a href="/routes">Routes</a> <span>›</span>
-        <span style="color: #F8FAFC;">${r.fromName} to ${r.toName}</span>
+        <span style="color: #F8FAFC;">${seoMeta.fromSeo} to ${seoMeta.toSeo}</span>
       </nav>
 
       <section class="hero-card">
         <div class="badge-list">
-          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">🚆 Commuter Route</span>
+          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">Ahmedabad &amp; Gandhinagar Metro</span>
           ${r.interchange ? `<span class="badge" style="background:#1E3A8A;color:#93C5FD;border:1px solid #3B82F6;">Transfer at ${r.interchange}</span>` : '<span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">Direct Metro (No Transfer)</span>'}
+          <span class="badge badge-gray">Verified ${CURRENT_MONTH_YEAR} · GMRC Timetable</span>
         </div>
-        <h1>Ahmedabad Metro: ${r.fromName} to ${r.toName} Route, Fare &amp; Stations</h1>
-        <p class="hero-desc">
-          Traveling from <strong>${r.fromName}</strong> to <strong>${r.toName}</strong> by metro? Complete journey breakdown including ticket fare, travel duration, intermediate station sequence, first &amp; last train schedule, and interchange details.
+        <h1>${seoMeta.h1}</h1>
+        <p class="hero-desc" data-speakable="true">
+          The metro from <strong>${seoMeta.fromSeo}</strong>${r.fromName !== seoMeta.fromSeo ? ` (${r.fromName})` : ''} to <strong>${seoMeta.toSeo}</strong> takes approximately <strong>${r.minTimeMins}–${r.maxTimeMins} minutes</strong> (~${r.travelTimeMins} min typical) across <strong>${r.stopsCount} stops</strong> (~${r.distanceKm} km, ${r.lineSequence})${r.interchange ? ` with interchange at <strong>${r.interchange}</strong>` : ' on a direct train'}. Ticket fare is <strong>₹${r.fare}</strong> (₹${r.discountFare} with Smart Card). Weekday first/last trains depart at <strong>${r.firstTrain}</strong> / <strong>${r.lastTrain}</strong> (Sunday: ${r.sundayFirstTrain} – ${r.sundayLastTrain}).
         </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.65rem 1.5rem;padding:0.9rem 0 1.25rem;border-top:1px solid var(--border-color);font-size:0.88rem;color:#CBD5E1;">
+          <div><strong style="color:#94A3B8;">Travel time:</strong> ~${r.minTimeMins}–${r.maxTimeMins} mins (${r.stopsCount} stops)</div>
+          <div><strong style="color:#94A3B8;">Ticket fare:</strong> ₹${r.fare} token · ₹${r.discountFare} Smart Card</div>
+          <div><strong style="color:#94A3B8;">First &amp; last (Mon–Sat):</strong> ${r.firstTrain} – ${r.lastTrain}</div>
+          <div><strong style="color:#94A3B8;">First &amp; last (Sunday):</strong> ${r.sundayFirstTrain} – ${r.sundayLastTrain}</div>
+          <div><strong style="color:#94A3B8;">Line sequence:</strong> ${r.lineSequence}</div>
+          <div><strong style="color:#94A3B8;">Frequency:</strong> ${r.originFrequency}</div>
+        </div>
         <div class="hero-actions">
           <a href="/?from=${r.fromId}&to=${r.toId}" class="cta-btn">
-            <span>Open in Interactive Route Planner</span>
-            <span>🚀</span>
+            <span>Track Live on Interactive Map</span>
+            <span>→</span>
           </a>
           <a href="/route/${reverseRouteSlug}" class="cta-btn" style="background:#1E293B;color:#F8FAFC;">
-            <span>Reverse: ${r.toName} to ${r.fromName} 🔄</span>
+            <span>Reverse: ${seoMeta.toSeo} to ${seoMeta.fromSeo}</span>
           </a>
         </div>
       </section>
@@ -1388,7 +1201,7 @@ for (const r of ROUTE_LIST) {
         <div class="stat-card">
           <div class="stat-label">Travel Time &amp; Distance</div>
           <div class="stat-val">~${r.travelTimeMins} min</div>
-          <div class="stat-sub">${r.stopsCount} stops • ~${r.distanceKm} km</div>
+          <div class="stat-sub">${r.stopsCount} stops · ~${r.distanceKm} km</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Interchange Required</div>
@@ -1398,88 +1211,89 @@ for (const r of ROUTE_LIST) {
       </section>
 
       <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem;">
-        <div style="font-weight: 700; color: #38BDF8; font-size: 1.05rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-          <span>🧭</span>
-          <span>Platform &amp; Boarding Instructions</span>
+        <div style="font-weight: 700; color: #38BDF8; font-size: 1.05rem; margin-bottom: 0.5rem;">
+          Platform &amp; Boarding Instructions
         </div>
         <div style="color: #E2E8F0; font-size: 0.95rem; line-height: 1.6;">
           ${r.boardingGuideHtml}
         </div>
       </div>
 
-      <h2 class="section-title">🚉 Stations on this Route (${r.stopsCount} Stops)</h2>
+      <h2 class="section-title">Stations on this Route (${r.stopsCount} Stops)</h2>
       <div class="stations-timeline">
         ${timelineHtml}
       </div>
 
-      <h2 class="section-title">⏰ First &amp; Last Metro Timings</h2>
+      <h2 class="section-title">First &amp; Last Metro Timings</h2>
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
               <th>Station</th>
-              <th>First Metro Departure</th>
-              <th>Last Metro Departure</th>
-              <th>Peak Frequency</th>
+              <th>First Metro (Mon–Sat)</th>
+              <th>Last Metro (Mon–Sat)</th>
+              <th>Sunday Service Window</th>
+              <th>Corridor Frequency</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>${r.fromName} (Origin)</strong></td>
+              <td><strong>${seoMeta.fromSeo} (Origin)</strong></td>
               <td>${r.firstTrain}</td>
               <td>${r.lastTrain}</td>
-              <td>Every 5–7 mins</td>
+              <td>${r.sundayFirstTrain} – ${r.sundayLastTrain}</td>
+              <td>${r.originFrequency}</td>
             </tr>
             <tr>
-              <td><strong>${r.toName} (Destination)</strong></td>
-              <td>${r.firstTrain}</td>
-              <td>${r.lastTrain}</td>
-              <td>Every 5–7 mins</td>
+              <td><strong>${seoMeta.toSeo} (Destination)</strong></td>
+              <td>${r.destFirstTrain}</td>
+              <td>${r.destLastTrain}</td>
+              <td>${r.destSundayFirstTrain} – ${r.destSundayLastTrain}</td>
+              <td>${r.destFrequency}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2 class="section-title">❓ Frequently Asked Questions</h2>
+      <h2 class="section-title">Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq-card" open>
-          <summary>How much does the metro cost from ${r.fromName} to ${r.toName}?</summary>
+          <summary>What is the metro time and ticket fare from ${seoMeta.fromSeo} to ${seoMeta.toSeo}?</summary>
           <div class="faq-body">
-            A standard paper token costs <strong>₹${r.fare}</strong>. If you pay using a GMRC Smart Card or NCMC card, you receive an automatic 10% discount, making the total fare <strong>₹${r.discountFare}</strong>.
+            The metro takes approximately <strong>${r.minTimeMins}–${r.maxTimeMins} minutes</strong> (~${r.travelTimeMins} min typical) across <strong>${r.stopsCount} stops</strong> (~${r.distanceKm} km, ${r.lineSequence}). A paper token costs <strong>₹${r.fare}</strong>, or <strong>₹${r.discountFare}</strong> with a GMRC Smart Card / NCMC card (10% discount).
           </div>
         </details>
         <details class="faq-card">
-          <summary>How long is the travel time from ${r.fromName} to ${r.toName}?</summary>
+          <summary>What is the first and last metro from ${seoMeta.fromSeo} to ${seoMeta.toSeo}?</summary>
           <div class="faq-body">
-            The expected journey time is approximately <strong>${r.travelTimeMins} minutes</strong> across <strong>${r.stopsCount} stops</strong> covering roughly <strong>${r.distanceKm} km</strong>. Travel times may vary slightly during peak rush hours.
+            On Monday to Saturday, the first train departs from <strong>${seoMeta.fromSeo}</strong> at <strong>${r.firstTrain}</strong> and the last train departs at <strong>${r.lastTrain}</strong>. On Sundays, trains run from <strong>${r.sundayFirstTrain}</strong> to <strong>${r.sundayLastTrain}</strong>. Frequency: ${r.originFrequency}. Check live upcoming departures, transfer countdowns, and real-time tracking in the AhmMetro web app or mobile app.
           </div>
         </details>
         <details class="faq-card">
-          <summary>Which stations come between ${r.fromName} and ${r.toName}?</summary>
+          <summary>Which stations come between ${seoMeta.fromSeo} and ${seoMeta.toSeo}?</summary>
           <div class="faq-body">
             The stations on this route in order are: ${r.pathStationIds.map(id => stations[id]?.name || id).join(', ')}.
           </div>
         </details>
         <details class="faq-card">
-          <summary>Do I need to change trains between ${r.fromName} and ${r.toName}?</summary>
+          <summary>Do I need to change trains between ${seoMeta.fromSeo} and ${seoMeta.toSeo}?</summary>
           <div class="faq-body">
             ${r.interchange
-              ? `Yes, you must transfer trains at <strong>${r.interchange}</strong>. You do not need to exit the fare gates or buy a new ticket.`
-              : `No, this is a direct metro route. You can remain on the same train from start to finish.`}
+              ? `Yes, transfer trains at <strong>${r.interchange}</strong>. Single token/Smart Card remains valid without exiting the fare gates.`
+              : `No, this is a direct metro route. Stay on board the same train from start to finish.`}
           </div>
         </details>
         <details class="faq-card">
-          <summary>Which platform and train direction should I board at ${r.fromName}?</summary>
+          <summary>Which platform and train direction should I board at ${seoMeta.fromSeo}?</summary>
           <div class="faq-body">
             ${r.boardingGuideHtml}
           </div>
         </details>
-        <details class="faq-card">
-          <summary>What is the luggage allowance on Ahmedabad Metro?</summary>
-          <div class="faq-body">
-            Passengers are permitted up to <strong>15 kg</strong> of personal baggage free of charge, with maximum dimensions not exceeding 60 cm x 45 cm x 25 cm. Baggage scanners and security screening are active at all station entry points.
-          </div>
-        </details>
+      </div>
+
+      <h2 class="section-title">Related &amp; Popular Metro Routes</h2>
+      <div class="route-cards-grid">
+        ${relatedRoutesHtml}
       </div>
     </main>
     ${renderFooter()}
@@ -1489,8 +1303,9 @@ for (const r of ROUTE_LIST) {
     title,
     description,
     canonicalUrl,
-    jsonLdArray: [trainTripSchema, breadcrumbSchema, faqSchema],
+    jsonLdArray: [webPageSchema, trainTripSchema, breadcrumbSchema, faqSchema],
     bodyContent,
+    includeLocalizedAlternates: r.isHighDemand,
   });
 
   writeHtmlFile(path.join('route', r.routeSlug, 'index.html'), html);
@@ -1508,7 +1323,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 {
   const canonicalUrl = 'https://www.ahmedabadmetro.site/map';
   const title = `Ahmedabad Metro Map ${CURRENT_YEAR} - High-Resolution Schematic & Interactive Network Map | AhmMetro`;
-  const description = 'Official high-resolution Ahmedabad Metro map covering all 53 operational stations across Blue Line, Red Line, Green Line (Gandhinagar), and Purple Line (GIFT City). Interactive stations, interchanges & route map.';
+  const description = 'Official high-resolution Ahmedabad Metro map covering all 53 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Interactive stations, interchanges & route map.';
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -1528,7 +1343,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'How many metro lines are operational in Ahmedabad?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Green Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 53 stations across 73.63 km.',
+          text: 'There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 53 stations across 73.63 km.',
         },
       },
       {
@@ -1544,7 +1359,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Which metro line connects Ahmedabad to Gandhinagar and GIFT City?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The Green Line connects Ahmedabad (from Koteshwar Road) to Gandhinagar (Mahatma Mandir). The Purple Line connects GNLU to GIFT City with direct branch shuttles.',
+          text: 'The Yellow Line connects Ahmedabad (from Koteshwar Road) to Gandhinagar (Mahatma Mandir). The Purple Line connects GNLU to GIFT City with direct branch shuttles.',
         },
       },
     ],
@@ -1593,7 +1408,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <svg viewBox="0 0 800 480" width="100%" height="auto" style="max-height:420px;font-family:system-ui,sans-serif;" aria-label="Ahmedabad Metro Schematic Network Diagram">
           <rect width="100%" height="100%" fill="#0F172A" rx="12" />
           
-          <!-- Green Line (Gandhinagar Corridor) -->
+          <!-- Yellow Line (Gandhinagar Corridor) -->
           <line x1="400" y1="50" x2="400" y2="180" stroke="#22C55E" stroke-width="8" stroke-linecap="round" />
           
           <!-- Purple Line (GIFT City Spur) -->
@@ -1649,7 +1464,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           <circle cx="70" cy="85" r="5" fill="#EF4444" />
           <text x="85" y="89" fill="#E2E8F0" font-size="11">Red Line: APMC ⇄ Koteshwar</text>
           <circle cx="70" cy="110" r="5" fill="#22C55E" />
-          <text x="85" y="114" fill="#E2E8F0" font-size="11">Green Line: Koteshwar ⇄ Mandir</text>
+          <text x="85" y="114" fill="#E2E8F0" font-size="11">Yellow Line: Koteshwar ⇄ Mandir</text>
           <circle cx="70" cy="135" r="5" fill="#A855F7" />
           <text x="85" y="139" fill="#E2E8F0" font-size="11">Purple Line: GNLU ⇄ GIFT City</text>
         </svg>
@@ -1683,7 +1498,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
               <td>06:16 AM – 10:00 PM</td>
             </tr>
             <tr>
-              <td><span style="color:#22C55E;font-weight:700;">● Green Line</span> (Gandhinagar)</td>
+              <td><span style="color:#22C55E;font-weight:700;">● Yellow Line</span> (Gandhinagar)</td>
               <td>Koteshwar Road ⇄ Mahatma Mandir</td>
               <td>20 Stations</td>
               <td>28.20 km</td>
@@ -1719,7 +1534,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <span class="badge" style="background:#16A34A30;color:#86EFAC;">North Junction</span>
           </div>
           <div class="route-details">
-            <span>Red Line ⇄ Green Line</span>
+            <span>Red Line ⇄ Yellow Line</span>
             <span>•</span>
             <span>Ahmedabad to Gandhinagar</span>
           </div>
@@ -1730,7 +1545,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <span class="badge" style="background:#9333EA30;color:#C084FC;">GIFT Branch</span>
           </div>
           <div class="route-details">
-            <span>Green Line ⇄ Purple Line</span>
+            <span>Yellow Line ⇄ Purple Line</span>
             <span>•</span>
             <span>Transfer for GIFT City</span>
           </div>
@@ -1780,7 +1595,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card" open>
           <summary>How many metro lines are operational in Ahmedabad?</summary>
           <div class="faq-body">
-            There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Green Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 53 stations across 73.63 km.
+            There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 53 stations across 73.63 km.
           </div>
         </details>
         <details class="faq-card">
@@ -1792,7 +1607,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card">
           <summary>Which metro line connects Ahmedabad to Gandhinagar and GIFT City?</summary>
           <div class="faq-body">
-            The <strong>Green Line</strong> connects Ahmedabad (from Koteshwar Road) to Gandhinagar (Mahatma Mandir). The <strong>Purple Line</strong> connects GNLU to GIFT City with direct branch shuttles.
+            The <strong>Yellow Line</strong> connects Ahmedabad (from Koteshwar Road) to Gandhinagar (Mahatma Mandir). The <strong>Purple Line</strong> connects GNLU to GIFT City with direct branch shuttles.
           </div>
         </details>
       </div>
@@ -1851,7 +1666,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'What are the interchange stations on the Ahmedabad Metro?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The 3 official interchange stations are: 1. Old High Court (Blue Line ⇄ Red Line), 2. Koteshwar Road (Red Line ⇄ Green Line), and 3. GNLU (Green Line ⇄ Purple Line GIFT City branch).',
+          text: 'The 3 official interchange stations are: 1. Old High Court (Blue Line ⇄ Red Line), 2. Koteshwar Road (Red Line ⇄ Yellow Line), and 3. GNLU (Yellow Line ⇄ Purple Line GIFT City branch).',
         },
       },
     ],
@@ -1966,10 +1781,10 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </table>
       </div>
 
-      <!-- Green Line -->
+      <!-- Yellow Line -->
       <h3 style="color:#22C55E;margin:2rem 0 0.75rem;font-size:1.15rem;display:flex;align-items:center;gap:0.5rem;">
         <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22C55E;"></span>
-        Green Line (Gandhinagar Extension: 20 Stations)
+        Yellow Line (Gandhinagar Extension: 20 Stations)
       </h3>
       <div class="table-wrapper">
         <table>
@@ -2073,7 +1888,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card">
           <summary>What are the interchange stations on the Ahmedabad Metro?</summary>
           <div class="faq-body">
-            The 3 official interchange stations are: 1. <strong>Old High Court</strong> (Blue Line ⇄ Red Line), 2. <strong>Koteshwar Road</strong> (Red Line ⇄ Green Line), and 3. <strong>GNLU</strong> (Green Line ⇄ Purple Line GIFT City branch).
+            The 3 official interchange stations are: 1. <strong>Old High Court</strong> (Blue Line ⇄ Red Line), 2. <strong>Koteshwar Road</strong> (Red Line ⇄ Yellow Line), and 3. <strong>GNLU</strong> (Yellow Line ⇄ Purple Line GIFT City branch).
           </div>
         </details>
       </div>
@@ -2325,7 +2140,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Which is the nearest operational metro station to Ahmedabad Airport?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The closest operational metro station to Ahmedabad Airport is Koteshwar Road Metro Station (approximately 6.8 km away on the Red/Green corridor), followed by Motera Stadium Metro Station (approximately 7.5 km away). From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes.',
+          text: 'The closest operational metro station to Ahmedabad Airport is Koteshwar Road Metro Station (approximately 6.8 km away on the Red/Yellow corridor), followed by Motera Stadium Metro Station (approximately 7.5 km away). From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes.',
         },
       },
       {
@@ -2371,7 +2186,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <h1>How to Reach Ahmedabad Airport by Metro (${CURRENT_YEAR})</h1>
         <p class="hero-desc">
-          Verified guide for air travelers traveling to or from Sardar Vallabhbhai Patel International Airport (AMD / SVPIA). Because direct airport metro tracks are currently under construction as part of GMRC Phase 2A, air travelers connect via the nearest operational Red/Green Line stations and last-mile feeder options.
+          Verified guide for air travelers traveling to or from Sardar Vallabhbhai Patel International Airport (AMD / SVPIA). Because direct airport metro tracks are currently under construction as part of GMRC Phase 2A, air travelers connect via the nearest operational Red/Yellow Line stations and last-mile feeder options.
         </p>
       </section>
 
@@ -2413,7 +2228,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           <tbody>
             <tr>
               <td><a href="/station/koteshwar-road"><strong>Koteshwar Road</strong></a> (Closest)</td>
-              <td>Red &amp; Green Lines</td>
+              <td>Red &amp; Yellow Lines</td>
               <td><strong>6.8 km</strong></td>
               <td>12 – 15 mins</td>
               <td>Metered Auto-Rickshaw, Uber Auto / Ola Auto, App Cabs</td>
@@ -2464,8 +2279,8 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <div class="stat-card">
           <div class="stat-label">From Gandhinagar / GIFT City</div>
-          <div class="stat-val" style="font-size:1.15rem;">Green Line Direct</div>
-          <div class="stat-sub">Take Green Line directly south towards Koteshwar Road. Quickest connection for Gandhinagar and Secretariat flyers.</div>
+          <div class="stat-val" style="font-size:1.15rem;">Yellow Line Direct</div>
+          <div class="stat-sub">Take Yellow Line directly south towards Koteshwar Road. Quickest connection for Gandhinagar and Secretariat flyers.</div>
         </div>
       </div>
 
@@ -2487,7 +2302,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card">
           <summary>Which is the nearest operational metro station to Ahmedabad Airport?</summary>
           <div class="faq-body">
-            The closest operational metro station to Ahmedabad Airport is <strong>Koteshwar Road Metro Station (6.8 km away)</strong>, followed by <strong>Motera Stadium Metro Station (7.5 km away)</strong> on the Red/Green corridor. From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes.
+            The closest operational metro station to Ahmedabad Airport is <strong>Koteshwar Road Metro Station (6.8 km away)</strong>, followed by <strong>Motera Stadium Metro Station (7.5 km away)</strong> on the Red/Yellow corridor. From either station, commuters take a metered auto-rickshaw or app-based cab (Uber/Ola) to reach Terminal 1 (Domestic) or Terminal 2 (International) in approximately 12 to 18 minutes.
           </div>
         </details>
         <details class="faq-card">
@@ -2815,7 +2630,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Where is the Gandhinagar and GIFT City interchange?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Transfer from Ahmedabad Red Line to Gandhinagar Green Line occurs at Koteshwar Road Metro Station. Transfer to the Purple Line (GIFT City branch shuttle) takes place at GNLU Metro Station.',
+          text: 'Transfer from Ahmedabad Red Line to Gandhinagar Yellow Line occurs at Koteshwar Road Metro Station. Transfer to the Purple Line (GIFT City branch shuttle) takes place at GNLU Metro Station.',
         },
       },
     ],
@@ -2837,7 +2652,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <h1>Ahmedabad Metro Interchange Stations Guide (${CURRENT_YEAR})</h1>
         <p class="hero-desc">
-          How to transfer lines smoothly between Blue Line (East-West), Red Line (North-South), Green Line (Gandhinagar), and Purple Line (GIFT City). Everything about platform navigation, escalators, lifts, and ticketing rules.
+          How to transfer lines smoothly between Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar), and Purple Line (GIFT City). Everything about platform navigation, escalators, lifts, and ticketing rules.
         </p>
       </section>
 
@@ -2863,14 +2678,14 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             </tr>
             <tr>
               <td><a href="/station/koteshwar-road"><strong>Koteshwar Road</strong></a></td>
-              <td>Red Line ⇄ Green Line (Gandhinagar Extension)</td>
+              <td>Red Line ⇄ Yellow Line (Gandhinagar Extension)</td>
               <td>Cross-platform and concourse transfer</td>
               <td>~2 minutes</td>
               <td><strong>NO (Included in fare)</strong></td>
             </tr>
             <tr>
               <td><a href="/station/gnlu"><strong>GNLU</strong></a> (GIFT City Junction)</td>
-              <td>Green Line (Gandhinagar) ⇄ Purple Line (GIFT City)</td>
+              <td>Yellow Line (Gandhinagar) ⇄ Purple Line (GIFT City)</td>
               <td>Direct platform shuttle connection</td>
               <td>~1 – 2 minutes</td>
               <td><strong>NO (Included in fare)</strong></td>
@@ -2921,7 +2736,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card">
           <summary>Where is the Gandhinagar and GIFT City interchange?</summary>
           <div class="faq-body">
-            Transfer from Ahmedabad Red Line to Gandhinagar Green Line occurs at <strong>Koteshwar Road Metro Station</strong>. Transfer to the Purple Line (GIFT City branch shuttle) takes place at <strong>GNLU Metro Station</strong>.
+            Transfer from Ahmedabad Red Line to Gandhinagar Yellow Line occurs at <strong>Koteshwar Road Metro Station</strong>. Transfer to the Purple Line (GIFT City branch shuttle) takes place at <strong>GNLU Metro Station</strong>.
           </div>
         </details>
       </div>
@@ -3026,7 +2841,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <h1>Ahmedabad Metro Fare Slabs &amp; Ticket Prices (${CURRENT_YEAR})</h1>
         <p class="hero-desc">
-          Official Gujarat Metro Rail Corporation (GMRC) fare matrix covering all 53 operational stations across Blue Line, Red Line, Green Line (Gandhinagar), and Purple Line (GIFT City). Fares start at ₹5, cap at ₹25 within Ahmedabad city, and extend up to ₹40 for Gandhinagar inter-city travel, with a 10% discount on Smart Card &amp; NCMC payments.
+          Official Gujarat Metro Rail Corporation (GMRC) fare matrix covering all 53 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Fares start at ₹5, cap at ₹25 within Ahmedabad city, and extend up to ₹40 for Gandhinagar inter-city travel, with a 10% discount on Smart Card &amp; NCMC payments.
         </p>
         <div class="hero-actions">
           <a href="/routes" class="cta-btn">
@@ -3202,7 +3017,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <td><a href="/station/motera-stadium"><strong>Motera Stadium</strong></a></td>
               <td><a href="/station/sector-1"><strong>Sector 1 (Gandhinagar)</strong></a></td>
-              <td>Red → Green Corridor</td>
+              <td>Red → Yellow Corridor</td>
               <td><strong>₹20</strong></td>
               <td><strong style="color:#4ADE80;">₹18.00</strong></td>
               <td><a href="/route/motera-stadium-to-sector-1">View Route →</a></td>
@@ -3210,7 +3025,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <td><a href="/station/koteshwar-road"><strong>Koteshwar Road</strong></a></td>
               <td><a href="/station/mahatma-mandir"><strong>Mahatma Mandir</strong></a></td>
-              <td>Green Line Direct (20 stops)</td>
+              <td>Yellow Line Direct (20 stops)</td>
               <td><strong>₹25</strong></td>
               <td><strong style="color:#4ADE80;">₹22.50</strong></td>
               <td><a href="/route/koteshwar-road-to-mahatma-mandir">View Route →</a></td>
@@ -3353,11 +3168,22 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
   writeHtmlFile(path.join('fare-chart', 'index.html'), fareChartHtml);
 }
 
-// 3.8 Ahmedabad Metro Timings Guide (/timings)
+// 3.8 Ahmedabad Metro Timings Guide (/timings) — derived directly from timetable stats
 {
   const canonicalUrl = 'https://www.ahmedabadmetro.site/timings';
   const title = `Ahmedabad Metro Timings ${CURRENT_YEAR} - First & Last Train Schedule, Frequencies | AhmMetro`;
-  const description = 'Complete Ahmedabad Metro network schedule. First and last train timings across all 4 corridors (Blue, Red, Green & Purple Lines). Peak hours headway, Sunday timetable, and holiday operating hours.';
+  const description = `Complete Ahmedabad & Gandhinagar Metro timetable: Blue & Red Lines run from ~06:16 AM (peak 5–7 mins), Yellow Line (Sector 1) runs ${minsToTime(stationStats.sector_1.firstTrainWeekday)}–${minsToTime(stationStats.sector_1.lastTrainWeekday)}, and Sunday service runs all year.`;
+
+  const tg = stationStats.thaltej_gam;
+  const vg = stationStats.vastral_gam;
+  const apmcSt = stationStats.apmc;
+  const kotSt = stationStats.koteshwar_road;
+  const kalSt = stationStats.kalupur;
+  const ohcSt = stationStats.old_high_court;
+  const motSt = stationStats.motera_stadium;
+  const sec1St = stationStats.sector_1;
+  const mmSt = stationStats.mahatma_mandir;
+  const giftSt = stationStats.gift_city;
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -3377,7 +3203,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'What are the first and last train timings for Ahmedabad Metro?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'On the Blue Line (Thaltej Gam to Vastral Gam) and Red Line (APMC to Koteshwar Road), trains begin operations at 06:20 AM and 06:16 AM respectively, with the last train departing at 10:00 PM every night. The Green Line to Gandhinagar operates from 07:33 AM to 08:10 PM.',
+          text: `On the Blue Line (Thaltej Gam ↔ Vastral Gam), trains depart from ${minsToTime(tg.firstTrainWeekday)} until ${minsToTime(tg.lastTrainWeekday)} Mon–Fri (${minsToTime(tg.lastTrainSunday)} Sat/Sun). On the Red Line (APMC ↔ Koteshwar Road), trains depart from ${minsToTime(kotSt.firstTrainWeekday)} until ${minsToTime(apmcSt.lastTrainWeekday)}. On the Yellow Line to Gandhinagar, Sector 1 runs ${minsToTime(sec1St.firstTrainWeekday)} to ${minsToTime(sec1St.lastTrainWeekday)} and Mahatma Mandir departs ${minsToTime(mmSt.firstTrainWeekday)} to ${minsToTime(mmSt.lastTrainWeekday)}. Check exact upcoming departures live on AhmMetro (https://www.ahmedabadmetro.site).`,
         },
       },
       {
@@ -3385,7 +3211,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Does Ahmedabad Metro run on Sundays and public holidays?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, Ahmedabad Metro operates 365 days a year, including Sundays and public holidays. On Sundays and gazetted holidays, service begins at 07:00 AM on Blue and Red Lines with a uniform headway of 10–12 minutes throughout the day.',
+          text: `Yes, Ahmedabad & Gandhinagar Metro operates 365 days a year. On Sundays, Blue Line trains start at ${minsToTime(tg.firstTrainSunday)} and run until ${minsToTime(tg.lastTrainSunday)} (~12-minute uniform headway). Red Line and Yellow Line (Gandhinagar) run their full daily schedules from ${minsToTime(kotSt.firstTrainSunday)} / ${minsToTime(sec1St.firstTrainSunday)} until ${minsToTime(apmcSt.lastTrainSunday)} / ${minsToTime(sec1St.lastTrainSunday)}.`,
         },
       },
       {
@@ -3393,7 +3219,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'What is the train frequency during peak office hours?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'During morning peak hours (08:00 AM – 11:00 AM) and evening peak hours (05:00 PM – 08:00 PM), trains run every 5 to 7 minutes on both the Blue Line and Red Line. During off-peak afternoon hours, frequency is 10 to 12 minutes.',
+          text: 'During morning peak hours (08:00 AM – 11:00 AM) and evening peak hours (05:00 PM – 08:00 PM), trains run every 5 to 7 minutes on Blue and Red Lines, and 10 to 15 minutes off-peak. Gandhinagar Yellow Line runs every 15 to 25 minutes across sectors.',
         },
       },
       {
@@ -3401,7 +3227,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'What are the metro timings for GIFT City?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The Purple Line branch connecting GNLU to GIFT City operates during peak business hours in two operational shifts: morning service runs from 07:36 AM to 10:18 AM, and evening service runs from 04:06 PM to 07:15 PM, perfectly aligned with corporate office hours.',
+          text: `The Purple Line branch connecting GNLU to GIFT City operates during business shifts: morning service runs ${minsToTime(giftSt.firstTrainWeekday)} – 10:18 AM and evening service runs 04:06 PM – ${minsToTime(giftSt.lastTrainWeekday)}, with GMRC feeder buses suggested midday at GNLU.`,
         },
       },
       {
@@ -3409,7 +3235,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'What are the metro timings from Ahmedabad Junction (Kalupur) railway station?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'From Kalupur Railway Station (Blue Line), the first westbound train towards Thaltej Gam departs at 06:30 AM and the first eastbound train towards Vastral Gam departs at 06:32 AM. The last train in both directions departs Kalupur at approximately 10:15 PM.',
+          text: `From Kalupur Metro Station (Blue Line underground), the first departure is at ${minsToTime(kalSt.firstTrainWeekday)} and the last boardable departure is at ${minsToTime(kalSt.lastTrainWeekday)} on Mon–Sat (${minsToTime(kalSt.lastTrainSunday)} on Saturday/Sunday).`,
         },
       },
       {
@@ -3433,45 +3259,45 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 
       <section class="hero-card">
         <div class="badge-list">
-          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">725 Daily Scheduled Trips</span>
+          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">53 Stations Scheduled</span>
           <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">5–7 Min Peak Headway</span>
-          <span class="badge badge-gray">Updated ${CURRENT_MONTH_YEAR}</span>
+          <span class="badge badge-gray">Verified ${CURRENT_MONTH_YEAR} · GMRC Timetable</span>
         </div>
         <h1>Ahmedabad Metro Timetable &amp; Schedule (${CURRENT_YEAR})</h1>
-        <p class="hero-desc">
-          Verified operational timetable for the entire Gujarat Metro Rail Corporation (GMRC) network in Ahmedabad and Gandhinagar. Check first and last train departures, peak and off-peak train frequencies, Sunday timings, and late-night cricket match schedules.
+        <p class="hero-desc" data-speakable="true">
+          Verified operational timetable for the entire Gujarat Metro Rail Corporation (GMRC) network across Ahmedabad and Gandhinagar. Blue and Red Lines start at <strong>${minsToTime(kotSt.firstTrainWeekday)}–${minsToTime(tg.firstTrainWeekday)}</strong> (last departures up to <strong>${minsToTime(ohcSt.lastTrainWeekday)}</strong>); Gandhinagar Yellow Line runs <strong>${minsToTime(mmSt.firstTrainWeekday)}–${minsToTime(sec1St.lastTrainWeekday)}</strong> across key stops. Check <a href="/live">live running status &amp; next departures</a> anytime.
         </p>
         <div class="hero-actions">
-          <a href="/routes" class="cta-btn">
-            <span>Find Metro Routes &amp; Transfers</span>
+          <a href="/live" class="cta-btn">
+            <span>Track Live Next Trains</span>
             <span>→</span>
           </a>
-          <a href="/fare" class="cta-btn" style="background:#1E293B;color:#F8FAFC;">
-            <span>Fare Calculator</span>
+          <a href="/routes" class="cta-btn" style="background:#1E293B;color:#F8FAFC;">
+            <span>Plan Route &amp; Transfers</span>
           </a>
         </div>
       </section>
 
       <section class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Network Starts</div>
-          <div class="stat-val">06:20 AM</div>
-          <div class="stat-sub">Blue &amp; Red Lines (07:00 AM Sunday)</div>
+          <div class="stat-label">Network Starts Daily</div>
+          <div class="stat-val">${minsToTime(kotSt.firstTrainWeekday)}</div>
+          <div class="stat-sub">Red ${minsToTime(kotSt.firstTrainWeekday)} · Blue ${minsToTime(tg.firstTrainWeekday)} (daily)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Network Closes</div>
-          <div class="stat-val">10:00 PM</div>
-          <div class="stat-sub">Last train departure across terminals</div>
+          <div class="stat-label">Last Corridor Departures</div>
+          <div class="stat-val">${minsToTime(tg.lastTrainSunday)}</div>
+          <div class="stat-sub">Terminal ${minsToTime(tg.lastTrainWeekday)}–${minsToTime(tg.lastTrainSunday)} (mid-route past 11:20 PM)</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Morning Peak Hours</div>
           <div class="stat-val">08:00 – 11:00 AM</div>
-          <div class="stat-sub">Every 5–7 mins frequency</div>
+          <div class="stat-sub">Every 5–7 mins (Blue &amp; Red)</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Evening Peak Hours</div>
           <div class="stat-val">05:00 – 08:00 PM</div>
-          <div class="stat-sub">Every 5–7 mins frequency</div>
+          <div class="stat-sub">Every 5–7 mins (Blue &amp; Red)</div>
         </div>
       </section>
 
@@ -3482,44 +3308,44 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <th>Metro Line</th>
               <th>Terminal Stations</th>
-              <th>First Train</th>
-              <th>Last Train</th>
+              <th>First Departure</th>
+              <th>Last Departure</th>
               <th>Peak Headway</th>
-              <th>Off-Peak Headway</th>
+              <th>Off-Peak / Sunday</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Blue Line (East-West)</strong></td>
               <td>Thaltej Gam ⇄ Vastral Gam</td>
-              <td>06:20 AM</td>
-              <td>10:00 PM</td>
+              <td>${minsToTime(tg.firstTrainWeekday)}</td>
+              <td>${minsToTime(tg.lastTrainWeekday)} (Sun: ${minsToTime(tg.lastTrainSunday)})</td>
               <td>5–7 mins</td>
-              <td>10–12 mins</td>
+              <td>10–15 mins (Sun: 12m)</td>
             </tr>
             <tr>
               <td><strong>Red Line (North-South)</strong></td>
               <td>APMC (Vasna) ⇄ Koteshwar Road</td>
-              <td>06:16 AM</td>
-              <td>10:00 PM</td>
+              <td>${minsToTime(kotSt.firstTrainWeekday)}</td>
+              <td>${minsToTime(apmcSt.lastTrainWeekday)}</td>
               <td>5–7 mins</td>
-              <td>10–12 mins</td>
+              <td>10–15 mins (daily)</td>
             </tr>
             <tr>
-              <td><strong>Green Line (Gandhinagar)</strong></td>
+              <td><strong>Yellow Line (Gandhinagar)</strong></td>
               <td>Koteshwar Road ⇄ Mahatma Mandir</td>
-              <td>07:33 AM</td>
-              <td>08:10 PM</td>
-              <td>15–20 mins</td>
-              <td>20 mins</td>
+              <td>${minsToTime(mmSt.firstTrainWeekday)} (Sector 1: ${minsToTime(sec1St.firstTrainWeekday)})</td>
+              <td>${minsToTime(mmSt.lastTrainWeekday)} (Sector 1: ${minsToTime(sec1St.lastTrainWeekday)})</td>
+              <td>15–25 mins</td>
+              <td>15–25 mins (daily)</td>
             </tr>
             <tr>
               <td><strong>Purple Line (GIFT City)</strong></td>
               <td>GNLU ⇄ GIFT City</td>
               <td>07:36 AM / 04:06 PM</td>
-              <td>10:18 AM / 07:15 PM</td>
-              <td>8–12 mins</td>
-              <td>15 mins</td>
+              <td>10:18 AM / ${minsToTime(giftSt.lastTrainWeekday)}</td>
+              <td>8–15 mins</td>
+              <td>Shift service (feeder midday)</td>
             </tr>
           </tbody>
         </table>
@@ -3532,9 +3358,9 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <th>Station Name</th>
               <th>Corridor / Line</th>
-              <th>Train Direction / Destination</th>
-              <th>First Train</th>
-              <th>Last Train</th>
+              <th>First Train (Mon–Sat)</th>
+              <th>Last Train (Mon–Sat)</th>
+              <th>Sunday Window</th>
               <th>Station Details</th>
             </tr>
           </thead>
@@ -3542,81 +3368,81 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <td><a href="/station/thaltej-gam"><strong>Thaltej Gam</strong></a></td>
               <td>Blue Line</td>
-              <td>Eastbound towards Vastral Gam</td>
-              <td><strong>06:20 AM</strong></td>
-              <td><strong>10:00 PM</strong></td>
+              <td><strong>${minsToTime(tg.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(tg.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(tg.firstTrainSunday)} – ${minsToTime(tg.lastTrainSunday)}</td>
               <td><a href="/station/thaltej-gam">Timetable →</a></td>
             </tr>
             <tr>
               <td><a href="/station/vastral-gam"><strong>Vastral Gam</strong></a></td>
               <td>Blue Line</td>
-              <td>Westbound towards Thaltej Gam</td>
-              <td><strong>06:20 AM</strong></td>
-              <td><strong>10:00 PM</strong></td>
+              <td><strong>${minsToTime(vg.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(vg.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(vg.firstTrainSunday)} – ${minsToTime(vg.lastTrainSunday)}</td>
               <td><a href="/station/vastral-gam">Timetable →</a></td>
             </tr>
             <tr>
-              <td><a href="/station/apmc"><strong>APMC (Vasna)</strong></a></td>
-              <td>Red Line</td>
-              <td>Northbound towards Koteshwar Road</td>
-              <td><strong>06:16 AM</strong></td>
-              <td><strong>10:00 PM</strong></td>
-              <td><a href="/station/apmc">Timetable →</a></td>
-            </tr>
-            <tr>
-              <td><a href="/station/koteshwar-road"><strong>Koteshwar Road</strong></a></td>
-              <td>Red &amp; Green Lines</td>
-              <td>Southbound towards APMC (Vasna)</td>
-              <td><strong>06:16 AM</strong></td>
-              <td><strong>10:00 PM</strong></td>
-              <td><a href="/station/koteshwar-road">Timetable →</a></td>
-            </tr>
-            <tr>
               <td><a href="/station/kalupur"><strong>Kalupur (Railway Junction)</strong></a></td>
-              <td>Blue Line</td>
-              <td>Westbound towards Thaltej Gam</td>
-              <td><strong>06:30 AM</strong></td>
-              <td><strong>10:15 PM</strong></td>
-              <td><a href="/station/kalupur">Timetable →</a></td>
-            </tr>
-            <tr>
-              <td><a href="/station/kalupur"><strong>Kalupur (Railway Junction)</strong></a></td>
-              <td>Blue Line</td>
-              <td>Eastbound towards Vastral Gam</td>
-              <td><strong>06:32 AM</strong></td>
-              <td><strong>10:15 PM</strong></td>
+              <td>Blue Line (Underground)</td>
+              <td><strong>${minsToTime(kalSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(kalSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(kalSt.firstTrainSunday)} – ${minsToTime(kalSt.lastTrainSunday)}</td>
               <td><a href="/station/kalupur">Timetable →</a></td>
             </tr>
             <tr>
               <td><a href="/station/old-high-court"><strong>Old High Court (Interchange)</strong></a></td>
               <td>Blue &amp; Red Lines</td>
-              <td>All directions (East/West/North/South)</td>
-              <td><strong>06:25 AM</strong></td>
-              <td><strong>10:12 PM</strong></td>
+              <td><strong>${minsToTime(ohcSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(ohcSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(ohcSt.firstTrainSunday)} – ${minsToTime(ohcSt.lastTrainSunday)}</td>
               <td><a href="/station/old-high-court">Timetable →</a></td>
+            </tr>
+            <tr>
+              <td><a href="/station/apmc"><strong>APMC (Vasna)</strong></a></td>
+              <td>Red Line</td>
+              <td><strong>${minsToTime(apmcSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(apmcSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(apmcSt.firstTrainSunday)} – ${minsToTime(apmcSt.lastTrainSunday)}</td>
+              <td><a href="/station/apmc">Timetable →</a></td>
             </tr>
             <tr>
               <td><a href="/station/motera-stadium"><strong>Motera Stadium</strong></a></td>
               <td>Red Line</td>
-              <td>Southbound towards APMC</td>
-              <td><strong>06:22 AM</strong></td>
-              <td><strong>10:08 PM</strong></td>
+              <td><strong>${minsToTime(motSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(motSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(motSt.firstTrainSunday)} – ${minsToTime(motSt.lastTrainSunday)}</td>
               <td><a href="/station/motera-stadium">Timetable →</a></td>
             </tr>
             <tr>
+              <td><a href="/station/koteshwar-road"><strong>Koteshwar Road (Interchange)</strong></a></td>
+              <td>Red &amp; Yellow Lines</td>
+              <td><strong>${minsToTime(kotSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(kotSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(kotSt.firstTrainSunday)} – ${minsToTime(kotSt.lastTrainSunday)}</td>
+              <td><a href="/station/koteshwar-road">Timetable →</a></td>
+            </tr>
+            <tr>
+              <td><a href="/station/sector-1"><strong>Sector 1 (Gandhinagar)</strong></a></td>
+              <td>Yellow Line</td>
+              <td><strong>${minsToTime(sec1St.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(sec1St.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(sec1St.firstTrainSunday)} – ${minsToTime(sec1St.lastTrainSunday)}</td>
+              <td><a href="/station/sector-1">Timetable →</a></td>
+            </tr>
+            <tr>
               <td><a href="/station/mahatma-mandir"><strong>Mahatma Mandir (Gandhinagar)</strong></a></td>
-              <td>Green Line</td>
-              <td>Southbound towards Koteshwar Road</td>
-              <td><strong>07:33 AM</strong></td>
-              <td><strong>08:10 PM</strong></td>
+              <td>Yellow Line</td>
+              <td><strong>${minsToTime(mmSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(mmSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(mmSt.firstTrainSunday)} – ${minsToTime(mmSt.lastTrainSunday)}</td>
               <td><a href="/station/mahatma-mandir">Timetable →</a></td>
             </tr>
             <tr>
               <td><a href="/station/gift-city"><strong>GIFT City</strong></a></td>
               <td>Purple Line</td>
-              <td>Westbound towards GNLU Interchange</td>
-              <td><strong>07:45 AM / 04:15 PM</strong></td>
-              <td><strong>10:18 AM / 07:15 PM</strong></td>
+              <td><strong>${minsToTime(giftSt.firstTrainWeekday)}</strong></td>
+              <td><strong>${minsToTime(giftSt.lastTrainWeekday)}</strong></td>
+              <td>${minsToTime(giftSt.firstTrainSunday)} – ${minsToTime(giftSt.lastTrainSunday)}</td>
               <td><a href="/station/gift-city">Timetable →</a></td>
             </tr>
           </tbody>
@@ -3628,31 +3454,31 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <div class="stat-card">
           <div class="stat-label">Morning Rush Hours</div>
           <div class="stat-val" style="font-size:1.15rem;">5 – 7 Mins</div>
-          <div class="stat-sub">08:00 AM – 11:00 AM. Highest passenger volume with rapid train turnarounds.</div>
+          <div class="stat-sub">08:00 AM – 11:00 AM on Blue &amp; Red Lines. Rapid peak turnarounds.</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Midday Regular Hours</div>
-          <div class="stat-val" style="font-size:1.15rem;">10 – 12 Mins</div>
-          <div class="stat-sub">11:00 AM – 05:00 PM. Steady midday schedule across all active stations.</div>
+          <div class="stat-val" style="font-size:1.15rem;">10 – 15 Mins</div>
+          <div class="stat-sub">11:00 AM – 05:00 PM across Ahmedabad corridors (Yellow 15–25m).</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Evening Rush Hours</div>
           <div class="stat-val" style="font-size:1.15rem;">5 – 7 Mins</div>
-          <div class="stat-sub">05:00 PM – 08:00 PM. Return commute service with increased fleet capacity.</div>
+          <div class="stat-sub">05:00 PM – 08:00 PM return commute service on Blue &amp; Red Lines.</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Night Hours</div>
           <div class="stat-val" style="font-size:1.15rem;">12 – 15 Mins</div>
-          <div class="stat-sub">08:00 PM – 10:00 PM. Gradual wind-down until final terminal departures.</div>
+          <div class="stat-sub">08:00 PM until final terminal &amp; mid-corridor departures.</div>
         </div>
       </div>
 
       <h2 class="section-title">📅 Sunday &amp; Special Event Operating Timetable</h2>
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Sundays &amp; Gazetted Holidays</div>
-          <div class="stat-val" style="font-size:1.15rem;">07:00 AM – 10:00 PM</div>
-          <div class="stat-sub">Services begin slightly later on Sunday mornings with a steady 10–12 minute headway throughout the day.</div>
+          <div class="stat-label">Sundays &amp; Public Holidays</div>
+          <div class="stat-val" style="font-size:1.15rem;">${minsToTime(tg.firstTrainSunday)} – ${minsToTime(tg.lastTrainSunday)}</div>
+          <div class="stat-sub">Blue Line runs ~12-minute uniform headway; Red &amp; Yellow Lines run their daily schedule.</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Match Days at Motera Stadium</div>
@@ -3666,31 +3492,31 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card" open>
           <summary>What are the first and last train timings for Ahmedabad Metro?</summary>
           <div class="faq-body">
-            On the Blue Line (Thaltej Gam ⇄ Vastral Gam) and Red Line (APMC ⇄ Koteshwar Road), operations start at <strong>06:20 AM</strong> and <strong>06:16 AM</strong> respectively, and close with the final departure at <strong>10:00 PM</strong> daily. The Green Line operates from 07:33 AM to 08:10 PM.
+            Blue Line starts at <strong>${minsToTime(tg.firstTrainWeekday)}</strong> with terminal last trains at <strong>${minsToTime(tg.lastTrainWeekday)}</strong> (${minsToTime(tg.lastTrainSunday)} Sat/Sun). Red Line starts at <strong>${minsToTime(kotSt.firstTrainWeekday)}</strong> until <strong>${minsToTime(apmcSt.lastTrainWeekday)}</strong>. Yellow Line (Gandhinagar) runs <strong>${minsToTime(mmSt.firstTrainWeekday)}</strong> to <strong>${minsToTime(mmSt.lastTrainWeekday)}</strong> at Mahatma Mandir and <strong>${minsToTime(sec1St.firstTrainWeekday)}</strong> to <strong>${minsToTime(sec1St.lastTrainWeekday)}</strong> at Sector 1. View exact real-time departures on <a href="/live">AhmMetro Live Status</a>.
           </div>
         </details>
         <details class="faq-card">
           <summary>Does Ahmedabad Metro run on Sundays and public holidays?</summary>
           <div class="faq-body">
-            Yes, Ahmedabad Metro runs 365 days a year. On Sundays and national holidays, morning operations begin at <strong>07:00 AM</strong> with consistent 10–12 minute train frequencies throughout the afternoon and evening.
+            Yes, Ahmedabad Metro operates 365 days a year. Blue Line runs from <strong>${minsToTime(tg.firstTrainSunday)}</strong> to <strong>${minsToTime(tg.lastTrainSunday)}</strong> (~12 min intervals), while Red Line and Yellow Line (Gandhinagar) run their normal daily timetables.
           </div>
         </details>
         <details class="faq-card">
           <summary>What is the train frequency during peak office hours?</summary>
           <div class="faq-body">
-            During peak morning rush (08:00 AM to 11:00 AM) and evening rush (05:00 PM to 08:00 PM), trains arrive every <strong>5 to 7 minutes</strong> on Blue and Red Lines. Off-peak midday headway is 10 to 12 minutes.
+            During peak morning rush (08:00 AM to 11:00 AM) and evening rush (05:00 PM to 08:00 PM), trains arrive every <strong>5 to 7 minutes</strong> on Blue and Red Lines (10–15 minutes off-peak). Gandhinagar Yellow Line runs every 15–25 minutes.
           </div>
         </details>
         <details class="faq-card">
           <summary>What are the metro timings for GIFT City?</summary>
           <div class="faq-body">
-            The Purple Line connects GNLU to GIFT City during tech park office shifts in two windows: morning service runs from <strong>07:36 AM to 10:18 AM</strong> and evening service runs from <strong>04:06 PM to 07:15 PM</strong>.
+            The Purple Line connects GNLU to GIFT City during office shifts: morning service runs from <strong>07:36 AM to 10:18 AM</strong> and evening service runs from <strong>04:06 PM to ${minsToTime(giftSt.lastTrainWeekday)}</strong>.
           </div>
         </details>
         <details class="faq-card">
           <summary>What are the metro timings from Ahmedabad Junction (Kalupur) railway station?</summary>
           <div class="faq-body">
-            At Kalupur Railway Station, the first westbound train toward Thaltej Gam departs at <strong>06:30 AM</strong>, while the first eastbound train toward Vastral Gam departs at <strong>06:32 AM</strong>. The last train in both directions departs at approximately <strong>10:15 PM</strong>.
+            At Kalupur Metro Station, first departure is <strong>${minsToTime(kalSt.firstTrainWeekday)}</strong> and last departure is <strong>${minsToTime(kalSt.lastTrainWeekday)}</strong> Mon–Fri (<strong>${minsToTime(kalSt.lastTrainSunday)}</strong> Saturday/Sunday).
           </div>
         </details>
         <details class="faq-card">
@@ -3713,6 +3539,222 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
   });
 
   writeHtmlFile(path.join('timings', 'index.html'), html);
+}
+
+// 3.9 Live Metro Running Status & Real-Time Train Tracker (/live)
+{
+  const canonicalUrl = 'https://www.ahmedabadmetro.site/live';
+  const title = `Ahmedabad Metro Live Tracking, Running Status & Where is My Train (${CURRENT_YEAR}) | AhmMetro`;
+  const description = 'Track live Ahmedabad & Gandhinagar Metro train positions, check metro running status today, see upcoming departures across all 53 stations, and check interchange delays on Blue, Red, Yellow & Purple lines.';
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.ahmedabadmetro.site/' },
+      { '@type': 'ListItem', position: 2, name: 'Live Tracking', item: canonicalUrl },
+    ],
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How can I check Ahmedabad Metro live running status and train location?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Open AhmMetro Live Map (https://www.ahmedabadmetro.site/) to view all currently operating trains across the Blue, Red, Yellow (Gandhinagar), and Purple (GIFT City) lines. Positions are simulated continuously from official Gujarat Metro Rail Corporation (GMRC) timetables and segment travel times.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is Ahmedabad Metro running today and on Sundays?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, Ahmedabad & Gandhinagar Metro runs 365 days a year including Sundays and public holidays. Blue Line starts at 06:20 AM, Red Line at ~06:16 AM, and Yellow Line (Gandhinagar) around 06:40–06:56 AM.',
+        },
+      },
+    ],
+  };
+
+  const bodyContent = `
+    ${renderHeader()}
+    <main class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>›</span>
+        <span style="color: #F8FAFC;">Live Metro Tracking</span>
+      </nav>
+      <section class="hero-card">
+        <div class="badge-list">
+          <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">● Official GMRC Timetable Sync</span>
+          <span class="badge badge-gray">Updated ${CURRENT_MONTH_YEAR}</span>
+        </div>
+        <h1>Ahmedabad Metro Live Tracking &amp; Running Status</h1>
+        <p class="hero-desc" data-speakable="true">
+          Track active metro trains in real time along all 53 operational stations on <strong>AhmMetro</strong>. Using official GMRC daily timetables and verified inter-station segment durations, see where your next train is, live arrival countdowns, and transfer waits across Blue, Red, Yellow, and Purple corridors.
+        </p>
+        <div class="hero-actions">
+          <a href="/?view=map" class="cta-btn">
+            <span>Open Live Train Map Now</span>
+            <span>→</span>
+          </a>
+          <a href="/routes" class="cta-btn" style="background:#1E293B;color:#F8FAFC;">
+            <span>Plan Route &amp; Check Transfers</span>
+          </a>
+        </div>
+      </section>
+
+      <h2 class="section-title">📍 Check Live Next Trains by Major Hub</h2>
+      <div class="route-cards-grid">
+        ${['kalupur', 'old_high_court', 'thaltej', 'sector_1', 'motera_stadium', 'paldi', 'apmc', 'gift_city']
+          .map((hubId) => {
+            const st = stationStats[hubId];
+            if (!st) return '';
+            return `<a href="/station/${st.slug}" class="route-card">
+              <div class="route-card-header">
+                <span class="route-dest">${st.name}</span>
+                <span class="route-fare">${minsToTime(st.firstTrainWeekday)}</span>
+              </div>
+              <div class="route-details">
+                <span>Last: ${minsToTime(st.lastTrainWeekday)}</span>
+                <span>•</span>
+                <span style="color:#38BDF8;">View Station →</span>
+              </div>
+            </a>`;
+          })
+          .join('')}
+      </div>
+    </main>
+    ${renderFooter()}
+  `;
+
+  writeHtmlFile(
+    path.join('live', 'index.html'),
+    buildHtmlPage({
+      title,
+      description,
+      canonicalUrl,
+      jsonLdArray: [breadcrumbSchema, faqSchema],
+      bodyContent,
+    })
+  );
+}
+
+// 3.10 Ahmedabad to Gandhinagar Metro Route Guide (/gandhinagar)
+{
+  const canonicalUrl = 'https://www.ahmedabadmetro.site/gandhinagar';
+  const title = `Ahmedabad to Gandhinagar Metro Route, Timings & Fare (${CURRENT_YEAR}) | AhmMetro`;
+  const description = 'Direct Ahmedabad to Gandhinagar Metro guide (Yellow & Purple Lines): fares, timings and through-trains to Sector 1, Infocity, GNLU, Sachivalaya, Akshardham, Mahatma Mandir & GIFT City.';
+
+  const gandhinagarHubPairs = [
+    ['kalupur', 'sector_1'],
+    ['old_high_court', 'sector_1'],
+    ['thaltej', 'sector_1'],
+    ['jivraj_park', 'mahatma_mandir'],
+    ['jivraj_park', 'sector_1'],
+    ['paldi', 'sector_1'],
+    ['apmc', 'mahatma_mandir'],
+    ['kalupur', 'mahatma_mandir'],
+    ['kalupur', 'gift_city'],
+  ]
+    .map(([a, b]) => computeRouteDetails(a, b, stationStats, directPairs))
+    .filter(Boolean);
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.ahmedabadmetro.site/' },
+      { '@type': 'ListItem', position: 2, name: 'Ahmedabad to Gandhinagar Metro', item: canonicalUrl },
+    ],
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How to travel from Ahmedabad to Gandhinagar by metro?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Board the Red Line or transfer at Old High Court (from Blue Line) heading north towards Koteshwar Road, Infocity, Sector 1, Sachivalaya, Akshardham, and Mahatma Mandir on the Yellow Line. Several trains run directly through between APMC and Gandhinagar without changing at Koteshwar Road. Fares range from ₹15 to ₹40 (10% off with Smart Card).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What are Gandhinagar Yellow Line metro timings?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Gandhinagar corridor trains operate daily including Sundays. Sector 1 runs from ${minsToTime(stationStats.sector_1.firstTrainWeekday)} to ${minsToTime(stationStats.sector_1.lastTrainWeekday)}, and Mahatma Mandir departures run from ${minsToTime(stationStats.mahatma_mandir.firstTrainWeekday)} to ${minsToTime(stationStats.mahatma_mandir.lastTrainWeekday)}, at 15–25 minute intervals.`,
+        },
+      },
+    ],
+  };
+
+  const bodyContent = `
+    ${renderHeader()}
+    <main class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>›</span>
+        <span style="color: #F8FAFC;">Ahmedabad to Gandhinagar Metro</span>
+      </nav>
+      <section class="hero-card">
+        <div class="badge-list">
+          <span class="badge" style="background:#CA8A0420;color:#FACC15;border:1px solid #EAB30850;">Yellow Line &amp; Purple Line</span>
+          <span class="badge badge-gray">Verified ${CURRENT_MONTH_YEAR}</span>
+        </div>
+        <h1>Ahmedabad to Gandhinagar Metro Route, Timings &amp; Fare</h1>
+        <p class="hero-desc" data-speakable="true">
+          Connecting Ahmedabad (Blue &amp; Red Lines) to <strong>Gandhinagar</strong> (GNLU, Infocity, Sector 1, Sachivalaya, Akshardham, Mahatma Mandir) and <strong>GIFT City</strong>. Sector-to-sector intervals run every <strong>15–25 minutes daily</strong> (including Sundays), with fares from ₹15 to ₹40.
+        </p>
+        <div class="hero-actions">
+          <a href="/?line=green" class="cta-btn">
+            <span>View Gandhinagar Corridor on Map</span>
+            <span>→</span>
+          </a>
+          <a href="/gift-city" class="cta-btn" style="background:#1E293B;color:#F8FAFC;">
+            <span>GIFT City Branch Guide</span>
+          </a>
+        </div>
+      </section>
+
+      <h2 class="section-title">🚆 Popular Ahmedabad → Gandhinagar Metro Routes</h2>
+      <div class="route-cards-grid">
+        ${gandhinagarHubPairs
+          .map(
+            (r) => `<a href="/route/${r.routeSlug}" class="route-card">
+              <div class="route-card-header">
+                <span class="route-dest">${r.fromName} → ${r.toName}</span>
+                <span class="route-fare">₹${r.fare}</span>
+              </div>
+              <div class="route-details">
+                <span>⏱️ ~${r.travelTimeMins} mins</span>
+                <span>•</span>
+                <span>${r.stopsCount} stops</span>
+                <span>•</span>
+                <span>${r.firstTrain}–${r.lastTrain}</span>
+              </div>
+            </a>`
+          )
+          .join('')}
+      </div>
+    </main>
+    ${renderFooter()}
+  `;
+
+  writeHtmlFile(
+    path.join('gandhinagar', 'index.html'),
+    buildHtmlPage({
+      title,
+      description,
+      canonicalUrl,
+      jsonLdArray: [breadcrumbSchema, faqSchema],
+      bodyContent,
+    })
+  );
 }
 
 // ==========================================
@@ -3802,7 +3844,7 @@ for (const key of LINE_KEYS) {
         </div>
         <div class="stat-card">
           <div class="stat-label">Ticket Fare Slabs</div>
-          <div class="stat-val">₹5 – ₹30</div>
+          <div class="stat-val">₹5 – ₹40</div>
           <div class="stat-sub">10% discount on Smart Card</div>
         </div>
       </section>
@@ -3848,5 +3890,26 @@ for (const key of LINE_KEYS) {
 
   writeHtmlFile(path.join('line', line.slug, 'index.html'), html);
 }
+
+// ==========================================
+// 5. HIGH-INTENT EVENT GUIDES (/stadium, /gift-city) & GUJARATI / HINDI STATIC PAGES
+// ==========================================
+generateGrowthAndLocalizedPages({
+  currentYear: CURRENT_YEAR,
+  stationStats,
+  directPairs,
+  routeList: ROUTE_LIST,
+  headAssets: {
+    fontLinks,
+    stylesheetLinks,
+    scriptTags,
+    pwaScript,
+    renderEnHeader: renderHeader,
+    renderEnFooter: renderFooter,
+  },
+  staticCss: STATIC_CSS,
+  writeDistOnly,
+  writePublicAndDist: writeHtmlFile,
+});
 
 console.log('All static pages generated successfully!');

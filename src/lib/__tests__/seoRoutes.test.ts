@@ -8,6 +8,10 @@ import {
   parseRouteSlug,
   METRO_LINES,
   slugToLineKey,
+  extractLangFromPathname,
+  resolveSeoPathname,
+  formatSeoStationName,
+  buildRouteSeoMeta,
 } from '../seoRoutes';
 
 describe('SEO & SSG Route Engine (Gate 1)', () => {
@@ -67,5 +71,86 @@ describe('SEO & SSG Route Engine (Gate 1)', () => {
     expect(METRO_LINES.red.stationCount).toBe(14);
     expect(METRO_LINES.green.stationCount).toBe(20);
     expect(METRO_LINES.purple.stationCount).toBe(3);
+  });
+
+  it('extracts language prefix cleanly from localized SEO paths', () => {
+    expect(extractLangFromPathname('/')).toEqual({ lang: 'en', cleanPath: '/' });
+    expect(extractLangFromPathname('/gu')).toEqual({ lang: 'gu', cleanPath: '/' });
+    expect(extractLangFromPathname('/gu/')).toEqual({ lang: 'gu', cleanPath: '/' });
+    expect(extractLangFromPathname('/hi/station/kalupur')).toEqual({ lang: 'hi', cleanPath: '/station/kalupur' });
+    expect(extractLangFromPathname('/gu/route/kalupur-to-thaltej')).toEqual({
+      lang: 'gu',
+      cleanPath: '/route/kalupur-to-thaltej',
+    });
+  });
+
+  it('resolves all high-intent guide, line, stadium, gift-city, station, and route URLs cleanly', () => {
+    expect(resolveSeoPathname('/fare')).toMatchObject({ lang: 'en', guideKey: 'fare', isDeepLinkPath: true });
+    expect(resolveSeoPathname('/fare-chart')).toMatchObject({ lang: 'en', guideKey: 'fare', isDeepLinkPath: true });
+    expect(resolveSeoPathname('/timings')).toMatchObject({ lang: 'en', guideKey: 'timings', isDeepLinkPath: true });
+    expect(resolveSeoPathname('/parking')).toMatchObject({ lang: 'en', guideKey: 'parking', isDeepLinkPath: true });
+    expect(resolveSeoPathname('/airport')).toMatchObject({
+      lang: 'en',
+      guideKey: 'airport',
+      stationId: 'koteshwar_road',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/interchange')).toMatchObject({
+      lang: 'en',
+      guideKey: 'interchange',
+      stationId: 'old_high_court',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/gu/stadium')).toMatchObject({
+      lang: 'gu',
+      guideKey: 'stadium',
+      stationId: 'motera_stadium',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/hi/gift-city')).toMatchObject({
+      lang: 'hi',
+      guideKey: 'gift-city',
+      stationId: 'gift_city',
+      lineKey: 'purple',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/line/yellow-line')).toMatchObject({
+      lang: 'en',
+      lineKey: 'green',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/live')).toMatchObject({
+      lang: 'en',
+      guideKey: 'map',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/gandhinagar')).toMatchObject({
+      lang: 'en',
+      lineKey: 'green',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/random-nonexistent-path').isDeepLinkPath).toBe(false);
+  });
+
+  it('formats Sector-1 / Sector-10A naturally and builds under-60-char query-matched route titles', () => {
+    expect(formatSeoStationName('Sector-1')).toBe('Sector 1');
+    expect(formatSeoStationName('Sector-10A')).toBe('Sector 10A');
+    expect(formatSeoStationName('S P Stadium')).toBe('SP Stadium');
+    expect(formatSeoStationName('Thaltej')).toBe('Thaltej');
+
+    const meta = buildRouteSeoMeta('Sector-1', 'Thaltej', {
+      travelTimeMins: 65,
+      stopsCount: 26,
+      distanceKm: '30.1',
+      fare: 30,
+      discountFare: '27.00',
+      firstTrain: '06:56 AM',
+      lastTrain: '09:46 PM',
+      interchange: 'Old High Court',
+    });
+    expect(meta.title).toBe('Sector 1 to Thaltej Metro Time, Fare & Route | AhmMetro');
+    expect(meta.title.length).toBeLessThanOrEqual(63);
+    expect(meta.h1).toBe('Sector 1 to Thaltej Metro Time, Route & Fare');
+    expect(meta.description).toContain('Sector 1 to Thaltej Metro takes ~65 mins');
   });
 });

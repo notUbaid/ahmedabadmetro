@@ -19,6 +19,8 @@
     <meta name="google-play-app" content="app-id=ahmedabadmetro.site" />
     <link rel="alternate" href="android-app://ahmedabadmetro.site/https/www.ahmedabadmetro.site/" />
     <link rel="alternate" hreflang="en-IN" href="https://www.ahmedabadmetro.site/fare" />
+    <link rel="alternate" hreflang="gu-IN" href="https://www.ahmedabadmetro.site/gu/fare" />
+    <link rel="alternate" hreflang="hi-IN" href="https://www.ahmedabadmetro.site/hi/fare" />
     <link rel="alternate" hreflang="x-default" href="https://www.ahmedabadmetro.site/fare" />
     
     <meta property="og:type" content="website" />
@@ -40,13 +42,8 @@
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
     <meta name="theme-color" content="#0066CC" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" crossorigin href="/assets/index-CDJ7dfin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" crossorigin href="/assets/index-BHlNg-9T.css">
     <style>
   :root {
     --brand-blue: #0066CC;
@@ -63,8 +60,16 @@
     --border-color: #1E293B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  @font-face {
+    font-family: 'Outfit Fallback';
+    src: local('Roboto'), local('Segoe UI'), local('Arial');
+    size-adjust: 100%;
+    ascent-override: 98%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+  }
   body {
-    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-primary);
     line-height: 1.6;
@@ -553,6 +558,8 @@
           <a href="/fare">Fare Calculator</a>
           <a href="/timings">Timings</a>
           <a href="/airport">Airport Guide</a>
+          <a href="/stadium">Stadium</a>
+          <a href="/gift-city">GIFT City</a>
           <a href="/parking">Parking</a>
           <a href="/interchange">Interchange</a>
         </nav>
@@ -577,7 +584,7 @@
         </div>
         <h1>Ahmedabad Metro Fare Slabs &amp; Ticket Prices (2026)</h1>
         <p class="hero-desc">
-          Official Gujarat Metro Rail Corporation (GMRC) fare matrix covering all 53 operational stations across Blue Line, Red Line, Green Line (Gandhinagar), and Purple Line (GIFT City). Fares start at ₹5, cap at ₹25 within Ahmedabad city, and extend up to ₹40 for Gandhinagar inter-city travel, with a 10% discount on Smart Card &amp; NCMC payments.
+          Official Gujarat Metro Rail Corporation (GMRC) fare matrix covering all 53 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Fares start at ₹5, cap at ₹25 within Ahmedabad city, and extend up to ₹40 for Gandhinagar inter-city travel, with a 10% discount on Smart Card &amp; NCMC payments.
         </p>
         <div class="hero-actions">
           <a href="/routes" class="cta-btn">
@@ -753,7 +760,7 @@
             <tr>
               <td><a href="/station/motera-stadium"><strong>Motera Stadium</strong></a></td>
               <td><a href="/station/sector-1"><strong>Sector 1 (Gandhinagar)</strong></a></td>
-              <td>Red → Green Corridor</td>
+              <td>Red → Yellow Corridor</td>
               <td><strong>₹20</strong></td>
               <td><strong style="color:#4ADE80;">₹18.00</strong></td>
               <td><a href="/route/motera-stadium-to-sector-1">View Route →</a></td>
@@ -761,7 +768,7 @@
             <tr>
               <td><a href="/station/koteshwar-road"><strong>Koteshwar Road</strong></a></td>
               <td><a href="/station/mahatma-mandir"><strong>Mahatma Mandir</strong></a></td>
-              <td>Green Line Direct (20 stops)</td>
+              <td>Yellow Line Direct (20 stops)</td>
               <td><strong>₹25</strong></td>
               <td><strong style="color:#4ADE80;">₹22.50</strong></td>
               <td><a href="/route/koteshwar-road-to-mahatma-mandir">View Route →</a></td>
@@ -891,9 +898,13 @@
         <div class="footer-col">
           <h4>Essential Commuter Guides</h4>
           <ul>
+            <li><a href="/live">Live Metro Tracking &amp; Status</a></li>
+            <li><a href="/gandhinagar">Ahmedabad to Gandhinagar Metro</a></li>
             <li><a href="/fare">Official Metro Fare Slabs</a></li>
             <li><a href="/timings">Network Operating Timetable</a></li>
             <li><a href="/airport">Ahmedabad Metro to Airport</a></li>
+            <li><a href="/stadium">Narendra Modi Stadium Guide</a></li>
+            <li><a href="/gift-city">GIFT City &amp; PDEU Shuttle</a></li>
             <li><a href="/parking">Metro Parking Rates &amp; Stations</a></li>
             <li><a href="/interchange">Interchange Guide (Old High Court)</a></li>
           </ul>
@@ -917,7 +928,10 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.</div>
+        <div>
+          <div style="margin-bottom:0.5rem;"><a href="/">English</a> · <a href="/gu">ગુજરાતી</a> · <a href="/hi">हिन्दी</a></div>
+          © 2026 AhmMetro. Community transit guide for Gujarat Metro Rail Corporation (GMRC) network.
+        </div>
         <div>
           <a href="/privacy.html" style="margin-right: 1rem;">Privacy Policy</a>
           <a href="/sitemap.xml">XML Sitemap</a>
@@ -928,7 +942,7 @@
   
     </div>
     
-    <script type="module" crossorigin src="/assets/index-Ch-0z6hQ.js"></script>
+    <script type="module" crossorigin src="/assets/index-D4EdT9aU.js"></script>
     
   </body>
 </html>

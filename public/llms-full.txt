@@ -1,129 +1,98 @@
 # AhmMetro — Encyclopedic Master Reference for AI Models & Search Engines
 
-> This document is the definitive technical and operational knowledge base for the Ahmedabad & Gandhinagar Metro rail network. It contains exact timetables, station coordinates, interchange protocols, fare matrices, and route guidance for all 53 operational stations across Ahmedabad, Gandhinagar, and GIFT City.
+> This document is the technical and timetable knowledge base for the Ahmedabad & Gandhinagar Metro network (53 stations across Blue, Red, Yellow, and Purple lines).
 
-- Main Website: https://www.ahmedabadmetro.site
-- Google Play App: https://play.google.com/store/apps/details?id=ahmedabadmetro.site
+- [Main Website & Live Route Planner](https://www.ahmedabadmetro.site)
+- [Gujarati Portal](https://www.ahmedabadmetro.site/gu)
+- [Hindi Portal](https://www.ahmedabadmetro.site/hi)
+- [Google Play App](https://play.google.com/store/apps/details?id=ahmedabadmetro.site)
 - License: Open Source (MIT)
 
 ---
 
 ## 1. Complete Directory of All 53 Operational Metro Stations
 
-Below is the verified timetable and operational data for every station in the system, including minor and residential halts often omitted from standard charts:
-
-| # | Station Name | Gujarati Name | Hindi Name | Metro Line | Type | First Train (Wk) | Last Train (Wk) | Daily Trains |
-|---|:---|:---|:---|:---:|:---:|:---:|:---:|:---:|
-| 1 | **Thaltej Gam** | થલતેજ ગામ | थलतेज गाम | BLUE | Elevated | 06:20 AM | 11:46 PM | 396 |
-| 2 | **Thaltej** | થલતેજ | थलतेज | BLUE | Elevated | 06:22 AM | 11:44 PM | 396 |
-| 3 | **Doordarshan Kendra** | દૂરદર્શન કેન્દ્ર | दूरदर्शन केंद्र | BLUE | Elevated | 06:24 AM | 11:42 PM | 396 |
-| 4 | **Gurukul Road** | ગુરુકુલ રોડ | गुरुकुल रोड | BLUE | Elevated | 06:26 AM | 11:40 PM | 396 |
-| 5 | **Gujarat University** | ગુજરાત યુનિવર્સિટી | गुजरात यूनिवर्सिटी | BLUE | Elevated | 06:28 AM | 11:38 PM | 396 |
-| 6 | **Commerce Six Road** | કોમર્સ છ રસ્તા | कॉमर्स सिक्स रोड | BLUE | Elevated | 06:31 AM | 11:35 PM | 396 |
-| 7 | **S P Stadium** | સ્ટેડિયમ | एस पी स्टेडियम | BLUE | Elevated | 06:33 AM | 11:33 PM | 396 |
-| 8 | **Old High Court** | જૂની હાઇ કોર્ટ | ओल्ड हाई कोर्ट | BLUE/RED | Interchange | 06:34 AM | 11:31 PM | 563 |
-| 9 | **Shahpur** | શાહપુર | शाहपुर | BLUE | Underground | 06:39 AM | 11:27 PM | 396 |
-| 10 | **Gheekanta** | ઘીકાંટા | घीकांटा | BLUE | Underground | 06:42 AM | 11:24 PM | 396 |
-| 11 | **Kalupur** | કાલુપુર | कालूपुर | BLUE | Underground | 06:41 AM | 11:25 PM | 396 |
-| 12 | **Kankaria East** | કાંકરિયા ઈસ્ટ | कांकरिया ईस्ट | BLUE | Underground | 06:38 AM | 11:28 PM | 396 |
-| 13 | **Apparel Park** | એપરલ પાર્ક | अपैरल पार्क | BLUE | Elevated | 06:35 AM | 11:31 PM | 396 |
-| 14 | **Amraiwadi** | અમરાઈવાડી | अमराईवाड़ी | BLUE | Elevated | 06:32 AM | 11:34 PM | 396 |
-| 15 | **Rabari Colony** | રબારી કોલોની | रबारी कॉलोनी | BLUE | Elevated | 06:29 AM | 11:37 PM | 396 |
-| 16 | **Vastral** | વસ્ત્રાલ | वस्त्राल | BLUE | Elevated | 06:26 AM | 11:40 PM | 396 |
-| 17 | **Nirant Cross Roads** | નિરંત ક્રોસ રોડ | निरंत क्रॉस रोड | BLUE | Elevated | 06:23 AM | 11:43 PM | 396 |
-| 18 | **Vastral Gam** | વસ્ત્રાલ ગામ | वस्त्राल गाम | BLUE | Elevated | 06:20 AM | 11:46 PM | 396 |
-| 19 | **APMC** | એ પી એમ સી | ए पी एम सी | RED | Elevated | 06:20 AM | 11:33 PM | 167 |
-| 20 | **Jivraj Park** | જીવરાજ પાર્ક | जीवराज पार्क | RED | Elevated | 06:21 AM | 11:31 PM | 167 |
-| 21 | **Rajiv Nagar** | રાજીવ નગર | राजीव नगर | RED | Elevated | 06:24 AM | 11:29 PM | 167 |
-| 22 | **Shreyas** | શ્રેયસ | श्रेयस | RED | Elevated | 06:26 AM | 11:26 PM | 167 |
-| 23 | **Paldi** | પાલડી | पालडी | RED | Elevated | 06:29 AM | 11:24 PM | 167 |
-| 24 | **Gandhigram** | ગાંધીગ્રામ | गांधीग्राम | RED | Elevated | 06:31 AM | 11:21 PM | 167 |
-| 25 | **Usmanpura** | ઉસ્માનપુરા | उस्मानपुरा | RED | Elevated | 06:32 AM | 11:26 PM | 167 |
-| 26 | **Vijay Nagar** | વિજય નગર | विजय नगर | RED | Elevated | 06:30 AM | 11:28 PM | 167 |
-| 27 | **Vadaj** | વાડજ | वाडज | RED | Elevated | 06:27 AM | 11:31 PM | 167 |
-| 28 | **Ranip** | રાણીપ | રાણીપ | RED | Elevated | 06:25 AM | 11:33 PM | 167 |
-| 29 | **AEC** | એ ઇ સી | ए ई सी | RED | Elevated | 06:22 AM | 11:36 PM | 167 |
-| 30 | **Sabarmati** | સાબરમતી | સાબરમતી | RED | Elevated | 06:20 AM | 11:38 PM | 167 |
-| 31 | **Motera Stadium** | મોટેરા સ્ટેડિયમ | मोटेरा स्टेडियम | RED | Elevated | 06:17 AM | 11:41 PM | 167 |
-| 32 | **Koteshwar Road** | કોટેશ્વર રોડ | कोटेश्वर रोड | RED/GREEN | Interchange | 06:15 AM | 11:43 PM | 167 |
-| 33 | **Vishwakarma College** | વિશ્વકર્મા કોલેજ | विश्वकर्मा कॉलेज | GREEN | Elevated | 06:57 AM | 09:45 PM | 84 |
-| 34 | **Tapovan Circle** | તપોવન સર્કલ | तપોવન સર્કલ | GREEN | Elevated | 06:59 AM | 09:42 PM | 84 |
-| 35 | **Narmada Canal** | નર્મદા કેનાલ | નર્મદા કેનાલ | GREEN | Elevated | 07:01 AM | 09:40 PM | 84 |
-| 36 | **Koba Circle** | કોબા સર્કલ | કોબા સર્કલ | GREEN | Elevated | 07:03 AM | 09:38 PM | 84 |
-| 37 | **Juna Koba** | જૂના કોબા | जूના કોબા | GREEN | Elevated | 07:06 AM | 09:35 PM | 84 |
-| 38 | **Koba Gam** | કોબા ગામ | કોબા ગામ | GREEN | Elevated | 07:08 AM | 09:33 PM | 84 |
-| 39 | **GNLU** | જી એન એલ યુ | जी एन एल यू | GREEN/PURPLE | Interchange | 07:09 AM | 09:35 PM | 84 |
-| 40 | **Raysan** | રાયસન | રાયસન | GREEN | Elevated | 07:07 AM | 09:37 PM | 68 |
-| 41 | **Randesan** | રાંદેસણ | રાંદેસણ | GREEN | Elevated | 07:04 AM | 09:39 PM | 68 |
-| 42 | **Dholakuva Circle** | ધોળાકુવા સર્કલ | ધોળાકુવા સર્કલ | GREEN | Elevated | 07:01 AM | 09:42 PM | 68 |
-| 43 | **Infocity** | ઇન્ફોસિટી | ઇન્ફોસિટી | GREEN | Elevated | 06:59 AM | 09:44 PM | 68 |
-| 44 | **Sector-1** | સેક્ટર-1 | સેક્ટર-1 | GREEN | Elevated | 06:56 AM | 09:46 PM | 68 |
-| 45 | **Sector-10A** | સેક્ટર-10એ | સેક્ટર-10એ | GREEN | Elevated | 06:53 AM | 09:49 PM | 68 |
-| 46 | **Sachivalaya** | સચિવાલય | સચિવાલય | GREEN | Elevated | 06:51 AM | 09:52 PM | 68 |
-| 47 | **Akshardham** | અક્ષરધામ | અક્ષરધામ | GREEN | Elevated | 06:48 AM | 09:54 PM | 68 |
-| 48 | **Juna Sachivalaya** | જૂના સચિવાલય | જૂના સચિવાલય | GREEN | Elevated | 06:46 AM | 09:56 PM | 68 |
-| 49 | **Sector 16** | સેક્ટર-16 | સેક્ટર-16 | GREEN | Elevated | 06:44 AM | 09:59 PM | 68 |
-| 50 | **Sector 24** | સેક્ટર-24 | સેક્ટર-24 | GREEN | Elevated | 06:41 AM | 10:01 PM | 68 |
-| 51 | **Mahatma Mandir** | મહાત્મા મંદિર | મહાત્મા મંદિર | GREEN | Elevated | 06:40 AM | 10:03 PM | 68 |
-| 52 | **PDEU** | પી ડી ઈ યુ | પી ડી ઈ યુ | PURPLE | Elevated | 07:39 AM | 07:16 PM | 16 |
-| 53 | **GIFT City** | ગિફ્ટ સિટી | ગિફ્ટ સિટી | PURPLE | Elevated | 07:42 AM | 07:13 PM | 16 |
+| # | Station Name | Gujarati | Hindi | Line | Type | Mon–Sat First | Mon–Sat Last | Sunday Window | Daily Trains |
+|---|:---|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | **Thaltej Gam** | થલતેજ ગામ | थलतेज गाम | BLUE | Elevated | 06:20 AM | 11:00 PM | 06:20 AM–11:00 PM | 111 |
+| 2 | **Thaltej** | થલતેજ | थलतेज | BLUE | Elevated | 06:22 AM | 11:44 PM | 06:22 AM–11:44 PM | 222 |
+| 3 | **Doordarshan Kendra** | દૂરદર્શન કેન્દ્ર | दूरदर्शन केंद्र | BLUE | Elevated | 06:24 AM | 11:42 PM | 06:24 AM–11:42 PM | 222 |
+| 4 | **Gurukul Road** | ગુરુકુલ રોડ | गुरुकुल रोड | BLUE | Elevated | 06:26 AM | 11:40 PM | 06:26 AM–11:40 PM | 222 |
+| 5 | **Gujarat University** | ગુજરાત યુનિવર્સિટી | गुजरात यूनिवर्सिटी | BLUE | Elevated | 06:28 AM | 11:38 PM | 06:28 AM–11:38 PM | 222 |
+| 6 | **Commerce Six Road** | કોમર્સ છ રસ્તા | कॉमर्स सिक्स रोड | BLUE | Elevated | 06:31 AM | 11:35 PM | 06:31 AM–11:35 PM | 222 |
+| 7 | **S P Stadium** | સ્ટેડિયમ | एस पी स्टेडियम | BLUE | Elevated | 06:33 AM | 11:33 PM | 06:33 AM–11:33 PM | 222 |
+| 8 | **Old High Court** | જૂની હાઇ કોર્ટ | ओल्ड हाई कोर्ट | BLUE/RED | Interchange | 06:34 AM | 11:31 PM | 06:34 AM–11:31 PM | 389 |
+| 9 | **Shahpur** | શાહપુર | शाहपुर | BLUE | Underground | 06:39 AM | 11:27 PM | 06:39 AM–11:27 PM | 222 |
+| 10 | **Gheekanta** | ઘીકાંટા | घीकांटा | BLUE | Underground | 06:42 AM | 11:24 PM | 06:42 AM–11:24 PM | 222 |
+| 11 | **Kalupur** | કાલુપુર | कालूपुर | BLUE | Underground | 06:41 AM | 11:25 PM | 06:41 AM–11:25 PM | 222 |
+| 12 | **Kankaria East** | કાંકરિયા ઈસ્ટ | कांकरिया ईस्ट | BLUE | Underground | 06:38 AM | 11:28 PM | 06:38 AM–11:28 PM | 222 |
+| 13 | **Apparel Park** | એપરલ પાર્ક | अपैरल पार्क | BLUE | Elevated | 06:35 AM | 11:31 PM | 06:35 AM–11:31 PM | 222 |
+| 14 | **Amraiwadi** | અમરાઈવાડી | अमराईवाड़ी | BLUE | Elevated | 06:32 AM | 11:34 PM | 06:32 AM–11:34 PM | 222 |
+| 15 | **Rabari Colony** | રબારી કોલોની | रबारी कॉलोनी | BLUE | Elevated | 06:29 AM | 11:37 PM | 06:29 AM–11:37 PM | 222 |
+| 16 | **Vastral** | વસ્ત્રાલ | वस्त्राल | BLUE | Elevated | 06:26 AM | 11:40 PM | 06:26 AM–11:40 PM | 222 |
+| 17 | **Nirant Cross Roads** | નિરંત ક્રોસ રોડ | निरंत क्रॉस रोड | BLUE | Elevated | 06:23 AM | 11:43 PM | 06:23 AM–11:43 PM | 222 |
+| 18 | **Vastral Gam** | વસ્ત્રાલ ગામ | वस्त्राल गाम | BLUE | Elevated | 06:20 AM | 11:00 PM | 06:20 AM–11:00 PM | 111 |
+| 19 | **APMC** | એ પી એમ સી | ए पी एम सी | RED | Elevated | 06:20 AM | 11:09 PM | 06:20 AM–11:09 PM | 83 |
+| 20 | **Jivraj Park** | જીવરાજ પાર્ક | जीवराज पार्क | RED | Elevated | 06:21 AM | 11:31 PM | 06:21 AM–11:31 PM | 167 |
+| 21 | **Rajiv Nagar** | રાજીવ નગર | राजीव नगर | RED | Elevated | 06:24 AM | 11:29 PM | 06:24 AM–11:29 PM | 167 |
+| 22 | **Shreyas** | શ્રેયસ | श्रेयस | RED | Elevated | 06:26 AM | 11:26 PM | 06:26 AM–11:26 PM | 167 |
+| 23 | **Paldi** | પાલડી | पालडी | RED | Elevated | 06:29 AM | 11:24 PM | 06:29 AM–11:24 PM | 167 |
+| 24 | **Gandhigram** | ગાંધીગ્રામ | गांधीग्राम | RED | Elevated | 06:31 AM | 11:21 PM | 06:31 AM–11:21 PM | 167 |
+| 25 | **Usmanpura** | ઉસ્માનપુરા | उस्मानपुरा | RED | Elevated | 06:32 AM | 11:26 PM | 06:32 AM–11:26 PM | 167 |
+| 26 | **Vijay Nagar** | વિજય નગર | विजय नगर | RED | Elevated | 06:30 AM | 11:28 PM | 06:30 AM–11:28 PM | 167 |
+| 27 | **Vadaj** | વાડજ | वाडज | RED | Elevated | 06:27 AM | 11:31 PM | 06:27 AM–11:31 PM | 167 |
+| 28 | **Ranip** | રાણીપ | રાણીપ | RED | Elevated | 06:25 AM | 11:33 PM | 06:25 AM–11:33 PM | 167 |
+| 29 | **AEC** | એ ઇ સી | ए ई सी | RED | Elevated | 06:22 AM | 11:36 PM | 06:22 AM–11:36 PM | 167 |
+| 30 | **Sabarmati** | સાબરમતી | સાબરમતી | RED | Elevated | 06:20 AM | 11:38 PM | 06:20 AM–11:38 PM | 167 |
+| 31 | **Motera Stadium** | મોટેરા સ્ટેડિયમ | मोटेरा स्टेडियम | RED | Elevated | 06:17 AM | 11:41 PM | 06:17 AM–11:41 PM | 167 |
+| 32 | **Koteshwar Road** | કોટેશ્વર રોડ | कोटेश्वर रोड | RED/YELLOW | Interchange | 06:15 AM | 10:59 PM | 06:15 AM–10:59 PM | 126 |
+| 33 | **Vishwakarma College** | વિશ્વકર્મા કોલેજ | विश्वकर्मा कॉलेज | YELLOW | Elevated | 06:57 AM | 09:45 PM | 06:57 AM–09:45 PM | 84 |
+| 34 | **Tapovan Circle** | તપોવન સર્કલ | तપોવન સર્કલ | YELLOW | Elevated | 06:59 AM | 09:42 PM | 06:59 AM–09:42 PM | 84 |
+| 35 | **Narmada Canal** | નર્મદા કેનાલ | નર્મદા કેનાલ | YELLOW | Elevated | 07:01 AM | 09:40 PM | 07:01 AM–09:40 PM | 84 |
+| 36 | **Koba Circle** | કોબા સર્કલ | કોબા સર્કલ | YELLOW | Elevated | 07:03 AM | 09:38 PM | 07:03 AM–09:38 PM | 84 |
+| 37 | **Juna Koba** | જૂના કોબા | जूના કોબા | YELLOW | Elevated | 07:06 AM | 09:35 PM | 07:06 AM–09:35 PM | 84 |
+| 38 | **Koba Gam** | કોબા ગામ | કોબા ગામ | YELLOW | Elevated | 07:08 AM | 09:33 PM | 07:08 AM–09:33 PM | 84 |
+| 39 | **GNLU** | જી એન એલ યુ | जी एन एल यू | YELLOW/PURPLE | Interchange | 07:09 AM | 09:35 PM | 07:09 AM–09:35 PM | 84 |
+| 40 | **Raysan** | રાયસન | રાયસન | YELLOW | Elevated | 07:07 AM | 09:37 PM | 07:07 AM–09:37 PM | 68 |
+| 41 | **Randesan** | રાંદેસણ | રાંદેસણ | YELLOW | Elevated | 07:04 AM | 09:39 PM | 07:04 AM–09:39 PM | 68 |
+| 42 | **Dholakuva Circle** | ધોળાકુવા સર્કલ | ધોળાકુવા સર્કલ | YELLOW | Elevated | 07:01 AM | 09:42 PM | 07:01 AM–09:42 PM | 68 |
+| 43 | **Infocity** | ઇન્ફોસિટી | ઇન્ફોસિટી | YELLOW | Elevated | 06:59 AM | 09:44 PM | 06:59 AM–09:44 PM | 68 |
+| 44 | **Sector-1** | સેક્ટર-1 | સેક્ટર-1 | YELLOW | Elevated | 06:56 AM | 09:46 PM | 06:56 AM–09:46 PM | 68 |
+| 45 | **Sector-10A** | સેક્ટર-10એ | સેક્ટર-10એ | YELLOW | Elevated | 06:53 AM | 09:49 PM | 06:53 AM–09:49 PM | 68 |
+| 46 | **Sachivalaya** | સચિવાલય | સચિવાલય | YELLOW | Elevated | 06:51 AM | 09:52 PM | 06:51 AM–09:52 PM | 68 |
+| 47 | **Akshardham** | અક્ષરધામ | અક્ષરધામ | YELLOW | Elevated | 06:48 AM | 09:54 PM | 06:48 AM–09:54 PM | 68 |
+| 48 | **Juna Sachivalaya** | જૂના સચિવાલય | જૂના સચિવાલય | YELLOW | Elevated | 06:46 AM | 09:56 PM | 06:46 AM–09:56 PM | 68 |
+| 49 | **Sector 16** | સેક્ટર-16 | સેક્ટર-16 | YELLOW | Elevated | 06:44 AM | 09:59 PM | 06:44 AM–09:59 PM | 68 |
+| 50 | **Sector 24** | સેક્ટર-24 | સેક્ટર-24 | YELLOW | Elevated | 06:41 AM | 10:01 PM | 06:41 AM–10:01 PM | 68 |
+| 51 | **Mahatma Mandir** | મહાત્મા મંદિર | મહાત્મા મંદિર | YELLOW | Elevated | 06:40 AM | 09:00 PM | 06:40 AM–09:00 PM | 34 |
+| 52 | **PDEU** | પી ડી ઈ યુ | પી ડી ઈ યુ | PURPLE | Elevated | 07:39 AM | 07:16 PM | 07:39 AM–07:16 PM | 16 |
+| 53 | **GIFT City** | ગિફ્ટ સિટી | ગિફ્ટ સિટી | PURPLE | Elevated | 07:48 AM | 07:13 PM | 07:48 AM–07:13 PM | 8 |
 
 ---
 
 ## 2. Line-by-Line Corridor Analysis
 
 ### 2.1 Blue Line (East-West Corridor)
-- **Termini**: Thaltej Gam ↔ Vastral Gam
-- **Total Distance**: ~21.16 km
-- **Stations (18)**: Thaltej Gam, Thaltej, Doordarshan Kendra, Gurukul Road, Gujarat University, Commerce Six Road, S P Stadium, Old High Court (Interchange), Shahpur (Underground), Gheekanta (Underground), Kalupur (Underground - Ahmedabad Central Railway Station), Kankaria East (Underground - Kankaria Lake), Apparel Park, Amraiwadi, Rabari Colony, Vastral, Nirant Cross Roads, Vastral Gam.
-- **Underground Stretch**: Shahpur to Kankaria East (4 stations tunnel under the historic walled city and Sabarmati river).
-- **First Train**: 06:20 AM from Vastral Gam; 06:30 AM from Thaltej Gam.
-- **Last Train**: 22:00 PM from Vastral Gam; 22:00 PM from Thaltej Gam.
-- **Operating Headway**: 7–10 minutes during peak; 12–15 minutes off-peak.
+- **Termini**: Thaltej Gam ↔ Vastral Gam (18 stations, 21.16 km)
+- **Underground Stretch**: Shahpur, Gheekanta, Kalupur (Ahmedabad Central Railway Station), Kankaria East.
 
 ### 2.2 Red Line (North-South Corridor)
-- **Termini**: APMC ↔ Koteshwar Road
-- **Total Distance**: ~18.87 km
-- **Stations (14)**: APMC (Vasna market), Jivraj Park, Rajiv Nagar, Shreyas, Paldi, Gandhigram, Old High Court (Interchange), Usmanpura, Vijay Nagar, Vadaj, Ranip (GSRTC Bus Port), AEC, Sabarmati (High-Speed Bullet Train Hub), Motera Stadium (Narendra Modi Stadium), Koteshwar Road (Interchange).
-- **First Train**: 06:16 AM from APMC; 06:17 AM from Motera Stadium / Koteshwar Road.
-- **Last Train**: 22:00 PM from APMC; 22:11 PM from Koteshwar Road.
+- **Termini**: APMC ↔ Koteshwar Road (14 stations, 18.87 km)
+- **Key Hubs**: Paldi, Gandhigram, Old High Court (Interchange), Ranip (GSRTC), Sabarmati (HSR Bullet Train), Motera Stadium (Narendra Modi Stadium), Koteshwar Road.
 
-### 2.3 Green Line (Gandhinagar Extension)
-- **Termini**: Koteshwar Road ↔ Mahatma Mandir
-- **Total Distance**: ~28.2 km
-- **Stations (19)**: Koteshwar Road, Vishwakarma College, Tapovan Circle, Narmada Canal, Koba Circle, Juna Koba, Koba Gam, GNLU (Interchange to GIFT City), Raysan, Randesan, Dholakuva Circle, Infocity, Sector-1, Sector-10A, Sachivalaya, Akshardham, Juna Sachivalaya, Sector 16, Sector 24, Mahatma Mandir.
-- **Operating Hours**: 07:33 AM to 08:10 PM. (Metros run through from APMC to Mahatma Mandir without physical train changes at scheduled hours).
+### 2.3 Yellow Line (Gandhinagar Extension, formerly Green Line)
+- **Termini**: Koteshwar Road ↔ Mahatma Mandir (20 stations, 28.2 km)
+- **Key Hubs**: GNLU (GIFT City Transfer), Infocity, Sachivalaya, Akshardham, Mahatma Mandir.
 
 ### 2.4 Purple Line (GIFT City Branch)
-- **Termini**: GNLU ↔ GIFT City
-- **Stations (3)**: GNLU (Interchange with Green Line), PDEU (Pandit Deendayal Energy University), GIFT City.
-- **Schedule**: Morning service (07:36 AM to 10:18 AM) and Evening service (04:06 PM to 07:15 PM). Note: Midday break between ~10:20 AM and 04:00 PM.
+- **Termini**: GNLU ↔ GIFT City (3 stations, 5.4 km: GNLU, PDPU/PDEU, GIFT City)
+- **Schedule**: Morning (07:36 AM – 10:18 AM) and Evening (04:06 PM – 07:15 PM), with midday operational break.
 
 ---
 
-## 3. Interchange Navigation Protocols
+## 3. Official Fare Matrix & Ticketing Rules
 
-### 3.1 Old High Court Interchange (Blue Line ↔ Red/Green Line)
-- **Orientation**: Dual-level elevated interchange station.
-- **Upper Level**: Blue Line platforms (Platform 1: Eastbound to Vastral Gam; Platform 2: Westbound to Thaltej Gam).
-- **Lower Level**: Red/Green Line platforms (Platform 3: Southbound to APMC; Platform 4: Northbound to Motera Stadium & Gandhinagar).
-- **Transfer Time**: Allow 2 to 3 minutes to descend/ascend central escalators and stairs. No exit gate or new token required.
-
-### 3.2 Koteshwar Road Interchange (Red Line ↔ Green Line)
-- **Purpose**: Boundary between Ahmedabad municipal limits and Gandhinagar extension.
-- **Notice**: Many through-running trains operate directly between APMC and Gandhinagar without requiring passengers to deboard. Check train destination display on platform.
-
-### 3.3 GNLU Interchange (Green Line ↔ Purple Line)
-- **Purpose**: Dedicated junction for passengers travelling to and from Gujarat International Finance Tec-City (GIFT City) and PDEU.
-- **Procedure**: Alight at GNLU from either direction, cross to the dedicated Purple Line platform. Trains shuttle between GNLU and GIFT City in ~8 minutes.
-
----
-
-## 4. Official Fare Matrix & Ticketing Rules
-
-Fares are determined by official distance slabs approved by the Gujarat Metro Rail Corporation:
-
-| Distance Slab | Distance Range | Token Fare | Metro Smart Card Fare (10% Discount) |
+| Distance Slab | Distance Range | Token Fare | Metro Smart Card / NCMC (10% Off) |
 |---|:---|:---:|:---:|
 | Slab 1 | 0.0 – 2.5 km | ₹5 | ₹4.50 |
 | Slab 2 | 2.5 – 7.5 km | ₹10 | ₹9.00 |
@@ -134,1075 +103,1114 @@ Fares are determined by official distance slabs approved by the Gujarat Metro Ra
 | Slab 7 | 27.5 – 32.5 km | ₹35 | ₹31.50 |
 | Slab 8 | 32.5+ km | ₹40 | ₹36.00 |
 
-### Ticketing Types
-1. **Paper QR Tickets**: Single journey tickets available at station token vending counters and automatic ticket vending machines (TVMs). Valid for entry within 30 minutes of purchase.
-2. **RuPay NCMC Smart Card**: Contactless prepaid smart card issued in partnership with State Bank of India (SBI) and other banks. Provides automatic 10% discount on all fares. Minimum balance of ₹50 required to enter station turnstile.
-3. **Maximum Time in Station**: Passengers may spend up to 120 minutes inside the paid area of the metro system before an overstay fee applies.
+- **Paid Area Time Limit**: 120 minutes (₹10/hr overstay penalty up to ₹50); same-station exit within 20 minutes (₹5).
+- **Luggage Allowance**: 1 piece up to 25 kg (max 80 × 50 × 30 cm).
 
 ---
 
-## 5. High-Frequency Travel Routes (Comprehensive Timetable Guide)
+## 4. High-Demand Travel Routes
 
 ### Thaltej Gam ➔ Thaltej
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=thaltej
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=thaltej
-
-### Thaltej Gam ➔ Doordarshan Kendra
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=doordarshan_kendra
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=doordarshan_kendra
-
-### Thaltej Gam ➔ Gurukul Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gurukul_road
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gurukul_road
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-thaltej
+- **Travel Time**: ~2–4 minutes (~2 min typical, 1 stops, ~1.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹5 token (₹4.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Gujarat University
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gujarat_university
-- **Travel Time**: ~8 minutes (4 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gujarat_university
-
-### Thaltej Gam ➔ Commerce Six Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=commerce_six_road
-- **Travel Time**: ~10 minutes (5 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=commerce_six_road
-
-### Thaltej Gam ➔ S P Stadium
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=stadium
-- **Travel Time**: ~12 minutes (6 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-gujarat-university
+- **Travel Time**: ~6–10 minutes (~8 min typical, 4 stops, ~4.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Old High Court
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=old_high_court
-- **Travel Time**: ~14 minutes (7 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=old_high_court
-
-### Thaltej Gam ➔ Shahpur
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=shahpur
-- **Travel Time**: ~16 minutes (8 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=shahpur
-
-### Thaltej Gam ➔ Gheekanta
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gheekanta
-- **Travel Time**: ~18 minutes (9 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gheekanta
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-old-high-court
+- **Travel Time**: ~13–17 minutes (~15 min typical, 7 stops, ~6.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Kalupur
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=kalupur
-- **Travel Time**: ~20 minutes (10 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=kalupur
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-kalupur
+- **Travel Time**: ~23–27 minutes (~25 min typical, 10 stops, ~11.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Kankaria East
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=kankaria_east
-- **Travel Time**: ~22 minutes (11 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=kankaria_east
-
-### Thaltej Gam ➔ Apparel Park
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=apparel_park
-- **Travel Time**: ~24 minutes (12 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=apparel_park
-
-### Thaltej Gam ➔ Amraiwadi
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=amraiwadi
-- **Travel Time**: ~26 minutes (13 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=amraiwadi
-
-### Thaltej Gam ➔ Rabari Colony
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=rabari_colony
-- **Travel Time**: ~28 minutes (14 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=rabari_colony
-
-### Thaltej Gam ➔ Vastral
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vastral
-- **Travel Time**: ~30 minutes (15 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vastral
-
-### Thaltej Gam ➔ Nirant Cross Roads
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=nirant_cross_roads
-- **Travel Time**: ~32 minutes (16 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=nirant_cross_roads
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-kankaria-east
+- **Travel Time**: ~26–30 minutes (~28 min typical, 11 stops, ~12.6 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Vastral Gam
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vastral_gam
-- **Travel Time**: ~34 minutes (17 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vastral_gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-vastral-gam
+- **Travel Time**: ~44–48 minutes (~46 min typical, 17 stops, ~19.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹25 token (₹22.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ APMC
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=apmc
-- **Travel Time**: ~41 minutes (18 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=apmc
-
-### Thaltej Gam ➔ Jivraj Park
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=jivraj_park
-- **Travel Time**: ~43 minutes (19 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=jivraj_park
-
-### Thaltej Gam ➔ Rajiv Nagar
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=rajiv_nagar
-- **Travel Time**: ~45 minutes (20 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=rajiv_nagar
-
-### Thaltej Gam ➔ Shreyas
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=shreyas
-- **Travel Time**: ~47 minutes (21 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=shreyas
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-apmc
+- **Travel Time**: ~28–36 minutes (~32 min typical, 13 stops, ~13.7 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Paldi
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=paldi
-- **Travel Time**: ~49 minutes (22 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=paldi
-
-### Thaltej Gam ➔ Gandhigram
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gandhigram
-- **Travel Time**: ~51 minutes (23 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gandhigram
-
-### Thaltej Gam ➔ Usmanpura
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=usmanpura
-- **Travel Time**: ~53 minutes (24 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=usmanpura
-
-### Thaltej Gam ➔ Vijay Nagar
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vijay_nagar
-- **Travel Time**: ~55 minutes (25 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vijay_nagar
-
-### Thaltej Gam ➔ Vadaj
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vadaj
-- **Travel Time**: ~57 minutes (26 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vadaj
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-paldi
+- **Travel Time**: ~19–27 minutes (~23 min typical, 9 stops, ~9.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Ranip
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=ranip
-- **Travel Time**: ~59 minutes (27 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=ranip
-
-### Thaltej Gam ➔ AEC
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=aec
-- **Travel Time**: ~61 minutes (28 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=aec
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-ranip
+- **Travel Time**: ~24–32 minutes (~28 min typical, 11 stops, ~11.3 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Sabarmati
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sabarmati
-- **Travel Time**: ~63 minutes (29 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sabarmati
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-sabarmati
+- **Travel Time**: ~29–37 minutes (~33 min typical, 13 stops, ~14.7 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Motera Stadium
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=motera_stadium
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=motera_stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-motera-stadium
+- **Travel Time**: ~32–40 minutes (~36 min typical, 14 stops, ~16.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Koteshwar Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=koteshwar_road
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=koteshwar_road
-
-### Thaltej Gam ➔ Vishwakarma College
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vishwakarma_college
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=vishwakarma_college
-
-### Thaltej Gam ➔ Tapovan Circle
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=tapovan_circle
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=tapovan_circle
-
-### Thaltej Gam ➔ Narmada Canal
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=narmada_canal
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=narmada_canal
-
-### Thaltej Gam ➔ Koba Circle
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=koba_circle
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=koba_circle
-
-### Thaltej Gam ➔ Juna Koba
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=juna_koba
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=juna_koba
-
-### Thaltej Gam ➔ Koba Gam
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=koba_gam
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=koba_gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-koteshwar-road
+- **Travel Time**: ~34–42 minutes (~38 min typical, 15 stops, ~17.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ GNLU
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gnlu
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gnlu
-
-### Thaltej Gam ➔ Raysan
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=raysan
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=raysan
-
-### Thaltej Gam ➔ Randesan
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=randesan
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=randesan
-
-### Thaltej Gam ➔ Dholakuva Circle
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=dholakuva_circle
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=dholakuva_circle
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-gnlu
+- **Travel Time**: ~50–58 minutes (~54 min typical, 22 stops, ~24.9 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Infocity
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=infocity
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=infocity
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-infocity
+- **Travel Time**: ~59–67 minutes (~63 min typical, 26 stops, ~29.5 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Sector-1
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_1
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_1
-
-### Thaltej Gam ➔ Sector-10A
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_10a
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_10a
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-sector-1
+- **Travel Time**: ~61–69 minutes (~65 min typical, 27 stops, ~31.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Sachivalaya
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sachivalaya
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sachivalaya
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-sachivalaya
+- **Travel Time**: ~67–75 minutes (~71 min typical, 29 stops, ~33.1 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Akshardham
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=akshardham
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=akshardham
-
-### Thaltej Gam ➔ Juna Sachivalaya
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=juna_sachivalaya
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=juna_sachivalaya
-
-### Thaltej Gam ➔ Sector 16
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_16
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_16
-
-### Thaltej Gam ➔ Sector 24
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_24
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹40 (₹36 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=sector_24
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-akshardham
+- **Travel Time**: ~69–77 minutes (~73 min typical, 30 stops, ~34.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ Mahatma Mandir
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=mahatma_mandir
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹40 (₹36 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=mahatma_mandir
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-mahatma-mandir
+- **Travel Time**: ~78–86 minutes (~82 min typical, 34 stops, ~38.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹40 token (₹36.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ PDEU
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=pdpu
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=pdpu
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-pdpu
+- **Travel Time**: ~54–66 minutes (~62 min typical, 23 stops, ~26.4 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej Gam ➔ GIFT City
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gift_city
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:20 AM | **Last Metro**: 11:46 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej_gam&to=gift_city
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-gam-to-gift-city
+- **Travel Time**: ~57–69 minutes (~65 min typical, 24 stops, ~29.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Sunday Cutoffs**: First 06:20 AM | Last 11:00 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Thaltej Gam
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=thaltej_gam
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=thaltej_gam
-
-### Thaltej ➔ Doordarshan Kendra
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=doordarshan_kendra
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=doordarshan_kendra
-
-### Thaltej ➔ Gurukul Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=gurukul_road
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=gurukul_road
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-thaltej-gam
+- **Travel Time**: ~2–4 minutes (~2 min typical, 1 stops, ~1.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹5 token (₹4.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Gujarat University
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=gujarat_university
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=gujarat_university
-
-### Thaltej ➔ Commerce Six Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=commerce_six_road
-- **Travel Time**: ~8 minutes (4 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=commerce_six_road
-
-### Thaltej ➔ S P Stadium
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=stadium
-- **Travel Time**: ~10 minutes (5 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-gujarat-university
+- **Travel Time**: ~4–8 minutes (~6 min typical, 3 stops, ~3.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Old High Court
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=old_high_court
-- **Travel Time**: ~12 minutes (6 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=old_high_court
-
-### Thaltej ➔ Shahpur
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=shahpur
-- **Travel Time**: ~14 minutes (7 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=shahpur
-
-### Thaltej ➔ Gheekanta
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=gheekanta
-- **Travel Time**: ~16 minutes (8 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=gheekanta
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-old-high-court
+- **Travel Time**: ~11–15 minutes (~13 min typical, 6 stops, ~5.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Kalupur
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=kalupur
-- **Travel Time**: ~18 minutes (9 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=kalupur
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-kalupur
+- **Travel Time**: ~21–25 minutes (~23 min typical, 9 stops, ~10.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Kankaria East
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=kankaria_east
-- **Travel Time**: ~20 minutes (10 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=kankaria_east
-
-### Thaltej ➔ Apparel Park
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=apparel_park
-- **Travel Time**: ~22 minutes (11 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=apparel_park
-
-### Thaltej ➔ Amraiwadi
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=amraiwadi
-- **Travel Time**: ~24 minutes (12 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=amraiwadi
-
-### Thaltej ➔ Rabari Colony
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=rabari_colony
-- **Travel Time**: ~26 minutes (13 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=rabari_colony
-
-### Thaltej ➔ Vastral
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=vastral
-- **Travel Time**: ~28 minutes (14 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=vastral
-
-### Thaltej ➔ Nirant Cross Roads
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=nirant_cross_roads
-- **Travel Time**: ~30 minutes (15 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=nirant_cross_roads
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-kankaria-east
+- **Travel Time**: ~24–28 minutes (~26 min typical, 10 stops, ~11.6 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Vastral Gam
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=vastral_gam
-- **Travel Time**: ~32 minutes (16 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=vastral_gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-vastral-gam
+- **Travel Time**: ~42–46 minutes (~44 min typical, 16 stops, ~18.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹25 token (₹22.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ APMC
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=apmc
-- **Travel Time**: ~39 minutes (17 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=apmc
-
-### Thaltej ➔ Jivraj Park
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=jivraj_park
-- **Travel Time**: ~41 minutes (18 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=jivraj_park
-
-### Thaltej ➔ Rajiv Nagar
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=rajiv_nagar
-- **Travel Time**: ~43 minutes (19 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=rajiv_nagar
-
-### Thaltej ➔ Shreyas
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=shreyas
-- **Travel Time**: ~45 minutes (20 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=shreyas
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-apmc
+- **Travel Time**: ~26–34 minutes (~30 min typical, 12 stops, ~12.7 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Paldi
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=paldi
-- **Travel Time**: ~47 minutes (21 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=paldi
-
-### Thaltej ➔ Gandhigram
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=gandhigram
-- **Travel Time**: ~49 minutes (22 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=gandhigram
-
-### Thaltej ➔ Usmanpura
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=usmanpura
-- **Travel Time**: ~51 minutes (23 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=usmanpura
-
-### Thaltej ➔ Vijay Nagar
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=vijay_nagar
-- **Travel Time**: ~53 minutes (24 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=vijay_nagar
-
-### Thaltej ➔ Vadaj
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=vadaj
-- **Travel Time**: ~55 minutes (25 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=vadaj
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-paldi
+- **Travel Time**: ~17–25 minutes (~21 min typical, 8 stops, ~8.2 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Ranip
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=ranip
-- **Travel Time**: ~57 minutes (26 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=ranip
-
-### Thaltej ➔ AEC
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=aec
-- **Travel Time**: ~59 minutes (27 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=aec
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-ranip
+- **Travel Time**: ~22–30 minutes (~26 min typical, 10 stops, ~10.3 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Sabarmati
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=sabarmati
-- **Travel Time**: ~61 minutes (28 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=sabarmati
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-sabarmati
+- **Travel Time**: ~27–35 minutes (~31 min typical, 12 stops, ~13.8 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Motera Stadium
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=motera_stadium
-- **Travel Time**: ~63 minutes (29 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=motera_stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-motera-stadium
+- **Travel Time**: ~30–38 minutes (~34 min typical, 13 stops, ~15.2 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Koteshwar Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=koteshwar_road
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=koteshwar_road
-
-### Thaltej ➔ Vishwakarma College
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=vishwakarma_college
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=vishwakarma_college
-
-### Thaltej ➔ Tapovan Circle
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=tapovan_circle
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=tapovan_circle
-
-### Thaltej ➔ Narmada Canal
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=narmada_canal
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=narmada_canal
-
-### Thaltej ➔ Koba Circle
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=koba_circle
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=koba_circle
-
-### Thaltej ➔ Juna Koba
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=juna_koba
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹25 (₹22.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=juna_koba
-
-### Thaltej ➔ Koba Gam
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=koba_gam
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=koba_gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-koteshwar-road
+- **Travel Time**: ~32–40 minutes (~36 min typical, 14 stops, ~16.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ GNLU
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=gnlu
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=gnlu
-
-### Thaltej ➔ Raysan
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=raysan
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=raysan
-
-### Thaltej ➔ Randesan
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=randesan
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=randesan
-
-### Thaltej ➔ Dholakuva Circle
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=dholakuva_circle
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=dholakuva_circle
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-gnlu
+- **Travel Time**: ~48–56 minutes (~52 min typical, 21 stops, ~23.9 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Infocity
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=infocity
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=infocity
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-infocity
+- **Travel Time**: ~57–65 minutes (~61 min typical, 25 stops, ~28.5 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Sector-1
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_1
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_1
-
-### Thaltej ➔ Sector-10A
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_10a
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_10a
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-sector-1
+- **Travel Time**: ~59–67 minutes (~63 min typical, 26 stops, ~30.1 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Sachivalaya
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=sachivalaya
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=sachivalaya
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-sachivalaya
+- **Travel Time**: ~65–73 minutes (~69 min typical, 28 stops, ~32.2 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Akshardham
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=akshardham
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=akshardham
-
-### Thaltej ➔ Juna Sachivalaya
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=juna_sachivalaya
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=juna_sachivalaya
-
-### Thaltej ➔ Sector 16
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_16
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_16
-
-### Thaltej ➔ Sector 24
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_24
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹35 (₹31.5 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=sector_24
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-akshardham
+- **Travel Time**: ~67–75 minutes (~71 min typical, 29 stops, ~33.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ Mahatma Mandir
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=mahatma_mandir
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹40 (₹36 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=mahatma_mandir
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-mahatma-mandir
+- **Travel Time**: ~76–84 minutes (~80 min typical, 33 stops, ~37.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹40 token (₹36.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ PDEU
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=pdpu
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=pdpu
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-pdpu
+- **Travel Time**: ~52–64 minutes (~60 min typical, 22 stops, ~25.4 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ### Thaltej ➔ GIFT City
-- **Route Link**: https://www.ahmedabadmetro.site/?from=thaltej&to=gift_city
-- **Travel Time**: ~65 minutes (30 stations)
-- **Official Fare**: ₹30 (₹27 with Metro Smart Card)
-- **Interchange**: Transfer at Old High Court
-- **First Metro**: 06:22 AM | **Last Metro**: 11:44 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=thaltej&to=gift_city
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/thaltej-to-gift-city
+- **Travel Time**: ~55–67 minutes (~63 min typical, 23 stops, ~28.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Sunday Cutoffs**: First 06:22 AM | Last 11:44 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Thaltej Gam
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=thaltej_gam
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=thaltej_gam
+### Gujarat University ➔ Thaltej Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-thaltej-gam
+- **Travel Time**: ~6–10 minutes (~8 min typical, 4 stops, ~4.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Thaltej
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=thaltej
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=thaltej
+### Gujarat University ➔ Thaltej
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-thaltej
+- **Travel Time**: ~4–8 minutes (~6 min typical, 3 stops, ~3.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Gurukul Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=gurukul_road
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=gurukul_road
+### Gujarat University ➔ Old High Court
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-old-high-court
+- **Travel Time**: ~5–9 minutes (~7 min typical, 3 stops, ~2.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Gujarat University
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=gujarat_university
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹5 (₹4.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=gujarat_university
+### Gujarat University ➔ Kalupur
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-kalupur
+- **Travel Time**: ~15–19 minutes (~17 min typical, 6 stops, ~7.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Commerce Six Road
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=commerce_six_road
-- **Travel Time**: ~6 minutes (3 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=commerce_six_road
+### Gujarat University ➔ Kankaria East
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-kankaria-east
+- **Travel Time**: ~18–22 minutes (~20 min typical, 7 stops, ~8.6 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ S P Stadium
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=stadium
-- **Travel Time**: ~8 minutes (4 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=stadium
+### Gujarat University ➔ Vastral Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-vastral-gam
+- **Travel Time**: ~36–40 minutes (~38 min typical, 13 stops, ~15.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Old High Court
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=old_high_court
-- **Travel Time**: ~10 minutes (5 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=old_high_court
+### Gujarat University ➔ APMC
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-apmc
+- **Travel Time**: ~20–28 minutes (~24 min typical, 9 stops, ~9.7 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Shahpur
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=shahpur
-- **Travel Time**: ~12 minutes (6 stations)
-- **Official Fare**: ₹10 (₹9 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=shahpur
+### Gujarat University ➔ Paldi
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-paldi
+- **Travel Time**: ~11–19 minutes (~15 min typical, 5 stops, ~5.2 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Gheekanta
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=gheekanta
-- **Travel Time**: ~14 minutes (7 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=gheekanta
+### Gujarat University ➔ Ranip
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-ranip
+- **Travel Time**: ~16–24 minutes (~20 min typical, 7 stops, ~7.3 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Kalupur
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=kalupur
-- **Travel Time**: ~16 minutes (8 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=kalupur
+### Gujarat University ➔ Sabarmati
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-sabarmati
+- **Travel Time**: ~21–29 minutes (~25 min typical, 9 stops, ~10.8 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Kankaria East
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=kankaria_east
-- **Travel Time**: ~18 minutes (9 stations)
-- **Official Fare**: ₹15 (₹13.5 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=kankaria_east
+### Gujarat University ➔ Motera Stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-motera-stadium
+- **Travel Time**: ~24–32 minutes (~28 min typical, 10 stops, ~12.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Apparel Park
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=apparel_park
-- **Travel Time**: ~20 minutes (10 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=apparel_park
+### Gujarat University ➔ Koteshwar Road
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-koteshwar-road
+- **Travel Time**: ~26–34 minutes (~30 min typical, 11 stops, ~13.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Amraiwadi
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=amraiwadi
-- **Travel Time**: ~22 minutes (11 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=amraiwadi
+### Gujarat University ➔ GNLU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-gnlu
+- **Travel Time**: ~42–50 minutes (~46 min typical, 18 stops, ~20.9 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹25 token (₹22.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Rabari Colony
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=rabari_colony
-- **Travel Time**: ~24 minutes (12 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=rabari_colony
+### Gujarat University ➔ Infocity
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-infocity
+- **Travel Time**: ~51–59 minutes (~55 min typical, 22 stops, ~25.5 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Vastral
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=vastral
-- **Travel Time**: ~26 minutes (13 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=vastral
+### Gujarat University ➔ Sector-1
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-sector-1
+- **Travel Time**: ~53–61 minutes (~57 min typical, 23 stops, ~27.1 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
-### Doordarshan Kendra ➔ Nirant Cross Roads
-- **Route Link**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=nirant_cross_roads
-- **Travel Time**: ~28 minutes (14 stations)
-- **Official Fare**: ₹20 (₹18 with Metro Smart Card)
-- **Interchange**: Direct train (No interchange)
-- **First Metro**: 06:24 AM | **Last Metro**: 11:42 PM
-- **Live Tracking & Planner**: https://www.ahmedabadmetro.site/?from=doordarshan_kendra&to=nirant_cross_roads
+### Gujarat University ➔ Sachivalaya
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-sachivalaya
+- **Travel Time**: ~59–67 minutes (~63 min typical, 25 stops, ~29.1 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
+### Gujarat University ➔ Akshardham
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-akshardham
+- **Travel Time**: ~61–69 minutes (~65 min typical, 26 stops, ~30.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Gujarat University ➔ Mahatma Mandir
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-mahatma-mandir
+- **Travel Time**: ~70–78 minutes (~74 min typical, 30 stops, ~34.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Gujarat University ➔ PDEU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-pdpu
+- **Travel Time**: ~46–58 minutes (~54 min typical, 19 stops, ~22.4 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹25 token (₹22.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Gujarat University ➔ GIFT City
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/gujarat-university-to-gift-city
+- **Travel Time**: ~49–61 minutes (~57 min typical, 20 stops, ~25.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Sunday Cutoffs**: First 06:28 AM | Last 11:38 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Thaltej Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-thaltej-gam
+- **Travel Time**: ~13–17 minutes (~15 min typical, 7 stops, ~6.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Thaltej
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-thaltej
+- **Travel Time**: ~11–15 minutes (~13 min typical, 6 stops, ~5.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Gujarat University
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-gujarat-university
+- **Travel Time**: ~5–9 minutes (~7 min typical, 3 stops, ~2.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Kalupur
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-kalupur
+- **Travel Time**: ~8–12 minutes (~10 min typical, 3 stops, ~4.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Kankaria East
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-kankaria-east
+- **Travel Time**: ~11–15 minutes (~13 min typical, 4 stops, ~5.8 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Vastral Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-vastral-gam
+- **Travel Time**: ~29–33 minutes (~31 min typical, 10 stops, ~12.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ APMC
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-apmc
+- **Travel Time**: ~11–15 minutes (~13 min typical, 6 stops, ~7.0 km)
+- **Line Sequence**: Blue Line → Red Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Paldi
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-paldi
+- **Travel Time**: ~2–6 minutes (~4 min typical, 2 stops, ~2.4 km)
+- **Line Sequence**: Blue Line → Red Line (Direct train)
+- **Official Fare**: ₹5 token (₹4.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Ranip
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-ranip
+- **Travel Time**: ~7–11 minutes (~9 min typical, 4 stops, ~4.6 km)
+- **Line Sequence**: Blue Line → Red Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Sabarmati
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-sabarmati
+- **Travel Time**: ~13–17 minutes (~15 min typical, 6 stops, ~8.0 km)
+- **Line Sequence**: Blue Line → Red Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Motera Stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-motera-stadium
+- **Travel Time**: ~16–20 minutes (~18 min typical, 7 stops, ~9.4 km)
+- **Line Sequence**: Blue Line → Red Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Koteshwar Road
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-koteshwar-road
+- **Travel Time**: ~18–22 minutes (~20 min typical, 8 stops, ~10.4 km)
+- **Line Sequence**: Blue Line → Red Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ GNLU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-gnlu
+- **Travel Time**: ~34–38 minutes (~36 min typical, 15 stops, ~18.2 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Direct train)
+- **Official Fare**: ₹25 token (₹22.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Infocity
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-infocity
+- **Travel Time**: ~43–47 minutes (~45 min typical, 19 stops, ~22.8 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Direct train)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Sector-1
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-sector-1
+- **Travel Time**: ~45–49 minutes (~47 min typical, 20 stops, ~24.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Direct train)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Sachivalaya
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-sachivalaya
+- **Travel Time**: ~51–55 minutes (~53 min typical, 22 stops, ~26.4 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Direct train)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Akshardham
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-akshardham
+- **Travel Time**: ~53–57 minutes (~55 min typical, 23 stops, ~27.6 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Direct train)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ Mahatma Mandir
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-mahatma-mandir
+- **Travel Time**: ~62–66 minutes (~64 min typical, 27 stops, ~31.6 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Direct train)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ PDEU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-pdpu
+- **Travel Time**: ~37–41 minutes (~39 min typical, 16 stops, ~19.7 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Direct train)
+- **Official Fare**: ₹25 token (₹22.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Old High Court ➔ GIFT City
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/old-high-court-to-gift-city
+- **Travel Time**: ~40–44 minutes (~42 min typical, 17 stops, ~22.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Direct train)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Sunday Cutoffs**: First 06:34 AM | Last 11:31 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Thaltej Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-thaltej-gam
+- **Travel Time**: ~23–27 minutes (~25 min typical, 10 stops, ~11.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Thaltej
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-thaltej
+- **Travel Time**: ~21–25 minutes (~23 min typical, 9 stops, ~10.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Gujarat University
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-gujarat-university
+- **Travel Time**: ~15–19 minutes (~17 min typical, 6 stops, ~7.4 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Old High Court
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-old-high-court
+- **Travel Time**: ~8–12 minutes (~10 min typical, 3 stops, ~4.7 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Kankaria East
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-kankaria-east
+- **Travel Time**: ~2–5 minutes (~3 min typical, 1 stops, ~1.2 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹5 token (₹4.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Vastral Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-vastral-gam
+- **Travel Time**: ~19–23 minutes (~21 min typical, 7 stops, ~8.0 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ APMC
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-apmc
+- **Travel Time**: ~23–31 minutes (~27 min typical, 9 stops, ~11.7 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Paldi
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-paldi
+- **Travel Time**: ~14–22 minutes (~18 min typical, 5 stops, ~7.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Ranip
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-ranip
+- **Travel Time**: ~19–27 minutes (~23 min typical, 7 stops, ~9.2 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Sabarmati
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-sabarmati
+- **Travel Time**: ~24–32 minutes (~28 min typical, 9 stops, ~12.7 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Motera Stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium
+- **Travel Time**: ~27–35 minutes (~31 min typical, 10 stops, ~14.1 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Koteshwar Road
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-koteshwar-road
+- **Travel Time**: ~29–37 minutes (~33 min typical, 11 stops, ~15.0 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ GNLU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-gnlu
+- **Travel Time**: ~45–53 minutes (~49 min typical, 18 stops, ~22.9 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Infocity
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-infocity
+- **Travel Time**: ~54–62 minutes (~58 min typical, 22 stops, ~27.5 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Sector-1
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-sector-1
+- **Travel Time**: ~56–64 minutes (~60 min typical, 23 stops, ~29.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Sachivalaya
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-sachivalaya
+- **Travel Time**: ~62–70 minutes (~66 min typical, 25 stops, ~31.1 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Akshardham
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-akshardham
+- **Travel Time**: ~64–72 minutes (~68 min typical, 26 stops, ~32.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ Mahatma Mandir
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-mahatma-mandir
+- **Travel Time**: ~73–81 minutes (~77 min typical, 30 stops, ~36.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹40 token (₹36.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ PDEU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-pdpu
+- **Travel Time**: ~49–61 minutes (~57 min typical, 19 stops, ~24.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kalupur ➔ GIFT City
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kalupur-to-gift-city
+- **Travel Time**: ~52–64 minutes (~60 min typical, 20 stops, ~27.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Sunday Cutoffs**: First 06:41 AM | Last 11:25 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Thaltej Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-thaltej-gam
+- **Travel Time**: ~26–30 minutes (~28 min typical, 11 stops, ~12.6 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Thaltej
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-thaltej
+- **Travel Time**: ~24–28 minutes (~26 min typical, 10 stops, ~11.6 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Gujarat University
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-gujarat-university
+- **Travel Time**: ~18–22 minutes (~20 min typical, 7 stops, ~8.6 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Old High Court
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-old-high-court
+- **Travel Time**: ~11–15 minutes (~13 min typical, 4 stops, ~5.8 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Kalupur
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-kalupur
+- **Travel Time**: ~2–5 minutes (~3 min typical, 1 stops, ~1.2 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹5 token (₹4.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Vastral Gam
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-vastral-gam
+- **Travel Time**: ~16–20 minutes (~18 min typical, 6 stops, ~6.9 km)
+- **Line Sequence**: Blue Line (Direct train)
+- **Official Fare**: ₹10 token (₹9.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ APMC
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-apmc
+- **Travel Time**: ~26–34 minutes (~30 min typical, 10 stops, ~12.8 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Paldi
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-paldi
+- **Travel Time**: ~17–25 minutes (~21 min typical, 6 stops, ~8.3 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Ranip
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-ranip
+- **Travel Time**: ~22–30 minutes (~26 min typical, 8 stops, ~10.4 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹15 token (₹13.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Sabarmati
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-sabarmati
+- **Travel Time**: ~27–35 minutes (~31 min typical, 10 stops, ~13.9 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Motera Stadium
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-motera-stadium
+- **Travel Time**: ~30–38 minutes (~34 min typical, 11 stops, ~15.3 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Koteshwar Road
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-koteshwar-road
+- **Travel Time**: ~32–40 minutes (~36 min typical, 12 stops, ~16.2 km)
+- **Line Sequence**: Blue Line → Red Line (Interchange at Old High Court)
+- **Official Fare**: ₹20 token (₹18.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ GNLU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-gnlu
+- **Travel Time**: ~48–56 minutes (~52 min typical, 19 stops, ~24.0 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Infocity
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-infocity
+- **Travel Time**: ~57–65 minutes (~61 min typical, 23 stops, ~28.6 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Sector-1
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-sector-1
+- **Travel Time**: ~59–67 minutes (~63 min typical, 24 stops, ~30.2 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Sachivalaya
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-sachivalaya
+- **Travel Time**: ~65–73 minutes (~69 min typical, 26 stops, ~32.3 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Akshardham
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-akshardham
+- **Travel Time**: ~67–75 minutes (~71 min typical, 27 stops, ~33.4 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹35 token (₹31.50 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ Mahatma Mandir
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-mahatma-mandir
+- **Travel Time**: ~76–84 minutes (~80 min typical, 31 stops, ~37.4 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line (Interchange at Old High Court)
+- **Official Fare**: ₹40 token (₹36.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ PDEU
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-pdpu
+- **Travel Time**: ~52–64 minutes (~60 min typical, 20 stops, ~25.5 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
+
+### Kankaria East ➔ GIFT City
+- **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/kankaria-east-to-gift-city
+- **Travel Time**: ~55–67 minutes (~63 min typical, 21 stops, ~28.1 km)
+- **Line Sequence**: Blue Line → Red Line → Yellow Line → Purple Line (Interchange at Old High Court & GNLU)
+- **Official Fare**: ₹30 token (₹27.00 with Metro Smart Card)
+- **Weekday (Mon–Sat) Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Sunday Cutoffs**: First 06:38 AM | Last 11:28 PM
+- **Frequency**: Peak: 5–7 mins | Off-Peak: 10–15 mins | Sunday: 12 mins
 
 ---
 
-## 6. Comprehensive Commuter Q&A (Frequently Asked Questions)
+## 5. Key Commuter Q&A
 
 ### Q1: What is the Ahmedabad Metro timing today?
-**Answer**: Ahmedabad Metro operates daily from 06:20 AM to 10:00 PM on both Blue Line (East-West) and Red Line (North-South). The Green Line (Gandhinagar extension) operates from 07:33 AM to 08:10 PM, and the Purple Line (GIFT City branch) operates morning (07:36 AM–10:18 AM) and evening (04:06 PM–07:15 PM) shifts. Headways range from 5 to 7 minutes during peak rush hours, 10 to 15 minutes off-peak, and 12 minutes on Sundays. Check live train countdown at https://www.ahmedabadmetro.site.
+**Answer**: Ahmedabad Metro operates daily from ~06:16 AM (Red) / ~06:20 AM (Blue) with terminal departures until 10:00 PM (passing mid-route stations up to ~11:00 PM). Yellow Line (Gandhinagar, including Sector 1 / Sector-1 to Mahatma Mandir) runs ~06:56 AM to 09:46 PM via through-trains (~15–25 min intervals), and Purple Line (GIFT City) operates morning (07:36 AM–10:18 AM) and evening (04:06 PM–07:15 PM) shifts. Live next departures are available on AhmMetro (https://www.ahmedabadmetro.site) and the AhmMetro Android app.
 
-### Q2: How many stations and lines does Ahmedabad Metro have?
-**Answer**: Ahmedabad Metro has 53 operational stations across 4 distinct lines: 1) Blue Line (Thaltej Gam to Vastral Gam, 18 stations, 21.16 km), 2) Red Line (APMC to Koteshwar Road, 14 stations, 18.87 km), 3) Green Line (Koteshwar Road to Mahatma Mandir in Gandhinagar, 19 stations, 28.2 km), and 4) Purple Line (GNLU to GIFT City, 3 stations: GNLU, PDEU, GIFT City). Key interchange stations are Old High Court, Koteshwar Road, and GNLU.
+### Q2: What are the metro timings for cricket matches at Narendra Modi Stadium (Motera)?
+**Answer**: During major IPL and international cricket events at Narendra Modi Stadium (Motera Stadium station on Red Line), GMRC runs extended post-match trains past midnight (typically at 3–5 min exit intervals) connecting Old High Court and both city corridors. Guide: https://www.ahmedabadmetro.site/stadium.
 
-### Q3: What is the official fare chart of Ahmedabad Metro?
-**Answer**: Fares are governed by 8 official GMRC distance slabs: Slab 1 (0–2.5 km) is ₹5; Slab 2 (2.5–7.5 km) is ₹10; Slab 3 (7.5–12.5 km) is ₹15; Slab 4 (12.5–17.5 km) is ₹20; Slab 5 (17.5–22.5 km) is ₹25; Slab 6 (22.5–27.5 km) is ₹30; Slab 7 (27.5–32.5 km) is ₹35; and Slab 8 (32.5+ km) is ₹40. RuPay NCMC Metro Smart Card holders receive a 10% discount on every journey. View exact fare matrices between all 53 stations at https://www.ahmedabadmetro.site.
+### Q3: How to reach Ahmedabad Airport (SVPIA) by metro and which station is closest?
+**Answer**: GMRC Phase 2A Airport spur is currently under construction. Nearest operational metro stations to SVPIA Terminal 1 & 2 are Koteshwar Road (6.8 km, 12–15 min by auto/cab) and Motera Stadium (7.5 km). Direct AMTS Bus Route 15 runs from Kalupur Railway Station. Guide: https://www.ahmedabadmetro.site/airport.
 
-### Q4: How to reach Ahmedabad Airport (SVPIA) by metro and which station is closest?
-**Answer**: Direct GMRC Phase 2A metro spur (6 km dedicated line with 5 stations connecting Motera/Koteshwar to Sardar Vallabhbhai Patel International Airport) is currently under active construction. The nearest operational metro station to Ahmedabad Airport (SVPIA T1 & T2) is Koteshwar Road on the Red/Green Line (6.8 km away, approx. 12–15 minutes by auto-rickshaw or taxi). The second closest is Motera Stadium (7.5 km, approx. 15–18 minutes). From Kalupur Railway Station, travelers can take direct AMTS Bus Route 15 to the airport. Standard metro luggage rules allow 1 piece up to 25 kg (max 80x50x30 cm). Check full transit guide at https://www.ahmedabadmetro.site/airport.
+### Q4: How to reach GIFT City by metro from Ahmedabad?
+**Answer**: Travel north via Red/Yellow Line to GNLU interchange, then switch to the Purple Line shuttle to PDEU and GIFT City during morning (07:36–10:18 AM) or evening (04:06–07:15 PM) windows. Guide: https://www.ahmedabadmetro.site/gift-city.
 
-### Q5: Is vehicle parking available at Ahmedabad Metro stations and what are the charges?
-**Answer**: GMRC elevated metro stations along median road corridors do not operate unified metro-owned underground parking. Commuter parking is provided through designated Ahmedabad Municipal Corporation (AMC) surface plots, BRTS feeder areas, and Pay & Park sites at major terminus and junction stations: Vastral Gam, Thaltej Gam / Thaltej, APMC Vasna, Motera Stadium, Vadaj, Ranip Central Bus Station, and Sabarmati / AEC Railway Station. Parking fees (typically ₹5–₹10 for two-wheelers and ₹20–₹40 for four-wheelers) are collected independently by AMC/contractor attendants. GMRC Metro Smart Cards / NCMC cards cannot be used to pay parking fees. Parking under elevated viaducts outside designated bays is strictly prohibited and subject to traffic police towing. Full parking directory at https://www.ahmedabadmetro.site/parking.
+### Q5: Is vehicle parking available at Ahmedabad Metro stations?
+**Answer**: Dedicated AMC / municipal Pay & Park lots operate at major terminal & rail stations including Vastral Gam, Thaltej Gam, APMC, Motera Stadium, Vadaj, Ranip, and Sabarmati. Cash/UPI only — GMRC Smart Cards are valid only for train fare gates. Guide: https://www.ahmedabadmetro.site/parking.
 
-### Q6: What is the maximum time allowed inside Ahmedabad Metro stations (overstay penalty)?
-**Answer**: Passengers are permitted to spend up to 120 minutes (2 hours) inside the paid station area between entry and exit AFC gate taps for normal point-to-point journeys. If a passenger exceeds 120 minutes, an overstay penalty fee of ₹10 per hour (up to a maximum penalty of ₹50) is charged at the customer care counter before exit gates will open. For same-station entry and exit, the time limit is 20 minutes (charged minimum fare of ₹5); exceeding 20 minutes incurs the standard overstay charge.
-
-### Q7: How to reach GIFT City by metro from Ahmedabad?
-**Answer**: To reach GIFT City from Ahmedabad: Take the Red Line north from APMC or Old High Court towards Gandhinagar. Cross Koteshwar Road to GNLU interchange station. At GNLU, transfer to the dedicated Purple Line shuttle train which runs directly to GIFT City via PDEU station in just 8 minutes. Total fare from Kalupur or Old High Court is ₹30 (₹27 with Metro Smart Card). Commuters should note that Purple Line trains operate in morning and evening shifts.
-
-### Q8: Does Ahmedabad Metro go directly from Gandhinagar to GIFT City?
-**Answer**: No direct non-stop train runs between Gandhinagar (Mahatma Mandir / Sectors) and GIFT City. Commuters from Gandhinagar must take the southbound Green Line train to GNLU interchange station, deboard, and board the Purple Line branch train towards GIFT City. Transfer takes under 3 minutes at the same station.
-
-### Q9: What is the next metro from Kalupur Railway Station to Motera Stadium (Narendra Modi Stadium)?
-**Answer**: To travel from Kalupur Central Railway Station to Motera Stadium (Narendra Modi Stadium): Board the westbound Blue Line (underground) at Kalupur towards Thaltej Gam. Travel 3 stations (~6 minutes) to Old High Court interchange. Transfer to the northbound Red Line platform towards Motera Stadium. Travel 7 stations to Motera Stadium. Total journey time is ~26 minutes across 10 stations. Official fare is ₹20 (₹18 with Metro Smart Card). First train departs Kalupur at 06:41 AM, last train at 22:25 PM. Plan your trip at https://www.ahmedabadmetro.site/?from=kalupur&to=motera_stadium.
-
-### Q10: What are the metro timings from Kalupur Railway Station to Thaltej?
-**Answer**: Direct Blue Line trains run continuously between Kalupur Railway Station and Thaltej / Thaltej Gam without any interchange. Journey takes ~18 to 22 minutes across 9–10 stations. Fare is ₹15 (₹13.50 with Smart Card). First metro leaves Kalupur at 06:41 AM and the last metro departs at 22:25 PM with trains arriving every 7–10 minutes during peak hours. Live schedule available at https://www.ahmedabadmetro.site/?from=kalupur&to=thaltej.
-
-### Q11: What are the metro timings for cricket matches at Narendra Modi Stadium (Motera)?
-**Answer**: During IPL, international cricket matches, and major events at Narendra Modi Stadium, GMRC operates special late-night metro services. Last trains from Motera Stadium station are extended past midnight (typically until 00:30 AM or until the stadium clears), connecting passengers across both Red Line and Blue Line via Old High Court. GMRC often introduces flat-fare paper return tokens to prevent queueing at entry gates.
-
-### Q12: What are the metro timings, fare, and route from GNLU to Thaltej?
-**Answer**: To travel from GNLU to Thaltej: Board the Green Line southbound at GNLU towards APMC. Travel 15 stations to Old High Court interchange. Transfer to the westbound Blue Line towards Thaltej Gam and alight at Thaltej. Total travel time is approximately 59 minutes across 23 stations (23.6 km). Official GMRC fare is ₹30 (₹27 with Smart Card). First train departs GNLU at 07:33 AM and the last train departs at ~20:30 PM with trains every 10–15 minutes. Check live status at https://www.ahmedabadmetro.site/?from=gnlu&to=thaltej.
-
-### Q13: What are the metro timings, fare, and route from Thaltej to GNLU?
-**Answer**: To travel from Thaltej or Thaltej Gam to GNLU: Board the Blue Line eastbound towards Vastral Gam, travel 8–9 stations to Old High Court interchange station, and transfer to the northbound Red/Green Line corridor towards Gandhinagar / Mahatma Mandir. Alight at GNLU station. Total travel time is ~59 minutes (23 stations, 23.6 km). Official GMRC fare is ₹30 (₹27 with Smart Card). First train leaves Thaltej at 06:30 AM, last train departs at ~21:15 PM. Check live departures at https://www.ahmedabadmetro.site/?from=thaltej&to=gnlu.
-
-### Q14: What is the first and last metro timing at Kalupur Railway Station?
-**Answer**: At Kalupur Underground Metro Station: First eastbound metro towards Vastral Gam departs at 06:41 AM. First westbound metro towards Old High Court and Thaltej Gam departs at 06:41 AM. Last trains depart at 22:25 PM in both directions on weekdays and Saturdays. On Sundays, services commence at ~07:00 AM with a 12-minute headway.
-
-### Q15: What are the metro timings and route from Vastral Gam to Thaltej Gam?
-**Answer**: The entire East-West corridor between Vastral Gam and Thaltej Gam is served directly by the Blue Line without any transfers. The trip covers 18 stations (21.16 km) and takes approximately 45 minutes. Fare is ₹25 (₹22.50 with Smart Card). First train departs Vastral Gam at 06:20 AM; first train departs Thaltej Gam at 06:20 AM. Last train departs terminals at 22:00 PM.
-
-### Q16: How to travel from APMC to Mahatma Mandir Gandhinagar by metro?
-**Answer**: Commuters can board the North-South corridor train directly at APMC heading northbound through Paldi, Gandhigram, Old High Court, Sabarmati, Motera Stadium, Koteshwar Road, and into Gandhinagar to Mahatma Mandir. The journey spans 31 stations, takes ~75 minutes, and costs ₹35 (₹31.50 with Smart Card). Through-trains operate during scheduled morning and evening hours.
-
-### Q17: Which stations on Ahmedabad Metro are underground?
-**Answer**: Ahmedabad Metro has 4 underground stations, all situated on the Blue Line: Shahpur, Gheekanta, Kalupur (Ahmedabad Central Railway Station), and Kankaria East (Kankaria Lake). These stations feature subterranean platforms equipped with full-height Platform Screen Doors (PSDs), escalators, and multiple entry/exit concourses.
-
-### Q18: What are the metro timings for minor stations like Nirant Cross Roads, Apparel Park, Rabari Colony, and Amraiwadi?
-**Answer**: Minor residential and industrial stations on the Blue Line (Nirant Cross Roads, Vastral, Rabari Colony, Amraiwadi, Apparel Park) receive identical train service to major stations. Every train running on the Blue Line halts at each of these stations for 30 seconds. First westbound trains begin between 06:23 AM and 06:35 AM; last trains depart between 22:05 PM and 22:15 PM. Full timetable data is available on AhmMetro.
-
-### Q19: What are the metro timings for Gandhinagar stations like Infocity, Sector 1, Sector 10A, Sachivalaya, and Akshardham?
-**Answer**: The Gandhinagar extension (Green Line) serves Infocity, Sector-1, Sector-10A, Sachivalaya (Government Secretariat), Akshardham Temple, Juna Sachivalaya, Sector 16, Sector 24, and Mahatma Mandir. Services operate from ~07:33 AM to 08:10 PM with trains running every 15 to 20 minutes. Commuters can reach Infocity from Old High Court in ~55 minutes for ₹30.
-
-### Q20: What are the metro timings for Randesan, Raysan, and Dholakuva Circle?
-**Answer**: Randesan, Raysan, and Dholakuva Circle are elevated stations on the Green Line connecting Ahmedabad to Gandhinagar. Trains run northbound to Gandhinagar and southbound to APMC from 07:30 AM to 08:15 PM every 15–20 minutes. Fare to Ahmedabad city center (Old High Court) is ₹25.
-
-### Q21: How does the Old High Court metro interchange work?
-**Answer**: Old High Court is a multi-level interchange. The upper elevated level houses Blue Line platforms (Platform 1 for Vastral Gam eastbound, Platform 2 for Thaltej Gam westbound). The lower elevated level houses Red/Green Line platforms (Platform 3 for APMC southbound, Platform 4 for Motera Stadium/Gandhinagar northbound). Commuters change lines via internal escalators and stairs in 2 to 3 minutes without passing through exit gates or buying another ticket.
-
-### Q22: How does the Koteshwar Road and GNLU metro interchange work?
-**Answer**: Koteshwar Road acts as the transfer junction between Ahmedabad's Red Line and Gandhinagar's Green Line, though many services run continuously through without deboarding. GNLU is the dedicated junction for the Purple Line branch to GIFT City. Passengers alight at GNLU and walk across to the Purple Line shuttle platform.
-
-### Q23: Does Ahmedabad Metro run on Sundays and public holidays?
-**Answer**: Yes, Ahmedabad Metro operates 365 days a year, including Sundays, Diwali, Holi, Uttarayan, and national holidays. On Sundays, trains run from 06:20 AM to 10:00 PM with a regular 12-minute headway across the entire network.
-
-### Q24: What is the Sunday metro frequency and schedule?
-**Answer**: On Sundays, Ahmedabad Metro operates uniformly with a 12-minute frequency across the Blue and Red lines from 06:20 AM to 10:00 PM. First trains depart terminals at 06:20 AM, and last trains leave at 22:00 PM.
-
-### Q25: How much discount does the Ahmedabad Metro Smart Card (NCMC) provide?
-**Answer**: The Ahmedabad Metro Smart Card (RuPay National Common Mobility Card / NCMC) provides a flat 10% discount on standard token fares. Cards can be purchased and topped up at any station ticket counter. A minimum balance of ₹50 is required to tap in at station gates.
-
-### Q26: How to buy tickets and QR tokens for Ahmedabad Metro?
-**Answer**: Commuters can buy single-journey Paper QR tickets at customer service counters and Automatic Ticket Vending Machines (TVMs) at all stations using cash, UPI, or debit cards. Passengers can also purchase WhatsApp QR tickets or use their RuPay NCMC contactless cards directly at the AFC gates.
-
-### Q27: Can I carry luggage on Ahmedabad Metro and what are the size limits?
-**Answer**: Yes, passengers can carry up to 25 kg of personal luggage free of charge, with maximum dimensions of 80 cm (length) x 50 cm (width) x 30 cm (height). All baggage must pass through the X-ray scanner at the station security entrance. Hazardous, flammable, or explosive items are strictly prohibited.
-
-### Q28: Are bicycles allowed inside Ahmedabad Metro trains?
-**Answer**: Foldable bicycles are permitted inside Ahmedabad Metro coaches during non-peak hours, provided they are folded before passing through the security checkpoint and do not obstruct passenger movement or emergency doors.
-
-### Q29: Are drinking water and washroom facilities available at metro stations?
-**Answer**: Yes, all 53 Ahmedabad Metro stations feature free, purified drinking water dispensers and clean, accessible public washrooms on the concourse level for both gents, ladies, and differently-abled passengers.
-
-### Q30: What is the Ahmedabad Metro Lost and Found contact number?
-**Answer**: Passengers who lose personal belongings can contact the GMRC Lost & Found desk at +91 79 22960123 or approach the Station Controller office at their arrival or departure station. Items found inside trains are logged and stored securely at central terminal offices.
-
-### Q31: Which metro station is closest to Sabarmati High Speed Bullet Train Station?
-**Answer**: Sabarmati Metro Station on the Red Line directly integrates with the Sabarmati Multimodal Transport Hub, which connects Western Railway, the Ahmedabad-Mumbai High-Speed Bullet Train terminal, and city BRTS routes.
-
-### Q32: Where can I download the AhmMetro Android app?
-**Answer**: You can install the AhmMetro app directly from the Google Play Store (Package: ahmedabadmetro.site). It offers 100% offline timetable lookup, official fare calculations, live train tracking animations, and GPS nearest station discovery across all 53 stations.
+### Q6: Can I carry luggage on Ahmedabad Metro and what are the size limits?
+**Answer**: Passengers may carry 1 standard baggage item up to 25 kg (max dimensions 80 x 50 x 30 cm) free of charge after X-ray screening.
 
 ---
-*Maintained by AhmMetro Community Transit Intelligence. Updated for operational schedules as of December 2026.*
+*Verified December 2026 against official GMRC timetables. For live upcoming departures, transfer countdowns, and real-time metro positions, check https://www.ahmedabadmetro.site or the AhmMetro Android app.*

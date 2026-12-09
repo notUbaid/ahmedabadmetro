@@ -1,5 +1,5 @@
-import { stations, Station, LINE_COLORS } from '@/data/metroData';
-import { trainSchedules, TrainSchedule, lineStations } from '@/data/timetable';
+import { stations, type Station, LINE_COLORS } from '@/data/metroData';
+import { trainSchedules, type TrainSchedule, lineStations } from '@/data/timetable';
 import { CORRIDOR_TIMINGS, REVERSE_CORRIDOR_TIMINGS, LINE_TIMINGS } from '@/data/segmentTimings';
 import { getISTDate, getISTMinutes, getISTTimeComponents } from '@/lib/utils';
 import { t, getStationName, type Language } from '@/lib/i18n';
