@@ -7,8 +7,8 @@ import {
 import { stations, Station, LINE_COLORS } from '@/data/metroData';
 import { popularPlaces } from '@/data/popularPlaces';
 import { parseSearchIntent, scoreSearchMatch, matchCuratedPlaces } from '@/lib/searchUtils';
-import { planRoute, planRouteWithDeparture, PlannedRoute, RouteStep, getStationOptions, getOrganizedStations, getAvailableDepartures, findCommonTrainRoute } from '@/lib/routePlanner';
-import { cn, getISTDate, getISTTimeComponents } from '@/lib/utils';
+import { planRoute, planRouteWithDeparture, PlannedRoute, RouteStep, getStationOptions, getOrganizedStations, getAvailableDepartures, findCommonTrainRoute, analyzeSharedJourneyOverlap, getDayType } from '@/lib/routePlanner';
+import { cn, getISTDate, getISTTimeComponents, minutesUntil } from '@/lib/utils';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { useMetroCard } from '@/contexts/MetroCardContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -161,6 +161,11 @@ interface RoutePlannerProps {
   isCoordinating?: boolean;
   sharedSegments?: { trainId: string; stations: string[] }[];
   friendDepMins?: number; // Friend's departure time in minutes for coordination
+  friendOrigin?: string;
+  friendDestination?: string;
+  friendArrivalTime?: string;
+  friendDayType?: string;
+  onOpenFriendsViewer?: () => void;
   nearestStation?: Station | null;
 }
 
@@ -173,6 +178,11 @@ export const RoutePlanner = React.memo(({
   isCoordinating = false,
   sharedSegments,
   friendDepMins,
+  friendOrigin,
+  friendDestination,
+  friendArrivalTime,
+  friendDayType,
+  onOpenFriendsViewer,
   nearestStation
 }: RoutePlannerProps) => {
   const { getDiscountedFare, hasMetroCard } = useMetroCard();
@@ -184,6 +194,8 @@ export const RoutePlanner = React.memo(({
   const [internalIsCoordinating, setInternalIsCoordinating] = useState(isCoordinating);
   const activeTrainRef = useRef<HTMLButtonElement>(null);
   const scheduleDropdownRef = useRef<HTMLDivElement>(null);
+  const shouldScrollActiveChipRef = useRef(true);
+  const wasOpenRef = useRef(isOpen);
 
   type DaySelection = 'today' | 'tomorrow' | 'mon-fri' | 'saturday' | 'sunday';
   const [selectedDay, setSelectedDay] = useState<DaySelection>('today');
@@ -323,70 +335,119 @@ export const RoutePlanner = React.memo(({
 
   // "Today, next train" depends on the clock: re-plan each minute while open so a departed train
   // isn't shown as the next one. Pinned departures and other days don't depend on the clock.
-  const liveMinuteKey = isOpen && selectedDay === 'today' && selectedDepartureIdx === null && !internalIsCoordinating
+  const liveMinuteKey = isOpen && (internalIsCoordinating || (selectedDay === 'today' && selectedDepartureIdx === null))
     ? Math.floor(plannerNow.getTime() / 60000)
     : 0;
-  const lastPlanInputsRef = useRef<unknown[] | null>(null);
+  const lastRouteContextRef = useRef<unknown[] | null>(null);
+  const lastSelectedDepIdxRef = useRef<number | null>(null);
+  const [coordinationStatus, setCoordinationStatus] = useState<'synced' | 'friend_completed' | 'no_overlap' | null>(null);
+
+  // Trigger one-shot smooth scroll to the active chip when RoutePlanner opens fresh
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      shouldScrollActiveChipRef.current = true;
+    }
+    wasOpenRef.current = isOpen;
+  }, [isOpen]);
 
   // Get all available departures for this route and compute the route based on target day/schedule
   useEffect(() => {
     if (!origin || !destination || origin === destination) {
-      lastPlanInputsRef.current = null;
+      lastRouteContextRef.current = null;
+      lastSelectedDepIdxRef.current = null;
       setAvailableDepartures([]);
       setRoute(null);
+      setCoordinationStatus(null);
       return;
     }
 
-    // Same inputs as last run => only the clock moved: refresh silently (no skeleton, no analytics,
-    // and keep the same route object when the plan is unchanged so the map isn't redrawn).
-    const planInputs = [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, targetDayType, selectedDay];
-    const previousInputs = lastPlanInputsRef.current;
-    const isClockRefresh = !!previousInputs && planInputs.every((value, i) => value === previousInputs[i]);
-    lastPlanInputsRef.current = planInputs;
+    const effectiveDayType = internalIsCoordinating ? (friendDayType || getDayType()) : targetDayType;
+    const routeContextInputs = [
+      origin,
+      destination,
+      internalIsCoordinating,
+      sharedSegments,
+      friendDepMins,
+      friendDayType,
+      targetDayType,
+      selectedDay,
+    ];
+    const previousContext = lastRouteContextRef.current;
+    const isSameContext = !!previousContext && routeContextInputs.every((value, i) => value === previousContext[i]);
+    const isDepartureSelectionChange = isSameContext && lastSelectedDepIdxRef.current !== selectedDepartureIdx;
+    const isClockRefresh = isSameContext && lastSelectedDepIdxRef.current === selectedDepartureIdx;
 
-    if (!isClockRefresh) setIsCalculating(true);
+    lastRouteContextRef.current = routeContextInputs;
+    lastSelectedDepIdxRef.current = selectedDepartureIdx;
+
+    // Selecting another departure chip in the already-mounted strip updates immediately in-place:
+    // never flash the loading skeleton (which would unmount the strip and reset scrollLeft to 0),
+    // and never re-trigger the first-load horizontal scroll animation.
+    if (isDepartureSelectionChange) {
+      shouldScrollActiveChipRef.current = false;
+      try {
+        const departures = getAvailableDepartures(origin, destination, effectiveDayType);
+        if (selectedDepartureIdx !== null && departures[selectedDepartureIdx]) {
+          const dep = departures[selectedDepartureIdx];
+          const updatedRoute = planRouteWithDeparture(origin, destination, dep.departureMinutes, effectiveDayType);
+          setRoute(updatedRoute);
+        }
+      } catch (e) {
+        console.error("Error selecting departure:", e);
+      }
+      return;
+    }
+
+    if (!isClockRefresh) {
+      shouldScrollActiveChipRef.current = true;
+      setIsCalculating(true);
+    }
+
     const timeoutId = setTimeout(() => {
       try {
-        const departures = getAvailableDepartures(origin, destination, targetDayType);
+        const departures = getAvailableDepartures(origin, destination, effectiveDayType);
         setAvailableDepartures(departures);
 
         let newRoute: PlannedRoute | null = null;
+        let nextCoordStatus: 'synced' | 'friend_completed' | 'no_overlap' | null = null;
+
         if (internalIsCoordinating && sharedSegments && sharedSegments.length > 0) {
-          const baseTime = friendDepMins !== undefined
-            ? Math.max(0, friendDepMins - 120)
-            : 0;
-          newRoute = findCommonTrainRoute(sharedSegments, origin, destination, baseTime);
-          
-          if (!newRoute) {
+          const istNow = getISTDate();
+          const nowMins = istNow.getHours() * 60 + istNow.getMinutes();
+          newRoute = findCommonTrainRoute(sharedSegments, origin, destination, nowMins, effectiveDayType);
+
+          if (newRoute) {
+            nextCoordStatus = 'synced';
+          } else {
+            const friendArrMins = friendArrivalTime ? parseTimeToMinutes(friendArrivalTime) : undefined;
+            nextCoordStatus = friendArrMins !== undefined && nowMins >= friendArrMins ? 'friend_completed' : 'no_overlap';
             if (selectedDepartureIdx !== null && departures[selectedDepartureIdx]) {
-              newRoute = planRouteWithDeparture(origin, destination, departures[selectedDepartureIdx].departureMinutes, targetDayType);
+              newRoute = planRouteWithDeparture(origin, destination, departures[selectedDepartureIdx].departureMinutes, effectiveDayType);
             } else {
-              newRoute = planRoute(
-                origin,
-                destination,
-                targetDayType,
-                selectedDay === 'today' ? undefined : (departures[0]?.departureMinutes ?? 360)
-              );
+              newRoute = planRoute(origin, destination, effectiveDayType);
             }
           }
         } else if (selectedDepartureIdx !== null && departures[selectedDepartureIdx]) {
           const dep = departures[selectedDepartureIdx];
-          newRoute = planRouteWithDeparture(origin, destination, dep.departureMinutes, targetDayType);
+          newRoute = planRouteWithDeparture(origin, destination, dep.departureMinutes, effectiveDayType);
         } else {
           newRoute = planRoute(
             origin,
             destination,
-            targetDayType,
+            effectiveDayType,
             selectedDay === 'today' ? undefined : (departures[0]?.departureMinutes ?? 360)
           );
         }
+
+        setCoordinationStatus(nextCoordStatus);
+
         if (isClockRefresh) {
           setRoute(prevRoute => (isSameJourney(prevRoute, newRoute) ? prevRoute : newRoute));
         } else {
           setRoute(newRoute);
           if (newRoute) {
             try {
-              track('route_search', { origin, destination, dayType: targetDayType });
+              track('route_search', { origin, destination, dayType: effectiveDayType });
             } catch {
               // Ignore analytics error in dev/offline
             }
@@ -402,7 +463,7 @@ export const RoutePlanner = React.memo(({
     }, 10);
 
     return () => clearTimeout(timeoutId);
-  }, [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, targetDayType, selectedDay, liveMinuteKey]);
+  }, [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, friendArrivalTime, friendDayType, targetDayType, selectedDay, liveMinuteKey]);
 
   // Create unique departure times list
   const uniqueDepartureTimes = useMemo(() => {
@@ -488,63 +549,46 @@ export const RoutePlanner = React.memo(({
     return filterStationsWithSearch(destSearch);
   }, [filterStationsWithSearch, destSearch]);
 
-  // Auto-scroll to selected train when route changes
+  // Auto-scroll smoothly once when opening or when route context changes (never re-swipe on chip click)
   useEffect(() => {
-    if (activeTrainRef.current) {
-      // Small delay to ensure flex layout and overflow container are fully rendered
-      const timer = setTimeout(() => {
-        activeTrainRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }, 100);
-      return () => clearTimeout(timer);
-    }
-  }, [route?.departureTime]);
+    if (!isOpen || isCalculating || !shouldScrollActiveChipRef.current || !activeTrainRef.current) return;
+    const timer = setTimeout(() => {
+      if (!activeTrainRef.current) return;
+      shouldScrollActiveChipRef.current = false;
+      activeTrainRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [isOpen, isCalculating, route?.departureTime]);
 
-// Calculate overlap with friend's journey when coordinating
-   const overlapInfo = useMemo(() => {
+  // Calculate structured overlap with friend's journey when coordinating
+  const overlapInfo = useMemo(() => {
     try {
       if (!internalIsCoordinating || !sharedSegments || !route) return null;
+      const overlap = analyzeSharedJourneyOverlap(route, sharedSegments);
+      if (!overlap) return null;
 
-      const sharedTrainIds = sharedSegments.map(s => s.trainId);
-
-      const commonMetros = route.steps
-        .filter(step => step.trainId && sharedTrainIds.includes(step.trainId))
-        .map(step => step.trainId as string);
-
-      if (commonMetros.length === 0) return null;
-
-      // Find the strict intersection of stations where the user is on the shared train AND the friend is too
-      const sharedStations: string[] = [];
-      route.steps.forEach((step) => {
-        if (step.trainId) {
-          const seg = sharedSegments.find(s => s.trainId === step.trainId);
-          if (seg && step.allStations) {
-            step.allStations.forEach(stationId => {
-              if (seg.stations.includes(stationId) && !sharedStations.includes(stationId)) {
-                sharedStations.push(stationId);
-              }
-            });
-          }
-        }
-      });
-
-      if (sharedStations.length < 2) return null;
-
-      const firstStationName = getStationName(stations[sharedStations[0]], language);
-      const lastStationName = getStationName(stations[sharedStations[sharedStations.length - 1]], language);
-
+      const firstStationName = getStationName(stations[overlap.meetupStationId], language);
+      const lastStationName = getStationName(stations[overlap.lastSharedStationId], language);
       if (!firstStationName || !lastStationName) return null;
 
+      const nowMins = plannerNow.getHours() * 60 + plannerNow.getMinutes();
+      const departsInMins = route.departureMinutes !== undefined
+        ? Math.max(0, Math.round(minutesUntil(route.departureMinutes, nowMins)))
+        : undefined;
+
       return {
+        ...overlap,
         first: firstStationName,
         last: lastStationName,
-        count: sharedStations.length - 1,
-        Metros: Array.from(new Set(commonMetros))
+        count: overlap.sharedStopsCount,
+        Metros: overlap.sharedTrainIds,
+        departsInMins,
       };
     } catch (e) {
       console.error("Error calculating overlap info:", e);
       return null;
     }
-  }, [internalIsCoordinating, sharedSegments, route, language]);
+  }, [internalIsCoordinating, sharedSegments, route, language, plannerNow]);
 
   // Notify parent when route changes
   useEffect(() => {
@@ -599,6 +643,7 @@ export const RoutePlanner = React.memo(({
     // Flip to skeleton synchronously — the calc effect runs post-paint, and
     // without this the "No route found" state flashes for a frame.
     if (destination && id !== destination) setIsCalculating(true);
+    setSelectedDepartureIdx(null);
     setOrigin(id);
     setOriginSearch(getStationName(stations[id], language) || '');
     setShowOriginDropdown(false);
@@ -606,6 +651,7 @@ export const RoutePlanner = React.memo(({
 
   const selectDestination = (id: string) => {
     if (origin && id !== origin) setIsCalculating(true);
+    setSelectedDepartureIdx(null);
     setDestination(id);
     setDestSearch(getStationName(stations[id], language) || '');
     setShowDestDropdown(false);
@@ -719,6 +765,13 @@ export const RoutePlanner = React.memo(({
   };
 
   const renderStep = (step: RouteStep, index: number, steps: RouteStep[]) => {
+    const isSharedLegStart = Boolean(
+      internalIsCoordinating &&
+      overlapInfo &&
+      step.trainId &&
+      overlapInfo.sharedTrainIds.includes(step.trainId)
+    );
+
     switch (step.type) {
       case 'board':
         return (
@@ -742,6 +795,11 @@ export const RoutePlanner = React.memo(({
                     {step.line?.toUpperCase()} {t('route.line', language)}
                   </span>
                 </p>
+                {isSharedLegStart && overlapInfo && (
+                  <span className="text-[11px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 px-2 py-0.5 rounded-full font-semibold">
+                    {t('friendsJourney.ridingWithFriend', language).replace('{count}', String(overlapInfo.count))}
+                  </span>
+                )}
                 {step.station.id === 'gnlu' && (
                   <span className="text-[11px] bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-medium">
                     ⚡ {t('route.gnluShuttle', language)}
@@ -822,6 +880,16 @@ export const RoutePlanner = React.memo(({
                     {step.line?.toUpperCase()} {t('route.line', language)}
                   </span>
                 </p>
+                {isSharedLegStart && overlapInfo && (
+                  <span className="text-[11px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 px-2 py-0.5 rounded-full font-semibold">
+                    {t('friendsJourney.ridingWithFriend', language).replace('{count}', String(overlapInfo.count))}
+                  </span>
+                )}
+                {internalIsCoordinating && overlapInfo && !overlapInfo.endsTogether && step.station.id === overlapInfo.lastSharedStationId && !isSharedLegStart && (
+                  <span className="text-[11px] bg-muted text-muted-foreground px-2 py-0.5 rounded-full font-medium">
+                    {t('friendsJourney.partWaysHere', language)}
+                  </span>
+                )}
                 {step.station.id === 'gnlu' && (
                   <span className="text-[11px] bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-medium">
                     ⚡ {t('route.gnluShuttle', language)}
@@ -905,6 +973,11 @@ export const RoutePlanner = React.memo(({
               <p className="text-sm text-green-600 dark:text-green-400 font-medium">
                 🎯 {t('route.exitHere', language)}
               </p>
+              {internalIsCoordinating && overlapInfo?.endsTogether && (
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                  {t('friendsJourney.arriveTogether', language)}
+                </p>
+              )}
               {step.arrivalTime && (
                 <p className="text-xs text-muted-foreground mt-1">
                   {t('route.arriveAt', language)} {step.arrivalTime}
@@ -968,59 +1041,130 @@ export const RoutePlanner = React.memo(({
 
         {/* Coordination Status */}
         {internalIsCoordinating && (
-          <div className="bg-primary/10 border-b border-primary/20 flex flex-col animate-in fade-in slide-in-from-top-2 duration-300">
-            <div className="px-4 py-2 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                <span className="text-[10px] font-black text-primary uppercase tracking-wider">{t('route.syncing', language)}</span>
+          <div className="bg-primary/5 border-b border-border flex flex-col">
+            <div className="px-4 py-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className={cn(
+                  "w-2 h-2 rounded-full flex-shrink-0",
+                  overlapInfo ? "bg-emerald-500" : "bg-amber-500"
+                )} />
+                <span className="text-[11px] font-bold text-primary truncate">
+                  {t('route.syncing', language)}
+                </span>
               </div>
-              <button
-                onClick={() => setInternalIsCoordinating(false)}
-                className="text-[10px] font-bold text-primary hover:underline bg-primary/5 px-2 py-1 rounded"
-              >
-                {t('route.exitSync', language)}
-              </button>
-            </div>
-            {overlapInfo ? (
-              <div className="px-4 pb-3">
-                <div className="bg-background/60 backdrop-blur-sm rounded-xl p-3 border border-primary/20 shadow-sm flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Train className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-[11px] font-bold text-muted-foreground uppercase leading-tight">{t('route.travelTogetherFor', language)}</p>
-                    <p className="text-sm font-black text-foreground">
-                      {overlapInfo.count} {t('route.stops', language)} <span className="text-muted-foreground font-medium">({overlapInfo.first} → {overlapInfo.last})</span>
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-end">
-                    <span className="text-[9px] font-black bg-green-500 text-white px-2 py-1 rounded-md uppercase">{t('route.synced', language)}</span>
-                  </div>
-                </div>
-                {route && route.departureTime && (
-                  <div className="bg-primary/5 rounded-lg p-2.5 border border-primary/10 flex items-start gap-2 animate-pulse">
-                    <Clock className="w-4 h-4 text-primary mt-0.5" />
-                    <div>
-                      <p className="text-xs font-semibold text-foreground">
-                        {t('route.departAt', language)} {getStationName(stations[route.origin.id], language)} {t('route.atExactly', language)} <span className="text-primary font-black bg-primary/10 px-1 py-0.5 rounded">{route.departureTime}</span>
-                      </p>
-                      <p className="text-[10px] text-muted-foreground">{t('route.reachInterchangeOnTime', language)}</p>
-                    </div>
-                  </div>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                {onOpenFriendsViewer && (
+                  <button
+                    type="button"
+                    onClick={onOpenFriendsViewer}
+                    className="text-[11px] font-semibold text-foreground hover:bg-muted px-2 py-1 rounded-lg border border-border/70 transition-colors whitespace-nowrap"
+                  >
+                    ← {t('friendsJourney.backToFriend', language)}
+                  </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInternalIsCoordinating(false);
+                    setSelectedDepartureIdx(null);
+                  }}
+                  className="text-[11px] font-semibold text-primary hover:bg-primary/10 px-2 py-1 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  {t('route.exitSync', language)}
+                </button>
               </div>
-            ) : (
+            </div>
+
+            {(!origin || !destination) ? (
               <div className="px-4 pb-3">
-                <div className="bg-muted/50 rounded-xl p-3 border border-border flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
-                    <Info className="w-4 h-4 text-muted-foreground" />
-                  </div>
-                  <p className="text-[11px] text-muted-foreground font-medium italic leading-tight">
-                    {t('route.cannotReach', language)}
+                <div className="bg-background/70 rounded-xl p-3 border border-border/70 flex items-center gap-2.5">
+                  <Info className="w-4 h-4 text-primary flex-shrink-0" />
+                  <p className="text-xs text-muted-foreground leading-snug">
+                    {t('route.selectOriginForSync', language)}
                   </p>
                 </div>
               </div>
-            )}
+            ) : origin === destination ? null : overlapInfo ? (
+              <div className="px-4 pb-3 space-y-2">
+                <div className="bg-background/80 rounded-xl p-3 border border-emerald-500/30 shadow-xs flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+                      <Train className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-foreground truncate">
+                        {(overlapInfo.isSameOriginAsMeetup
+                          ? t('friendsJourney.boardTogetherAt', language)
+                          : t('friendsJourney.meetAt', language)
+                        ).replace('{station}', overlapInfo.first)}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground leading-snug">
+                        {t('friendsJourney.rideTogetherStops', language).replace('{count}', String(overlapInfo.count))} · {overlapInfo.first} → {overlapInfo.last}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-md uppercase flex-shrink-0">
+                    {t('route.synced', language)}
+                  </span>
+                </div>
+
+                {route?.departureTime && (
+                  <div className="bg-background/60 rounded-xl px-3 py-2 border border-border/60 flex items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Clock className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                      <div className="min-w-0">
+                        <p className="font-semibold text-foreground truncate tabular-nums">
+                          {t('route.departAt', language)} {getStationName(stations[route.origin.id], language)} · {route.departureTime}
+                          {overlapInfo.departsInMins !== undefined && (
+                            <span className="ml-1.5 text-primary font-bold">
+                              ({t('friendsJourney.inMins', language).replace('{mins}', String(overlapInfo.departsInMins))})
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground truncate tabular-nums">
+                          {overlapInfo.isSameOriginAsMeetup
+                            ? t('route.boardTogetherHint', language)
+                            : overlapInfo.userArriveAtMeetupTime && overlapInfo.sharedDepartureTime
+                              ? `${overlapInfo.userArriveAtMeetupTime} → ${overlapInfo.sharedDepartureTime}${overlapInfo.meetupWaitMinutes !== undefined ? ` (${t('friendsJourney.transferBuffer', language).replace('{mins}', String(overlapInfo.meetupWaitMinutes))})` : ''}`
+                              : t('route.reachInterchangeOnTime', language)}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleShareRide}
+                      className="text-[11px] font-semibold text-primary hover:bg-primary/10 px-2.5 py-1.5 rounded-lg flex items-center gap-1 flex-shrink-0 transition-colors"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">{t('friendsJourney.shareMeetup', language)}</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : !isCalculating ? (
+              <div className="px-4 pb-3">
+                <div className="bg-amber-500/10 rounded-xl p-3 border border-amber-500/25 space-y-1.5">
+                  <div className="flex items-start gap-2">
+                    <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-foreground font-medium leading-snug">
+                      {coordinationStatus === 'friend_completed'
+                        ? t('friendsJourney.journeyEnded', language)
+                        : t('friendsJourney.noSharedTrain', language)}
+                    </p>
+                  </div>
+                  {(friendArrivalTime || route?.arrivalTime) && (
+                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground pl-6 tabular-nums flex-wrap">
+                      {friendArrivalTime && (
+                        <span>{t('friendsJourney.friendArrivesAt', language).replace('{time}', friendArrivalTime)}</span>
+                      )}
+                      {route?.arrivalTime && (
+                        <span className="font-semibold text-foreground">{t('friendsJourney.youArriveAt', language).replace('{time}', route.arrivalTime)}</span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
 
@@ -1176,7 +1320,20 @@ export const RoutePlanner = React.memo(({
 
           {/* Travel Day & Service Schedule Selector */}
           <div className="pt-2 border-t border-border/50">
-            <div className="flex items-center justify-between gap-1.5 flex-wrap">
+            {internalIsCoordinating ? (
+              <div className="flex items-center justify-between text-xs text-muted-foreground px-1 py-1">
+                <div className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-primary" />
+                  <span>{t('route.syncedToLiveRide', language)}</span>
+                </div>
+                <span className="font-medium text-foreground">
+                  {friendOrigin && friendDestination && stations[friendOrigin] && stations[friendDestination]
+                    ? `${getStationName(stations[friendOrigin], language)} → ${getStationName(stations[friendDestination], language)}`
+                    : scheduleIndicatorText}
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-1.5 flex-wrap">
               <div className="flex items-center gap-1.5 bg-muted/50 p-1 rounded-xl border border-border/60">
                 <button
                   type="button"
@@ -1291,6 +1448,7 @@ export const RoutePlanner = React.memo(({
                 <span>{scheduleIndicatorText}</span>
               </div>
             </div>
+            )}
           </div>
         </div>
 
@@ -1359,11 +1517,11 @@ export const RoutePlanner = React.memo(({
                     </span>
                   </div>
                   <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
-                    {uniqueDepartureTimes.map((dep, idx) => {
+                    {uniqueDepartureTimes.map((dep) => {
                       const isSelected = route.departureTime === dep.departureTime;
                       return (
                         <button
-                          key={idx}
+                          key={dep.departureTime}
                           ref={isSelected ? activeTrainRef : null}
                           onClick={() => handleSelectDeparture(dep.departureTime)}
                           className={cn(

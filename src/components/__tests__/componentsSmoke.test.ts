@@ -6,6 +6,11 @@ describe('Component Module Integrity Smoke Tests', () => {
     expect(mod.default).toBeDefined();
   });
 
+  it('imports FriendsJourneyViewer without errors', async () => {
+    const mod = await import('../FriendsJourneyViewer');
+    expect(mod.FriendsJourneyViewer).toBeDefined();
+  });
+
   it('imports WelcomeOverlay without errors', async () => {
     const mod = await import('../WelcomeOverlay');
     expect(mod.WelcomeOverlay).toBeDefined();

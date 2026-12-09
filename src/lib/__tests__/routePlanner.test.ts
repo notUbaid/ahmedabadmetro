@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { findCommonTrainRoute, planRoute, calculateFare, planRouteWithDeparture, calculateJourneyProgress, getAvailableDepartures, type PlannedRoute } from '../routePlanner';
+import { findCommonTrainRoute, analyzeSharedJourneyOverlap, getRouteStopTimes, planRoute, calculateFare, planRouteWithDeparture, calculateJourneyProgress, getAvailableDepartures, type PlannedRoute } from '../routePlanner';
 import { trainSchedules } from '../../data/timetable';
 import { stations } from '../../data/metroData';
 
@@ -383,6 +383,112 @@ describe('Coordinate with Friend - findCommonTrainRoute', () => {
       expect(busProgress.statusText).toContain('GIFT City');
       expect(busProgress.subStatusText).toBe('Feeder bus connection');
       expect(busProgress.isAtStation).toBe(false);
+    });
+  });
+
+  describe('analyzeSharedJourneyOverlap, getRouteStopTimes, and dayType/past-time coordination', () => {
+    it('does not recommend departed trains when currentTimeMins is after friend departure', () => {
+      const blueTrain = trainSchedules.find(s =>
+        s.dayType === 'Mon-Fri' &&
+        s.stations.includes('thaltej_gam') &&
+        s.stations.includes('old_high_court') &&
+        s.stations.includes('vastral_gam') &&
+        s.stations.indexOf('thaltej_gam') < s.stations.indexOf('old_high_court') &&
+        s.startTime > '09:00'
+      );
+      expect(blueTrain).toBeDefined();
+      if (!blueTrain) return;
+
+      const [h, m] = blueTrain.startTime.split(':').map(Number);
+      const startMins = h * 60 + m;
+      const ohcIdx = blueTrain.stations.indexOf('old_high_court');
+      const trainAtOhcMins = startMins + blueTrain.stationTimes[ohcIdx];
+
+      const sharedSegments = [{
+        trainId: blueTrain.id,
+        stations: blueTrain.stations.slice(blueTrain.stations.indexOf('thaltej_gam'))
+      }];
+
+      // User starts at Paldi well after friend passed OHC — cannot catch up
+      const lateResult = findCommonTrainRoute(sharedSegments, 'paldi', 'vastral_gam', trainAtOhcMins + 5, 'Mon-Fri');
+      expect(lateResult).toBeNull();
+
+      // When user has enough time before train reaches OHC, coordinated departure must be >= currentTimeMins
+      const earlyNow = trainAtOhcMins - 30;
+      const validResult = findCommonTrainRoute(sharedSegments, 'paldi', 'vastral_gam', earlyNow, 'Mon-Fri');
+      expect(validResult).not.toBeNull();
+      expect(validResult!.departureMinutes).toBeGreaterThanOrEqual(earlyNow);
+
+      const overlap = analyzeSharedJourneyOverlap(validResult, sharedSegments);
+      expect(overlap).not.toBeNull();
+      expect(overlap!.meetupStationId).toBe('old_high_court');
+      expect(overlap!.isSameOriginAsMeetup).toBe(false);
+      expect(overlap!.sharedStopsCount).toBeGreaterThan(0);
+    });
+
+    it('respects explicit dayType (Sunday) when coordinating on Blue Line', () => {
+      const sundayBlue = trainSchedules.find(s =>
+        s.dayType === 'Sunday' &&
+        s.stations.includes('thaltej_gam') &&
+        s.stations.includes('old_high_court') &&
+        s.stations.includes('kalupur') &&
+        s.stations.indexOf('thaltej_gam') < s.stations.indexOf('kalupur') &&
+        s.startTime > '09:00'
+      );
+      expect(sundayBlue).toBeDefined();
+      if (!sundayBlue) return;
+
+      const [h, m] = sundayBlue.startTime.split(':').map(Number);
+      const startMins = h * 60 + m;
+      const ohcIdx = sundayBlue.stations.indexOf('old_high_court');
+      const trainAtOhcMins = startMins + sundayBlue.stationTimes[ohcIdx];
+
+      const sharedSegments = [{
+        trainId: sundayBlue.id,
+        stations: sundayBlue.stations.slice(sundayBlue.stations.indexOf('thaltej_gam'), sundayBlue.stations.indexOf('kalupur') + 1)
+      }];
+
+      const route = findCommonTrainRoute(sharedSegments, 'paldi', 'kalupur', trainAtOhcMins - 35, 'Sunday');
+      expect(route).not.toBeNull();
+      expect(route!.dayType).toBe('Sunday');
+      const overlap = analyzeSharedJourneyOverlap(route, sharedSegments);
+      expect(overlap?.meetupStationId).toBe('old_high_court');
+      expect(overlap?.endsTogether).toBe(true);
+    });
+
+    it('detects same-origin boarding overlap and computes per-stop clock times', () => {
+      const redTrain = trainSchedules.find(s =>
+        s.stations.includes('paldi') &&
+        s.stations.includes('vadaj') &&
+        s.stations.includes('motera_stadium') &&
+        s.stations.indexOf('paldi') < s.stations.indexOf('motera_stadium') &&
+        s.startTime > '09:00'
+      );
+      expect(redTrain).toBeDefined();
+      if (!redTrain) return;
+
+      const [h, m] = redTrain.startTime.split(':').map(Number);
+      const paldiDepMins = h * 60 + m + redTrain.stationTimes[redTrain.stations.indexOf('paldi')];
+      const friendRoute = planRouteWithDeparture('paldi', 'motera_stadium', paldiDepMins);
+      expect(friendRoute).not.toBeNull();
+
+      const stopTimes = getRouteStopTimes(friendRoute);
+      expect(stopTimes['paldi']).toBeDefined();
+      expect(stopTimes['old_high_court']).toBeDefined();
+      expect(stopTimes['motera_stadium']).toBeDefined();
+
+      const sharedSegments = friendRoute!.steps
+        .filter(s => !!s.trainId)
+        .map(s => ({ trainId: s.trainId!, stations: s.allStations || [] }));
+
+      const coordinated = findCommonTrainRoute(sharedSegments, 'paldi', 'vadaj', paldiDepMins - 10);
+      expect(coordinated).not.toBeNull();
+
+      const overlap = analyzeSharedJourneyOverlap(coordinated, sharedSegments);
+      expect(overlap).not.toBeNull();
+      expect(overlap!.isSameOriginAsMeetup).toBe(true);
+      expect(overlap!.meetupStationId).toBe('paldi');
+      expect(overlap!.lastSharedStationId).toBe('vadaj');
     });
   });
 });

@@ -133,6 +133,11 @@ const searchPelias = async (query: string, signal?: AbortSignal): Promise<Search
       throw new Error(`Pelias API error: ${response.status}`);
     }
 
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return [];
+    }
+
     const data = await response.json();
 
     return (data.features || []).map((f: { properties?: Record<string, string | number | boolean | undefined>; geometry?: { coordinates: [number, number] } }, i: number) => {
@@ -607,6 +612,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
   };
 
   const clearSearch = () => {
+    isSelectedRef.current = false;
     setQuery('');
     setResults([]);
     setShowResults(false);
@@ -696,6 +702,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
             type="text"
             value={query}
             onChange={(e) => {
+              isSelectedRef.current = false;
               setQuery(e.target.value);
               setShowRecent(false);
             }}

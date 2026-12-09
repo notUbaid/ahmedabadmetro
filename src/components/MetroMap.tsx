@@ -7,7 +7,7 @@ import { getCurrentTrainPositions, trainSchedules, lineStations, TrainPosition }
 import { findNearestByWalking, findClosestStations, getHaversineDistance, estimateWalkingTime } from '@/lib/walkingRoute';
 import { LOCATION_REQUEST_EVENT, wasLocationRequested, hasLocationWorkedBefore, markLocationWorked } from '@/lib/geolocation';
 import { addBaseTileLayer } from '@/lib/mapTiles';
-import { planRouteWithDeparture, PlannedRoute } from '@/lib/routePlanner';
+import { planRouteWithDeparture, PlannedRoute, getDayType } from '@/lib/routePlanner';
 import { slugToStationId, parseRouteSlug } from '@/lib/seoRoutes';
 import { getCrowdLevel } from '@/lib/crowding';
 import { getCommuteSettings, shouldShowCommuteCard, markCommuteCardShown } from '@/lib/commuteStorage';
@@ -238,7 +238,7 @@ export const MetroMap = () => {
   const [activeTrainCount, setActiveTrainCount] = useState(0);
   const userPulseRef = useRef<L.CircleMarker | null>(null);
   const geoWatchIdRef = useRef<number | null>(null);
-  const [friendsJourneyData, setFriendsJourneyData] = useState<{ origin: string; dest: string; depMins: number; segments: { trainId: string; stations: string[] }[] } | null>(null);
+  const [friendsJourneyData, setFriendsJourneyData] = useState<{ origin: string; dest: string; depMins: number; dayType?: string; arrivalTime?: string; segments: { trainId: string; stations: string[] }[] } | null>(null);
   const [isFriendsViewerOpen, setIsFriendsViewerOpen] = useState(false);
   const [isCoordinating, setIsCoordinating] = useState(false);
   const [routePlannerOrigin, setRoutePlannerOrigin] = useState<string | undefined>(undefined);
@@ -298,9 +298,21 @@ export const MetroMap = () => {
 
     if (sharedOrig && sharedDest && depMinsStr) {
       const depMins = parseFloat(depMinsStr);
-      const route = planRouteWithDeparture(sharedOrig, sharedDest, depMins);
-      if (route) {
-        const segments = route.steps
+      const todayType = getDayType();
+      const dayCandidates = Array.from(new Set([todayType, 'Mon-Fri', 'Saturday', 'Sunday']));
+      let resolvedRoute: PlannedRoute | null = null;
+      let resolvedDayType = todayType;
+      for (const candidateDay of dayCandidates) {
+        const candidateRoute = planRouteWithDeparture(sharedOrig, sharedDest, depMins, candidateDay);
+        if (candidateRoute) {
+          resolvedRoute = candidateRoute;
+          resolvedDayType = candidateDay;
+          break;
+        }
+      }
+
+      if (resolvedRoute) {
+        const segments = resolvedRoute.steps
           .filter(s => !!s.trainId)
           .map(s => ({
             trainId: s.trainId!,
@@ -311,9 +323,11 @@ export const MetroMap = () => {
           origin: sharedOrig,
           dest: sharedDest,
           depMins,
+          dayType: resolvedDayType,
+          arrivalTime: resolvedRoute.arrivalTime,
           segments
         });
-        setPlannedRoute(route);
+        setPlannedRoute(resolvedRoute);
         setIsFriendsViewerOpen(true);
         setIsPanelExpanded(false);
       }
@@ -362,9 +376,15 @@ export const MetroMap = () => {
   }, []);
 
   useEffect(() => {
-    if (!selectedTrain) return;
+    if (!selectedTrain) {
+      setTrainDetailsDialogOpen(false);
+      setLiveTrackingDialogOpen(false);
+      return;
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        setTrainDetailsDialogOpen(false);
+        setLiveTrackingDialogOpen(false);
         setSelectedTrain(null);
       }
     };
@@ -1758,15 +1778,68 @@ longPressTimer = setTimeout(() => {
         </div>
       )}
 
+      {/* Minimized Friend's Ride Re-open Pill */}
+      {friendsJourneyData && !isFriendsViewerOpen && !isRoutePlannerOpen && (
+        <div
+          className={cn(
+            'fixed left-4 z-[1000] max-w-[calc(100vw-2rem)] glass-panel rounded-xl shadow-lg border border-primary/30 flex items-center gap-2 pl-3 pr-1.5 py-1.5 pointer-events-auto animate-in fade-in duration-200',
+            activeTrainCount > 0 ? 'top-[126px]' : 'top-20'
+          )}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              const restored = planRouteWithDeparture(
+                friendsJourneyData.origin,
+                friendsJourneyData.dest,
+                friendsJourneyData.depMins,
+                friendsJourneyData.dayType || getDayType()
+              );
+              if (restored) setPlannedRoute(restored);
+              setIsFriendsViewerOpen(true);
+            }}
+            className="flex items-center gap-2 min-w-0 text-left hover:opacity-85 transition-opacity"
+          >
+            <Share2 className="w-4 h-4 text-primary flex-shrink-0" />
+            <span className="text-xs font-bold text-foreground truncate">
+              {t('friendsJourney.viewFriendPill', language)}:{' '}
+              {getStationName(stations[friendsJourneyData.origin], language)} →{' '}
+              {getStationName(stations[friendsJourneyData.dest], language)}
+            </span>
+          </button>
+          <button
+            type="button"
+            aria-label={t('common.close', language)}
+            onClick={() => {
+              setFriendsJourneyData(null);
+              setPlannedRoute(null);
+            }}
+            className="p-1 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       <React.Suspense fallback={null}><FriendsJourneyViewer
         isOpen={isFriendsViewerOpen}
-        onClose={() => setIsFriendsViewerOpen(false)}
+        onMinimize={() => setIsFriendsViewerOpen(false)}
+        onClose={() => {
+          setIsFriendsViewerOpen(false);
+          setFriendsJourneyData(null);
+          setPlannedRoute(null);
+        }}
         data={friendsJourneyData}
-        onCoordinate={(customDest) => {
+        nearestStation={nearestStation}
+        onCoordinate={(customDest, customOrigin) => {
           setIsFriendsViewerOpen(false);
           setIsCoordinating(true);
           setRoutePlannerDestination(customDest || friendsJourneyData?.dest);
-          if (nearestStation) setRoutePlannerOrigin(nearestStation.id);
+          if (customOrigin) {
+            setRoutePlannerOrigin(customOrigin);
+          } else if (nearestStation) {
+            setRoutePlannerOrigin(nearestStation.id);
+          }
           setIsRoutePlannerOpen(true);
         }}
       /></React.Suspense>
@@ -1783,6 +1856,22 @@ longPressTimer = setTimeout(() => {
             isCoordinating={isCoordinating}
             sharedSegments={friendsJourneyData?.segments}
             friendDepMins={friendsJourneyData?.depMins}
+            friendOrigin={friendsJourneyData?.origin}
+            friendDestination={friendsJourneyData?.dest}
+            friendArrivalTime={friendsJourneyData?.arrivalTime}
+            friendDayType={friendsJourneyData?.dayType}
+            onOpenFriendsViewer={friendsJourneyData ? () => {
+              setIsRoutePlannerOpen(false);
+              setIsCoordinating(false);
+              const restored = planRouteWithDeparture(
+                friendsJourneyData.origin,
+                friendsJourneyData.dest,
+                friendsJourneyData.depMins,
+                friendsJourneyData.dayType || getDayType()
+              );
+              if (restored) setPlannedRoute(restored);
+              setIsFriendsViewerOpen(true);
+            } : undefined}
             nearestStation={nearestStation}
           />
         </React.Suspense>

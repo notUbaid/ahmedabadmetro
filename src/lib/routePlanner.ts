@@ -1591,6 +1591,102 @@ export interface SharedSegment {
   stations: string[];
 }
 
+export interface SharedJourneyOverlap {
+  meetupStationId: string;
+  lastSharedStationId: string;
+  sharedStations: string[];
+  sharedStopsCount: number;
+  sharedTrainIds: string[];
+  isSameOriginAsMeetup: boolean;
+  endsTogether: boolean;
+  userArriveAtMeetupTime?: string;
+  sharedDepartureTime?: string;
+  meetupWaitMinutes?: number;
+}
+
+/**
+ * Analyzes how a user's planned route overlaps with a friend's shared train segments.
+ */
+export const analyzeSharedJourneyOverlap = (
+  route: PlannedRoute | null,
+  sharedSegments: SharedSegment[] | null | undefined
+): SharedJourneyOverlap | null => {
+  if (!route || !sharedSegments || sharedSegments.length === 0) return null;
+
+  const sharedTrainIds = sharedSegments.map(s => s.trainId);
+  const commonMetros = route.steps
+    .filter(step => step.trainId && sharedTrainIds.includes(step.trainId))
+    .map(step => step.trainId as string);
+
+  if (commonMetros.length === 0) return null;
+
+  const sharedStations: string[] = [];
+  let meetupStepIndex = -1;
+
+  route.steps.forEach((step, idx) => {
+    if (step.trainId) {
+      const seg = sharedSegments.find(s => s.trainId === step.trainId);
+      if (seg && step.allStations) {
+        let addedFromStep = false;
+        step.allStations.forEach(stationId => {
+          if (seg.stations.includes(stationId) && !sharedStations.includes(stationId)) {
+            sharedStations.push(stationId);
+            addedFromStep = true;
+          }
+        });
+        if (addedFromStep && meetupStepIndex === -1) {
+          meetupStepIndex = idx;
+        }
+      }
+    }
+  });
+
+  if (sharedStations.length < 2) return null;
+
+  const meetupStationId = sharedStations[0];
+  const lastSharedStationId = sharedStations[sharedStations.length - 1];
+  const boardingStep = route.steps.find(
+    s => (s.type === 'board' || s.type === 'interchange') && s.station?.id === meetupStationId && s.trainId && sharedTrainIds.includes(s.trainId)
+  ) || (meetupStepIndex >= 0 ? route.steps[meetupStepIndex] : undefined);
+
+  return {
+    meetupStationId,
+    lastSharedStationId,
+    sharedStations,
+    sharedStopsCount: sharedStations.length - 1,
+    sharedTrainIds: Array.from(new Set(commonMetros)),
+    isSameOriginAsMeetup: route.origin.id === meetupStationId,
+    endsTogether: route.destination.id === lastSharedStationId,
+    userArriveAtMeetupTime: boardingStep?.type === 'interchange' ? boardingStep.arrivalTime : undefined,
+    sharedDepartureTime: boardingStep?.trainTime || (route.origin.id === meetupStationId ? route.departureTime : undefined),
+    meetupWaitMinutes: boardingStep?.type === 'interchange' ? boardingStep.waitTime : undefined,
+  };
+};
+
+/**
+ * Returns scheduled HH:MM times per station ID across all scheduled legs of a route.
+ */
+export const getRouteStopTimes = (route: PlannedRoute | null): Record<string, string> => {
+  if (!route) return {};
+  const times: Record<string, string> = {};
+
+  for (const step of route.steps) {
+    if (!step.trainId || !step.allStations || step.allStations.length === 0) continue;
+    const schedule = trainSchedules.find(s => s.id === step.trainId);
+    if (!schedule) continue;
+
+    const startMin = schedule._cachedStartMinutes ?? parseTimeToMinutes(schedule.startTime);
+    for (const stationId of step.allStations) {
+      const idx = schedule.stations.indexOf(stationId);
+      if (idx !== -1 && times[stationId] === undefined) {
+        times[stationId] = formatMinutesToTime(startMin + schedule.stationTimes[idx]);
+      }
+    }
+  }
+
+  return times;
+};
+
 /**
  * SOPHISTICATED JOURNEY COORDINATION ALGORITHM
  * 
@@ -1693,12 +1789,13 @@ export const findCommonTrainRoute = (
   sharedSegments: SharedSegment[],
   userOriginId: string,
   userDestId: string,
-  currentTimeMins: number = getCurrentTimeMinutes()
+  currentTimeMins: number = getCurrentTimeMinutes(),
+  dayType: string = getDayType()
 ): PlannedRoute | null => {
   const origin = stations[userOriginId];
   const dest = stations[userDestId];
   if (!origin || !dest || userOriginId === userDestId || !sharedSegments?.length) return null;
-  
+
   interface InterchangeCandidate {
     stationId: string;
     stationIdx: number;
@@ -1706,11 +1803,13 @@ export const findCommonTrainRoute = (
     sharedStopsWithUser1: number;
     totalStopsOnSharedTrain: number;
   }
-  
+
   interface ViableOption {
     segmentIdx: number;
     candidate: InterchangeCandidate;
-    routeToInterchange: PlannedRoute | null;
+    latestDepartureMinutes: number | null;
+    travelTime: number;
+    waitAtMeetup: number;
     arrivalAtInterchange: number;
     sharedSchedule: TrainSchedule;
     user1LastIdx: number;
@@ -1723,10 +1822,10 @@ export const findCommonTrainRoute = (
     const segment = sharedSegments[segmentIdx];
     const sharedSchedule = trainSchedules.find(s => s.id === segment.trainId);
     if (!sharedSchedule) continue;
-    
-    const scheduleStartMin = parseTimeToMinutes(sharedSchedule.startTime);
+
+    const scheduleStartMin = sharedSchedule._cachedStartMinutes ?? parseTimeToMinutes(sharedSchedule.startTime);
     const user2DestIdx = sharedSchedule.stations.indexOf(userDestId);
-    
+
     const user1Stations = new Set(segment.stations);
     let user1FirstIdx = -1;
     let user1LastIdx = -1;
@@ -1737,26 +1836,24 @@ export const findCommonTrainRoute = (
       }
     }
     if (user1FirstIdx === -1) continue;
-    
+
     const candidates: InterchangeCandidate[] = [];
     for (let i = 0; i <= user1LastIdx; i++) {
       const stationId = sharedSchedule.stations[i];
       const trainArrivalMin = scheduleStartMin + sharedSchedule.stationTimes[i];
-      
+
       let endIdx: number;
       if (user2DestIdx !== -1 && user2DestIdx <= user1LastIdx) {
         endIdx = user2DestIdx;
-      } else if (user2DestIdx !== -1) {
-        endIdx = user1LastIdx;
       } else {
         endIdx = user1LastIdx;
       }
-      
+
       const overlapStart = Math.max(i, user1FirstIdx);
       const overlapEnd = Math.min(endIdx, user1LastIdx);
       const sharedStopsWithUser1 = Math.max(0, overlapEnd - overlapStart);
       const totalStopsOnSharedTrain = endIdx > i ? endIdx - i : 0;
-      
+
       if (sharedStopsWithUser1 > 0 && totalStopsOnSharedTrain > 0) {
         candidates.push({
           stationId,
@@ -1767,14 +1864,16 @@ export const findCommonTrainRoute = (
         });
       }
     }
-    
+
     for (const candidate of candidates) {
       if (candidate.stationId === userOriginId) {
-        if (currentTimeMins + MIN_TRANSFER_TIME <= candidate.trainArrivalMin) {
+        if (currentTimeMins <= candidate.trainArrivalMin) {
           viableOptions.push({
             segmentIdx,
             candidate,
-            routeToInterchange: null,
+            latestDepartureMinutes: null,
+            travelTime: 0,
+            waitAtMeetup: Math.max(0, candidate.trainArrivalMin - currentTimeMins),
             arrivalAtInterchange: currentTimeMins,
             sharedSchedule,
             user1LastIdx,
@@ -1783,97 +1882,93 @@ export const findCommonTrainRoute = (
         }
         continue;
       }
-      
-      const path = findShortestPath(userOriginId, candidate.stationId);
-      if (!path) continue;
-      
-      const routeToInterchange = buildTimeAwareRoute(path, currentTimeMins);
 
-      if (routeToInterchange) {
-        const arrivalAtInterchange = routeToInterchange.arrivalMinutes;
-        if (arrivalAtInterchange !== undefined && arrivalAtInterchange + MIN_TRANSFER_TIME <= candidate.trainArrivalMin) {
-          viableOptions.push({
-            segmentIdx,
-            candidate,
-            routeToInterchange,
-            arrivalAtInterchange,
-            sharedSchedule,
-            user1LastIdx,
-            user2DestIdx
-          });
-        }
+      const baseTransferBuffer = getTransferBufferMinutes(candidate.stationId);
+      const departures = getAvailableDepartures(userOriginId, candidate.stationId, dayType);
+      const possibleDepartures = departures.filter(d => {
+        const sameCorridor = (d.line === 'red' && sharedSchedule.line === 'green') ||
+          (d.line === 'green' && sharedSchedule.line === 'red');
+        const requiredBuffer = sameCorridor ? 1 : baseTransferBuffer;
+        return d.departureMinutes >= currentTimeMins && d.arrivalMinutes + requiredBuffer <= candidate.trainArrivalMin;
+      });
+
+      if (possibleDepartures.length > 0) {
+        // Pick the latest departure that still makes the meetup transfer so waiting at the station is minimized
+        const bestDep = possibleDepartures.reduce((best, cur) =>
+          cur.departureMinutes > best.departureMinutes ? cur : best
+        );
+        viableOptions.push({
+          segmentIdx,
+          candidate,
+          latestDepartureMinutes: bestDep.departureMinutes,
+          travelTime: Math.max(1, bestDep.arrivalMinutes - bestDep.departureMinutes),
+          waitAtMeetup: Math.max(0, candidate.trainArrivalMin - bestDep.arrivalMinutes),
+          arrivalAtInterchange: bestDep.arrivalMinutes,
+          sharedSchedule,
+          user1LastIdx,
+          user2DestIdx
+        });
       }
     }
   }
 
   if (viableOptions.length === 0) return null;
 
-  // STEP 6: Select the best option
+  // Select the best meetup option: shortest connecting travel first, then most shared stops, then minimal platform wait
   viableOptions.sort((a, b) => {
-    // First priority: minimum travel time for user to reach the interchange
-    const travelTimeA = a.routeToInterchange ? a.routeToInterchange.totalTime : 0;
-    const travelTimeB = b.routeToInterchange ? b.routeToInterchange.totalTime : 0;
-    
-    if (travelTimeA !== travelTimeB) {
-      return travelTimeA - travelTimeB;
+    if (a.travelTime !== b.travelTime) {
+      return a.travelTime - b.travelTime;
     }
-    
-    // Otherwise, prefer more shared stops
+
     if (b.candidate.sharedStopsWithUser1 !== a.candidate.sharedStopsWithUser1) {
       return b.candidate.sharedStopsWithUser1 - a.candidate.sharedStopsWithUser1;
     }
-    
-    // Third priority: earlier segments so they can travel together sooner
+
+    if (a.waitAtMeetup !== b.waitAtMeetup) {
+      return a.waitAtMeetup - b.waitAtMeetup;
+    }
+
     if (a.segmentIdx !== b.segmentIdx) {
       return a.segmentIdx - b.segmentIdx;
     }
-    
+
     return a.arrivalAtInterchange - b.arrivalAtInterchange;
   });
 
   const bestOption = viableOptions[0];
   const bestCandidate = bestOption.candidate;
-  let bestRouteToInterchange = bestOption.routeToInterchange;
   const sharedSchedule = bestOption.sharedSchedule;
   const user1LastIdx = bestOption.user1LastIdx;
   const user2DestIdx = bestOption.user2DestIdx;
-  
-  const scheduleStartMin = parseTimeToMinutes(sharedSchedule.startTime);
-  
-  // Optimize User 2's waiting time by finding the latest possible departure for the winning candidate
-  // Since we only do this full search for ONE candidate, it runs instantly without crashing!
-  if (bestRouteToInterchange) {
-    const departures = getAvailableDepartures(userOriginId, bestCandidate.stationId);
-    const possibleDepartures = departures.filter(d => 
-      d.departureMinutes >= currentTimeMins && 
-      d.arrivalMinutes + MIN_TRANSFER_TIME <= bestCandidate.trainArrivalMin
+
+  let bestRouteToInterchange: PlannedRoute | null = null;
+  if (bestOption.latestDepartureMinutes !== null) {
+    bestRouteToInterchange = planRouteWithDeparture(
+      userOriginId,
+      bestCandidate.stationId,
+      bestOption.latestDepartureMinutes,
+      dayType
     );
-    
-    if (possibleDepartures.length > 0) {
-      possibleDepartures.sort((a, b) => b.departureMinutes - a.departureMinutes);
-      const optimizedRoute = planRouteWithDeparture(userOriginId, bestCandidate.stationId, possibleDepartures[0].departureMinutes);
-      if (optimizedRoute) {
-        bestRouteToInterchange = optimizedRoute;
-      }
-    }
+    if (!bestRouteToInterchange) return null;
   }
-  
-  // STEP 7: Determine where User 2 should alight from the shared train
+
+  const scheduleStartMin = sharedSchedule._cachedStartMinutes ?? parseTimeToMinutes(sharedSchedule.startTime);
+
+  // Determine where User 2 should alight from the shared train
   let alightIdx: number;
   let alightStationId: string;
-  
+
   if (user2DestIdx !== -1 && user2DestIdx > bestCandidate.stationIdx) {
     // User 2's destination is on the shared train
     alightIdx = user2DestIdx;
     alightStationId = userDestId;
   } else {
     // User 2's destination is NOT on the shared train, or is before the interchange
-    // They should travel with User 1 as far as possible, then transfer
+    // Ride together as far as possible, then transfer
     alightIdx = user1LastIdx;
     alightStationId = sharedSchedule.stations[user1LastIdx];
   }
-  
-  // STEP 8: Build the complete route
+
   const departFromInterchange = scheduleStartMin + sharedSchedule.stationTimes[bestCandidate.stationIdx];
   const arriveAtAlight = scheduleStartMin + sharedSchedule.stationTimes[alightIdx];
 
@@ -1886,13 +1981,11 @@ export const findCommonTrainRoute = (
     departMinutes: number;
     arriveMinutes: number;
   }[] = [];
-  
-  // Add the connecting journey legs (if any)
+
   if (bestRouteToInterchange) {
     legs.push(...extractLegsFromRoute(bestRouteToInterchange));
   }
-  
-  // Add the shared train leg
+
   legs.push({
     schedule: sharedSchedule,
     fromId: bestCandidate.stationId,
@@ -1902,39 +1995,41 @@ export const findCommonTrainRoute = (
     departMinutes: departFromInterchange,
     arriveMinutes: arriveAtAlight
   });
-  
-  // STEP 9: If User 2 needs to continue after alighting from the shared train
+
   if (alightStationId !== userDestId) {
-    // User 2 needs another connection to reach their final destination
-    const departures = getAvailableDepartures(alightStationId, userDestId);
-    const validDepartures = departures.filter(d => d.departureMinutes >= arriveAtAlight + MIN_TRANSFER_TIME);
-    
+    const baseContinueBuffer = getTransferBufferMinutes(alightStationId);
+    const departures = getAvailableDepartures(alightStationId, userDestId, dayType);
+    const validDepartures = departures.filter(d => {
+      const sameCorridor = (d.line === 'red' && sharedSchedule.line === 'green') ||
+        (d.line === 'green' && sharedSchedule.line === 'red');
+      const requiredBuffer = sameCorridor ? 1 : baseContinueBuffer;
+      return d.departureMinutes >= arriveAtAlight + requiredBuffer;
+    });
+
     let continueRoute: PlannedRoute | null = null;
     if (validDepartures.length > 0) {
       validDepartures.sort((a, b) => a.departureMinutes - b.departureMinutes);
-      continueRoute = planRouteWithDeparture(alightStationId, userDestId, validDepartures[0].departureMinutes);
+      continueRoute = planRouteWithDeparture(alightStationId, userDestId, validDepartures[0].departureMinutes, dayType);
     }
-    
+
     if (continueRoute) {
       legs.push(...extractLegsFromRoute(continueRoute));
     } else {
-      // If we cannot reach the final destination, this is not a valid coordinate route
       return null;
     }
   }
-  
+
   if (legs.length === 0) {
     return null;
   }
-  
+
   const firstDepart = legs[0].departMinutes;
-  const result = buildRouteFromLegs(userOriginId, userDestId, firstDepart, legs);
-  
-  // Ensure arrivalMinutes is set on the result
+  const result = buildRouteFromLegs(userOriginId, userDestId, firstDepart, legs, dayType);
+
   if (result && !result.arrivalMinutes) {
     result.arrivalMinutes = legs[legs.length - 1].arriveMinutes;
   }
-  
+
   return result;
 };
 

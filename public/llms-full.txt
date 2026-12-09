@@ -1205,4 +1205,4 @@ Fares are determined by official distance slabs approved by the Gujarat Metro Ra
 **Answer**: You can install the AhmMetro app directly from the Google Play Store (Package: ahmedabadmetro.site). It offers 100% offline timetable lookup, official fare calculations, live train tracking animations, and GPS nearest station discovery across all 53 stations.
 
 ---
-*Maintained by AhmMetro Community Transit Intelligence. Updated for operational schedules as of November 2026.*
+*Maintained by AhmMetro Community Transit Intelligence. Updated for operational schedules as of December 2026.*
