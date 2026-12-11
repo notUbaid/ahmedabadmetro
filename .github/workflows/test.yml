@@ -9,7 +9,7 @@ on:
 jobs:
   verify:
     name: Typecheck, Lint, CORS/API & Matrix Tests, Build & Playwright E2E
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       TZ: Asia/Kolkata
 
