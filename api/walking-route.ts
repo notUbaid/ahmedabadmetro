@@ -1,5 +1,10 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { AHMEDABAD_BOUNDS, applyCorsHeaders, firstQueryValue } from './_lib/cors';
+import {
+  type VercelRequest,
+  type VercelResponse,
+  AHMEDABAD_BOUNDS,
+  applyCorsHeaders,
+  firstQueryValue,
+} from './_lib/cors.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { originAllowed } = applyCorsHeaders(req, res, 'GET, OPTIONS');

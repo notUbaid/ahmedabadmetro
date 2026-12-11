@@ -1,5 +1,10 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { applyCorsHeaders, firstQueryValue, resolveSafeAppHost } from './_lib/cors';
+import {
+  type VercelRequest,
+  type VercelResponse,
+  applyCorsHeaders,
+  firstQueryValue,
+  resolveSafeAppHost,
+} from './_lib/cors.js';
 
 function formatStationName(id: string): string {
   if (!id) return '';

@@ -1,4 +1,18 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+export interface VercelRequest extends IncomingMessage {
+  query: { [key: string]: string | string[] };
+  cookies: { [key: string]: string };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  body: any;
+}
+
+export interface VercelResponse extends ServerResponse {
+  send: (body: unknown) => VercelResponse;
+  json: (jsonBody: unknown) => VercelResponse;
+  status: (statusCode: number) => VercelResponse;
+  redirect: (statusOrUrl: string | number, url?: string) => VercelResponse;
+}
 
 export const ALLOWED_ORIGINS = new Set<string>([
   'https://www.ahmedabadmetro.site',
@@ -26,7 +40,7 @@ export const ALLOWED_HOSTS = new Set<string>([
 ]);
 
 // Ahmedabad–Gandhinagar Transit Bounding Box (re-exported from pure bounds module)
-import { AHMEDABAD_BOUNDS } from './bounds';
+import { AHMEDABAD_BOUNDS } from './bounds.js';
 export { AHMEDABAD_BOUNDS };
 
 export function firstQueryValue(value: string | string[] | undefined): string {

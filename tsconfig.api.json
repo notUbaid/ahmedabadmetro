@@ -2,13 +2,13 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2023", "DOM"],
-    "module": "ESNext",
-    "moduleResolution": "bundler",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "types": ["node"],
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
     "strict": true
   },
-  "include": ["api", "types"]
+  "include": ["api"]
 }

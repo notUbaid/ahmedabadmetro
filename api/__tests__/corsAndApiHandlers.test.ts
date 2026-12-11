@@ -1,16 +1,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
+  type VercelRequest,
+  type VercelResponse,
   ALLOWED_ORIGINS,
   AHMEDABAD_BOUNDS,
   applyCorsHeaders,
   firstQueryValue,
   isAllowedOrigin,
   resolveSafeAppHost,
-} from '../_lib/cors';
-import geocodeHandler, { resetGeocodeStateForTests } from '../geocode';
-import walkingRouteHandler from '../walking-route';
-import shareHandler from '../share';
+} from '../_lib/cors.js';
+import geocodeHandler, { resetGeocodeStateForTests } from '../geocode.js';
+import walkingRouteHandler from '../walking-route.js';
+import shareHandler from '../share.js';
 
 interface MockResState {
   statusCode: number;
