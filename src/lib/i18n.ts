@@ -80,11 +80,11 @@ const translations = {
     'tips.liveTrackingTitle': 'Live Metro Tracking',
     'tips.liveTrackingDesc': 'Tap any orange metro icon on the map to see its details and share your journey with friends so they can track you in real-time.',
     'tips.net1Title': 'Network Overview',
-    'tips.net1Desc': '4 metro lines covering 53 stations. Blue Line (Vastral–Thaltej), Red Line (APMC–Koteshwar), Green Line (Koteshwar–Mahatma Mandir), and Purple Line (GNLU–GIFT City).',
+    'tips.net1Desc': '4 metro lines covering 53 stations. Blue Line (Vastral–Thaltej), Red Line (APMC–Koteshwar), Yellow Line (Koteshwar–Mahatma Mandir), and Purple Line (GNLU–GIFT City).',
     'tips.net2Title': 'Interchange Stations',
-    'tips.net2Desc': 'Old High Court connects Blue Line with the North-South corridor. Koteshwar Road connects Red Line (south) with Green Line (north). Some Metros run through without transfer.',
+    'tips.net2Desc': 'Old High Court connects Blue Line with the North-South corridor. Koteshwar Road connects Red Line (south) with Yellow Line (north). Some Metros run through without transfer.',
     'tips.net3Title': 'Operating Hours',
-    'tips.net3Desc': 'Blue Line: 6:20 AM – 11:00 PM. Red Line: 6:16 AM – 10:11 PM. Green Line: 7:33 AM – 8:09 PM. Purple Line: 7:36 AM – 7:13 PM (with midday gap 10:18 AM – 4:06 PM).',
+    'tips.net3Desc': 'Blue Line: 6:20 AM – 11:00 PM. Red Line: 6:16 AM – 10:11 PM. Yellow Line: 6:40 AM – 10:03 PM. Purple Line: 7:36 AM – 7:13 PM (with midday gap 10:18 AM – 4:06 PM).',
     'tips.tip1Title': 'Corridor Through-Running Metros',
     'tips.tip1Desc': 'Some metros run directly from APMC to Mahatma Mandir or GIFT City without requiring a change at Koteshwar Road. Check the metro destination display before boarding.',
     'tips.tip2Title': 'Board Before the Interchange',
@@ -144,13 +144,13 @@ const translations = {
     'route.exitHere': 'Exit here',
     'route.redLine': 'Red Line',
     'route.blueLine': 'Blue Line',
-    'route.greenLine': 'Green Line',
+    'route.greenLine': 'Yellow Line',
     'route.purpleLine': 'Purple Line',
     
     // Line names for dropdowns
     'line.blue': 'Blue Line (Thaltej ↔ Vastral)',
     'line.red': 'Red Line (APMC ↔ Koteshwar)',
-    'line.green': 'Green Line (Koteshwar ↔ Mahatma Mandir)',
+    'line.green': 'Yellow Line (Koteshwar ↔ Mahatma Mandir)',
     'line.purple': 'Purple Line (APMC ↔ GIFT City)',
 
     // Commute Card
@@ -497,11 +497,11 @@ const translations = {
     'tips.liveTrackingTitle': 'લાઇવ મેટ્રો ટ્રેકિંગ',
     'tips.liveTrackingDesc': 'નકશા પર કોઈપણ નારંગી મેટ્રો આઇકનને ટેપ કરીને તેની વિગતો જુઓ અને મિત્રો સાથે તમારી મુસાફરી શેર કરો જેથી તેઓ તમને રિયલ-ટાઇમમાં ટ્રેક કરી શકે.',
     'tips.net1Title': 'નેટવર્ક વિહંગાવલોકન',
-    'tips.net1Desc': '4 મેટ્રો લાઇન્સ 53 સ્ટેશનોને આવરી લે છે. બ્લુ લાઇન (વસ્ત્રાલ-થલતેજ), રેડ લાઇન (એપીએમસી-કોટેશ્વર), ગ્રીન લાઇન (કોટેશ્વર-મહાત્મા મંદિર), અને પર્પલ લાઇન (જીએનએલયુ-ગિફ્ટ સિટી).',
+    'tips.net1Desc': '4 મેટ્રો લાઇન્સ 53 સ્ટેશનોને આવરી લે છે. બ્લુ લાઇન (વસ્ત્રાલ-થલતેજ), રેડ લાઇન (એપીએમસી-કોટેશ્વર), યેલો લાઇન (કોટેશ્વર-મહાત્મા મંદિર), અને પર્પલ લાઇન (જીએનએલયુ-ગિફ્ટ સિટી).',
     'tips.net2Title': 'ઇન્ટરચેન્જ સ્ટેશનો',
-    'tips.net2Desc': 'જૂની હાઈકોર્ટ બ્લુ લાઇનને નોર્થ-સાઉથ કોરિડોર સાથે જોડે છે. કોટેશ્વર રોડ રેડ લાઇન (દક્ષિણ) ને ગ્રીન લાઇન (ઉત્તર) સાથે જોડે છે. કેટલીક મેટ્રો બદલાવ વિના સીધી દોડે છે.',
+    'tips.net2Desc': 'જૂની હાઈકોર્ટ બ્લુ લાઇનને નોર્થ-સાઉથ કોરિડોર સાથે જોડે છે. કોટેશ્વર રોડ રેડ લાઇન (દક્ષિણ) ને યેલો લાઇન (ઉત્તર) સાથે જોડે છે. કેટલીક મેટ્રો બદલાવ વિના સીધી દોડે છે.',
     'tips.net3Title': 'કામકાજના કલાકો',
-    'tips.net3Desc': 'બ્લુ લાઇન: સવારે 6:20 - રાત્રે 11:00. રેડ લાઇન: સવારે 6:16 - રાત્રે 10:11. ગ્રીન લાઇન: સવારે 7:33 - રાત્રે 8:09. પર્પલ લાઇન: સવારે 7:36 - સાંજે 7:13 (બપોરે 10:18 થી 4:06 સુધી બંધ).',
+    'tips.net3Desc': 'બ્લુ લાઇન: સવારે 6:20 - રાત્રે 11:00. રેડ લાઇન: સવારે 6:16 - રાત્રે 10:11. યેલો લાઇન: સવારે 6:40 - રાત્રે 10:03. પર્પલ લાઇન: સવારે 7:36 - સાંજે 7:13 (બપોરે 10:18 થી 4:06 સુધી બંધ).',
     'tips.tip1Title': 'સીધી દોડતી મેટ્રો',
     'tips.tip1Desc': 'કેટલીક મેટ્રો APMC થી મહાત્મા મંદિર અથવા ગિફ્ટ સિટી સુધી કોટેશ્વર રોડ પર બદલ્યા વિના સીધી જાય છે. બેસતા પહેલા મેટ્રો ડેસ્ટિનેશન ડિસ્પ્લે તપાસો.',
     'tips.tip2Title': 'ઇન્ટરચેન્જ પહેલાં બેસો',
@@ -561,13 +561,13 @@ const translations = {
     'route.exitHere': 'અહીંથી બહાર નીકળો',
     'route.redLine': 'રેડ લાઇન',
     'route.blueLine': 'બ્લુ લાઇન',
-    'route.greenLine': 'ગ્રીન લાઇન',
+    'route.greenLine': 'યેલો લાઇન',
     'route.purpleLine': 'પર્પલ લાઇન',
 
     // Line names for dropdowns
     'line.blue': 'બ્લુ લાઇન (થલતેજ ↔ વસ્ત્રાલ)',
     'line.red': 'રેડ લાઇન (APMC ↔ કોટેશ્વર)',
-    'line.green': 'ગ્રીન લાઇન (કોટેશ્વર ↔ મહાત્મા મંદિર)',
+    'line.green': 'યેલો લાઇન (કોટેશ્વર ↔ મહાત્મા મંદિર)',
     'line.purple': 'પર્પલ લાઇન (APMC ↔ GIFT સિટી)',
 
     // Commute Card
@@ -908,11 +908,11 @@ const translations = {
     'tips.liveTrackingTitle': 'लाइव मेट्रो ट्रैकिंग',
     'tips.liveTrackingDesc': 'मानचित्र पर किसी भी नारंगी मेट्रो आइकन पर टैप करके उसका विवरण देखें और दोस्तों के साथ अपनी यात्रा साझा करें ताकि वे आपको रीयल-टाइम में ट्रैक कर सकें।',
     'tips.net1Title': 'नेटवर्क अवलोकन',
-    'tips.net1Desc': '53 स्टेशनों को कवर करने वाली 4 मेट्रो लाइनें। ब्लू लाइन (वस्त्राल-थलतेज), रेड लाइन (एपीएमसी-कोटेश्वर), ग्रीन लाइन (कोटेश्वर-महात्मा मंदिर), और पर्पल लाइन (जीएनएलयू-गिफ्ट सिटी)।',
+    'tips.net1Desc': '53 स्टेशनों को कवर करने वाली 4 मेट्रो लाइनें। ब्लू लाइन (वस्त्राल-थलतेज), रेड लाइन (एपीएमसी-कोटेश्वर), येलो लाइन (कोटेश्वर-महात्मा मंदिर), और पर्पल लाइन (जीएनएलयू-गिफ्ट सिटी)।',
     'tips.net2Title': 'इंटरचेंज स्टेशन',
-    'tips.net2Desc': 'ओल्ड हाई कोर्ट ब्लू लाइन को नॉर्थ-साउथ कॉरिडोर से जोड़ता है। कोटेश्वर रोड रेड लाइन (दक्षिण) को ग्रीन लाइन (उत्तर) से जोड़ता है। कुछ मेट्रो बिना ट्रांसफर के सीधे चलती हैं।',
+    'tips.net2Desc': 'ओल्ड हाई कोर्ट ब्लू लाइन को नॉर्थ-साउथ कॉरिडोर से जोड़ता है। कोटेश्वर रोड रेड लाइन (दक्षिण) को येलो लाइन (उत्तर) से जोड़ता है। कुछ मेट्रो बिना ट्रांसफर के सीधे चलती हैं।',
     'tips.net3Title': 'कामकाजी घंटे',
-    'tips.net3Desc': 'ब्लू लाइन: सुबह 6:20 - रात 11:00। रेड लाइन: सुबह 6:16 - रात 10:11। ग्रीन लाइन: सुबह 7:33 - रात 8:09। पर्पल लाइन: सुबह 7:36 - शाम 7:13 (दोपहर 10:18 से 4:06 तक बंद)।',
+    'tips.net3Desc': 'ब्लू लाइन: सुबह 6:20 - रात 11:00। रेड लाइन: सुबह 6:16 - रात 10:11। येलो लाइन: सुबह 6:40 - रात 10:03। पर्पल लाइन: सुबह 7:36 - शाम 7:13 (दोपहर 10:18 से 4:06 तक बंद)।',
     'tips.tip1Title': 'सीधी चलने वाली मेट्रो',
     'tips.tip1Desc': 'कुछ मेट्रो एपीएमसी से महात्मा मंदिर या गिफ्ट सिटी तक कोटेश्वर रोड पर बिना बदले सीधे जाती हैं। बैठने से पहले मेट्रो डेस्टिनेशन डिस्प्ले जांचें।',
     'tips.tip2Title': 'इंटरचेंज से पहले बैठें',
@@ -972,13 +972,13 @@ const translations = {
     'route.exitHere': 'यहाँ से बाहर निकलें',
     'route.redLine': 'रेड लाइन',
     'route.blueLine': 'ब्लू लाइन',
-    'route.greenLine': 'ग्रीन लाइन',
+    'route.greenLine': 'येलो लाइन',
     'route.purpleLine': 'पर्पल लाइन',
 
     // Line names for dropdowns
     'line.blue': 'ब्लू लाइन (थलतेज ↔ वस्त्राल)',
     'line.red': 'रेड लाइन (APMC ↔ कोटेश्वर)',
-    'line.green': 'ग्रीन लाइन (कोटेश्वर ↔ महात्मा मंदिर)',
+    'line.green': 'येलो लाइन (कोटेश्वर ↔ महात्मा मंदिर)',
     'line.purple': 'पर्पल लाइन (APMC ↔ GIFT सिटी)',
 
     // Commute Card

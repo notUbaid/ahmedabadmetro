@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 
 export interface NominatimItem {
   name?: string;
@@ -11,6 +11,11 @@ export interface NominatimItem {
 }
 
 const nominatimCache = new Map<string, NominatimItem[]>();
+const MAX_NOMINATIM_CACHE = 200;
+
+export function resetNominatimCacheForTests(): void {
+  nominatimCache.clear();
+}
 
 /**
  * Executes a geocoding search via the server-side proxy endpoint (/api/nominatim)
@@ -21,7 +26,7 @@ export const fetchNominatimSearch = async (
   signal?: AbortSignal
 ): Promise<NominatimItem[]> => {
   const trimmed = query?.trim();
-  if (!trimmed) {
+  if (!trimmed || signal?.aborted) {
     return [];
   }
 
@@ -36,12 +41,14 @@ export const fetchNominatimSearch = async (
       const stored = sessionStorage.getItem(`nom_${cacheKey}`);
       if (stored) {
         const parsed = JSON.parse(stored);
-        nominatimCache.set(cacheKey, parsed);
-        return parsed;
+        if (Array.isArray(parsed)) {
+          nominatimCache.set(cacheKey, parsed);
+          return parsed;
+        }
       }
     }
   } catch {
-    // Ignore storage read failures
+    // Ignore storage read / JSON parse failures
   }
 
   try {
@@ -49,6 +56,10 @@ export const fetchNominatimSearch = async (
     const proxyUrl = `/api/nominatim?q=${encodeURIComponent(q)}`;
 
     const response = signal ? await fetch(proxyUrl, { signal }) : await fetch(proxyUrl);
+
+    if (signal?.aborted) {
+      return [];
+    }
 
     if (response.status === 429) {
       console.warn('Nominatim rate limit exceeded');
@@ -66,10 +77,14 @@ export const fetchNominatimSearch = async (
     }
 
     const data = await response.json();
-    if (!Array.isArray(data)) {
+    if (!Array.isArray(data) || signal?.aborted) {
       return [];
     }
 
+    if (nominatimCache.size >= MAX_NOMINATIM_CACHE) {
+      const oldest = nominatimCache.keys().next().value;
+      if (oldest !== undefined) nominatimCache.delete(oldest);
+    }
     nominatimCache.set(cacheKey, data);
     try {
       if (typeof window !== 'undefined' && window.sessionStorage) {
@@ -90,12 +105,20 @@ export const fetchNominatimSearch = async (
 };
 
 /**
- * Custom React hook for performing Nominatim searches with cancellation of in-flight requests.
+ * Custom React hook for performing Nominatim searches with cancellation of in-flight requests
+ * and stale-response / loading-state race protection.
  */
 export const useNominatimSearch = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, []);
 
   const search = useCallback(async (query: string): Promise<NominatimItem[]> => {
     // Abort previous in-flight request if user is still typing
@@ -104,21 +127,30 @@ export const useNominatimSearch = () => {
     }
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    const reqId = ++requestIdRef.current;
 
     setIsLoading(true);
     setError(null);
     try {
       const results = await fetchNominatimSearch(query, controller.signal);
+      if (requestIdRef.current !== reqId || controller.signal.aborted) {
+        return [];
+      }
       return results;
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         return [];
       }
-      const message = err instanceof Error ? err.message : 'Nominatim search failed';
-      setError(message);
+      if (requestIdRef.current === reqId) {
+        const message = err instanceof Error ? err.message : 'Nominatim search failed';
+        setError(message);
+      }
       return [];
     } finally {
-      setIsLoading(false);
+      // Only clear loading when this is still the latest active request
+      if (requestIdRef.current === reqId) {
+        setIsLoading(false);
+      }
     }
   }, []);
 

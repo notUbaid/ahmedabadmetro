@@ -201,6 +201,8 @@ export const STATIC_GUIDE_SLUGS = [
   'route',
   'live',
   'gandhinagar',
+  'places',
+  'place',
   'fare',
   'fare-chart',
   'timings',
@@ -246,6 +248,8 @@ export function resolveSeoPathname(pathname: string): {
   lineKey: MetroLineKey | null;
   stationId: string | null;
   routePair: { fromId: string; toId: string } | null;
+  placeSlug: string | null;
+  isPlacesDirectory: boolean;
   isDeepLinkPath: boolean;
 } {
   const { lang, cleanPath } = extractLangFromPathname(pathname);
@@ -255,6 +259,8 @@ export function resolveSeoPathname(pathname: string): {
   let lineKey: MetroLineKey | null = null;
   let stationId: string | null = null;
   let routePair: { fromId: string; toId: string } | null = null;
+  let placeSlug: string | null = null;
+  let isPlacesDirectory = false;
 
   if (pathLow.startsWith('/station/')) {
     const slug = pathLow.slice('/station/'.length);
@@ -262,9 +268,13 @@ export function resolveSeoPathname(pathname: string): {
   } else if (pathLow.startsWith('/route/')) {
     const slug = pathLow.slice('/route/'.length);
     routePair = parseRouteSlug(slug);
+  } else if (pathLow.startsWith('/near/')) {
+    placeSlug = pathLow.slice('/near/'.length) || null;
   } else if (pathLow.startsWith('/line/')) {
     const slug = pathLow.slice('/line/'.length);
     lineKey = slugToLineKey(slug);
+  } else if (pathLow === '/places' || pathLow === '/place') {
+    isPlacesDirectory = true;
   } else if (pathLow === '/routes' || pathLow === '/route') {
     guideKey = 'routes';
   } else if (pathLow === '/stations') {
@@ -300,7 +310,9 @@ export function resolveSeoPathname(pathname: string): {
     pathLow !== '/' &&
     (pathLow.startsWith('/station/') ||
       pathLow.startsWith('/route/') ||
+      pathLow.startsWith('/near/') ||
       pathLow.startsWith('/line/') ||
+      isPlacesDirectory ||
       (STATIC_GUIDE_SLUGS as readonly string[]).includes(pathLow.slice(1)));
 
   return {
@@ -310,6 +322,8 @@ export function resolveSeoPathname(pathname: string): {
     lineKey,
     stationId,
     routePair,
+    placeSlug,
+    isPlacesDirectory,
     isDeepLinkPath,
   };
 }
@@ -371,7 +385,8 @@ export function buildRouteSeoMeta(
       ? fullTitle
       : `${fromSeo} to ${toSeo} Metro Time & Fare | AhmMetro`;
 
-  const description = `${fromSeo} to ${toSeo} Metro takes ~${info.travelTimeMins} mins (${info.stopsCount} stops, ~${info.distanceKm} km). Fare ₹${info.fare} (₹${info.discountFare} Card). First train ${info.firstTrain}, last ${info.lastTrain}.`;
+  const hopNote = info.interchange ? `Change at ${info.interchange}` : 'Direct train';
+  const description = `${fromSeo} to ${toSeo} Metro takes ~${info.travelTimeMins} mins (${info.stopsCount} stops, ${hopNote}). Token ₹${info.fare}, Smart Card ₹${info.discountFare}. First ${info.firstTrain}, last ${info.lastTrain} + live trains.`;
   const h1 = `${fromSeo} to ${toSeo} Metro Time, Route & Fare`;
 
   return { fromSeo, toSeo, title, description, h1 };

@@ -11,9 +11,13 @@
     "vercel-build": "npm run build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "lint:strict": "eslint . --max-warnings=3",
     "preview": "vite preview",
     "test": "vitest",
-    "ci": "npm run typecheck && eslint . && vitest run"
+    "test:coverage": "vitest run --coverage --coverage.reporter=text-summary --coverage.reporter=text --coverage.reporter=json-summary",
+    "test:e2e": "node scripts/e2e/run_e2e.mjs",
+    "ci": "npm run typecheck && npm run lint:strict && vitest run",
+    "ci:full": "npm run typecheck && npm run lint:strict && npm run test:coverage && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.21",

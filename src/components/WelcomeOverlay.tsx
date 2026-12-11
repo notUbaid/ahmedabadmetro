@@ -68,7 +68,7 @@ export const WelcomeOverlay = () => {
 
   return (
     <div 
-      className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-300"
+      className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/65 p-4 animate-in fade-in duration-300"
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-title"

@@ -18,6 +18,7 @@ import {
   minsToTime,
 } from './lib/routeMetrics.mjs';
 import { stationToSlug, routeToSlug } from '../src/lib/seoRoutes.ts';
+import { getAllEnrichedLandmarks } from '../src/lib/landmarkUtils.ts';
 
 const PUBLIC_DIR = path.join(PROJECT_ROOT, 'public');
 
@@ -42,57 +43,57 @@ for (const fromId of KEY_HUBS) {
 console.log(`Generated ${ROUTE_PAIRS.length} comprehensive route pairs using live timetable/segment timings.`);
 
 // ==========================================
-// 1. GENERATE public/llms.txt
+// 1. GENERATE public/llms.txt (Strict llmstxt.org Format)
 // ==========================================
-const llmsTxtContent = `# AhmMetro — Ahmedabad & Gandhinagar Metro Official Timetable & Route Guide
+const landmarksList = getAllEnrichedLandmarks();
+const featuredLandmarks = landmarksList.slice(0, 18);
 
-> [AhmMetro](https://www.ahmedabadmetro.site) is an authoritative route planner, timetable guide, and fare calculator for the Ahmedabad and Gandhinagar Metro network (operated by Gujarat Metro Rail Corporation / GMRC). Last verified against GMRC schedules: ${CURRENT_MONTH_YEAR}.
+const llmsTxtContent = `# AhmMetro — Ahmedabad & Gandhinagar Metro Timetable, Route Planner & Fare Guide
 
-## Portals & Reference Files
+> [AhmMetro](https://www.ahmedabadmetro.site) is an authoritative route planner, timetable guide, and fare calculator for the Ahmedabad and Gandhinagar Metro network (operated by Gujarat Metro Rail Corporation / GMRC). Last verified against official GMRC schedules: ${CURRENT_MONTH_YEAR}.
 
-- [AhmMetro Live Route Planner & Map](https://www.ahmedabadmetro.site): Interactive metro map, live timetable-simulated train positions, and optimal interchange routing across all 53 stations.
+AhmMetro covers all 53 operational metro stations across 4 corridors: Blue Line (Thaltej Gam to Vastral Gam, 18 stations, 21.16 km), Red Line (APMC to Koteshwar Road, 14 stations, 18.87 km), Yellow Line (Gandhinagar extension Koteshwar Road to Mahatma Mandir, 20 stations, 28.2 km), and Purple Line (GIFT City branch GNLU to GIFT City via PDEU, 3 stations). Official fares span ₹5 to ₹40 across 8 distance slabs, with a 10% discount on RuPay NCMC / GMRC Smart Cards. Interchanges are located at Old High Court, Koteshwar Road, and GNLU without exiting fare gates. For live upcoming departures and real-time simulated train tracking, visit https://www.ahmedabadmetro.site.
+
+## Core Portals & Machine-Readable References
+
+- [AhmMetro Live Route Planner & Tracker](https://www.ahmedabadmetro.site): Interactive metro map, live timetable-simulated train positions, and optimal interchange routing across all 53 stations.
+- [Full Timetable & Route Matrix (llms-full.txt)](https://www.ahmedabadmetro.site/llms-full.txt): Complete 53-station schedule matrix, official ticket fare slabs, and top 120 high-demand commuter routes.
+- [Full XML Sitemap](https://www.ahmedabadmetro.site/sitemap.xml): Canonical URL directory covering all 2,756 station-to-station routes, 53 stations, 140+ landmark guides, and localized pages.
+- [Agent Resource Discovery (ard.json)](https://www.ahmedabadmetro.site/.well-known/ard.json): Machine-readable manifest linking structured documentation and sitemaps.
 - [Gujarati Portal (અમદાવાદ મેટ્રો)](https://www.ahmedabadmetro.site/gu): Full Gujarati metro timetable, route planner, and station guides.
 - [Hindi Portal (अहमदाबाद मेट्रो)](https://www.ahmedabadmetro.site/hi): Full Hindi metro timetable, route planner, and station guides.
-- [AhmMetro Android App (Google Play)](https://play.google.com/store/apps/details?id=ahmedabadmetro.site): Official Android app with offline support and smart station locator.
-- [Full Timetable & Route Matrix (llms-full.txt)](https://www.ahmedabadmetro.site/llms-full.txt): Complete 53-station schedule matrix, fares, and top 120 high-demand commuter routes.
-- [Full XML Sitemap](https://www.ahmedabadmetro.site/sitemap.xml): Canonical URL directory covering all 2,756 routes, 53 stations, and localized guides.
+- [AhmMetro Android App (Google Play)](https://play.google.com/store/apps/details?id=ahmedabadmetro.site): Free Android companion app with offline schedules and GPS nearest station locator.
 
-## Key Network Facts at a Glance
+## Commuter Guides & Transit Tools
 
-- **Total Stations**: 53 operational stations across Ahmedabad and Gandhinagar.
-- **Lines**: 4 operational corridors:
-  1. **Blue Line (East-West)**: Thaltej Gam ↔ Vastral Gam (18 stations, 21.16 km; underground: Shahpur, Gheekanta, Kalupur, Kankaria East).
-  2. **Red Line (North-South)**: APMC ↔ Koteshwar Road (14 stations, 18.87 km; connects Paldi, Gandhigram, Old High Court, Sabarmati, Motera Stadium).
-  3. **Yellow Line (Gandhinagar Extension / Phase-2)**: Koteshwar Road ↔ Mahatma Mandir (20 stations, 28.2 km; connects GNLU, Infocity, Sector 1 / Sector-1, Sachivalaya, Akshardham, Sector 16, Sector 24).
-  4. **Purple Line (GIFT City Branch)**: GNLU ↔ GIFT City (3 stations: GNLU, PDPU/PDEU, GIFT City).
-- **Interchange Stations (Single Ticket / No Exit Required)**:
-  - **Old High Court**: Blue Line ↔ Red / Yellow corridor (Level 1 ↔ Level 2 transfer).
-  - **Koteshwar Road / Motera Stadium**: Red Line ↔ Yellow Line (many through-trains continue directly without changing trains).
-  - **GNLU**: Yellow Line ↔ Purple Line (GIFT City branch transfer).
-- **Exact Operating Hours & Frequency (Mon–Sat & Sunday)**:
-  - **Blue Line & Red Line**: ~06:16 AM to 10:00 PM terminal departures (mid-corridor trains up to ~11:00 PM); Peak 5–7 mins (08:00–11:00 AM, 05:00–08:00 PM), Off-peak 10–15 mins, Sunday 12 mins.
-  - **Yellow Line (Gandhinagar)**: ~06:56 AM to 09:46 PM across key stops (sector-to-sector intervals every 15–25 mins; through-trains continue across Red Line corridor).
-  - **Purple Line (GIFT City)**: Morning shift (07:36 AM – 10:18 AM) & Evening shift (04:06 PM – 07:15 PM), ~8–15 mins; feeder bus suggested midday at GNLU.
-- **Official Ticket Fares**: Distance slabs from ₹5 to ₹40 (10% discount on every ride with GMRC Smart Card or RuPay NCMC card).
-
-## High-Intent Commuter Guides & Tools
-
-- [Route Planner (Live Next Trains)](https://www.ahmedabadmetro.site/routes): Compare interchange transfers, travel time, and upcoming train departures between any 2 stations.
-- [Live Metro Running Status & Tracker](https://www.ahmedabadmetro.site/live): View live timetable-simulated train positions, current running status, and next station ETAs across all 4 lines.
+- [Route Planner (2,756 Station Pairs)](https://www.ahmedabadmetro.site/routes): Compare interchange transfers, travel time, and upcoming train departures between any two stations.
+- [Live Metro Running Status & Tracker](https://www.ahmedabadmetro.site/live): Live simulated train positions and next station countdowns across Blue, Red, Yellow, and Purple lines.
 - [Ahmedabad to Gandhinagar Metro Guide](https://www.ahmedabadmetro.site/gandhinagar): Direct corridors, through-trains, and fares to Sector 1, Infocity, Sachivalaya, Mahatma Mandir, and GIFT City.
-- [Interactive Metro Map](https://www.ahmedabadmetro.site/map): Full 4-line schematic and live corridor overview across Ahmedabad and Gandhinagar.
-- [All 53 Operational Stations](https://www.ahmedabadmetro.site/stations): Directory of station timings, first/last cutoffs, gates, and feeder links.
-- [Official Fare Calculator & Slab Chart](https://www.ahmedabadmetro.site/fare): Paper token and Smart Card / NCMC 10%-discount fare lookup.
-- [First & Last Metro Timings](https://www.ahmedabadmetro.site/timings): Weekday, Saturday, and Sunday headways and terminal cutoffs across all 4 lines.
-- [Ahmedabad Airport (SVPIA) Metro Guide](https://www.ahmedabadmetro.site/airport): Nearest operational stations, auto/cab times, and AMTS Route 15 bus transfers.
-- [Narendra Modi Stadium (Motera) Guide](https://www.ahmedabadmetro.site/stadium): Matchday gate exits, crowd advisory, and extended midnight train service.
-- [GIFT City & PDEU Metro Guide](https://www.ahmedabadmetro.site/gift-city): Purple Line shift timings, GNLU transfer, and midday GMRC feeder shuttles.
-- [Metro Station Parking Lots](https://www.ahmedabadmetro.site/parking): AMC Pay & Park bike/car facilities across terminal and interchange hubs.
-- [Interchange Stations Guide](https://www.ahmedabadmetro.site/interchange): Platform-level transfer directions at Old High Court, Koteshwar Road, and GNLU.
+- [All 53 Operational Stations](https://www.ahmedabadmetro.site/stations): First and last metro cutoffs, peak headways, exit gates, and local transit links.
+- [Places Near Ahmedabad Metro (140+ Landmarks)](https://www.ahmedabadmetro.site/places): Closest metro stations, walk/auto last-mile times, and fares for malls, hospitals, colleges, and temples.
+- [Official Fare Calculator & Slab Chart](https://www.ahmedabadmetro.site/fare): ₹5–₹40 distance slabs with 10% GMRC Smart Card / RuPay NCMC discount.
+- [Network Operating Timings](https://www.ahmedabadmetro.site/timings): Blue/Red (~06:16 AM–10:00 PM terminal, mid-route ~11:00 PM), Yellow (~06:40 AM–10:03 PM), Purple (morning/evening shifts), and Sunday schedules.
+- [Interactive Metro Network Map](https://www.ahmedabadmetro.site/map): Visual 4-line corridor schematic and station connections.
+- [Ahmedabad Airport (SVPIA) Metro Guide](https://www.ahmedabadmetro.site/airport): Nearest stations (Koteshwar Road 6.8 km, Motera Stadium 7.5 km), AMTS Bus 15, and luggage limits.
+- [Narendra Modi Stadium (Motera) Guide](https://www.ahmedabadmetro.site/stadium): Matchday exit gates and extended post-midnight cricket special train services.
+- [GIFT City & PDEU Metro Guide](https://www.ahmedabadmetro.site/gift-city): Purple Line morning (07:36–10:18 AM) and evening (04:06–07:15 PM) shift schedule via GNLU.
+- [Station Parking & Interchange Guides](https://www.ahmedabadmetro.site/parking): AMC Pay & Park locations at Vastral Gam, Thaltej Gam, APMC, Sabarmati, and Ranip.
 
-## Live Timetable Lookup & App Note
+## Metro Corridor Guides
 
-For exact upcoming train departures right now, live platform transfer countdowns, and real-time simulated train positions along the network, commuters can open any route on [AhmMetro](https://www.ahmedabadmetro.site) or install the [AhmMetro Android App](https://play.google.com/store/apps/details?id=ahmedabadmetro.site). Complete station-by-station cutoffs and route matrices are published in [llms-full.txt](https://www.ahmedabadmetro.site/llms-full.txt).
+- [Blue Line (Thaltej Gam ↔ Vastral Gam)](https://www.ahmedabadmetro.site/line/blue-line): 18 stations (21.16 km), peak 5–7 mins, includes underground Old City stretch.
+- [Red Line (APMC ↔ Koteshwar Road)](https://www.ahmedabadmetro.site/line/red-line): 14 stations (18.87 km) serving Paldi, Old High Court, Sabarmati HSR, and Motera Stadium.
+- [Yellow Line (Gandhinagar Extension)](https://www.ahmedabadmetro.site/line/yellow-line): 20 stations (28.2 km) linking Koteshwar Road north via GNLU, Infocity, Sector 1, and Mahatma Mandir.
+- [Purple Line (GIFT City Branch)](https://www.ahmedabadmetro.site/line/purple-line): 3-station feeder shuttle from GNLU through PDEU to GIFT City IFSC.
+
+## Popular Nearest-Station Landmark Guides
+
+${featuredLandmarks
+  .map(
+    (lm) =>
+      `- [${lm.place.n}](https://www.ahmedabadmetro.site/near/${lm.slug}): Nearest station ${lm.primary.station.name} (${lm.primary.distanceKm} km, ~${lm.primary.lastMileMins} min ${lm.primary.lastMileMode}).`
+  )
+  .join('\n')}
 `;
 
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxtContent.trim(), 'utf8');
@@ -142,7 +143,7 @@ llmsFullContent += `
 - **Termini**: APMC ↔ Koteshwar Road (14 stations, 18.87 km)
 - **Key Hubs**: Paldi, Gandhigram, Old High Court (Interchange), Ranip (GSRTC), Sabarmati (HSR Bullet Train), Motera Stadium (Narendra Modi Stadium), Koteshwar Road.
 
-### 2.3 Yellow Line (Gandhinagar Extension, formerly Green Line)
+### 2.3 Yellow Line (Gandhinagar Extension)
 - **Termini**: Koteshwar Road ↔ Mahatma Mandir (20 stations, 28.2 km)
 - **Key Hubs**: GNLU (GIFT City Transfer), Infocity, Sachivalaya, Akshardham, Mahatma Mandir.
 
@@ -237,6 +238,7 @@ const CORE_GUIDES = [
   { path: '', changefreq: 'daily', priority: '1.0' },
   { path: '/routes', changefreq: 'daily', priority: '0.98' },
   { path: '/live', changefreq: 'daily', priority: '0.98' },
+  { path: '/places', changefreq: 'weekly', priority: '0.96' },
   { path: '/gandhinagar', changefreq: 'weekly', priority: '0.95' },
   { path: '/map', changefreq: 'weekly', priority: '0.98' },
   { path: '/stations', changefreq: 'weekly', priority: '0.98' },
@@ -302,6 +304,11 @@ for (const r of ROUTE_PAIRS) {
   if (!r.isHighDemand) continue;
   sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/gu/route/${r.routeSlug}`, 'weekly', '0.80');
   sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/hi/route/${r.routeSlug}`, 'weekly', '0.80');
+}
+
+sitemapXml += `\n  <!-- Popular Places, Landmarks & Nearest Metro Station Guides -->\n`;
+for (const lm of landmarksList) {
+  sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/near/${lm.slug}`, 'weekly', '0.86');
 }
 
 sitemapXml += `</urlset>\n`;
@@ -384,6 +391,7 @@ if (fs.existsSync(INDEX_HTML_PATH)) {
         <p>Verified timetable, fare calculator, and station guide across all 53 operational GMRC stations in <a href="https://www.ahmedabadmetro.site/">English</a>, <a href="https://www.ahmedabadmetro.site/gu">ગુજરાતી</a>, and <a href="https://www.ahmedabadmetro.site/hi">हिन्दी</a>.</p>
         <nav aria-label="Metro Guides">
           <a href="https://www.ahmedabadmetro.site/routes">Route Planner</a> ·
+          <a href="https://www.ahmedabadmetro.site/places">Places Near Metro</a> ·
           <a href="https://www.ahmedabadmetro.site/live">Live Metro Tracking</a> ·
           <a href="https://www.ahmedabadmetro.site/gandhinagar">Gandhinagar Metro</a> ·
           <a href="https://www.ahmedabadmetro.site/map">Metro Map</a> ·

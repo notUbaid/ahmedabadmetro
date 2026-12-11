@@ -65,11 +65,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.ahmedabadmetro.site/" />
     <meta property="og:title" content="AhmMetro — Ahmedabad Metro Route Planner, Timings & Fares" />
-    <meta property="og:description" content="Plan your Ahmedabad Metro journey with live train tracking, real-time arrival times, interactive metro map, and official fare calculator. Covers all 53 stations across Blue, Red, Green & Purple lines. Available on Web and Google Play." />
+    <meta property="og:description" content="Plan your Ahmedabad Metro journey with live train tracking, real-time arrival times, interactive metro map, and official fare calculator. Covers all 53 stations across Blue, Red, Yellow & Purple lines. Available on Web and Google Play." />
     <meta property="og:image" content="https://www.ahmedabadmetro.site/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ahmedabad Metro Route Map showing Blue, Red, Green and Purple metro lines" />
+    <meta property="og:image:alt" content="Ahmedabad Metro Route Map showing Blue, Red, Yellow and Purple metro lines" />
     <meta property="og:site_name" content="AhmMetro - Ahmedabad Metro" />
     <meta property="og:locale" content="en_IN" />
     
@@ -82,7 +82,7 @@
     <meta name="twitter:image:alt" content="Ahmedabad Metro Route Map" />
     
     <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Non-blocking font load with display=optional to eliminate mobile font-swap CLS -->
@@ -98,7 +98,7 @@
       "@type": "WebApplication",
       "name": "AhmMetro Route Planner",
       "alternateName": ["AhmMetro", "Ahmedabad Metro App", "Gujarat Metro App"],
-      "description": "Plan your Ahmedabad Metro journey with live train tracking, real-time arrival times, interactive metro map, official fare calculator, and offline support. Covers all 53 operational stations across Blue, Red, Green and Purple metro lines.",
+      "description": "Plan your Ahmedabad Metro journey with live train tracking, real-time arrival times, interactive metro map, official fare calculator, and offline support. Covers all 53 operational stations across Blue, Red, Yellow and Purple metro lines.",
       "url": "https://www.ahmedabadmetro.site",
       "installUrl": "https://play.google.com/store/apps/details?id=ahmedabadmetro.site",
       "applicationCategory": "TravelApplication",
@@ -216,7 +216,7 @@
           "name": "What is the Ahmedabad Metro timing today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ahmedabad Metro operates daily from 06:20 AM to 10:00 PM on both Blue Line (East-West) and Red Line (North-South). The Green Line (Gandhinagar extension) operates from 07:33 AM to 08:10 PM, and the Purple Line (GIFT City branch) operates morning (07:36 AM–10:18 AM) and evening (04:06 PM–07:15 PM) shifts. Headways range from 5 to 7 minutes during peak rush hours, 10 to 15 minutes off-peak, and 12 minutes on Sundays. Check live train countdown at www.ahmedabadmetro.site."
+            "text": "Ahmedabad Metro operates daily from ~06:16 AM (Red) / ~06:20 AM (Blue) with terminal departures until 10:00 PM (mid-route trains running up to ~11:00 PM). The Yellow Line (Gandhinagar extension, formerly Green Line) runs ~06:40 AM to ~10:03 PM (Sector 1: 06:56 AM–09:46 PM), and the Purple Line (GIFT City branch) operates morning (07:36 AM–10:18 AM) and evening (04:06 PM–07:15 PM) shifts. Headways range from 5 to 7 minutes during peak hours, 10 to 15 minutes off-peak, and 12 minutes on Sundays. Check live train countdown at https://www.ahmedabadmetro.site/."
           }
         },
         {
@@ -224,7 +224,7 @@
           "name": "How many stations and lines does Ahmedabad Metro have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ahmedabad Metro has 53 operational stations across 4 distinct lines: 1) Blue Line (Thaltej Gam to Vastral Gam, 18 stations, 21.16 km), 2) Red Line (APMC to Koteshwar Road, 14 stations, 18.87 km), 3) Green Line (Koteshwar Road to Mahatma Mandir in Gandhinagar, 19 stations, 28.2 km), and 4) Purple Line (GNLU to GIFT City, 3 stations: GNLU, PDEU, GIFT City). Key interchange stations are Old High Court, Koteshwar Road, and GNLU."
+            "text": "Ahmedabad Metro has 53 operational stations across 4 corridors: 1) Blue Line (Thaltej Gam to Vastral Gam, 18 stations, 21.16 km), 2) Red Line (APMC to Koteshwar Road, 14 stations, 18.87 km), 3) Yellow Line / formerly Green Line (Koteshwar Road to Mahatma Mandir in Gandhinagar, 20 stations, 28.2 km), and 4) Purple Line (GNLU to GIFT City, 3 stations: GNLU, PDEU, GIFT City). Key interchange stations are Old High Court, Koteshwar Road, and GNLU."
           }
         },
         {
@@ -248,7 +248,7 @@
           "name": "Does Ahmedabad Metro go directly from Gandhinagar to GIFT City?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No direct non-stop train runs between Gandhinagar (Mahatma Mandir / Sectors) and GIFT City. Commuters from Gandhinagar must take the southbound Green Line train to GNLU interchange station, deboard, and board the Purple Line branch train towards GIFT City. Transfer takes under 3 minutes at the same station."
+            "text": "No direct non-stop train runs between Gandhinagar (Mahatma Mandir / Sectors) and GIFT City. Commuters from Gandhinagar must take the southbound Yellow Line train to GNLU interchange station, deboard, and board the Purple Line branch train towards GIFT City. Transfer takes under 3 minutes at the same station."
           }
         },
         {
@@ -256,7 +256,7 @@
           "name": "What is the next metro from Kalupur Railway Station to Motera Stadium (Narendra Modi Stadium)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To travel from Kalupur Central Railway Station to Motera Stadium (Narendra Modi Stadium): Board the westbound Blue Line (underground) at Kalupur towards Thaltej Gam. Travel 3 stations (~6 minutes) to Old High Court interchange. Transfer to the northbound Red Line platform towards Motera Stadium. Travel 7 stations to Motera Stadium. Total journey time is ~26 minutes across 10 stations. Official fare is ₹20 (₹18 with Metro Smart Card). First train departs Kalupur at 06:41 AM, last train at 22:25 PM. Plan your trip at www.ahmedabadmetro.site/?from=kalupur&to=motera_stadium."
+            "text": "To travel from Kalupur Central Railway Station to Motera Stadium (Narendra Modi Stadium): Board the westbound Blue Line (underground) at Kalupur towards Thaltej Gam. Travel 3 stations (~6 minutes) to Old High Court interchange. Transfer to the northbound Red Line platform towards Motera Stadium. Travel 7 stations to Motera Stadium. Total journey time is ~26 minutes across 10 stations. Official fare is ₹20 (₹18 with Metro Smart Card). First train departs Kalupur at 06:41 AM, last train at ~10:25 PM. Plan your trip at https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium."
           }
         },
         {
@@ -264,7 +264,7 @@
           "name": "What are the metro timings from Kalupur Railway Station to Thaltej?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Direct Blue Line trains run continuously between Kalupur Railway Station and Thaltej / Thaltej Gam without any interchange. Journey takes ~18 to 22 minutes across 9–10 stations. Fare is ₹15 (₹13.50 with Smart Card). First metro leaves Kalupur at 06:41 AM and the last metro departs at 22:25 PM with trains arriving every 7–10 minutes during peak hours. Live schedule available at www.ahmedabadmetro.site/?from=kalupur&to=thaltej."
+            "text": "Direct Blue Line trains run continuously between Kalupur Railway Station and Thaltej / Thaltej Gam without any interchange. Journey takes ~18 to 23 minutes across 9 stops. Fare is ₹15 (₹13.50 with Smart Card). First metro leaves Kalupur at 06:41 AM and the last metro departs around 10:25 PM with trains every 5–10 minutes during peak hours. Live schedule available at https://www.ahmedabadmetro.site/route/kalupur-to-thaltej."
           }
         },
         {
@@ -280,7 +280,7 @@
           "name": "What are the metro timings, fare, and route from GNLU to Thaltej?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To travel from GNLU to Thaltej: Board the Green Line southbound at GNLU towards APMC. Travel 15 stations to Old High Court interchange. Transfer to the westbound Blue Line towards Thaltej Gam and alight at Thaltej. Total travel time is approximately 59 minutes across 23 stations (23.6 km). Official GMRC fare is ₹30 (₹27 with Smart Card). First train departs GNLU at 07:33 AM and the last train departs at ~20:30 PM with trains every 10–15 minutes. Check live status at www.ahmedabadmetro.site/?from=gnlu&to=thaltej."
+            "text": "To travel from GNLU to Thaltej: Board the Yellow Line southbound at GNLU towards APMC, transfer at Old High Court to the westbound Blue Line towards Thaltej Gam, and alight at Thaltej. Total travel time is approximately 54–60 minutes across ~22 stops (~23.6 km). Official GMRC fare is ₹30 (₹27 with Smart Card). Trains depart GNLU from ~07:09 AM to ~09:35 PM. Check live status at https://www.ahmedabadmetro.site/route/gnlu-to-thaltej."
           }
         },
         {
@@ -288,7 +288,7 @@
           "name": "What are the metro timings, fare, and route from Thaltej to GNLU?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To travel from Thaltej or Thaltej Gam to GNLU: Board the Blue Line eastbound towards Vastral Gam, travel 8–9 stations to Old High Court interchange station, and transfer to the northbound Red/Green Line corridor towards Gandhinagar / Mahatma Mandir. Alight at GNLU station. Total travel time is ~59 minutes (23 stations, 23.6 km). Official GMRC fare is ₹30 (₹27 with Smart Card). First train leaves Thaltej at 06:30 AM, last train departs at ~21:15 PM. Check live departures at www.ahmedabadmetro.site/?from=thaltej&to=gnlu."
+            "text": "To travel from Thaltej or Thaltej Gam to GNLU: Board the Blue Line eastbound towards Vastral Gam, transfer at Old High Court interchange to the northbound Red/Yellow Line corridor towards Gandhinagar, and alight at GNLU. Total travel time is ~52–60 minutes (~23.6 km). Official GMRC fare is ₹30 (₹27 with Smart Card). First train leaves Thaltej at 06:22 AM. Check live departures at https://www.ahmedabadmetro.site/route/thaltej-to-gnlu."
           }
         },
         {
@@ -296,7 +296,7 @@
           "name": "What is the first and last metro timing at Kalupur Railway Station?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At Kalupur Underground Metro Station: First eastbound metro towards Vastral Gam departs at 06:41 AM. First westbound metro towards Old High Court and Thaltej Gam departs at 06:41 AM. Last trains depart at 22:25 PM in both directions on weekdays and Saturdays. On Sundays, services commence at ~07:00 AM with a 12-minute headway."
+            "text": "At Kalupur Underground Metro Station: First trains depart at 06:41 AM and last mid-route trains depart up to ~11:25 PM on weekdays and Saturdays. On Sundays, service operates with regular 12-minute headways."
           }
         },
         {
@@ -304,7 +304,7 @@
           "name": "What are the metro timings and route from Vastral Gam to Thaltej Gam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The entire East-West corridor between Vastral Gam and Thaltej Gam is served directly by the Blue Line without any transfers. The trip covers 18 stations (21.16 km) and takes approximately 45 minutes. Fare is ₹25 (₹22.50 with Smart Card). First train departs Vastral Gam at 06:20 AM; first train departs Thaltej Gam at 06:20 AM. Last train departs terminals at 22:00 PM."
+            "text": "The entire East-West corridor between Vastral Gam and Thaltej Gam is served directly by the Blue Line without any transfers. The trip spans 17 stops across 18 stations (21.16 km) and takes ~45–47 minutes. Fare is ₹25 (₹22.50 with Smart Card). First trains depart terminals at 06:20 AM and last terminal departures leave at 10:00 PM."
           }
         },
         {
@@ -328,7 +328,7 @@
           "name": "What are the metro timings for minor stations like Nirant Cross Roads, Apparel Park, Rabari Colony, and Amraiwadi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Minor residential and industrial stations on the Blue Line (Nirant Cross Roads, Vastral, Rabari Colony, Amraiwadi, Apparel Park) receive identical train service to major stations. Every train running on the Blue Line halts at each of these stations for 30 seconds. First westbound trains begin between 06:23 AM and 06:35 AM; last trains depart between 22:05 PM and 22:15 PM. Full timetable data is available on AhmMetro."
+            "text": "Minor residential and industrial stations on the Blue Line (Nirant Cross Roads, Vastral, Rabari Colony, Amraiwadi, Apparel Park) receive identical train service to major stations. Every train running on the Blue Line halts at each of these stations for 30 seconds. First trains start between 06:23 AM and 06:35 AM and late evening trains pass up to ~11:40 PM. Full timetable data is available on https://www.ahmedabadmetro.site/timings."
           }
         },
         {
@@ -336,7 +336,7 @@
           "name": "What are the metro timings for Gandhinagar stations like Infocity, Sector 1, Sector 10A, Sachivalaya, and Akshardham?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Gandhinagar extension (Green Line) serves Infocity, Sector-1, Sector-10A, Sachivalaya (Government Secretariat), Akshardham Temple, Juna Sachivalaya, Sector 16, Sector 24, and Mahatma Mandir. Services operate from ~07:33 AM to 08:10 PM with trains running every 15 to 20 minutes. Commuters can reach Infocity from Old High Court in ~55 minutes for ₹30."
+            "text": "The Gandhinagar corridor (Yellow Line) serves Infocity, Sector-1, Sector-10A, Sachivalaya (Secretariat), Akshardham Temple, Juna Sachivalaya, Sector 16, Sector 24, and Mahatma Mandir from ~06:40 AM to ~10:03 PM (Sector 1: 06:56 AM–09:46 PM) every 15–25 minutes. Guide: https://www.ahmedabadmetro.site/gandhinagar."
           }
         },
         {
@@ -344,7 +344,7 @@
           "name": "What are the metro timings for Randesan, Raysan, and Dholakuva Circle?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Randesan, Raysan, and Dholakuva Circle are elevated stations on the Green Line connecting Ahmedabad to Gandhinagar. Trains run northbound to Gandhinagar and southbound to APMC from 07:30 AM to 08:15 PM every 15–20 minutes. Fare to Ahmedabad city center (Old High Court) is ₹25."
+            "text": "Randesan, Raysan, and Dholakuva Circle are elevated stations on the Yellow Line connecting Ahmedabad to Gandhinagar between ~07:01 AM and ~09:42 PM every 15–25 minutes."
           }
         },
         {
@@ -352,7 +352,7 @@
           "name": "How does the Old High Court metro interchange work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Old High Court is a multi-level interchange. The upper elevated level houses Blue Line platforms (Platform 1 for Vastral Gam eastbound, Platform 2 for Thaltej Gam westbound). The lower elevated level houses Red/Green Line platforms (Platform 3 for APMC southbound, Platform 4 for Motera Stadium/Gandhinagar northbound). Commuters change lines via internal escalators and stairs in 2 to 3 minutes without passing through exit gates or buying another ticket."
+            "text": "Old High Court is a multi-level interchange. The upper elevated level houses Blue Line platforms (Platform 1 for Vastral Gam eastbound, Platform 2 for Thaltej Gam westbound). The lower elevated level houses Red/Yellow Line platforms (Platform 3 for APMC southbound, Platform 4 for Motera Stadium/Gandhinagar northbound). Commuters change lines via internal escalators and stairs in 2 to 3 minutes without passing through exit gates or buying another ticket."
           }
         },
         {
@@ -360,7 +360,7 @@
           "name": "How does the Koteshwar Road and GNLU metro interchange work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Koteshwar Road acts as the transfer junction between Ahmedabad's Red Line and Gandhinagar's Green Line, though many services run continuously through without deboarding. GNLU is the dedicated junction for the Purple Line branch to GIFT City. Passengers alight at GNLU and walk across to the Purple Line shuttle platform."
+            "text": "Koteshwar Road acts as the transfer junction between Ahmedabad's Red Line and Gandhinagar's Yellow Line, though many services run continuously through without deboarding. GNLU is the dedicated junction for the Purple Line branch to GIFT City. Passengers alight at GNLU and walk across to the Purple Line shuttle platform."
           }
         },
         {
@@ -461,7 +461,7 @@
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Ahmedabad Metro Stations",
-      "description": "Complete list of all Ahmedabad Metro stations across Blue, Red, Green, and Purple lines",
+      "description": "Complete list of all Ahmedabad Metro stations across Blue, Red, Yellow, and Purple lines",
       "numberOfItems": 53,
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Thaltej Gam", "description": "Blue Line terminal station"},
@@ -495,26 +495,26 @@
         {"@type": "ListItem", "position": 29, "name": "AEC", "description": "Red Line station"},
         {"@type": "ListItem", "position": 30, "name": "Sabarmati", "description": "Red Line station"},
         {"@type": "ListItem", "position": 31, "name": "Motera Stadium", "description": "Red Line station near Narendra Modi Stadium"},
-        {"@type": "ListItem", "position": 32, "name": "Koteshwar Road", "description": "Interchange station - Red Line and Green Line"},
-        {"@type": "ListItem", "position": 33, "name": "Vishwakarma College", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 34, "name": "Tapovan Circle", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 35, "name": "Narmada Canal", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 36, "name": "Koba Circle", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 37, "name": "Juna Koba", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 38, "name": "Koba Gam", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 39, "name": "GNLU", "description": "Interchange station - Green Line and Purple Line"},
-        {"@type": "ListItem", "position": 40, "name": "Raysan", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 41, "name": "Randesan", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 42, "name": "Dholakuva Circle", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 43, "name": "Infocity", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 44, "name": "Sector-1", "description": "Green Line station in Gandhinagar"},
-        {"@type": "ListItem", "position": 45, "name": "Sector-10A", "description": "Green Line station in Gandhinagar"},
-        {"@type": "ListItem", "position": 46, "name": "Sachivalaya", "description": "Green Line station in Gandhinagar"},
-        {"@type": "ListItem", "position": 47, "name": "Akshardham", "description": "Green Line station near Akshardham Temple"},
-        {"@type": "ListItem", "position": 48, "name": "Juna Sachivalaya", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 49, "name": "Sector 16", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 50, "name": "Sector 24", "description": "Green Line station"},
-        {"@type": "ListItem", "position": 51, "name": "Mahatma Mandir", "description": "Green Line terminal station in Gandhinagar"},
+        {"@type": "ListItem", "position": 32, "name": "Koteshwar Road", "description": "Interchange station - Red Line and Yellow Line"},
+        {"@type": "ListItem", "position": 33, "name": "Vishwakarma College", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 34, "name": "Tapovan Circle", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 35, "name": "Narmada Canal", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 36, "name": "Koba Circle", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 37, "name": "Juna Koba", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 38, "name": "Koba Gam", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 39, "name": "GNLU", "description": "Interchange station - Yellow Line and Purple Line"},
+        {"@type": "ListItem", "position": 40, "name": "Raysan", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 41, "name": "Randesan", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 42, "name": "Dholakuva Circle", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 43, "name": "Infocity", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 44, "name": "Sector-1", "description": "Yellow Line station in Gandhinagar"},
+        {"@type": "ListItem", "position": 45, "name": "Sector-10A", "description": "Yellow Line station in Gandhinagar"},
+        {"@type": "ListItem", "position": 46, "name": "Sachivalaya", "description": "Yellow Line station in Gandhinagar"},
+        {"@type": "ListItem", "position": 47, "name": "Akshardham", "description": "Yellow Line station near Akshardham Temple"},
+        {"@type": "ListItem", "position": 48, "name": "Juna Sachivalaya", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 49, "name": "Sector 16", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 50, "name": "Sector 24", "description": "Yellow Line station"},
+        {"@type": "ListItem", "position": 51, "name": "Mahatma Mandir", "description": "Yellow Line terminal station in Gandhinagar"},
         {"@type": "ListItem", "position": 52, "name": "PDEU", "description": "Purple Line station"},
         {"@type": "ListItem", "position": 53, "name": "GIFT City", "description": "Purple Line terminal station at Gujarat International Finance Tec-City"}
       ]
@@ -649,6 +649,7 @@
         <p>Verified timetable, fare calculator, and station guide across all 53 operational GMRC stations in <a href="https://www.ahmedabadmetro.site/">English</a>, <a href="https://www.ahmedabadmetro.site/gu">ગુજરાતી</a>, and <a href="https://www.ahmedabadmetro.site/hi">हिन्दी</a>.</p>
         <nav aria-label="Metro Guides">
           <a href="https://www.ahmedabadmetro.site/routes">Route Planner</a> ·
+          <a href="https://www.ahmedabadmetro.site/places">Places Near Metro</a> ·
           <a href="https://www.ahmedabadmetro.site/live">Live Metro Tracking</a> ·
           <a href="https://www.ahmedabadmetro.site/gandhinagar">Gandhinagar Metro</a> ·
           <a href="https://www.ahmedabadmetro.site/map">Metro Map</a> ·
@@ -697,32 +698,32 @@
           <li><a href="https://www.ahmedabadmetro.site/station/usmanpura">Usmanpura (ઉસ્માનપુરા / उस्मानपुरा)</a>: 06:32 AM to 11:26 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/vijay-nagar">Vijay Nagar (વિજય નગર / विजय नगर)</a>: 06:30 AM to 11:28 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/vadaj">Vadaj (વાડજ / वाडज)</a>: 06:27 AM to 11:31 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/ranip">Ranip (રાણીપ / રાણીપ)</a>: 06:25 AM to 11:33 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/ranip">Ranip (રાણીપ / राणीप)</a>: 06:25 AM to 11:33 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/aec">AEC (એ ઇ સી / ए ई सी)</a>: 06:22 AM to 11:36 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/sabarmati">Sabarmati (સાબરમતી / સાબરમતી)</a>: 06:20 AM to 11:38 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/sabarmati">Sabarmati (સાબરમતી / साबरमती)</a>: 06:20 AM to 11:38 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/motera-stadium">Motera Stadium (મોટેરા સ્ટેડિયમ / मोटेरा स्टेडियम)</a>: 06:17 AM to 11:41 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/koteshwar-road">Koteshwar Road (કોટેશ્વર રોડ / कोटेश्वर रोड)</a>: 06:15 AM to 10:59 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/vishwakarma-college">Vishwakarma College (વિશ્વકર્મા કોલેજ / विश्वकर्मा कॉलेज)</a>: 06:57 AM to 09:45 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/tapovan-circle">Tapovan Circle (તપોવન સર્કલ / तપોવન સર્કલ)</a>: 06:59 AM to 09:42 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/narmada-canal">Narmada Canal (નર્મદા કેનાલ / નર્મદા કેનાલ)</a>: 07:01 AM to 09:40 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/koba-circle">Koba Circle (કોબા સર્કલ / કોબા સર્કલ)</a>: 07:03 AM to 09:38 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/juna-koba">Juna Koba (જૂના કોબા / जूના કોબા)</a>: 07:06 AM to 09:35 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/koba-gam">Koba Gam (કોબા ગામ / કોબા ગામ)</a>: 07:08 AM to 09:33 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/tapovan-circle">Tapovan Circle (તપોવન સર્કલ / तपोवन सर्कल)</a>: 06:59 AM to 09:42 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/narmada-canal">Narmada Canal (નર્મદા કેનાલ / नर्मदा केनाल)</a>: 07:01 AM to 09:40 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/koba-circle">Koba Circle (કોબા સર્કલ / कोबा सर्कल)</a>: 07:03 AM to 09:38 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/juna-koba">Juna Koba (જૂના કોબા / जूना कोबा)</a>: 07:06 AM to 09:35 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/koba-gam">Koba Gam (કોબા ગામ / कोबा गाम)</a>: 07:08 AM to 09:33 PM</li>
           <li><a href="https://www.ahmedabadmetro.site/station/gnlu">GNLU (જી એન એલ યુ / जी एन एल यू)</a>: 07:09 AM to 09:35 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/raysan">Raysan (રાયસન / રાયસન)</a>: 07:07 AM to 09:37 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/randesan">Randesan (રાંદેસણ / રાંદેસણ)</a>: 07:04 AM to 09:39 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/dholakuva-circle">Dholakuva Circle (ધોળાકુવા સર્કલ / ધોળાકુવા સર્કલ)</a>: 07:01 AM to 09:42 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/infocity">Infocity (ઇન્ફોસિટી / ઇન્ફોસિટી)</a>: 06:59 AM to 09:44 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/sector-1">Sector-1 (સેક્ટર-1 / સેક્ટર-1)</a>: 06:56 AM to 09:46 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/sector-10a">Sector-10A (સેક્ટર-10એ / સેક્ટર-10એ)</a>: 06:53 AM to 09:49 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/sachivalaya">Sachivalaya (સચિવાલય / સચિવાલય)</a>: 06:51 AM to 09:52 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/akshardham">Akshardham (અક્ષરધામ / અક્ષરધામ)</a>: 06:48 AM to 09:54 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/juna-sachivalaya">Juna Sachivalaya (જૂના સચિવાલય / જૂના સચિવાલય)</a>: 06:46 AM to 09:56 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/sector-16">Sector 16 (સેક્ટર-16 / સેક્ટર-16)</a>: 06:44 AM to 09:59 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/sector-24">Sector 24 (સેક્ટર-24 / સેક્ટર-24)</a>: 06:41 AM to 10:01 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/mahatma-mandir">Mahatma Mandir (મહાત્મા મંદિર / મહાત્મા મંદિર)</a>: 06:40 AM to 09:00 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/pdpu">PDEU (પી ડી ઈ યુ / પી ડી ઈ યુ)</a>: 07:39 AM to 07:16 PM</li>
-          <li><a href="https://www.ahmedabadmetro.site/station/gift-city">GIFT City (ગિફ્ટ સિટી / ગિફ્ટ સિટી)</a>: 07:48 AM to 07:13 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/raysan">Raysan (રાયસન / रायसन)</a>: 07:07 AM to 09:37 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/randesan">Randesan (રાંદેસણ / रांदेसण)</a>: 07:04 AM to 09:39 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/dholakuva-circle">Dholakuva Circle (ધોળાકુવા સર્કલ / धोलाकुवा सर्कल)</a>: 07:01 AM to 09:42 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/infocity">Infocity (ઇન્ફોસિટી / इन्फोसिटी)</a>: 06:59 AM to 09:44 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/sector-1">Sector-1 (સેક્ટર-1 / सेक्टर-1)</a>: 06:56 AM to 09:46 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/sector-10a">Sector-10A (સેક્ટર-10એ / सेक्टर-10ए)</a>: 06:53 AM to 09:49 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/sachivalaya">Sachivalaya (સચિવાલય / सचिवालय)</a>: 06:51 AM to 09:52 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/akshardham">Akshardham (અક્ષરધામ / अक्षरधाम)</a>: 06:48 AM to 09:54 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/juna-sachivalaya">Juna Sachivalaya (જૂના સચિવાલય / जूना सचिवालय)</a>: 06:46 AM to 09:56 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/sector-16">Sector 16 (સેક્ટર-16 / सेक्टर-16)</a>: 06:44 AM to 09:59 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/sector-24">Sector 24 (સેક્ટર-24 / सेक्टर-24)</a>: 06:41 AM to 10:01 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/mahatma-mandir">Mahatma Mandir (મહાત્મા મંદિર / महात्मा मंदिर)</a>: 06:40 AM to 09:00 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/pdpu">PDEU (પી ડી ઈ યુ / पी डी ई यू)</a>: 07:39 AM to 07:16 PM</li>
+          <li><a href="https://www.ahmedabadmetro.site/station/gift-city">GIFT City (ગિફ્ટ સિટી / गिफ्ट सिटी)</a>: 07:48 AM to 07:13 PM</li>
         </ul>
         <h2>Popular Metro Routes</h2>
         <ul>

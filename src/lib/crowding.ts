@@ -349,7 +349,7 @@ export const getCrowdAtStation = (
     stationIndex,
     totalStations,
     stationList,
-    originStationId: stationList[0],
-    destinationStationId: stationList[stationList.length - 1]
+    originStationId: stationList?.[0],
+    destinationStationId: stationList && stationList.length > 0 ? stationList[stationList.length - 1] : undefined
   });
 };

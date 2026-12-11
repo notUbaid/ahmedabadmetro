@@ -1,21 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-
-// Restrict CORS to the deployed app origin (localhost for dev)
-const ALLOWED_ORIGINS = [
-  'https://www.ahmedabadmetro.site',
-  'https://ahmedabadmetro.site',
-  'http://localhost:5173',
-  'http://localhost:4173',
-];
+import { AHMEDABAD_BOUNDS, applyCorsHeaders, firstQueryValue } from './_lib/cors';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
+  const { originAllowed } = applyCorsHeaders(req, res, 'GET, OPTIONS');
+
+  if (!originAllowed) {
+    return res.status(403).json({ error: 'Origin not allowed' });
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   // Handle OPTIONS requests
   if (req.method === 'OPTIONS') {
@@ -27,21 +18,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { startLng, startLat, endLng, endLat } = req.query;
-
-  // Validate parameters — numeric coordinates only
-  const coords = [startLng, startLat, endLng, endLat];
-  if (coords.some(c => typeof c !== 'string' || !/^-?\d+(\.\d+)?$/.test(c))) {
+  // Validate strict scalar string parameters so array HTTP parameter pollution returns 400 cleanly
+  const rawQueryParams = [req.query.startLng, req.query.startLat, req.query.endLng, req.query.endLat];
+  if (rawQueryParams.some((c) => typeof c !== 'string' || !/^-?\d+(\.\d+)?$/.test(c.trim()))) {
     return res.status(400).json({ error: 'Missing or invalid parameters: startLng, startLat, endLng, endLat' });
   }
+  const rawCoords = (rawQueryParams as string[]).map((c) => c.trim());
 
-  const sLng = parseFloat(startLng as string);
-  const sLat = parseFloat(startLat as string);
-  const eLng = parseFloat(endLng as string);
-  const eLat = parseFloat(endLat as string);
+  const sLng = parseFloat(rawCoords[0]);
+  const sLat = parseFloat(rawCoords[1]);
+  const eLng = parseFloat(rawCoords[2]);
+  const eLat = parseFloat(rawCoords[3]);
 
   // Restrict to Ahmedabad–Gandhinagar transit operational bounding box
-  const inBounds = (lng: number, lat: number) => lng >= 72.40 && lng <= 72.78 && lat >= 22.90 && lat <= 23.30;
+  const inBounds = (lng: number, lat: number) =>
+    Number.isFinite(lng) &&
+    Number.isFinite(lat) &&
+    lng >= AHMEDABAD_BOUNDS.minLng &&
+    lng <= AHMEDABAD_BOUNDS.maxLng &&
+    lat >= AHMEDABAD_BOUNDS.minLat &&
+    lat <= AHMEDABAD_BOUNDS.maxLat;
   if (!inBounds(sLng, sLat) || !inBounds(eLng, eLat)) {
     return res.status(400).json({
       error: 'Coordinates outside Ahmedabad–Gandhinagar transit bounding box (72.40–72.78 E, 22.90–23.30 N)',
@@ -58,7 +54,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const url = `https://api.openrouteservice.org/v2/directions/foot-walking?api_key=${encodeURIComponent(apiKey)}&start=${coords[0]},${coords[1]}&end=${coords[2]},${coords[3]}`;
+    const url = `https://api.openrouteservice.org/v2/directions/foot-walking?api_key=${encodeURIComponent(apiKey)}&start=${rawCoords[0]},${rawCoords[1]}&end=${rawCoords[2]},${rawCoords[3]}`;
 
     const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -10,10 +10,12 @@ import {
   Info,
   Map as MapIcon,
   MapPin,
+  Share2,
   Train,
 } from 'lucide-react';
 import { stations, LINE_COLORS } from '@/data/metroData';
 import { getServiceWindow } from '@/data/timetable';
+import { getLandmarksNearStation } from '@/lib/landmarkUtils';
 import {
   calculateFare,
   getAvailableDepartures,
@@ -266,11 +268,31 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
 }) => {
   const { language, setLanguage } = useLanguage();
   const { hasMetroCard, setHasMetroCard } = useMetroCard();
+  const navigate = useNavigate();
   const copy = COPY[language];
   const langPrefix = language === 'en' ? '' : `/${language}`;
 
   const [selectedDayType, setSelectedDayType] = useState<string>(() => getDayType(getISTDate()));
   const [selectedDepartureTime, setSelectedDepartureTime] = useState<string | null>(null);
+  const [switchOrigin, setSwitchOrigin] = useState(fromId);
+  const [switchDest, setSwitchDest] = useState(toId);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  useEffect(() => {
+    setSwitchOrigin(fromId);
+    setSwitchDest(toId);
+    setSelectedDepartureTime(null);
+  }, [fromId, toId]);
+
+  const sortedStationsList = useMemo(
+    () =>
+      Object.values(stations)
+        .filter((s) => !s.isWIP)
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    []
+  );
+
+  const destNearbyLandmarks = useMemo(() => getLandmarksNearStation(toId, 6), [toId]);
 
   const fromStation = stations[fromId];
   const toStation = stations[toId];
@@ -469,6 +491,7 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
 
           <nav aria-label="Primary" className="hidden md:flex items-center gap-5 text-sm font-medium text-muted-foreground">
             <Link to={`${langPrefix}/routes`} className="hover:text-foreground transition-colors">{copy.routes}</Link>
+            <Link to={`${langPrefix}/places`} className="hover:text-foreground transition-colors">Places</Link>
             <Link to={`${langPrefix}/map`} className="hover:text-foreground transition-colors">{copy.map}</Link>
             <Link to={`${langPrefix}/stations`} className="hover:text-foreground transition-colors">{copy.stations}</Link>
             <Link to={`${langPrefix}/fare`} className="hover:text-foreground transition-colors">{copy.fares}</Link>
@@ -627,6 +650,74 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
               <ArrowLeftRight className="w-4 h-4" />
               <span>{copy.reverseRoute}: {displayTo} → {displayFrom}</span>
             </Link>
+            <button
+              type="button"
+              onClick={async () => {
+                const url = `https://www.ahmedabadmetro.site${routePath}`;
+                const summary = `${displayFrom} → ${displayTo} Metro: ~${metrics.travelTimeMins} min (${metrics.stopsCount} stops) · Fare ₹${metrics.fare} (Smart Card ₹${metrics.discountFare})${metrics.interchange ? ` · Transfer at ${metrics.interchange}` : ''}. Live trains: ${url}`;
+                if (navigator.share) {
+                  try {
+                    await navigator.share({ title: seoMeta.title, text: summary, url });
+                    return;
+                  } catch {
+                    // Fallback to clipboard when share sheet is dismissed
+                  }
+                }
+                try {
+                  await navigator.clipboard?.writeText(summary);
+                  setShareCopied(true);
+                  setTimeout(() => setShareCopied(false), 2200);
+                } catch {
+                  // Ignore clipboard restrictions
+                }
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-border bg-muted/40 hover:bg-muted text-foreground font-semibold text-sm transition-colors cursor-pointer"
+            >
+              {shareCopied ? <Check className="w-4 h-4 text-emerald-500" /> : <Share2 className="w-4 h-4" />}
+              <span>{shareCopied ? 'Copied!' : 'Share Route'}</span>
+            </button>
+          </div>
+
+          {/* Inline Route Switcher — cuts bounce rate by letting commuters explore next trips instantly */}
+          <div className="pt-3 border-t border-border/60 grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end">
+            <div>
+              <label htmlFor="seo-switch-from" className="block text-[11px] font-medium text-muted-foreground mb-1">
+                Switch Origin
+              </label>
+              <select
+                id="seo-switch-from"
+                value={switchOrigin}
+                onChange={(e) => setSwitchOrigin(e.target.value)}
+                className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-border bg-background text-xs sm:text-sm font-medium text-foreground"
+              >
+                {sortedStationsList.map((st) => (
+                  <option key={`o-${st.id}`} value={st.id}>{getStationName(st, language)}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="seo-switch-to" className="block text-[11px] font-medium text-muted-foreground mb-1">
+                Switch Destination
+              </label>
+              <select
+                id="seo-switch-to"
+                value={switchDest}
+                onChange={(e) => setSwitchDest(e.target.value)}
+                className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-border bg-background text-xs sm:text-sm font-medium text-foreground"
+              >
+                {sortedStationsList.map((st) => (
+                  <option key={`d-${st.id}`} value={st.id}>{getStationName(st, language)}</option>
+                ))}
+              </select>
+            </div>
+            <button
+              type="button"
+              disabled={!switchOrigin || !switchDest || switchOrigin === switchDest}
+              onClick={() => navigate(`${langPrefix}/route/${routeToSlug(switchOrigin, switchDest)}`)}
+              className="px-4 py-2 min-h-[40px] rounded-xl bg-secondary text-secondary-foreground font-semibold text-xs sm:text-sm hover:bg-secondary/80 disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Check Route →
+            </button>
           </div>
         </section>
 
@@ -634,11 +725,18 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
         <section className="rounded-2xl border border-border bg-card p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
+              <h2 className="text-lg font-bold text-foreground flex items-center gap-2 flex-wrap">
                 <Clock className="w-5 h-5 text-primary" />
                 <span>
                   {visibleDepartures.isTomorrowPreview ? copy.tomorrowTitle : copy.upcomingTitle}
                 </span>
+                {!visibleDepartures.isTomorrowPreview &&
+                  selectedDayType === currentDayType &&
+                  visibleDepartures.list[0] && (
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 tabular-nums">
+                      Next train in {Math.max(1, visibleDepartures.list[0].departureMinutes - currentIstMins)} {copy.minsUnit}
+                    </span>
+                  )}
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">{copy.firstLastNote}</p>
             </div>
@@ -889,6 +987,32 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
             })}
           </div>
         </section>
+
+        {/* Nearby Places & Landmarks at Destination */}
+        {destNearbyLandmarks.length > 0 && (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-foreground">
+                Popular Places Near {displayTo}
+              </h2>
+            <Link to={`${langPrefix}/places`} className="text-xs font-semibold text-primary hover:underline">
+              View All Places →
+            </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {destNearbyLandmarks.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`${langPrefix}/near/${item.slug}`}
+                  className="p-3 rounded-xl border border-border bg-card hover:border-primary/50 transition-colors flex items-center justify-between gap-2 text-sm font-medium text-foreground"
+                >
+                  <span className="truncate">{item.place.n}</span>
+                  <span className="text-xs text-muted-foreground flex-shrink-0">{item.primary.distanceKm} km →</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* FAQs Matching Schema.org FAQPage */}
         <section className="space-y-3">

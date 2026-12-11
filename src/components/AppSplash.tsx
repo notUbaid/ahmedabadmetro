@@ -128,9 +128,9 @@ export const AppSplash: React.FC<AppSplashProps> = ({ isSuspenseFallback = false
 
         {/* Brand Name Typography */}
         <div className="flex flex-col items-center gap-1">
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground font-sans">
+          <p className="text-3xl sm:text-4xl font-black tracking-tight text-foreground font-sans">
             Ahm<span className="text-blue-600 dark:text-blue-500">Metro</span>
-          </h1>
+          </p>
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground">
             Ahmedabad &amp; Gandhinagar
           </p>

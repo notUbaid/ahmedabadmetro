@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Typecheck, Lint, Tests & Build
+    name: Typecheck, Lint, CORS/API & Matrix Tests, Build & Playwright E2E
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Kolkata
@@ -26,19 +26,25 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
-    - name: Gate 1 - Strict TypeScript Check (Catches missing imports & unresolved identifiers)
-      # The root tsconfig is a references-only solution file ("files": []), so a bare
-      # `tsc --noEmit` checks zero files. Each project must be checked explicitly.
+    - name: Gate 1 - Strict TypeScript Check (App, Strict API, Node/Build)
+      # The root tsconfig is a references-only solution file ("files": []), so each project must be checked explicitly.
       run: npm run typecheck
 
-    - name: Gate 2 - ESLint Validation (Catches undefined variables & React hook violations)
-      run: npm run lint
+    - name: Gate 2 - Strict ESLint Validation
+      run: npm run lint:strict
 
-    - name: Gate 3 - Component Integrity & Unit Tests with Coverage
-      run: npx vitest run --coverage
+    - name: Gate 3 - Unit, CORS/Security, Async Race & 5,512-Pair Routing Matrix with Coverage
+      run: npm run test:coverage
 
-    - name: Gate 4 - Full Production Build Verification
-      run: npm run build
+    - name: Gate 4 - Full Production Build & SSG Output Verification
+      run: |
+        npm run build
+        npx vitest run src/data/__tests__/stationAndDeployIntegrity.test.ts
+
+    - name: Gate 5 - Install Playwright Chromium & Execute Live Browser E2E Suite
+      run: |
+        npx playwright install --with-deps chromium
+        npm run test:e2e
 
     - name: Upload Coverage Report
       if: always()

@@ -129,6 +129,26 @@ describe('SEO & SSG Route Engine (Gate 1)', () => {
       lineKey: 'green',
       isDeepLinkPath: true,
     });
+    expect(resolveSeoPathname('/places')).toMatchObject({
+      lang: 'en',
+      isPlacesDirectory: true,
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/gu/places')).toMatchObject({
+      lang: 'gu',
+      isPlacesDirectory: true,
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/near/kankaria-lakefront')).toMatchObject({
+      lang: 'en',
+      placeSlug: 'kankaria-lakefront',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/hi/near/iim-ahmedabad')).toMatchObject({
+      lang: 'hi',
+      placeSlug: 'iim-ahmedabad',
+      isDeepLinkPath: true,
+    });
     expect(resolveSeoPathname('/random-nonexistent-path').isDeepLinkPath).toBe(false);
   });
 

@@ -446,11 +446,13 @@ export const RoutePlanner = React.memo(({
         } else {
           setRoute(newRoute);
           if (newRoute) {
-            try {
-              track('route_search', { origin, destination, dayType: effectiveDayType });
-            } catch {
-              // Ignore analytics error in dev/offline
-            }
+            setTimeout(() => {
+              try {
+                track('route_search', { origin, destination, dayType: effectiveDayType });
+              } catch {
+                // Ignore analytics error in dev/offline
+              }
+            }, 0);
           }
         }
       } catch (e) {
@@ -460,7 +462,7 @@ export const RoutePlanner = React.memo(({
       } finally {
         setIsCalculating(false);
       }
-    }, 10);
+    }, 0);
 
     return () => clearTimeout(timeoutId);
   }, [origin, destination, selectedDepartureIdx, internalIsCoordinating, sharedSegments, friendDepMins, friendArrivalTime, friendDayType, targetDayType, selectedDay, liveMinuteKey]);

@@ -24,6 +24,7 @@ import { stations } from '../src/data/metroData.ts';
 import { ALL_STATIONS_INDEX } from '../src/data/fareData.ts';
 import { stationToSlug, routeToSlug, METRO_LINES, formatSeoStationName, buildRouteSeoMeta } from '../src/lib/seoRoutes.ts';
 import { STATION_FACTS } from '../src/data/stationFacts.ts';
+import { getLandmarksNearStation } from '../src/lib/landmarkUtils.ts';
 import {
   PROJECT_ROOT,
   CORRIDORS,
@@ -33,6 +34,7 @@ import {
   minsToTime,
 } from './lib/routeMetrics.mjs';
 import { generateGrowthAndLocalizedPages } from './lib/i18nStaticPages.mjs';
+import { generatePlacesAndLandmarkPages } from './lib/placesStaticPages.mjs';
 
 const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
 const PUBLIC_DIR = path.join(PROJECT_ROOT, 'public');
@@ -84,7 +86,18 @@ if (fs.existsSync(distIndexHtmlPath)) {
   baseTemplateHtml = fs.readFileSync(rootIndexHtmlPath, 'utf8');
 }
 
-const stylesheetLinks = [...new Set((baseTemplateHtml.match(/<link[^>]*rel="stylesheet"[^>]*>/gi) || []).filter(tag => !tag.includes('fonts.googleapis.com')))].join('\n    ');
+const assetsDir = path.join(DIST_DIR, 'assets');
+const indexCssFiles = fs.existsSync(assetsDir)
+  ? fs.readdirSync(assetsDir).filter(file => /^index-[^/]+\.css$/.test(file))
+  : [];
+const stylesheetLinks = indexCssFiles.length > 0
+  ? indexCssFiles
+      .map(
+        file =>
+          `<link rel="stylesheet" crossorigin href="/assets/${file}" media="print" onload="this.media='all'" />\n    <noscript><link rel="stylesheet" crossorigin href="/assets/${file}" /></noscript>`
+      )
+      .join('\n    ')
+  : [...new Set((baseTemplateHtml.match(/<link[^>]*rel="stylesheet"[^>]*>/gi) || []).filter(tag => !tag.includes('fonts.googleapis.com')))].join('\n    ');
 const rawFontLinks = baseTemplateHtml.match(/<link[^>]*fonts\.googleapis\.com[^>]*media="print"[^>]*>/gi) || baseTemplateHtml.match(/<link[^>]*fonts\.googleapis\.com[^>]*>/gi) || [];
 const fontLinks = [...new Set(rawFontLinks)].slice(0, 1).join('\n    ');
 const scriptTags = (baseTemplateHtml.match(/<script[^>]*src="\/assets\/[^>]*>.*?<\/script>/gi) || []).join('\n    ');
@@ -95,7 +108,7 @@ const STATIC_CSS = `
     --brand-blue: #0066CC;
     --brand-blue-dark: #004C99;
     --brand-red: #DC2626;
-    --brand-green: #16A34A;
+    --brand-green: #EAB308;
     --brand-purple: #9333EA;
     --bg-main: #0B1120;
     --bg-card: #131D31;
@@ -483,7 +496,7 @@ const STATIC_CSS = `
     gap: 2rem;
     margin-bottom: 2rem;
   }
-  .footer-col h4 {
+  .footer-col h2 {
     color: #F8FAFC;
     font-size: 0.95rem;
     margin-bottom: 1rem;
@@ -599,6 +612,7 @@ function renderHeader() {
         </a>
         <nav class="nav-links">
           <a href="/routes">Route Planner</a>
+          <a href="/places">Places Near Metro</a>
           <a href="/map">Metro Map</a>
           <a href="/stations">Stations</a>
           <a href="/fare">Fare Calculator</a>
@@ -623,10 +637,11 @@ function renderFooter() {
     <footer class="footer">
       <div class="footer-inner">
         <div class="footer-col">
-          <h4>AhmMetro Network</h4>
+          <h2>AhmMetro Network</h2>
           <ul>
             <li><a href="/map">Full Network Metro Map</a></li>
             <li><a href="/stations">All 53 Stations Directory</a></li>
+            <li><a href="/places">Places Near Metro (140+ Landmarks)</a></li>
             <li><a href="/line/blue-line">Blue Line (East-West)</a></li>
             <li><a href="/line/red-line">Red Line (North-South)</a></li>
             <li><a href="/line/yellow-line">Yellow / Line 3 (Gandhinagar)</a></li>
@@ -634,7 +649,7 @@ function renderFooter() {
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Essential Commuter Guides</h4>
+          <h2>Essential Commuter Guides</h2>
           <ul>
             <li><a href="/live">Live Metro Tracking &amp; Status</a></li>
             <li><a href="/gandhinagar">Ahmedabad to Gandhinagar Metro</a></li>
@@ -648,7 +663,7 @@ function renderFooter() {
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Top Commuter Routes</h4>
+          <h2>Top Commuter Routes</h2>
           <ul>
             <li><a href="/route/thaltej-to-vastral-gam">Thaltej to Vastral Route</a></li>
             <li><a href="/route/kalupur-to-motera-stadium">Kalupur to Motera Stadium</a></li>
@@ -658,7 +673,7 @@ function renderFooter() {
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Mobile Transit App</h4>
+          <h2>Mobile Transit App</h2>
           <p style="color: var(--text-secondary); margin-bottom: 0.75rem; font-size: 0.85rem;">Offline timetables, GPS nearest station finder, and live route animations on Android.</p>
           <a href="https://play.google.com/store/apps/details?id=ahmedabadmetro.site" class="cta-btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
             <span>Get on Google Play</span>
@@ -738,6 +753,27 @@ for (const [id, st] of Object.entries(stationStats)) {
       };
     });
   const stFacts = STATION_FACTS[id];
+  const nearPlaces = getLandmarksNearStation(id, 6);
+  const nearPlacesHtml = nearPlaces.length
+    ? `<h2 class="section-title">📍 Popular Places Near ${st.name} Metro Station</h2>
+      <div class="route-cards-grid">
+        ${nearPlaces
+          .map(
+            (lm) => `<a href="/near/${lm.slug}" class="route-card">
+              <div class="route-card-header">
+                <span class="route-dest">${lm.place.n}</span>
+                <span class="route-fare">${lm.primary.station.id === id ? lm.primary.distanceKm : lm.secondary?.distanceKm} km</span>
+              </div>
+              <div class="route-details">
+                <span>${lm.categoryLabel}</span>
+                <span>•</span>
+                <span style="color:#38BDF8;">How to Reach →</span>
+              </div>
+            </a>`
+          )
+          .join('')}
+      </div>`
+    : '';
 
   const transitStopSchema = {
     '@context': 'https://schema.org',
@@ -922,6 +958,7 @@ for (const [id, st] of Object.entries(stationStats)) {
           </a>
         `).join('')}
       </div>
+      ${nearPlacesHtml}
 
       <h2 class="section-title">❓ Frequently Asked Questions</h2>
       <div class="faq-list">
@@ -1118,6 +1155,20 @@ for (const r of ROUTE_LIST) {
     }),
   ].join('\n');
 
+  const destLandmarks = getLandmarksNearStation(r.toId, 6);
+  const destLandmarksHtml = destLandmarks.length
+    ? `<h2 class="section-title">Popular Places Near ${seoMeta.toSeo}</h2>
+      <div class="route-cards-grid">
+        ${destLandmarks
+          .map(
+            (lm) => `<a href="/near/${lm.slug}" class="route-card" style="padding:0.9rem 1.1rem;">
+              <div class="route-card-header" style="margin-bottom:0;"><span class="route-dest" style="font-size:0.95rem;">${lm.place.n}</span><span style="color:#38BDF8;font-size:0.85rem;">${lm.primary.distanceKm} km →</span></div>
+            </a>`
+          )
+          .join('\n')}
+      </div>`
+    : '';
+
   // Render station timeline HTML
   let timelineHtml = '';
   r.pathStationIds.forEach((stId, idx) => {
@@ -1295,6 +1346,7 @@ for (const r of ROUTE_LIST) {
       <div class="route-cards-grid">
         ${relatedRoutesHtml}
       </div>
+      ${destLandmarksHtml}
     </main>
     ${renderFooter()}
   `;
@@ -1409,7 +1461,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           <rect width="100%" height="100%" fill="#0F172A" rx="12" />
           
           <!-- Yellow Line (Gandhinagar Corridor) -->
-          <line x1="400" y1="50" x2="400" y2="180" stroke="#22C55E" stroke-width="8" stroke-linecap="round" />
+          <line x1="400" y1="50" x2="400" y2="180" stroke="#EAB308" stroke-width="8" stroke-linecap="round" />
           
           <!-- Purple Line (GIFT City Spur) -->
           <line x1="400" y1="120" x2="620" y2="120" stroke="#A855F7" stroke-width="7" stroke-linecap="round" />
@@ -1426,13 +1478,13 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           <circle cx="400" cy="300" r="6" fill="#EF4444" />
           <text x="420" y="306" fill="#F8FAFC" font-weight="700" font-size="14">Old High Court (Interchange)</text>
 
-          <!-- Koteshwar Road (Red x Green) -->
+          <!-- Koteshwar Road (Red x Yellow) -->
           <circle cx="400" cy="180" r="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="4" />
-          <circle cx="400" cy="180" r="5" fill="#22C55E" />
+          <circle cx="400" cy="180" r="5" fill="#EAB308" />
           <text x="420" y="185" fill="#F8FAFC" font-weight="700" font-size="13">Koteshwar Road (Interchange)</text>
 
-          <!-- GNLU (Green x Purple) -->
-          <circle cx="400" cy="120" r="12" fill="#FFFFFF" stroke="#22C55E" stroke-width="4" />
+          <!-- GNLU (Yellow x Purple) -->
+          <circle cx="400" cy="120" r="12" fill="#FFFFFF" stroke="#EAB308" stroke-width="4" />
           <circle cx="400" cy="120" r="5" fill="#A855F7" />
           <text x="320" y="125" fill="#F8FAFC" font-weight="700" font-size="13">GNLU</text>
 
@@ -1450,8 +1502,8 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           <text x="420" y="445" fill="#F87171" font-weight="600" font-size="12">APMC (Vasna)</text>
 
           <!-- Mahatma Mandir -->
-          <circle cx="400" cy="50" r="9" fill="#22C55E" stroke="#FFFFFF" stroke-width="2" />
-          <text x="420" y="55" fill="#4ADE80" font-weight="600" font-size="12">Mahatma Mandir (Gandhinagar)</text>
+          <circle cx="400" cy="50" r="9" fill="#EAB308" stroke="#FFFFFF" stroke-width="2" />
+          <text x="420" y="55" fill="#FDE047" font-weight="600" font-size="12">Mahatma Mandir (Gandhinagar)</text>
 
           <!-- GIFT City -->
           <circle cx="620" cy="120" r="9" fill="#A855F7" stroke="#FFFFFF" stroke-width="2" />
@@ -1463,7 +1515,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           <text x="85" y="64" fill="#E2E8F0" font-size="11">Blue Line: Thaltej ⇄ Vastral</text>
           <circle cx="70" cy="85" r="5" fill="#EF4444" />
           <text x="85" y="89" fill="#E2E8F0" font-size="11">Red Line: APMC ⇄ Koteshwar</text>
-          <circle cx="70" cy="110" r="5" fill="#22C55E" />
+          <circle cx="70" cy="110" r="5" fill="#EAB308" />
           <text x="85" y="114" fill="#E2E8F0" font-size="11">Yellow Line: Koteshwar ⇄ Mandir</text>
           <circle cx="70" cy="135" r="5" fill="#A855F7" />
           <text x="85" y="139" fill="#E2E8F0" font-size="11">Purple Line: GNLU ⇄ GIFT City</text>
@@ -1498,11 +1550,11 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
               <td>06:16 AM – 10:00 PM</td>
             </tr>
             <tr>
-              <td><span style="color:#22C55E;font-weight:700;">● Yellow Line</span> (Gandhinagar)</td>
+              <td><span style="color:#FACC15;font-weight:700;">● Yellow Line</span> (Gandhinagar)</td>
               <td>Koteshwar Road ⇄ Mahatma Mandir</td>
               <td>20 Stations</td>
               <td>28.20 km</td>
-              <td>07:33 AM – 08:10 PM</td>
+              <td>06:40 AM – 10:03 PM</td>
             </tr>
             <tr>
               <td><span style="color:#A855F7;font-weight:700;">● Purple Line</span> (GIFT City)</td>
@@ -1531,7 +1583,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <a href="/interchange" class="route-card">
           <div class="route-card-header">
             <span class="route-dest">Koteshwar Road</span>
-            <span class="badge" style="background:#16A34A30;color:#86EFAC;">North Junction</span>
+            <span class="badge" style="background:#EAB30825;color:#FDE047;">North Junction</span>
           </div>
           <div class="route-details">
             <span>Red Line ⇄ Yellow Line</span>
@@ -1650,7 +1702,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'How many metro stations are there in Ahmedabad and Gandhinagar?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'There are currently 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Green, and Purple).',
+          text: 'There are currently 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Yellow, and Purple).',
         },
       },
       {
@@ -1782,8 +1834,8 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
       </div>
 
       <!-- Yellow Line -->
-      <h3 style="color:#22C55E;margin:2rem 0 0.75rem;font-size:1.15rem;display:flex;align-items:center;gap:0.5rem;">
-        <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22C55E;"></span>
+      <h3 style="color:#FACC15;margin:2rem 0 0.75rem;font-size:1.15rem;display:flex;align-items:center;gap:0.5rem;">
+        <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#EAB308;"></span>
         Yellow Line (Gandhinagar Extension: 20 Stations)
       </h3>
       <div class="table-wrapper">
@@ -1876,7 +1928,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card" open>
           <summary>How many metro stations are there in Ahmedabad and Gandhinagar?</summary>
           <div class="faq-body">
-            There are currently 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Green, and Purple).
+            There are currently 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Yellow, and Purple).
           </div>
         </details>
         <details class="faq-card">
@@ -2586,7 +2638,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 {
   const canonicalUrl = 'https://www.ahmedabadmetro.site/interchange';
   const title = 'Ahmedabad Metro Interchange Guide - Old High Court, Koteshwar Road & GNLU Stations | AhmMetro';
-  const description = 'Complete guide to Ahmedabad Metro interchange stations: Old High Court (Blue ⇄ Red), Koteshwar Road (Red ⇄ Green), and GNLU (Green ⇄ Purple). How to change trains, platform levels, walking times, and ticketing rules.';
+  const description = 'Complete guide to Ahmedabad Metro interchange stations: Old High Court (Blue ⇄ Red), Koteshwar Road (Red ⇄ Yellow), and GNLU (Yellow ⇄ Purple). How to change trains, platform levels, walking times, and ticketing rules.';
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -3033,7 +3085,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <td><a href="/station/thaltej-gam"><strong>Thaltej Gam</strong></a></td>
               <td><a href="/station/mahatma-mandir"><strong>Mahatma Mandir</strong></a></td>
-              <td>Blue → Green (Transfer Old High Court)</td>
+              <td>Blue → Yellow (Transfer Old High Court)</td>
               <td><strong>₹40</strong></td>
               <td><strong style="color:#4ADE80;">₹36.00</strong></td>
               <td><a href="/routes">View Route →</a></td>
@@ -3892,13 +3944,33 @@ for (const key of LINE_KEYS) {
 }
 
 // ==========================================
-// 5. HIGH-INTENT EVENT GUIDES (/stadium, /gift-city) & GUJARATI / HINDI STATIC PAGES
+// 5. HIGH-INTENT EVENT GUIDES (/stadium, /gift-city, /live, /gandhinagar) & GUJARATI / HINDI STATIC PAGES
 // ==========================================
 generateGrowthAndLocalizedPages({
   currentYear: CURRENT_YEAR,
   stationStats,
   directPairs,
   routeList: ROUTE_LIST,
+  headAssets: {
+    fontLinks,
+    stylesheetLinks,
+    scriptTags,
+    pwaScript,
+    renderEnHeader: renderHeader,
+    renderEnFooter: renderFooter,
+  },
+  staticCss: STATIC_CSS,
+  writeDistOnly,
+  writePublicAndDist: writeHtmlFile,
+});
+
+// ==========================================
+// 6. LANDMARKS DIRECTORY (/places) & 94 NEAREST-STATION GUIDES (/near/<slug>)
+// ==========================================
+generatePlacesAndLandmarkPages({
+  currentYear: CURRENT_YEAR,
+  stationStats,
+  directPairs,
   headAssets: {
     fontLinks,
     stylesheetLinks,

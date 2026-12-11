@@ -190,6 +190,65 @@ export default defineConfig(({ mode }) => ({
         ],
       },
     }),
+    {
+      name: "inline-critical-css-and-preload-map",
+      enforce: "post" as const,
+      transformIndexHtml(
+        html: string,
+        ctx: { bundle?: Record<string, { type: string; fileName: string; source?: string | Uint8Array }> }
+      ) {
+        const bundle = ctx?.bundle;
+        if (!bundle) return html;
+
+        let out = html;
+        let metroMapJs: string | undefined;
+        let leafletJs: string | undefined;
+        let metroMapCss: string | undefined;
+
+        for (const item of Object.values(bundle)) {
+          const name = item.fileName;
+          if (item.type === "asset" && /^assets\/index-[^/]+\.css$/.test(name)) {
+            const cssText =
+              typeof item.source === "string"
+                ? item.source
+                : Buffer.from(item.source || "").toString("utf8");
+            const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const linkRe = new RegExp(
+              `<link[^>]*rel=["']stylesheet["'][^>]*href=["']\\/${escapedName}["'][^>]*>`,
+              "i"
+            );
+            if (linkRe.test(out)) {
+              out = out.replace(linkRe, () => `<style>${cssText}</style>`);
+            }
+          } else if (item.type === "chunk" && /^assets\/MetroMap-[^/]+\.js$/.test(name)) {
+            metroMapJs = name;
+          } else if (item.type === "chunk" && /^assets\/leaflet-[^/]+\.js$/.test(name)) {
+            leafletJs = name;
+          } else if (item.type === "asset" && /^assets\/MetroMap-[^/]+\.css$/.test(name)) {
+            metroMapCss = name;
+          }
+        }
+
+        const preloadTags: string[] = [];
+        if (metroMapJs) {
+          preloadTags.push(`<link rel="modulepreload" crossorigin href="/${metroMapJs}" />`);
+        }
+        if (leafletJs) {
+          preloadTags.push(`<link rel="modulepreload" crossorigin href="/${leafletJs}" />`);
+        }
+        if (metroMapCss) {
+          preloadTags.push(
+            `<link rel="preload" as="style" crossorigin href="/${metroMapCss}" onload="this.onload=null;this.rel='stylesheet'" />`,
+            `<noscript><link rel="stylesheet" crossorigin href="/${metroMapCss}" /></noscript>`
+          );
+        }
+
+        if (preloadTags.length > 0) {
+          out = out.replace("</head>", `    ${preloadTags.join("\n    ")}\n  </head>`);
+        }
+        return out;
+      },
+    },
   ].filter(Boolean),
   resolve: {
     preserveSymlinks: true,
@@ -208,9 +267,14 @@ export default defineConfig(({ mode }) => ({
         deps.filter(
           (dep) =>
             !dep.includes('RoutePlanner') &&
+            !dep.includes('RouteSeoLanding') &&
+            !dep.includes('routePlanner') &&
+            !dep.includes('routeSegments') &&
+            !dep.includes('timetable') &&
             !dep.includes('FriendsJourneyViewer') &&
             !dep.includes('JoinRideDialog') &&
             !dep.includes('TipsDialog') &&
+            !dep.includes('CommuteCard') &&
             !dep.includes('CommuteSetup') &&
             !dep.includes('TrainDetailsDialog') &&
             !dep.includes('LiveTrainTrackingDialog') &&
@@ -224,7 +288,7 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           vendor: ["react", "react-dom", "react-router-dom", "lucide-react"],
           leaflet: ["leaflet"],
-          data: ["./src/data/metroData.ts", "./src/data/timetable.ts"],
+          data: ["./src/data/metroData.ts", "./src/data/segmentTimings.ts"],
         },
       },
     },
@@ -239,14 +303,19 @@ export default defineConfig(({ mode }) => ({
     },
   },
   test: {
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['src/**/*.{test,spec}.{ts,tsx}', 'api/**/*.{test,spec}.{ts,tsx}'],
     exclude: ['**/.git_corrupt/**', '**/node_modules/**', '**/node_modules_old*/**', '**/dist/**', '**/src/*corrupted*/**', '**/.{idea,git,cache,output,temp}/**'],
     testTimeout: 25000,
     hookTimeout: 25000,
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['api/**', 'node_modules/**', 'dist/**', 'public/**', '**/*.d.ts', '**/*.test.ts'],
+      include: ['src/**/*.{ts,tsx}', 'api/**/*.ts'],
+      exclude: ['node_modules/**', 'dist/**', 'public/**', '**/*.d.ts', '**/*.test.ts', 'src/data/localPlaces.ts'],
+      thresholds: {
+        'api/**/*.ts': { lines: 85, functions: 85, branches: 75 },
+        'src/data/**/*.ts': { lines: 85, branches: 75 },
+        'src/lib/**/*.ts': { lines: 80, functions: 80, branches: 70 },
+      },
     },
   },
 }));

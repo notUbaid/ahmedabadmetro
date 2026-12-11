@@ -97,7 +97,7 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'Sabarmati Riverfront', t: 'monument', c: [23.0430, 72.5690], k: 'river front nadi walkway promenade' },
   { n: 'Atal Pedestrian Bridge', t: 'bridge', c: [23.0230, 72.5730], k: 'atal bridge foot over bridge sabarmati riverfront' },
   { n: 'Riverfront Flower Park & Event Centre', t: 'park', c: [23.0180, 72.5700], k: 'flower park flower show sabarmati riverfront paldi event ground' },
-  { n: 'Manek Chowk', t: 'market', c: [23.0225, 72.5720], k: 'manek chowk night food market old city khau gali' },
+  { n: 'Manek Chowk', t: 'market', c: [23.0225, 72.5720], k: 'manek chowk night food market old city khau gali', s: 'gheekanta' },
   { n: 'Rani no Hajiro', t: 'monument', c: [23.0232, 72.5845], k: 'rani no hajiro mughalai old city' },
   { n: 'Jama Masjid', t: 'mosque', c: [23.0233, 72.5837], k: 'jama masjid jumma mosque old city' },
   { n: 'Teen Darwaja', t: 'monument', c: [23.0240, 72.5850], k: 'teen darwaza gate bhadra' },
@@ -121,7 +121,7 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'Gujarat Secretariat (Sachivalaya)', t: 'science', c: [23.2245, 72.6550], k: 'sachivalaya secretariat gandhinagar government vidhansabha ministry' },
 
   // ── Temples ─────────────────────────────────────────────────────────────
-  { n: 'Akshardham Temple Gandhinagar', t: 'temple', c: [23.2296, 72.6655], k: 'akshardham swaminarayan mandir gandhinagar sector 20' },
+  { n: 'Akshardham Temple Gandhinagar', t: 'temple', c: [23.2296, 72.6655], k: 'akshardham swaminarayan mandir gandhinagar sector 20', s: 'akshardham' },
   { n: 'Akshardham Water Show (Sat-Chit-Anand)', t: 'science', c: [23.2295, 72.6650], k: 'akshardham water show laser show sat chit anand swaminarayan sector 20 gandhinagar' , s: 'akshardham' },
   { n: 'Swaminarayan Dham (Koba Circle)', t: 'temple', c: [23.1460, 72.6270], k: 'swaminarayan dham koba circle mandir ashram highway' },
   { n: 'Swaminarayan Temple Kalupur', t: 'temple', c: [23.0290, 72.6020], k: 'swaminarayan mandir kalupur heritage temple' },
@@ -174,7 +174,7 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'GMDC Ground', t: 'science', c: [23.0380, 72.5260], k: 'gmdc exhibition ground vastrapur gujarat trade expo' },
 
   // ── Transport Hubs ──────────────────────────────────────────────────────
-  { n: 'Sardar Vallabhbhai Patel International Airport (SVPIA)', t: 'transport', c: [23.0780, 72.6256], k: 'ahmedabad airport svpi hansol domestic international terminal 1 terminal 2 flight' },
+  { n: 'Sardar Vallabhbhai Patel International Airport (SVPIA)', t: 'transport', c: [23.0780, 72.6256], k: 'ahmedabad airport svpi hansol domestic international terminal 1 terminal 2 flight', s: 'koteshwar_road' },
   { n: 'Ahmedabad Junction Railway Station (Kalupur)', t: 'transport', c: [23.0259, 72.6009], k: 'kalupur railway station adI junction train station platform' },
   { n: 'Sabarmati Bullet Train Terminal (HSR)', t: 'transport', c: [23.0780, 72.5850], k: 'bullet train high speed rail terminal sabarmati multimodal transport hub mahsr' , s: 'sabarmati' },
   { n: 'Sabarmati Railway Station', t: 'transport', c: [23.0700, 72.5820], k: 'sabarmati station train junction' },

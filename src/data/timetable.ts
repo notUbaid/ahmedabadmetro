@@ -1,7 +1,7 @@
 // Excel-driven Ahmedabad Metro timetable + live animation helpers
 // NOTE: This file must not contain any git merge conflict markers.
 
-import { INTERCHANGE_STATIONS, NORMAL_STOP, INTERCHANGE_STOP, LINE_TIMINGS } from './segmentTimings';
+import { INTERCHANGE_STATIONS, NORMAL_STOP, INTERCHANGE_STOP, LINE_TIMINGS, lineStations } from './segmentTimings';
 import { getISTDate, getISTMinutes, getISTTimeComponents, minutesUntil } from '@/lib/utils';
 import timetableFromExcelData from './timetableFromExcel.generated.json';
 
@@ -22,23 +22,11 @@ export interface TrainSchedule {
 // Source of truth from Excel-generated JSON
 const parsed = timetableFromExcelData as { trainSchedules: TrainSchedule[] };
 
-// Fix missing weekend schedules for Red/Green/Purple lines which run the same schedule every day
-export const trainSchedules: TrainSchedule[] = parsed.trainSchedules.map(schedule => {
-  if (schedule.line !== 'blue' && schedule.dayType === 'Mon-Fri') {
-    return { ...schedule, dayType: undefined };
-  }
-  return schedule;
-});
+// Normalize weekday/weekend schedules and precompute per-station index in one pass below
+export const trainSchedules: TrainSchedule[] = parsed.trainSchedules;
 
-// Station definitions per line — uses the verified segment-timing station lists.
-// DO NOT use trainSchedules.find() here: through-running trains (e.g. green line
-// APMC→Mahatma Mandir) pollute the station list with Red Line stations.
-export const lineStations: Record<'blue' | 'red' | 'green' | 'purple', string[]> = {
-  blue: LINE_TIMINGS.blue.stations,
-  red: LINE_TIMINGS.red.stations,
-  green: LINE_TIMINGS.green.stations,
-  purple: LINE_TIMINGS.purple.stations,
-};
+// Station definitions per line — re-exported from segmentTimings so map shell avoids pulling the Excel timetable JSON upfront.
+export { lineStations };
 
 // Get all unique adjacent station pairs across all train schedules.
 // This is needed because through-running trains (e.g. purple/green going
@@ -147,6 +135,10 @@ const formatStationName = (stationId: string): string => {
 export const schedulesByStation = new Map<string, TrainSchedule[]>();
 
 trainSchedules.forEach(schedule => {
+  // Red/Green/Purple lines run the same schedule every day
+  if (schedule.line !== 'blue' && schedule.dayType === 'Mon-Fri') {
+    schedule.dayType = undefined;
+  }
   schedule._cachedStartMinutes = toMinutes(schedule.startTime);
   schedule.stations.forEach(stationId => {
     let list = schedulesByStation.get(stationId);

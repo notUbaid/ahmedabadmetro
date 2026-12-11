@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { applyCorsHeaders, firstQueryValue, resolveSafeAppHost } from './_lib/cors';
 
 function formatStationName(id: string): string {
   if (!id) return '';
@@ -50,12 +51,22 @@ function normalizeStationSlug(input: string): string | null {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  applyCorsHeaders(req, res, 'GET, HEAD, OPTIONS');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+  if (req.method && req.method !== 'GET' && req.method !== 'HEAD') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
   const query = req.query;
-  const rawOrig = (query.orig || query.from || '') as string;
-  const rawDest = (query.dest || query.to || '') as string;
-  const rawStation = (query.station || query.st || '') as string;
-  const rawDepMins = (query.depMins || '') as string;
-  const rawJoinTrain = (query.joinTrain || '') as string;
+  const rawOrig = firstQueryValue(query.orig) || firstQueryValue(query.from);
+  const rawDest = firstQueryValue(query.dest) || firstQueryValue(query.to);
+  const rawStation = firstQueryValue(query.station) || firstQueryValue(query.st);
+  const rawDepMins = firstQueryValue(query.depMins);
+  const rawJoinTrain = firstQueryValue(query.joinTrain);
 
   const origSlug = normalizeStationSlug(rawOrig);
   const destSlug = normalizeStationSlug(rawDest);
@@ -119,8 +130,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     description = `Track live metro progress and coordinate your journey in real time on AhmMetro.`;
   }
 
-  const host = req.headers.host || 'www.ahmedabadmetro.site';
-  const proto = host.includes('localhost') ? 'http' : 'https';
+  const host = resolveSafeAppHost(req.headers.host);
+  const proto = host.startsWith('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https';
   const appUrl = new URL(`${proto}://${host}/`);
 
   // A shared journey (orig + dest + departure) must arrive as orig/dest/depMins — that is what
@@ -132,11 +143,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (validDepMins !== null) appUrl.searchParams.set('depMins', validDepMins.toString());
   if (validJoinTrain) appUrl.searchParams.set('joinTrain', validJoinTrain);
 
-  const userAgent = (req.headers['user-agent'] || '').toLowerCase();
-  const isBot = /facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|linkedinbot|discordbot|applebot|applebot-extended|bingbot|googlebot|gptbot|chatgpt-user|perplexitybot|claudebot|anthropic-ai|google-extended|bytespider|ccbot|diffbot|cohere-ai|youbot/i.test(userAgent);
+  const rawUserAgent = firstQueryValue(req.headers['user-agent']).toLowerCase();
+  const isBot = /facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|linkedinbot|discordbot|applebot|applebot-extended|bingbot|googlebot|gptbot|chatgpt-user|perplexitybot|claudebot|anthropic-ai|google-extended|bytespider|ccbot|diffbot|cohere-ai|youbot/i.test(rawUserAgent);
 
   // If a human visitor opens the share API link, redirect them directly into the app
-  if (!isBot && !req.query.preview) {
+  if (!isBot && !firstQueryValue(req.query.preview)) {
     res.writeHead(302, { Location: appUrl.toString() });
     return res.end();
   }
@@ -168,7 +179,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   <!-- AI & Structured Data -->
   <link rel="help" type="text/plain" href="https://www.ahmedabadmetro.site/llms.txt" />
   <link rel="help" type="text/plain" href="https://www.ahmedabadmetro.site/llms-full.txt" />
-  ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+  ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 
   <!-- Instant fallback redirect for browsers that render HTML -->
   <meta http-equiv="refresh" content="0;url=${escapeHtml(appUrl.toString())}" />

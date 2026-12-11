@@ -68,6 +68,10 @@ function CanonicalHead() {
       canonicalSuffix = `/station/${stationToSlug(station)}`;
     } else if (trimmedClean.startsWith('/route/')) {
       canonicalSuffix = `/route/${trimmedClean.slice('/route/'.length)}`;
+    } else if (trimmedClean.startsWith('/near/')) {
+      canonicalSuffix = `/near/${trimmedClean.slice('/near/'.length)}`;
+    } else if (trimmedClean === '/places' || trimmedClean === '/place') {
+      canonicalSuffix = '/places';
     } else if (trimmedClean.startsWith('/station/')) {
       canonicalSuffix = `/station/${trimmedClean.slice('/station/'.length)}`;
     } else if (trimmedClean.startsWith('/line/')) {
@@ -90,7 +94,7 @@ function CanonicalHead() {
     upsertHeadLink('alternate', enHref, 'en-IN');
     upsertHeadLink('alternate', enHref, 'x-default');
 
-    if (lang !== 'en' || canonicalSuffix === '/' || !canonicalSuffix.startsWith('/route/')) {
+    if (lang !== 'en' || canonicalSuffix === '/' || (!canonicalSuffix.startsWith('/route/') && !canonicalSuffix.startsWith('/near/'))) {
       upsertHeadLink('alternate', `${BASE}/gu${canonicalSuffix === '/' ? '' : canonicalSuffix}`, 'gu-IN');
       upsertHeadLink('alternate', `${BASE}/hi${canonicalSuffix === '/' ? '' : canonicalSuffix}`, 'hi-IN');
     }
@@ -108,10 +112,48 @@ function CanonicalHead() {
       return;
     }
 
+    if (canonicalSuffix === '/places') {
+      const placesTitle =
+        lang === 'gu'
+          ? 'અમદાવાદ અને ગાંધીનગર મેટ્રો નજીકના સ્થળો — નજીકનું સ્ટેશન અને ભાડું | AhmMetro'
+          : lang === 'hi'
+            ? 'अहमदाबाद और गांधीनगर मेट्रो के नजदीकी प्रमुख स्थान — स्टेशन और किराया | AhmMetro'
+            : 'Places Near Ahmedabad Metro (140+ Landmarks & Nearest Stations) | AhmMetro';
+      const placesDesc =
+        'Find the closest Ahmedabad Metro station to 140+ famous places, temples, colleges, hospitals, malls, and railway/bus hubs with exact distance, fare, and timings.';
+      document.title = placesTitle;
+      upsertMeta('name', 'title', placesTitle);
+      upsertMeta('name', 'description', placesDesc);
+      upsertMeta('property', 'og:title', placesTitle);
+      upsertMeta('property', 'og:description', placesDesc);
+      upsertMeta('property', 'og:url', canonicalHref);
+      return;
+    }
+
+    const resolved = resolveSeoPathname(location.pathname);
+    if (resolved.placeSlug) {
+      let placeCancelled = false;
+      void (async () => {
+        const { getLandmarkBySlug, buildLandmarkSeoMeta } = await import('@/lib/landmarkUtils');
+        if (placeCancelled) return;
+        const lm = getLandmarkBySlug(resolved.placeSlug!);
+        if (!lm) return;
+        const meta = buildLandmarkSeoMeta(lm);
+        document.title = meta.title;
+        upsertMeta('name', 'title', meta.title);
+        upsertMeta('name', 'description', meta.description);
+        upsertMeta('property', 'og:title', meta.title);
+        upsertMeta('property', 'og:description', meta.description);
+        upsertMeta('property', 'og:url', canonicalHref);
+      })();
+      return () => {
+        placeCancelled = true;
+      };
+    }
+
     // Route-slug pages compute and sync their own metadata inside RouteSeoLanding without duplicate work.
     // Only legacy query-param route deep links (?from=...&to=...) lazily resolve route metadata here.
     let cancelled = false;
-    const resolved = resolveSeoPathname(location.pathname);
     if (from && to && resolved.routePair) {
       const { fromId, toId } = resolved.routePair;
       void (async () => {
@@ -184,8 +226,11 @@ const ROUTE_SUFFIXES = [
   '/live-tracking',
   '/running-status',
   '/gandhinagar',
+  '/places',
+  '/place',
   '/station/:stationSlug',
   '/route/:routeSlug',
+  '/near/:placeSlug',
   '/line/:lineSlug',
 ];
 
@@ -200,9 +245,6 @@ const App = () => (
       <UpdateBanner />
       <Sonner position="top-center" richColors />
       <ErrorBoundary>
-        <WelcomeOverlay />
-        <OutageApologyModal />
-        <OfflineIndicator />
         <BrowserRouter>
           <CanonicalHead />
           <Suspense fallback={null}>
@@ -215,6 +257,10 @@ const App = () => (
             </Routes>
           </Suspense>
         </BrowserRouter>
+        {/* Render overlay/status portals after <main> in DOM order so heading hierarchy starts at <h1> */}
+        <OfflineIndicator />
+        <WelcomeOverlay />
+        <OutageApologyModal />
       </ErrorBoundary>
       <Analytics />
     </MetroCardProvider>

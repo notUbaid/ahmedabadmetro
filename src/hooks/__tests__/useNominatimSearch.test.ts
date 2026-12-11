@@ -1,15 +1,26 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchNominatimSearch } from '../useNominatimSearch';
+import { fetchNominatimSearch, resetNominatimCacheForTests } from '../useNominatimSearch';
 
 describe('fetchNominatimSearch', () => {
   const originalFetch = global.fetch;
+  const originalWindow = (globalThis as unknown as { window?: unknown }).window;
 
   beforeEach(() => {
+    resetNominatimCacheForTests();
     vi.restoreAllMocks();
   });
 
   afterEach(() => {
     global.fetch = originalFetch;
+    if (originalWindow !== undefined) {
+      Object.defineProperty(globalThis, 'window', {
+        value: originalWindow,
+        configurable: true,
+        writable: true,
+      });
+    } else {
+      delete (globalThis as unknown as { window?: unknown }).window;
+    }
   });
 
   it('returns empty array for empty query', async () => {
@@ -99,5 +110,82 @@ describe('fetchNominatimSearch', () => {
 
     const results = await fetchNominatimSearch('Sabarmati');
     expect(results).toEqual([]);
+  });
+
+  it('short-circuits immediately when passed an already-aborted AbortSignal and does not cache aborted requests', async () => {
+    const fetchSpy = vi.fn();
+    global.fetch = fetchSpy;
+
+    const ac = new AbortController();
+    ac.abort();
+
+    const res = await fetchNominatimSearch('Riverfront Park', ac.signal);
+    expect(res).toEqual([]);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('drops late response if signal is aborted while HTTP request is in flight', async () => {
+    const ac = new AbortController();
+    global.fetch = vi.fn().mockImplementation(async () => {
+      ac.abort();
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ 'content-type': 'application/json' }),
+        json: async () => [{ display_name: 'Stale Location', lat: '23.02', lon: '72.57' }],
+      } as unknown as Response;
+    });
+
+    const stale = await fetchNominatimSearch('Raced Query', ac.signal);
+    expect(stale).toEqual([]);
+
+    // Next non-aborted request for the same query must hit network cleanly (stale aborted response was NOT cached)
+    global.fetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      headers: new Headers({ 'content-type': 'application/json' }),
+      json: async () => [{ display_name: 'Fresh Location', lat: '23.05', lon: '72.52' }],
+    } as unknown as Response);
+
+    const fresh = await fetchNominatimSearch('Raced Query');
+    expect(fresh).toHaveLength(1);
+    expect(fresh[0].display_name).toBe('Fresh Location');
+  });
+
+  it('recovers cleanly when sessionStorage is corrupted or throws SecurityError/QuotaExceededError', async () => {
+    const store = new Map<string, string>([
+      ['nom_broken', '{not-valid-json'],
+      ['nom_nonarray', '{"unexpected":true}'],
+    ]);
+
+    Object.defineProperty(globalThis, 'window', {
+      value: {
+        sessionStorage: {
+          getItem: (k: string) => store.get(k) ?? null,
+          setItem: () => {
+            throw new DOMException('Quota exceeded', 'QuotaExceededError');
+          },
+        },
+      },
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(globalThis, 'sessionStorage', {
+      value: (globalThis as unknown as { window: { sessionStorage: Storage } }).window.sessionStorage,
+      configurable: true,
+      writable: true,
+    });
+
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: new Headers({ 'content-type': 'application/json' }),
+      json: async () => [{ display_name: 'Recovered Item', lat: '23.01', lon: '72.56' }],
+    } as unknown as Response);
+
+    const res1 = await fetchNominatimSearch('broken');
+    const res2 = await fetchNominatimSearch('nonarray');
+    expect(res1[0].display_name).toBe('Recovered Item');
+    expect(res2[0].display_name).toBe('Recovered Item');
   });
 });

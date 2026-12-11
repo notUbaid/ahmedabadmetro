@@ -1010,7 +1010,7 @@ export const getOrganizedStations = (): {
   const lineOrder = [
     { line: 'blue', name: 'Blue Line (Thaltej ↔ Vastral)' },
     { line: 'red', name: 'Red Line (APMC ↔ Koteshwar)' },
-    { line: 'green', name: 'Green Line (Koteshwar ↔ Mahatma Mandir)' },
+    { line: 'green', name: 'Yellow Line (Koteshwar ↔ Mahatma Mandir)' },
     { line: 'purple', name: 'Purple Line (APMC ↔ GIFT City)' },
   ];
   
@@ -1028,20 +1028,9 @@ export const getOrganizedStations = (): {
   return { interchanges, byLine };
 };
 
-// Module-level cache to prevent running 150x Dijkstra loops repeatedly for the same route.
-// Includes a dayType sentinel so the cache auto-invalidates at midnight (dayType change).
-let departureCacheDayType = '';
-const departureCache = new Map<string, {
-  departureTime: string;
-  arrivalTime: string;
-  departureMinutes: number;
-  arrivalMinutes: number;
-  isDirect: boolean;
-  interchangeCount: number;
-}[]>();
-
-// Get all available departure times for a route from origin to destination
-export const getAvailableDepartures = (originId: string, destId: string, dayType: string = getDayType()): {
+// Bounded cache across dayTypes to avoid wiping Weekday cache on Sunday lookups / after-hours checks.
+const MAX_DEPARTURE_CACHE_ENTRIES = 800;
+type AvailableDeparture = {
   departureTime: string;
   arrivalTime: string;
   departureMinutes: number;
@@ -1049,139 +1038,109 @@ export const getAvailableDepartures = (originId: string, destId: string, dayType
   isDirect: boolean;
   interchangeCount: number;
   line?: 'blue' | 'red' | 'green' | 'purple';
-}[] => {
-  if (departureCacheDayType !== dayType) {
-    departureCache.clear();
-    departureCacheDayType = dayType;
-  }
+};
+const departureCache = new Map<string, AvailableDeparture[]>();
 
+const cacheDepartures = (key: string, value: AvailableDeparture[]) => {
+  if (departureCache.has(key)) departureCache.delete(key);
+  while (departureCache.size >= MAX_DEPARTURE_CACHE_ENTRIES) {
+    const oldestKey = departureCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    departureCache.delete(oldestKey);
+  }
+  departureCache.set(key, value);
+};
+
+// Get all available departure times for a route from origin to destination
+export const getAvailableDepartures = (originId: string, destId: string, dayType: string = getDayType()): AvailableDeparture[] => {
   const cacheKey = `${originId}-${destId}-${dayType}`;
-  if (departureCache.has(cacheKey)) {
-    return departureCache.get(cacheKey)!;
+  const cached = departureCache.get(cacheKey);
+  if (cached) {
+    return cached;
   }
 
-  // 1. Direct Train Fast Path:
-  // If origin and destination are served directly by any scheduled train in that direction,
-  // resolve all departures directly in O(N) schedules (~0.2ms) instead of running 80x full Dijkstra graph searches.
-  const directResults: {
-    departureTime: string;
-    arrivalTime: string;
-    departureMinutes: number;
-    arrivalMinutes: number;
-    isDirect: boolean;
-    interchangeCount: number;
-    line?: 'blue' | 'red' | 'green' | 'purple';
-  }[] = [];
+  ensureScheduleIndices();
+  const originEntries = schedulesByStationIndex.get(originId) || [];
+
+  // 1. Direct Train Fast Path & origin departure collection in one indexed pass (~0.05ms)
+  const directResults: AvailableDeparture[] = [];
   const seenDirectDepMins = new Set<number>();
+  const departureMinutesList: number[] = [];
+  let lastSeenDepMin = -1;
 
-  for (const schedule of trainSchedules) {
+  for (const { schedule, fromIdx, startMinutes, departMin } of originEntries) {
     if (schedule.dayType && schedule.dayType !== dayType) continue;
-    const originIdx = schedule.stations.indexOf(originId);
-    const destIdx = schedule.stations.indexOf(destId);
-    if (originIdx !== -1 && destIdx !== -1 && originIdx < destIdx) {
-      const startMinutes = schedule._cachedStartMinutes ?? parseTimeToMinutes(schedule.startTime);
-      const depMin = startMinutes + schedule.stationTimes[originIdx];
-      const arrMin = startMinutes + schedule.stationTimes[destIdx];
 
-      if (!seenDirectDepMins.has(depMin)) {
-        seenDirectDepMins.add(depMin);
-        directResults.push({
-          departureTime: formatMinutesToTime(depMin),
-          arrivalTime: formatMinutesToTime(arrMin),
-          departureMinutes: depMin,
-          arrivalMinutes: arrMin,
-          isDirect: true,
-          interchangeCount: 0,
-          line: schedule.line,
-        });
-      }
+    if (departMin !== lastSeenDepMin) {
+      departureMinutesList.push(departMin);
+      lastSeenDepMin = departMin;
+    }
+
+    const destIdx = schedule.stations.indexOf(destId, fromIdx + 1);
+    if (destIdx !== -1 && !seenDirectDepMins.has(departMin)) {
+      const arrMin = startMinutes + schedule.stationTimes[destIdx];
+      seenDirectDepMins.add(departMin);
+      directResults.push({
+        departureTime: formatMinutesToTime(departMin),
+        arrivalTime: formatMinutesToTime(arrMin),
+        departureMinutes: departMin,
+        arrivalMinutes: arrMin,
+        isDirect: true,
+        interchangeCount: 0,
+        line: schedule.line,
+      });
     }
   }
 
   if (directResults.length > 0) {
-    // Sort descending for backwards domination pruning
-    directResults.sort((a, b) => b.departureMinutes - a.departureMinutes);
-    const pruned: typeof directResults = [];
+    // originEntries are already ascending by departMin; iterate backwards for domination pruning
+    const pruned: AvailableDeparture[] = [];
     let bestArrival = Infinity;
-    for (const r of directResults) {
+    for (let i = directResults.length - 1; i >= 0; i--) {
+      const r = directResults[i];
       if (r.arrivalMinutes < bestArrival) {
         pruned.push(r);
         bestArrival = r.arrivalMinutes;
       }
     }
     pruned.reverse();
-    departureCache.set(cacheKey, pruned);
+    cacheDepartures(cacheKey, pruned);
     return pruned;
   }
 
-  // Collect all unique departure minutes at origin (from all schedules)
-  const departureMinutesSet = new Set<number>();
+  // Ensure strictly sorted unique departure minutes (handles sub-minute ties cleanly)
+  departureMinutesList.sort((a, b) => a - b);
 
-  for (const schedule of trainSchedules) {
-    if (schedule.dayType && schedule.dayType !== dayType) continue;
-    const originIdx = schedule.stations.indexOf(originId);
-    // Skip if origin not on this schedule or it's the last station
-    if (originIdx === -1 || originIdx === schedule.stations.length - 1) continue;
-
-    const startMinutes = parseTimeToMinutes(schedule.startTime);
-    const departureMinutes = startMinutes + schedule.stationTimes[originIdx];
-
-    // Do not arbitrarily limit departure minutes to 22:00, because trains depart later from intermediate stations
-    departureMinutesSet.add(departureMinutes);
-  }
-
-  const departureMinutesList = Array.from(departureMinutesSet).sort((a, b) => a - b);
-
-  // For each exact departure time, compute the best (earliest-arrival) route that starts on a train leaving at that exact minute.
-  const results: {
-    departureTime: string;
-    arrivalTime: string;
-    departureMinutes: number;
-    arrivalMinutes: number;
-    isDirect: boolean;
-    interchangeCount: number;
-    line?: 'blue' | 'red' | 'green' | 'purple';
-  }[] = [];
-
-  for (const depMin of departureMinutesList) {
-    const route = planRouteWithDeparture(originId, destId, depMin, dayType);
-    if (!route?.departureTime || !route.arrivalTime) continue;
-
-    const arrMin = parseTimeToMinutes(route.arrivalTime);
-    const trainLine = (route.steps[0]?.line || stations[originId]?.lines[0]) as 'blue' | 'red' | 'green' | 'purple';
-
-    results.push({
-      departureTime: route.departureTime,
-      arrivalTime: route.arrivalTime,
-      departureMinutes: depMin,
-      arrivalMinutes: arrMin,
-      isDirect: !!route.isDirect,
-      interchangeCount: route.interchangeCount,
-      line: trainLine,
-    });
-  }
-
-  // If there are direct trains available for this route, filter out all interchange trains.
-  const hasDirectTrains = results.some(r => r.isDirect);
-  const filteredResults = hasDirectTrains ? results.filter(r => r.isDirect) : results;
-
-  // Sort by departure time DESCENDING (latest first) to apply backwards domination filter
-  filteredResults.sort((a, b) => b.departureMinutes - a.departureMinutes);
-
-  const pruned: typeof results = [];
+  // Iterate latest departure -> earliest so each earliest-known arrival prunes dominated earlier searches immediately.
+  const pruned: AvailableDeparture[] = [];
   let bestArrival = Infinity;
 
-  for (const r of filteredResults) {
-    if (r.arrivalMinutes < bestArrival) {
-      pruned.push(r);
-      bestArrival = r.arrivalMinutes;
+  for (let i = departureMinutesList.length - 1; i >= 0; i--) {
+    const depMin = departureMinutesList[i];
+    const cutoff = Number.isFinite(bestArrival) && hasMonotonicStationTimes ? bestArrival : undefined;
+    const route = planRouteWithDepartureInternal(originId, destId, depMin, dayType, cutoff);
+    if (!route?.departureTime || !route.arrivalTime) continue;
+
+    const arrMin = route.arrivalMinutes ?? parseTimeToMinutes(route.arrivalTime);
+    if (arrMin < bestArrival) {
+      bestArrival = arrMin;
+      const trainLine = (route.steps[0]?.line || stations[originId]?.lines[0]) as 'blue' | 'red' | 'green' | 'purple';
+      pruned.push({
+        departureTime: route.departureTime,
+        arrivalTime: route.arrivalTime,
+        departureMinutes: depMin,
+        arrivalMinutes: arrMin,
+        isDirect: !!route.isDirect,
+        interchangeCount: route.interchangeCount,
+        line: trainLine,
+      });
     }
   }
 
   // Reverse back to chronological order (earliest first)
   pruned.reverse();
-  
-  departureCache.set(cacheKey, pruned);
+
+  cacheDepartures(cacheKey, pruned);
   return pruned;
 };
 
@@ -1195,55 +1154,32 @@ type PrevEdge = {
 };
 
 const getSchedulesDepartingExactlyAt = (stationId: string, departureMinutes: number, dayType: string): { schedule: TrainSchedule; stationIdx: number; departMinutes: number }[] => {
-  const matches: { schedule: TrainSchedule; stationIdx: number; departMinutes: number }[] = [];
-  for (const schedule of trainSchedules) {
-    if (schedule.dayType && schedule.dayType !== dayType) continue;
-    const stationIdx = schedule.stations.indexOf(stationId);
-    if (stationIdx === -1 || stationIdx === schedule.stations.length - 1) continue;
+  ensureScheduleIndices();
+  const entries = schedulesByStationIndex.get(stationId) || [];
+  const exact: { schedule: TrainSchedule; stationIdx: number; departMinutes: number }[] = [];
+  const within1: { schedule: TrainSchedule; stationIdx: number; departMinutes: number }[] = [];
+  const within15: { schedule: TrainSchedule; stationIdx: number; departMinutes: number }[] = [];
 
-    const startMinutes = parseTimeToMinutes(schedule.startTime);
-    const depMin = startMinutes + schedule.stationTimes[stationIdx];
+  // Station schedules are sorted ascending by departMin; binary search the +/-1.5m window
+  let i = findFirstScheduleIndexAtOrAfter(entries, departureMinutes - 1.5);
+  for (; i < entries.length; i++) {
+    const entry = entries[i];
+    if (entry.departMin > departureMinutes + 1.5) break;
+    if (entry.schedule.dayType && entry.schedule.dayType !== dayType) continue;
 
-    // Check exact or sub-minute match (in case departureMinutes was rounded or fractional)
-    if (Math.abs(depMin - departureMinutes) < 0.01) {
-      matches.push({ schedule, stationIdx, departMinutes: depMin });
+    const diff = Math.abs(entry.departMin - departureMinutes);
+    if (diff < 0.01) {
+      exact.push({ schedule: entry.schedule, stationIdx: entry.fromIdx, departMinutes: entry.departMin });
+    } else if (diff <= 1.0 && exact.length === 0) {
+      within1.push({ schedule: entry.schedule, stationIdx: entry.fromIdx, departMinutes: entry.departMin });
+    } else if (diff <= 1.5 && exact.length === 0 && within1.length === 0) {
+      within15.push({ schedule: entry.schedule, stationIdx: entry.fromIdx, departMinutes: entry.departMin });
     }
   }
 
-  // Fallback 1: match within 1 minute on same dayType
-  if (matches.length === 0) {
-    for (const schedule of trainSchedules) {
-      if (schedule.dayType && schedule.dayType !== dayType) continue;
-      const stationIdx = schedule.stations.indexOf(stationId);
-      if (stationIdx === -1 || stationIdx === schedule.stations.length - 1) continue;
-
-      const startMinutes = parseTimeToMinutes(schedule.startTime);
-      const depMin = startMinutes + schedule.stationTimes[stationIdx];
-
-      if (Math.abs(depMin - departureMinutes) <= 1.0) {
-        matches.push({ schedule, stationIdx, departMinutes: depMin });
-      }
-    }
-  }
-
-  // Fallback 2: search across any dayType if still no match
-  if (matches.length === 0) {
-    for (const schedule of trainSchedules) {
-      // Never seed a journey with a train that doesn't run today
-      if (schedule.dayType && schedule.dayType !== dayType) continue;
-      const stationIdx = schedule.stations.indexOf(stationId);
-      if (stationIdx === -1 || stationIdx === schedule.stations.length - 1) continue;
-
-      const startMinutes = parseTimeToMinutes(schedule.startTime);
-      const depMin = startMinutes + schedule.stationTimes[stationIdx];
-
-      if (Math.abs(depMin - departureMinutes) <= 1.5) {
-        matches.push({ schedule, stationIdx, departMinutes: depMin });
-      }
-    }
-  }
-
-  return matches;
+  if (exact.length > 0) return exact;
+  if (within1.length > 0) return within1;
+  return within15;
 };
 
 const getStationsSlice = (schedule: TrainSchedule, fromIdx: number, toIdx: number) => {
@@ -1394,38 +1330,102 @@ const buildRouteFromLegs = (
   };
 };
 
+type IndexedScheduleEntry = {
+  schedule: TrainSchedule;
+  fromIdx: number;
+  startMinutes: number;
+  departMin: number;
+  suffixId: number;
+};
+
 const scheduleById = new Map<string, TrainSchedule>();
-const schedulesByStationIndex = new Map<string, { schedule: TrainSchedule; fromIdx: number; startMinutes: number }[]>();
+const schedulesByStationIndex = new Map<string, IndexedScheduleEntry[]>();
+const isUniformSpeedBySuffixId: boolean[] = [];
+let hasMonotonicStationTimes = true;
+
+function findFirstScheduleIndexAtOrAfter(entries: IndexedScheduleEntry[], minDepart: number): number {
+  let lo = 0;
+  let hi = entries.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (entries[mid].departMin < minDepart) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo;
+}
 
 function ensureScheduleIndices() {
   if (scheduleById.size === 0) {
+    const suffixIdMap = new Map<string, number>();
+    const suffixOffsetSignature = new Map<number, string>();
+    hasMonotonicStationTimes = true;
+
     for (const s of trainSchedules) {
       const startMin = s._cachedStartMinutes ?? parseTimeToMinutes(s.startTime);
       s._cachedStartMinutes = startMin;
       scheduleById.set(s.id, s);
 
-      for (let i = 0; i < s.stations.length - 1; i++) {
+      for (let t = 1; t < s.stationTimes.length; t++) {
+        if (s.stationTimes[t] < s.stationTimes[t - 1]) {
+          hasMonotonicStationTimes = false;
+        }
+      }
+
+      // Build canonical downstream stop-sequence + offset signature backwards in O(L)
+      let tail = s.stations[s.stations.length - 1];
+      let relSig = '0';
+      for (let i = s.stations.length - 2; i >= 0; i--) {
         const st = s.stations[i];
+        tail = `${st}|${tail}`;
+        const segDelta = s.stationTimes[i + 1] - s.stationTimes[i];
+        relSig = `${segDelta}|${relSig}`;
+
+        let suffixId = suffixIdMap.get(tail);
+        if (suffixId === undefined) {
+          suffixId = isUniformSpeedBySuffixId.length;
+          suffixIdMap.set(tail, suffixId);
+          isUniformSpeedBySuffixId.push(true);
+          suffixOffsetSignature.set(suffixId, relSig);
+        } else if (isUniformSpeedBySuffixId[suffixId] && suffixOffsetSignature.get(suffixId) !== relSig) {
+          isUniformSpeedBySuffixId[suffixId] = false;
+        }
+
         let list = schedulesByStationIndex.get(st);
         if (!list) {
           list = [];
           schedulesByStationIndex.set(st, list);
         }
-        list.push({ schedule: s, fromIdx: i, startMinutes: startMin });
+        list.push({
+          schedule: s,
+          fromIdx: i,
+          startMinutes: startMin,
+          departMin: startMin + s.stationTimes[i],
+          suffixId,
+        });
       }
+    }
+
+    // Sort each station's departures chronologically once at startup (Timsort is stable on equal departMin)
+    for (const list of schedulesByStationIndex.values()) {
+      list.sort((a, b) => a.departMin - b.departMin);
     }
   }
 }
 
 // Plan route with specific (exact) departure time.
 // This MUST honor the chosen departure minute (i.e., start on a train leaving at exactly that time from origin).
-export const planRouteWithDeparture = (
+const planRouteWithDepartureInternal = (
   originId: string,
   destinationId: string,
   departureMinutes: number,
-  dayType: string = getDayType()
+  dayType: string,
+  cutoffArrival?: number
 ): PlannedRoute | null => {
   ensureScheduleIndices();
+  if (cutoffArrival !== undefined && departureMinutes >= cutoffArrival) return null;
   const origin = stations[originId];
   const destination = stations[destinationId];
   if (!origin || !destination) return null;
@@ -1445,18 +1445,17 @@ export const planRouteWithDeparture = (
     pq.push({ stationId, cost, time });
   };
 
-  // Initialize cost map
-  for (const s of Object.keys(stations)) {
-    costMap.set(s, Number.POSITIVE_INFINITY);
-  }
-
   // Seed from origin using all possible starting trains
   for (const { schedule, stationIdx, departMinutes } of startingTrains) {
-    const startMinutes = parseTimeToMinutes(schedule.startTime);
+    const startMinutes = schedule._cachedStartMinutes ?? parseTimeToMinutes(schedule.startTime);
 
     for (let toIdx = stationIdx + 1; toIdx < schedule.stations.length; toIdx++) {
       const toId = schedule.stations[toIdx];
       const arriveMinutes = startMinutes + schedule.stationTimes[toIdx];
+      if (cutoffArrival !== undefined && arriveMinutes >= cutoffArrival) {
+        if (hasMonotonicStationTimes) break;
+        continue;
+      }
       const cost = arriveMinutes; // initial route, no transfers
 
       const best = costMap.get(toId) ?? Number.POSITIVE_INFINITY;
@@ -1477,58 +1476,100 @@ export const planRouteWithDeparture = (
     }
   }
 
-  // Search
+  const seenTransferSuffixes = new Set<number>();
+
+  // Search (O(N) min-scan with swap-pop avoids Array.sort + Array.shift allocations on small priority queues)
   while (pq.length > 0) {
-    pq.sort((a, b) => a.cost - b.cost);
-    const current = pq.shift()!;
+    let minIdx = 0;
+    for (let i = 1; i < pq.length; i++) {
+      if (pq[i].cost < pq[minIdx].cost) minIdx = i;
+    }
+    const current = pq[minIdx];
+    const lastIdx = pq.length - 1;
+    if (minIdx !== lastIdx) pq[minIdx] = pq[lastIdx];
+    pq.pop();
 
     const currentBest = costMap.get(current.stationId) ?? Number.POSITIVE_INFINITY;
     if (current.cost !== currentBest) continue;
 
     if (current.stationId === destinationId) break;
+    if (cutoffArrival !== undefined && current.time >= cutoffArrival) continue;
 
-    const stationSchedules = schedulesByStationIndex.get(current.stationId) || [];
+    const stationSchedules = schedulesByStationIndex.get(current.stationId);
+    if (!stationSchedules || stationSchedules.length === 0) continue;
 
-    for (const { schedule, fromIdx, startMinutes } of stationSchedules) {
+    const edgeToCurrent = prev.get(current.stationId);
+    const arrivedOnTrainId = edgeToCurrent?.scheduleId;
+    const prevLine = arrivedOnTrainId ? scheduleById.get(arrivedOnTrainId)?.line : undefined;
+    const defaultBuffer = getTransferBufferMinutes(current.stationId);
+    const currentTransfers = edgeToCurrent?.transfers ?? 0;
+    const currentNonOfficial = edgeToCurrent?.nonOfficialTransfers ?? 0;
+    const nonOfficialAtCurrent = !stations[current.stationId].isInterchange ? 1 : 0;
+
+    let bestDestCost = costMap.get(destinationId) ?? Number.POSITIVE_INFINITY;
+    const upperBoundArrival =
+      cutoffArrival !== undefined
+        ? Math.min(cutoffArrival, Number.isFinite(bestDestCost) ? Math.ceil(bestDestCost) : Infinity)
+        : (Number.isFinite(bestDestCost) ? Math.ceil(bestDestCost) : Infinity);
+
+    let i = findFirstScheduleIndexAtOrAfter(stationSchedules, current.time);
+    seenTransferSuffixes.clear();
+
+    for (; i < stationSchedules.length; i++) {
+      const { schedule, fromIdx, startMinutes, departMin, suffixId } = stationSchedules[i];
+
+      // Upper-bound cutoff: later departures cannot beat an already-found arrival when stationTimes are monotonic
+      if (hasMonotonicStationTimes && Number.isFinite(upperBoundArrival) && departMin >= upperBoundArrival) {
+        break;
+      }
+
       if (schedule.dayType && schedule.dayType !== dayType) continue;
-      const departMin = startMinutes + schedule.stationTimes[fromIdx];
 
       // Boarding constraint: must depart at/after arrival time.
       // If boarding a different train, require MIN_TRANSFER_TIME (reduced for same-platform transfers).
-      const edgeToCurrent = prev.get(current.stationId);
-      const arrivedOnTrainId = edgeToCurrent?.scheduleId;
-      const isTransfer = arrivedOnTrainId && arrivedOnTrainId !== schedule.id;
-      
-      let transferBuffer = isTransfer ? getTransferBufferMinutes(current.stationId) : 0;
-      if (isTransfer && arrivedOnTrainId) {
-        const prevLine = scheduleById.get(arrivedOnTrainId)?.line;
-        if ((prevLine === 'red' && schedule.line === 'green') || (prevLine === 'green' && schedule.line === 'red')) {
-          transferBuffer = 1; // Red and Green lines share the same track/platforms south of Koteshwar
-        }
-      }
+      const isTransfer = !!arrivedOnTrainId && arrivedOnTrainId !== schedule.id;
+      const isRedGreenPair =
+        isTransfer &&
+        ((prevLine === 'red' && schedule.line === 'green') || (prevLine === 'green' && schedule.line === 'red'));
+      const transferBuffer = !isTransfer ? 0 : isRedGreenPair ? 1 : defaultBuffer;
 
       if (departMin < current.time + transferBuffer) {
         continue;
       }
 
+      // Dominance pruning: for uniform-speed suffix patterns, the earliest valid catchable transfer
+      // on that (suffix, transferClass) dominates all subsequent departures with equal transfer penalty.
+      if (isTransfer && isUniformSpeedBySuffixId[suffixId]) {
+        const suffixClassKey = (suffixId << 1) | (isRedGreenPair ? 1 : 0);
+        if (seenTransferSuffixes.has(suffixClassKey)) {
+          continue;
+        }
+        seenTransferSuffixes.add(suffixClassKey);
+      }
 
-      const currentTransfers = edgeToCurrent?.transfers ?? 0;
-      const currentNonOfficial = edgeToCurrent?.nonOfficialTransfers ?? 0;
       const newTransfers = currentTransfers + (isTransfer ? 1 : 0);
-      const newNonOfficial = currentNonOfficial + (isTransfer && !stations[current.stationId].isInterchange ? 1 : 0);
+      const newNonOfficial = currentNonOfficial + (isTransfer ? nonOfficialAtCurrent : 0);
+      const penalty = (newNonOfficial * 0.01) + (newTransfers * 0.001);
 
       for (let toIdx = fromIdx + 1; toIdx < schedule.stations.length; toIdx++) {
         const toId = schedule.stations[toIdx];
         const arriveMin = startMinutes + schedule.stationTimes[toIdx];
+        if (cutoffArrival !== undefined && arriveMin >= cutoffArrival) {
+          if (hasMonotonicStationTimes) break;
+          continue;
+        }
+        const cost = arriveMin + penalty;
 
-        // Cost function: primarily minimize arrival time.
-        // Tie-breaker 1: minimize non-official transfers (adds 0.01 mins penalty)
-        // Tie-breaker 2: minimize total transfers (adds 0.001 mins penalty)
-        const cost = arriveMin + (newNonOfficial * 0.01) + (newTransfers * 0.001);
+        if (hasMonotonicStationTimes && cost >= bestDestCost) {
+          break;
+        }
 
         const best = costMap.get(toId) ?? Number.POSITIVE_INFINITY;
         if (cost < best) {
           costMap.set(toId, cost);
+          if (toId === destinationId) {
+            bestDestCost = cost;
+          }
           prev.set(toId, {
             prevStationId: current.stationId,
             scheduleId: schedule.id,
@@ -1564,7 +1605,7 @@ export const planRouteWithDeparture = (
     const edge = prev.get(cursor);
     if (!edge) return null;
 
-    const schedule = trainSchedules.find(s => s.id === edge.scheduleId);
+    const schedule = scheduleById.get(edge.scheduleId);
     if (!schedule) return null;
 
     legsReversed.push({
@@ -1584,6 +1625,41 @@ export const planRouteWithDeparture = (
   if (legs.length === 0) return null;
 
   return buildRouteFromLegs(originId, destinationId, departureMinutes, legs, dayType);
+};
+
+export const planRouteWithDeparture = (
+  originId: string,
+  destinationId: string,
+  departureMinutes: number,
+  dayType: string = getDayType()
+): PlannedRoute | null => planRouteWithDepartureInternal(originId, destinationId, departureMinutes, dayType);
+
+/**
+ * Resolves one representative route at or shortly after `minDepartMinutes` in O(1-3) Dijkstra calls
+ * instead of scanning all daily departures (~150 calls), falling back to `planRoute` if needed.
+ */
+export const planRepresentativeRoute = (
+  originId: string,
+  destinationId: string,
+  dayType: string = 'Mon-Fri',
+  minDepartMinutes: number = 540
+): PlannedRoute | null => {
+  ensureScheduleIndices();
+  const entries = schedulesByStationIndex.get(originId);
+  if (entries && entries.length > 0) {
+    let tried = 0;
+    let lastDep = -1;
+    for (let i = findFirstScheduleIndexAtOrAfter(entries, minDepartMinutes); i < entries.length && tried < 3; i++) {
+      const e = entries[i];
+      if (e.schedule.dayType && e.schedule.dayType !== dayType) continue;
+      if (e.departMin === lastDep) continue;
+      lastDep = e.departMin;
+      tried++;
+      const route = planRouteWithDepartureInternal(originId, destinationId, e.departMin, dayType);
+      if (route) return route;
+    }
+  }
+  return planRoute(originId, destinationId, dayType, minDepartMinutes);
 };
 
 export interface SharedSegment {

@@ -15,7 +15,7 @@ export interface Station {
 export const LINE_COLORS = {
   blue: '#0066CC',
   red: '#DC2626',
-  green: '#16A34A',
+  green: '#EAB308',
   purple: '#9333EA',
 } as const;
 
@@ -269,7 +269,7 @@ export const stations: Record<string, Station> = {
     id: 'ranip',
     name: 'Ranip',
     nameGu: 'રાણીપ',
-    nameHi: 'રાણીપ',
+    nameHi: 'राणीप',
     aliases: ['Ranip Bus Terminal', 'GSRTC Ranip'],
     coordinates: [23.0676741, 72.5740838],
     lines: ['red']
@@ -287,7 +287,7 @@ export const stations: Record<string, Station> = {
     id: 'sabarmati',
     name: 'Sabarmati',
     nameGu: 'સાબરમતી',
-    nameHi: 'સાબરમતી',
+    nameHi: 'साबरमती',
     aliases: ['Sabarmati Railway Station', 'Bullet Train Hub', 'Sabarmati HSR Terminal'],
     coordinates: [23.0856303, 72.592206],
     lines: ['red']
@@ -312,7 +312,7 @@ export const stations: Record<string, Station> = {
     isInterchange: true
   },
 
-  // Green Line - Koteshwar Road to Mahatma Mandir (GNLU branch)
+  // Yellow Line - Koteshwar Road to Mahatma Mandir (GNLU branch)
   vishwakarma_college: {
     id: 'vishwakarma_college',
     name: 'Vishwakarma College',
@@ -326,7 +326,7 @@ export const stations: Record<string, Station> = {
     id: 'tapovan_circle',
     name: 'Tapovan Circle',
     nameGu: 'તપોવન સર્કલ',
-    nameHi: 'तપોવન સર્કલ',
+    nameHi: 'तपोवन सर्कल',
     aliases: ['Vaishnodevi Temple', 'KD Hospital', 'Nirma University Link', 'Chandkheda'],
     coordinates: [23.1201271, 72.6157987],
     lines: ['green']
@@ -335,7 +335,7 @@ export const stations: Record<string, Station> = {
     id: 'narmada_canal',
     name: 'Narmada Canal',
     nameGu: 'નર્મદા કેનાલ',
-    nameHi: 'નર્મદા કેનાલ',
+    nameHi: 'नर्मदा केनाल',
     aliases: ['Narmada Canal Walkway', 'Narmada Canal Viewpoint'],
     coordinates: [23.1251457, 72.6220979],
     lines: ['green']
@@ -344,7 +344,7 @@ export const stations: Record<string, Station> = {
     id: 'koba_circle',
     name: 'Koba Circle',
     nameGu: 'કોબા સર્કલ',
-    nameHi: 'કોબા સર્કલ',
+    nameHi: 'कोबा सर्कल',
     aliases: ['Swaminarayan Dham Koba', 'Koba Highway'],
     coordinates: [23.1322508, 72.631042],
     lines: ['green']
@@ -353,7 +353,7 @@ export const stations: Record<string, Station> = {
     id: 'juna_koba',
     name: 'Juna Koba',
     nameGu: 'જૂના કોબા',
-    nameHi: 'जूના કોબા',
+    nameHi: 'जूना कोबा',
     coordinates: [23.1419718, 72.6386122],
     lines: ['green']
   },
@@ -361,7 +361,7 @@ export const stations: Record<string, Station> = {
     id: 'koba_gam',
     name: 'Koba Gam',
     nameGu: 'કોબા ગામ',
-    nameHi: 'કોબા ગામ',
+    nameHi: 'कोबा गाम',
     coordinates: [23.1476098, 72.6439055],
     lines: ['green']
   },
@@ -379,7 +379,7 @@ export const stations: Record<string, Station> = {
     id: 'raysan',
     name: 'Raysan',
     nameGu: 'રાયસન',
-    nameHi: 'રાયસન',
+    nameHi: 'रायसन',
     aliases: ['Raysan Petrol Pump', 'PDPU Road'],
     coordinates: [23.1663954, 72.6483252],
     lines: ['green']
@@ -388,7 +388,7 @@ export const stations: Record<string, Station> = {
     id: 'randesan',
     name: 'Randesan',
     nameGu: 'રાંદેસણ',
-    nameHi: 'રાંદેસણ',
+    nameHi: 'रांदेसण',
     aliases: ['Randesan Urban Forest'],
     coordinates: [23.1790845, 72.6472905],
     lines: ['green']
@@ -397,7 +397,7 @@ export const stations: Record<string, Station> = {
     id: 'dholakuva_circle',
     name: 'Dholakuva Circle',
     nameGu: 'ધોળાકુવા સર્કલ',
-    nameHi: 'ધોળાકુવા સર્કલ',
+    nameHi: 'धोलाकुवा सर्कल',
     aliases: ['Dholakuva IT Park'],
     coordinates: [23.1859445, 72.6433202],
     lines: ['green']
@@ -406,7 +406,7 @@ export const stations: Record<string, Station> = {
     id: 'infocity',
     name: 'Infocity',
     nameGu: 'ઇન્ફોસિટી',
-    nameHi: 'ઇન્ફોસિટી',
+    nameHi: 'इन्फोसिटी',
     aliases: ['DAIICT', 'DA-IICT', 'TCS Garima Park', 'NIFT Gandhinagar', 'Infocity IT Park', 'Sector 9 Gandhinagar'],
     coordinates: [23.1922574, 72.6397126],
     lines: ['green']
@@ -415,7 +415,7 @@ export const stations: Record<string, Station> = {
     id: 'sector_1',
     name: 'Sector-1',
     nameGu: 'સેક્ટર-1',
-    nameHi: 'સેક્ટર-1',
+    nameHi: 'सेक्टर-1',
     aliases: ['Indroda Nature Park', 'GH Road'],
     coordinates: [23.2049077, 72.6431519],
     lines: ['green']
@@ -424,7 +424,7 @@ export const stations: Record<string, Station> = {
     id: 'sector_10a',
     name: 'Sector-10A',
     nameGu: 'સેક્ટર-10એ',
-    nameHi: 'સેક્ટર-10એ',
+    nameHi: 'सेक्टर-10ए',
     aliases: ['NFSU', 'National Forensic Sciences University', 'Sector 10 Gandhinagar'],
     coordinates: [23.2114841, 72.6501927],
     lines: ['green']
@@ -433,18 +433,18 @@ export const stations: Record<string, Station> = {
     id: 'sachivalaya',
     name: 'Sachivalaya',
     nameGu: 'સચિવાલય',
-    nameHi: 'સચિવાલય',
+    nameHi: 'सचिवालय',
     aliases: ['New Sachivalaya', 'Swarnim Sankul', 'Gujarat Vidhan Sabha', 'CM Office', 'Secretariat Gandhinagar'],
     coordinates: [23.2150688, 72.6587511],
     lines: ['green']
   },
 
-  // New Green Line Extension (Sachivalaya to Mahatma Mandir)
+  // Yellow Line Extension (Sachivalaya to Mahatma Mandir)
   akshardham: {
     id: 'akshardham',
     name: 'Akshardham',
     nameGu: 'અક્ષરધામ',
-    nameHi: 'અક્ષરધામ',
+    nameHi: 'अक्षरधाम',
     aliases: ['Akshardham Gandhinagar', 'Akshardham Temple', 'Akshardham Water Show', 'Sat-Chit-Anand', 'Sector 20 Gandhinagar'],
     coordinates: [23.2236772, 72.6641817],
     lines: ['green']
@@ -453,7 +453,7 @@ export const stations: Record<string, Station> = {
     id: 'juna_sachivalaya',
     name: 'Juna Sachivalaya',
     nameGu: 'જૂના સચિવાલય',
-    nameHi: 'જૂના સચિવાલય',
+    nameHi: 'जूना सचिवालय',
     aliases: ['Old Secretariat', 'Sector 17'],
     coordinates: [23.228926, 72.6594151],
     lines: ['green']
@@ -462,7 +462,7 @@ export const stations: Record<string, Station> = {
     id: 'sector_16',
     name: 'Sector 16',
     nameGu: 'સેક્ટર-16',
-    nameHi: 'સેક્ટર-16',
+    nameHi: 'सेक्टर-16',
     aliases: ['Gandhinagar Capital Station', 'The Leela Gandhinagar', 'Helipad Exhibition Ground East', 'Sector 16 Market'],
     coordinates: [23.2338826, 72.6501659],
     lines: ['green']
@@ -471,7 +471,7 @@ export const stations: Record<string, Station> = {
     id: 'sector_24',
     name: 'Sector 24',
     nameGu: 'સેક્ટર-24',
-    nameHi: 'સેક્ટર-24',
+    nameHi: 'सेक्टर-24',
     aliases: ['GIDC Sector 24', 'Helipad Exhibition Ground North'],
     coordinates: [23.2385075, 72.6414782],
     lines: ['green']
@@ -480,7 +480,7 @@ export const stations: Record<string, Station> = {
     id: 'mahatma_mandir',
     name: 'Mahatma Mandir',
     nameGu: 'મહાત્મા મંદિર',
-    nameHi: 'મહાત્મા મંદિર',
+    nameHi: 'महात्मा मंदिर',
     aliases: ['The Helipad Exhibition Centre', 'Helipad Exhibition Ground', 'Helipad Exhibition', 'Dandi Kutir', 'Vibrant Gujarat Venue', 'Mahatma Mandir Convention Centre', 'Sector 17 Gandhinagar'],
     coordinates: [23.2339412, 72.6338714],
     lines: ['green']
@@ -491,7 +491,7 @@ export const stations: Record<string, Station> = {
     id: 'pdpu',
     name: 'PDEU',
     nameGu: 'પી ડી ઈ યુ',
-    nameHi: 'પી ડી ઈ યુ',
+    nameHi: 'पी डी ई यू',
     aliases: ['PDPU', 'Pandit Deendayal Petroleum University', 'Pandit Deendayal Energy University', 'IIT Gandhinagar Link', 'પી ડી પી યુ', 'પી ડી ઈ યુ'],
     coordinates: [23.1548645, 72.6612117],
     lines: ['purple']
@@ -500,7 +500,7 @@ export const stations: Record<string, Station> = {
     id: 'gift_city',
     name: 'GIFT City',
     nameGu: 'ગિફ્ટ સિટી',
-    nameHi: 'ગિફ્ટ સિટી',
+    nameHi: 'गिफ्ट सिटी',
     aliases: ['GIFT Diamond Tower', 'GIFT City Club', 'Grand Mercure GIFT City', 'IFSC Gandhinagar', 'Fintech City'],
     coordinates: [23.1533555, 72.6855536],
     lines: ['purple']

@@ -154,6 +154,7 @@ function buildLocalizedHtml({
         </a>
         <nav class="nav-links">
           <a href="${prefix}/routes">${copy.routes}</a>
+          <a href="${prefix}/places">${lang === 'gu' ? 'સ્થળો' : 'स्थान'}</a>
           <a href="${prefix}/map">${copy.map}</a>
           <a href="${prefix}/stations">${copy.stations}</a>
           <a href="${prefix}/fare">${copy.fare}</a>
@@ -180,10 +181,11 @@ function buildLocalizedHtml({
     ? `<footer class="footer">
       <div class="footer-inner">
         <div class="footer-col">
-          <h4>AhmMetro</h4>
+          <h2>AhmMetro</h2>
           <ul>
             <li><a href="${prefix}/map">${copy.map}</a></li>
             <li><a href="${prefix}/stations">${copy.stations}</a></li>
+            <li><a href="${prefix}/places">${lang === 'gu' ? 'મેટ્રો નજીકના સ્થળો' : 'मेट्रो के पास स्थान'}</a></li>
             <li><a href="${prefix}/line/blue-line">${copy.lineNames.blue}</a></li>
             <li><a href="${prefix}/line/red-line">${copy.lineNames.red}</a></li>
             <li><a href="${prefix}/line/yellow-line">${copy.lineNames.green}</a></li>
@@ -191,7 +193,7 @@ function buildLocalizedHtml({
           </ul>
         </div>
         <div class="footer-col">
-          <h4>${copy.otherHubs}</h4>
+          <h2>${copy.otherHubs}</h2>
           <ul>
             <li><a href="${prefix}/fare">${copy.fare}</a></li>
             <li><a href="${prefix}/timings">${copy.timings}</a></li>
@@ -553,6 +555,211 @@ export function generateGrowthAndLocalizedPages({
       includeLocalizedAlternates: true,
     });
     writePublicAndDist('gift-city/index.html', giftHtml);
+  }
+
+  // /live — English Live Metro Tracking & Running Status Landing Page
+  {
+    const canonicalUrl = `${BASE_URL}/live`;
+    const liveFaq = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How does Ahmedabad Metro live train tracking work on AhmMetro?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'AhmMetro interpolates active train positions along all 4 Ahmedabad & Gandhinagar Metro corridors (Blue, Red, Yellow, Purple) using official GMRC Monday–Saturday and Sunday departure timetables and verified inter-station segment durations.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What are today’s live Ahmedabad Metro operating hours?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Blue Line and Red Line start at ~06:16–06:20 AM with terminal departures until 10:00 PM (mid-route trains running up to ~11:00 PM). Yellow Line (Gandhinagar) runs ~06:40 AM to ~10:03 PM; Purple Line (GIFT City) operates 07:36–10:18 AM and 04:06–07:15 PM.',
+          },
+        },
+      ],
+    };
+
+    const liveBody = `<main class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>›</span> <span style="color:#F8FAFC;">Live Metro Tracking</span>
+      </nav>
+      <section class="hero-card">
+        <div class="badge-list">
+          <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">Live Timetable Tracking</span>
+          <span class="badge badge-gray">Blue · Red · Yellow · Purple Lines</span>
+        </div>
+        <h1>Ahmedabad Metro Live Tracking, Running Status &amp; Where Is My Train (${currentYear})</h1>
+        <p class="hero-desc" data-speakable="true">
+          Track active Ahmedabad &amp; Gandhinagar Metro trains live along every corridor, check platform next-departure countdowns across all 53 stations, and verify weekday or Sunday running status in real time.
+        </p>
+        <div class="hero-actions">
+          <a href="/" class="cta-btn"><span>Open Live Metro Map</span><span>→</span></a>
+          <a href="/routes" class="cta-btn" style="background:#1E293B;color:#F8FAFC;"><span>Plan Route &amp; Transfers</span></a>
+        </div>
+      </section>
+      <section class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Blue &amp; Red Lines</div><div class="stat-val" style="font-size:1.15rem;">06:16 AM – 10:00 PM</div><div class="stat-sub">Mid-route trains up to ~11:00 PM</div></div>
+        <div class="stat-card"><div class="stat-label">Yellow Line (Gandhinagar)</div><div class="stat-val" style="font-size:1.15rem;">06:40 AM – 10:03 PM</div><div class="stat-sub">Every 15–25 min · Through-trains on Red Line</div></div>
+        <div class="stat-card"><div class="stat-label">Purple Line (GIFT City)</div><div class="stat-val" style="font-size:1.15rem;">Morning &amp; Evening Shifts</div><div class="stat-sub">07:36–10:18 AM · 04:06–07:15 PM</div></div>
+        <div class="stat-card"><div class="stat-label">Stations Tracked</div><div class="stat-val">53 Stations</div><div class="stat-sub">4 underground · 3 interchanges</div></div>
+      </section>
+      <h2 class="section-title">Live Tracking FAQs</h2>
+      <div class="faq-list">
+        ${liveFaq.mainEntity
+          .map(
+            (q, idx) => `<details class="faq-card"${idx === 0 ? ' open' : ''}>
+          <summary>${q.name}</summary>
+          <div class="faq-body">${q.acceptedAnswer.text}</div>
+        </details>`
+          )
+          .join('\n')}
+      </div>
+    </main>`;
+
+    writePublicAndDist(
+      'live/index.html',
+      buildLocalizedHtml({
+        lang: 'en',
+        cleanPath: '/live',
+        title: `Ahmedabad Metro Live Tracking, Running Status & Where is My Train (${currentYear}) | AhmMetro`,
+        description:
+          'Track live Ahmedabad & Gandhinagar Metro train positions, check metro running status today, see upcoming departures across all 53 stations, and check interchange delays on Blue, Red, Yellow & Purple lines.',
+        canonicalUrl,
+        jsonLdArray: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Live Tracking', item: canonicalUrl },
+            ],
+          },
+          liveFaq,
+        ],
+        bodyContent: liveBody,
+        headAssets,
+        staticCss,
+        includeLocalizedAlternates: true,
+      })
+    );
+  }
+
+  // /gandhinagar — English Ahmedabad to Gandhinagar Corridor Guide
+  {
+    const canonicalUrl = `${BASE_URL}/gandhinagar`;
+    const gnrTargets = ['sector_1', 'infocity', 'gnlu', 'sachivalaya', 'akshardham', 'mahatma_mandir', 'gift_city'];
+    const gnrRows = gnrTargets
+      .map((toId) => {
+        const r = computeRouteDetails('kalupur', toId, stationStats, directPairs);
+        return `<tr>
+          <td><a href="/route/${r.routeSlug}"><strong>Kalupur → ${r.toName}</strong></a></td>
+          <td>~${r.travelTimeMins} mins (${r.stopsCount} stops)</td>
+          <td>${r.interchange || 'Through / Transfer'}</td>
+          <td><strong>₹${r.fare}</strong> (₹${r.discountFare} Card)</td>
+          <td><a href="/route/${r.routeSlug}">View Route →</a></td>
+        </tr>`;
+      })
+      .join('\n');
+
+    const gnrFaq = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How much time does Ahmedabad to Gandhinagar Metro take?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'From Old High Court or Kalupur, Sector 1 and Infocity take roughly 50–65 minutes and Mahatma Mandir takes roughly 70–82 minutes depending on Red-to-Yellow line through-train vs transfer wait.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do passengers have to change trains at Motera or Koteshwar Road for Gandhinagar?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Scheduled through-trains run continuously between APMC (Red Line) and Sector-1 / Sachivalaya / Mahatma Mandir (Yellow Line). Check live departure chips in AhmMetro to see which trains run direct vs transfer.',
+          },
+        },
+      ],
+    };
+
+    const gnrBody = `<main class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>›</span> <span style="color:#F8FAFC;">Ahmedabad to Gandhinagar Metro</span>
+      </nav>
+      <section class="hero-card">
+        <div class="badge-list">
+          <span class="badge" style="background:#EAB30820;color:#FDE047;border:1px solid #EAB30850;">Yellow Line</span>
+          <span class="badge" style="background:#9333EA20;color:#C084FC;border:1px solid #9333EA50;">Purple Line (GIFT City)</span>
+        </div>
+        <h1>Ahmedabad to Gandhinagar Metro Route, Timings &amp; Fare (${currentYear})</h1>
+        <p class="hero-desc" data-speakable="true">
+          Direct Ahmedabad to Gandhinagar Metro guide covering all 20 Yellow Line and Purple Line stations including GNLU, PDEU, GIFT City, Infocity, Sector 1, Sector 10A, Sachivalaya, Akshardham, and Mahatma Mandir.
+        </p>
+        <div class="hero-actions">
+          <a href="/?line=green" class="cta-btn"><span>Explore Gandhinagar Line on Map</span><span>→</span></a>
+          <a href="/line/yellow-line" class="cta-btn" style="background:#1E293B;color:#F8FAFC;"><span>All 20 Yellow Line Stations</span></a>
+        </div>
+      </section>
+      <h2 class="section-title">Fares &amp; Travel Times to Gandhinagar (From Kalupur)</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Estimated Time</th>
+              <th>Transfer</th>
+              <th>Official Fare</th>
+              <th>Schedule</th>
+            </tr>
+          </thead>
+          <tbody>${gnrRows}</tbody>
+        </table>
+      </div>
+      <h2 class="section-title">Gandhinagar Metro FAQs</h2>
+      <div class="faq-list">
+        ${gnrFaq.mainEntity
+          .map(
+            (q, idx) => `<details class="faq-card"${idx === 0 ? ' open' : ''}>
+          <summary>${q.name}</summary>
+          <div class="faq-body">${q.acceptedAnswer.text}</div>
+        </details>`
+          )
+          .join('\n')}
+      </div>
+    </main>`;
+
+    writePublicAndDist(
+      'gandhinagar/index.html',
+      buildLocalizedHtml({
+        lang: 'en',
+        cleanPath: '/gandhinagar',
+        title: `Ahmedabad to Gandhinagar Metro Route, Timings & Fare (${currentYear}) | AhmMetro`,
+        description:
+          'Direct Ahmedabad to Gandhinagar Metro guide (Yellow & Purple Lines): fares, timings and through-trains to Sector 1, Infocity, GNLU, Sachivalaya, Akshardham, Mahatma Mandir & GIFT City.',
+        canonicalUrl,
+        jsonLdArray: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Gandhinagar Metro', item: canonicalUrl },
+            ],
+          },
+          gnrFaq,
+        ],
+        bodyContent: gnrBody,
+        headAssets,
+        staticCss,
+        includeLocalizedAlternates: true,
+      })
+    );
   }
 
   // ------------------------------------------

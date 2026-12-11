@@ -214,6 +214,13 @@ export const LINE_TIMINGS = {
   purple: joinSections(GNLU_TO_GIFT),
 };
 
+export const lineStations: Record<'blue' | 'red' | 'green' | 'purple', string[]> = {
+  blue: LINE_TIMINGS.blue.stations,
+  red: LINE_TIMINGS.red.stations,
+  green: LINE_TIMINGS.green.stations,
+  purple: LINE_TIMINGS.purple.stations,
+};
+
 // Corridor timings for through-running services
 export const CORRIDOR_TIMINGS = {
   // APMC → GNLU (Red to Koteshwar Road + Green to GNLU)

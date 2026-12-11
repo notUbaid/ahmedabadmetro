@@ -250,3 +250,8 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Isolate Leaflet attribution control updates so map corner reflows do not trigger document CLS */
+.leaflet-bottom.leaflet-right {
+  contain: layout style;
+}
+

@@ -2,7 +2,7 @@ import { getISTDate, minutesUntil } from '@/lib/utils';
 import { X, MapPin, Clock, Train, Navigation, Locate, Loader2, Route, AlertTriangle, Users, ChevronUp, ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
 import { Station, LINE_COLORS } from '@/data/metroData';
-import { getUpcomingTrains, getLastTrainWarnings, getCurrentHeadway, getServiceWindow } from '@/data/timetable';
+import type * as TimetableModule from '@/data/timetable';
 import { getCrowdLevel } from '@/lib/crowding';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
@@ -37,6 +37,11 @@ const formatWalkingTime = (seconds: number): string => {
   return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 };
 
+let cachedTimetableMod: typeof TimetableModule | null = null;
+let timetableModPromise: Promise<typeof TimetableModule> | null = null;
+const loadTimetableMod = () =>
+  (timetableModPromise ??= import('@/data/timetable').then((m) => (cachedTimetableMod = m)));
+
 export const BottomPanel = React.memo(({
   selectedStation,
   nearestStation,
@@ -56,21 +61,37 @@ export const BottomPanel = React.memo(({
   const { language } = useLanguage();
 
   const station = selectedStation || nearestStation;
+  const [timetableVersion, setTimetableVersion] = useState(() => (cachedTimetableMod ? 1 : 0));
+
+  useEffect(() => {
+    if (!station || cachedTimetableMod) return;
+    let active = true;
+    void loadTimetableMod().then(() => {
+      if (active) setTimetableVersion((v) => v + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [station]);
 
   // Service day window at this station — stable across the day, so no time dep.
-  const serviceWindow = useMemo(() => (station ? getServiceWindow(station.id) : null), [station]);
+  const serviceWindow = useMemo(
+    () => (station && cachedTimetableMod ? cachedTimetableMod.getServiceWindow(station.id) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [station, timetableVersion]
+  );
 
   // Compute upcoming metros & warnings synchronously via useMemo to eliminate 1-frame empty-to-filled CLS.
   const refreshBucket = Math.floor(currentTime.getTime() / 10000);
   const upcomingMetros = useMemo(
-    () => (station ? getUpcomingTrains(station.id, 3, language) : []),
+    () => (station && cachedTimetableMod ? cachedTimetableMod.getUpcomingTrains(station.id, 3, language) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [station, language, refreshBucket]
+    [station, language, refreshBucket, timetableVersion]
   );
   const lastTrainWarnings = useMemo(
-    () => (station ? getLastTrainWarnings(station.id, language) : []),
+    () => (station && cachedTimetableMod ? cachedTimetableMod.getLastTrainWarnings(station.id, language) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [station, language, refreshBucket]
+    [station, language, refreshBucket, timetableVersion]
   );
 
   // Calculate live "minutes away" based on current time
@@ -437,7 +458,7 @@ export const BottomPanel = React.memo(({
                     <>
                       {upcomingMetros[0].minutesAway <= 60 && (
                         <span className="text-xs text-muted-foreground font-normal">
-                          · {t('panel.every', language)} {getCurrentHeadway(upcomingMetros[0].line).label}
+                          · {t('panel.every', language)} {cachedTimetableMod ? cachedTimetableMod.getCurrentHeadway(upcomingMetros[0].line).label : ''}
                         </span>
                       )}
                       <span className="ml-auto text-xs text-muted-foreground font-normal flex items-center">

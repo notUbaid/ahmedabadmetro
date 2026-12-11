@@ -1,4 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { AHMEDABAD_BOUNDS, applyCorsHeaders, firstQueryValue } from './_lib/cors';
+
+export { AHMEDABAD_BOUNDS };
 
 interface GeocodeFeature {
   geometry?: {
@@ -24,8 +27,8 @@ function formatAsNominatim(geo: unknown) {
       place_id: f.properties?.id ?? idx,
       osm_id: f.properties?.id ?? idx,
       osm_type: 'node',
-      lat: String(f.geometry?.coordinates?.[1] ?? 0),
-      lon: String(f.geometry?.coordinates?.[0] ?? 0),
+      lat: String(Number.isFinite(f.geometry?.coordinates?.[1]) ? f.geometry?.coordinates?.[1] : 0),
+      lon: String(Number.isFinite(f.geometry?.coordinates?.[0]) ? f.geometry?.coordinates?.[0] : 0),
       display_name: f.properties?.label || f.properties?.name || 'Ahmedabad',
       name: f.properties?.name || f.properties?.label || 'Ahmedabad',
       type: f.properties?.type || 'station',
@@ -34,20 +37,8 @@ function formatAsNominatim(geo: unknown) {
   return geo;
 }
 
-const ALLOWED_ORIGINS = [
-  'https://www.ahmedabadmetro.site',
-  'https://ahmedabadmetro.site',
-  'http://localhost:5173',
-  'http://localhost:4173',
-];
-
-// Ahmedabad–Gandhinagar Transit Bounding Box
-export const AHMEDABAD_BOUNDS = {
-  minLng: 72.40,
-  minLat: 22.90,
-  maxLng: 72.78,
-  maxLat: 23.30,
-};
+const MAX_CACHE_ENTRIES = 300;
+const MAX_QUERY_LENGTH = 200;
 
 // Curated local transit landmarks and stations dictionary for instant zero-latency lookup
 interface LocalTransitPoint {
@@ -126,6 +117,19 @@ interface CacheEntry {
 const cache = new Map<string, CacheEntry>();
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
+function setBoundedCache(key: string, data: unknown): void {
+  if (cache.size >= MAX_CACHE_ENTRIES) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, { timestamp: Date.now(), data });
+}
+
+export function resetGeocodeStateForTests(): void {
+  cache.clear();
+  lastNominatimTimestamp = 0;
+}
+
 // Upstream rate limit throttling for OSM Nominatim fallback (~1 req/sec)
 let lastNominatimTimestamp = 0;
 const NOMINATIM_INTERVAL_MS = 1000;
@@ -140,13 +144,11 @@ async function throttleNominatim(): Promise<void> {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
+  const { originAllowed } = applyCorsHeaders(req, res, 'GET, OPTIONS');
+
+  if (!originAllowed) {
+    return res.status(403).json({ error: 'Origin not allowed' });
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -156,12 +158,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const queryRaw = (req.query.q || req.query.text || '') as string;
-  if (!queryRaw || typeof queryRaw !== 'string' || !queryRaw.trim()) {
+  if (Array.isArray(req.query.q) || Array.isArray(req.query.text) || Array.isArray(req.query.format)) {
+    return res.status(400).json({ error: 'Invalid duplicate query parameters' });
+  }
+
+  const queryRaw = firstQueryValue(req.query.q) || firstQueryValue(req.query.text);
+  const formatParam = firstQueryValue(req.query.format);
+  if (!queryRaw.trim()) {
     return res.status(400).json({ error: 'Missing required query parameter: q or text' });
   }
 
   const queryStr = queryRaw.trim();
+  if (queryStr.length > MAX_QUERY_LENGTH) {
+    return res.status(400).json({ error: 'Query parameter exceeds maximum length' });
+  }
   const cacheKey = queryStr.toLowerCase();
 
   // Edge cache headers for all successful responses
@@ -172,7 +182,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
     res.setHeader('Cache-Control', edgeCacheHeader);
     res.setHeader('X-Cache', 'HIT');
-    const outData = req.query.format === 'nominatim' ? formatAsNominatim(cached.data) : cached.data;
+    const outData = formatParam === 'nominatim' ? formatAsNominatim(cached.data) : cached.data;
     return res.status(200).json(outData);
   }
 
@@ -200,10 +210,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ],
     };
 
-    cache.set(cacheKey, { timestamp: Date.now(), data: localResult });
+    setBoundedCache(cacheKey, localResult);
     res.setHeader('Cache-Control', edgeCacheHeader);
     res.setHeader('X-Source', 'local_matcher');
-    const outData = req.query.format === 'nominatim' ? formatAsNominatim(localResult) : localResult;
+    const outData = formatParam === 'nominatim' ? formatAsNominatim(localResult) : localResult;
     return res.status(200).json(outData);
   }
 
@@ -228,16 +238,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       if (response.ok) {
         const data = await response.json();
-        // Edge cache ORS results
-        if (cache.size >= 300) {
-          const oldest = cache.keys().next().value;
-          if (oldest !== undefined) cache.delete(oldest);
-        }
-        cache.set(cacheKey, { timestamp: Date.now(), data });
+        setBoundedCache(cacheKey, data);
         res.setHeader('Cache-Control', edgeCacheHeader);
         res.setHeader('X-Source', 'openrouteservice');
-        const outData = req.query.format === 'nominatim' ? formatAsNominatim(data) : data;
-    return res.status(200).json(outData);
+        const outData = formatParam === 'nominatim' ? formatAsNominatim(data) : data;
+        return res.status(200).json(outData);
       }
     } catch (err) {
       console.warn('ORS Geocode failed, falling back to OSM Nominatim:', err);
@@ -267,11 +272,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (response.ok) {
       const data = await response.json();
-      cache.set(cacheKey, { timestamp: Date.now(), data });
+      setBoundedCache(cacheKey, data);
       res.setHeader('Cache-Control', edgeCacheHeader);
       res.setHeader('X-Source', 'nominatim');
-      const outData = req.query.format === 'nominatim' ? formatAsNominatim(data) : data;
-    return res.status(200).json(outData);
+      const outData = formatParam === 'nominatim' ? formatAsNominatim(data) : data;
+      return res.status(200).json(outData);
     }
 
     return res.status(response.status).json({ error: 'Geocoding upstream service unavailable' });

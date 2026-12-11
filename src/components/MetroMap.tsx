@@ -3,15 +3,15 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { stations, LINE_COLORS, Station } from '@/data/metroData';
-import { getCurrentTrainPositions, trainSchedules, lineStations, TrainPosition } from '@/data/timetable';
+import type { TrainPosition } from '@/data/timetable';
+import { lineStations } from '@/data/segmentTimings';
 import { findNearestByWalking, findClosestStations, getHaversineDistance, estimateWalkingTime } from '@/lib/walkingRoute';
 import { LOCATION_REQUEST_EVENT, wasLocationRequested, hasLocationWorkedBefore, markLocationWorked } from '@/lib/geolocation';
 import { addBaseTileLayer } from '@/lib/mapTiles';
-import { planRouteWithDeparture, PlannedRoute, getDayType } from '@/lib/routePlanner';
+import type { PlannedRoute } from '@/lib/routePlanner';
 import { resolveSeoPathname, slugToLineKey, MetroLineKey } from '@/lib/seoRoutes';
 import { getCrowdLevel } from '@/lib/crowding';
 import { getCommuteSettings, shouldShowCommuteCard, markCommuteCardShown } from '@/lib/commuteStorage';
-import staticRouteSegments from '@/data/routeSegments.generated.json';
 import { cn } from '@/lib/utils';
 import SearchBar from './SearchBar';
 import BottomPanel from './BottomPanel';
@@ -23,7 +23,7 @@ const TransitGuideDrawer = React.lazy(() => import('./TransitGuideDrawer').then(
 import type { ActiveGuideTab } from './TransitGuideDrawer';
 import SideMenu from './SideMenu';
 const JoinRideDialog = React.lazy(() => import('./JoinRideDialog').then(m => ({ default: m.JoinRideDialog })));
-import { CommuteCard } from './CommuteCard';
+const CommuteCard = React.lazy(() => import('./CommuteCard').then(m => ({ default: m.CommuteCard })));
 const TrainDetailsDialog = React.lazy(() => import('./TrainDetailsDialog').then(m => ({ default: m.TrainDetailsDialog })));
 const LiveTrainTrackingDialog = React.lazy(() => import('./LiveTrainTrackingDialog').then(m => ({ default: m.LiveTrainTrackingDialog })));
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -55,9 +55,9 @@ const LINE_TRAIN_THEMES: Record<string, { lineColor: string; accentColor: string
     badgeColor: '#B91C1C',
   },
   green: {
-    lineColor: '#16A34A',
-    accentColor: '#86EFAC',
-    badgeColor: '#15803D',
+    lineColor: '#EAB308',
+    accentColor: '#FEF08A',
+    badgeColor: '#A16207',
   },
   purple: {
     lineColor: '#9333EA',
@@ -185,6 +185,28 @@ const ensureTrainSprite = () => {
   if (sprite) document.body.appendChild(sprite);
 };
 
+type RouteSegmentEntry = { geometry: [number, number][]; dists: number[]; totalDist: number };
+let cachedTimetableMod: typeof import('@/data/timetable') | null = null;
+let timetableLoadPromise: Promise<typeof import('@/data/timetable')> | null = null;
+const loadTimetableModule = () =>
+  (timetableLoadPromise ??= import('@/data/timetable').then((m) => (cachedTimetableMod = m)));
+
+let cachedRouteSegmentsRaw: Record<string, RouteSegmentEntry> | null = null;
+let routeSegmentsLoadPromise: Promise<Record<string, RouteSegmentEntry>> | null = null;
+const loadRouteSegmentsData = () =>
+  (routeSegmentsLoadPromise ??= import('@/data/routeSegments.generated.json').then((m) => {
+    cachedRouteSegmentsRaw = (m.default || m) as unknown as Record<string, RouteSegmentEntry>;
+    return cachedRouteSegmentsRaw;
+  }));
+
+let cachedRouteSegmentsMap: Map<string, RouteSegmentEntry> | null = null;
+const getRouteSegmentsMap = () => {
+  if (!cachedRouteSegmentsMap && cachedRouteSegmentsRaw) {
+    cachedRouteSegmentsMap = new Map(Object.entries(cachedRouteSegmentsRaw));
+  }
+  return cachedRouteSegmentsMap;
+};
+
 export const MetroMap = () => {
   const mapRef = useRef<L.Map | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -194,11 +216,6 @@ export const MetroMap = () => {
   const trainMarkersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayersRef = useRef<L.Layer[]>([]);
   const lastFittedRouteKeyRef = useRef<string | null>(null);
-  // Use a ref to store precise route segments between stations: "stationA-stationB" -> coordinates[]
-  // Cache route geometry plus precomputed distances to avoid per-frame recomputation
-  const routeSegmentsRef = useRef<Map<string, { geometry: [number, number][]; dists: number[]; totalDist: number }>>(
-    new Map(Object.entries(staticRouteSegments as unknown as Record<string, { geometry: [number, number][]; dists: number[]; totalDist: number }>))
-  );
   const latestPositionsRef = useRef<Map<string, TrainPosition>>(new Map());
   const stationLabelsRef = useRef<Map<string, L.Marker>>(new Map());
   const stationMarkersRef = useRef<Map<string, L.Marker>>(new Map());
@@ -223,6 +240,8 @@ export const MetroMap = () => {
   const [hasOpenedRoutePlanner, setHasOpenedRoutePlanner] = useState(false);
   const [activeGuide, setActiveGuide] = useState<ActiveGuideTab | null>(null);
   const [activeLineKey, setActiveLineKey] = useState<MetroLineKey | null>(null);
+  const activeLineKeyRef = useRef<MetroLineKey | null>(null);
+  activeLineKeyRef.current = activeLineKey;
 
   useEffect(() => {
     if (isRoutePlannerOpen) setHasOpenedRoutePlanner(true);
@@ -324,6 +343,7 @@ export const MetroMap = () => {
   const updateIdRef = useRef(0);
 
   useEffect(() => {
+    let urlEffectActive = true;
     const params = new URLSearchParams(window.location.search);
     const joinTrainId = params.get('joinTrain');
     const dest = params.get('dest');
@@ -344,39 +364,42 @@ export const MetroMap = () => {
 
     if (sharedOrig && sharedDest && depMinsStr) {
       const depMins = parseFloat(depMinsStr);
-      const todayType = getDayType();
-      const dayCandidates = Array.from(new Set([todayType, 'Mon-Fri', 'Saturday', 'Sunday']));
-      let resolvedRoute: PlannedRoute | null = null;
-      let resolvedDayType = todayType;
-      for (const candidateDay of dayCandidates) {
-        const candidateRoute = planRouteWithDeparture(sharedOrig, sharedDest, depMins, candidateDay);
-        if (candidateRoute) {
-          resolvedRoute = candidateRoute;
-          resolvedDayType = candidateDay;
-          break;
+      void import('@/lib/routePlanner').then(({ planRouteWithDeparture, getDayType }) => {
+        if (!urlEffectActive) return;
+        const todayType = getDayType();
+        const dayCandidates = Array.from(new Set([todayType, 'Mon-Fri', 'Saturday', 'Sunday']));
+        let resolvedRoute: PlannedRoute | null = null;
+        let resolvedDayType = todayType;
+        for (const candidateDay of dayCandidates) {
+          const candidateRoute = planRouteWithDeparture(sharedOrig, sharedDest, depMins, candidateDay);
+          if (candidateRoute) {
+            resolvedRoute = candidateRoute;
+            resolvedDayType = candidateDay;
+            break;
+          }
         }
-      }
 
-      if (resolvedRoute) {
-        const segments = resolvedRoute.steps
-          .filter(s => !!s.trainId)
-          .map(s => ({
-            trainId: s.trainId!,
-            stations: s.allStations || []
-          }));
+        if (resolvedRoute) {
+          const segments = resolvedRoute.steps
+            .filter(s => !!s.trainId)
+            .map(s => ({
+              trainId: s.trainId!,
+              stations: s.allStations || []
+            }));
 
-        setFriendsJourneyData({
-          origin: sharedOrig,
-          dest: sharedDest,
-          depMins,
-          dayType: resolvedDayType,
-          arrivalTime: resolvedRoute.arrivalTime,
-          segments
-        });
-        setPlannedRoute(resolvedRoute);
-        setIsFriendsViewerOpen(true);
-        setIsPanelExpanded(false);
-      }
+          setFriendsJourneyData({
+            origin: sharedOrig,
+            dest: sharedDest,
+            depMins,
+            dayType: resolvedDayType,
+            arrivalTime: resolvedRoute.arrivalTime,
+            segments
+          });
+          setPlannedRoute(resolvedRoute);
+          setIsFriendsViewerOpen(true);
+          setIsPanelExpanded(false);
+        }
+      });
     }
 
     // Support clean SEO paths (/station/:slug, /route/:slug, /line/:slug, guides & /gu|/hi prefixes) and query params
@@ -424,6 +447,9 @@ export const MetroMap = () => {
     if (joinTrainId || (sharedOrig && sharedDest && depMinsStr)) {
       window.history.replaceState({}, '', window.location.pathname);
     }
+    return () => {
+      urlEffectActive = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -697,6 +723,12 @@ export const MetroMap = () => {
       return;
     }
     if (!mapRef.current) return;
+    if (!getRouteSegmentsMap()) {
+      void loadRouteSegmentsData().then(() => {
+        if (mapRef.current) drawRouteOnMap(route);
+      });
+      return;
+    }
 
     const map = mapRef.current;
 
@@ -734,8 +766,9 @@ export const MetroMap = () => {
     const getTrackCoordsBetween = (s1: Station, s2: Station): [number, number][] => {
       const segKey = `${s1.id}-${s2.id}`;
       const revKey = `${s2.id}-${s1.id}`;
-      const segEntry = routeSegmentsRef.current.get(segKey);
-      const revEntry = routeSegmentsRef.current.get(revKey);
+      const routeSegments = getRouteSegmentsMap();
+      const segEntry = routeSegments?.get(segKey);
+      const revEntry = routeSegments?.get(revKey);
 
       if (segEntry && segEntry.geometry.length > 0) {
         return segEntry.geometry;
@@ -956,12 +989,14 @@ export const MetroMap = () => {
     };
 
     const animateTrains = () => {
-      if (document.hidden || !mapRef.current) {
+      const tt = cachedTimetableMod;
+      const routeSegments = getRouteSegmentsMap();
+      if (!tt || !routeSegments || document.hidden || !mapRef.current) {
         scheduleNextTick();
         return;
       }
 
-      const positions = getCurrentTrainPositions();
+      const positions = tt.getCurrentTrainPositions();
       const existingIds = new Set(trainMarkersRef.current.keys());
 
       // Update latest positions ref
@@ -1000,8 +1035,8 @@ export const MetroMap = () => {
 
         const segmentKey = `${pos.fromStationId}-${pos.toStationId}`;
         const reverseKey = `${pos.toStationId}-${pos.fromStationId}`;
-        const isReversed = !routeSegmentsRef.current.has(segmentKey) && routeSegmentsRef.current.has(reverseKey);
-        const entry = routeSegmentsRef.current.get(segmentKey) || routeSegmentsRef.current.get(reverseKey);
+        const isReversed = !routeSegments.has(segmentKey) && routeSegments.has(reverseKey);
+        const entry = routeSegments.get(segmentKey) || routeSegments.get(reverseKey);
         const fromStation = stations[pos.fromStationId];
         const toStation = stations[pos.toStationId];
 
@@ -1254,10 +1289,19 @@ export const MetroMap = () => {
       scheduleNextTick();
     };
 
-    // Start loop
-    animationFrameId = requestAnimationFrame(animateTrains);
+    // Defer first train sweep briefly so initial map tiles and controls paint cleanly first
+    let trainAnimCancelled = false;
+    const startTimerId = setTimeout(() => {
+      void Promise.all([loadTimetableModule(), loadRouteSegmentsData()]).then(() => {
+        if (!trainAnimCancelled) {
+          animationFrameId = requestAnimationFrame(animateTrains);
+        }
+      });
+    }, 250);
 
     return () => {
+      trainAnimCancelled = true;
+      clearTimeout(startTimerId);
       clearTimeout(tickTimerId);
       cancelAnimationFrame(animationFrameId);
     };
@@ -1273,8 +1317,6 @@ export const MetroMap = () => {
     );
 
     const map = L.map(mapContainerRef.current, {
-      center: CENTER,
-      zoom: DEFAULT_ZOOM,
       zoomControl: false,
       scrollWheelZoom: true,
       minZoom: 11,
@@ -1282,8 +1324,47 @@ export const MetroMap = () => {
       maxBoundsViscosity: 1.0
     });
 
-    // Add zoom control to bottom right
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    // Apply target station/line/route or whole-network overview BEFORE controls and base tile layer attach,
+    // computing initial bounds ONCE to avoid double _resetView/getSize reflows and discarded Zoom-12 tiles.
+    const urlParams = new URLSearchParams(window.location.search);
+    const seoInitial = resolveSeoPathname(window.location.pathname);
+    const targetStationId = urlParams.get('station') || urlParams.get('st') || seoInitial.stationId;
+    const targetLineKey = slugToLineKey(urlParams.get('line') || '') || seoInitial.lineKey;
+
+    let initialNetworkFitted = false;
+    let initialViewApplied = false;
+    if (targetLineKey && lineStations[targetLineKey]?.length) {
+      const lineCoords = lineStations[targetLineKey]
+        .map(id => stations[id]?.coordinates)
+        .filter((c): c is [number, number] => Boolean(c));
+      if (lineCoords.length > 0) {
+        map.fitBounds(L.latLngBounds(lineCoords), { padding: [55, 55], animate: false });
+        initialViewApplied = true;
+      }
+    } else if (targetStationId && stations[targetStationId]) {
+      map.setView(stations[targetStationId].coordinates, 15, { animate: false });
+      initialViewApplied = true;
+    } else if (seoInitial.routePair) {
+      const parsed = seoInitial.routePair;
+      if (stations[parsed.fromId] && stations[parsed.toId]) {
+        const bounds = L.latLngBounds([
+          stations[parsed.fromId].coordinates,
+          stations[parsed.toId].coordinates,
+        ]);
+        map.fitBounds(bounds, { padding: [50, 50], animate: false });
+        initialViewApplied = true;
+      }
+    } else if (!wasLocationRequested() && !hasLocationWorkedBefore()) {
+      const allCoords = Object.values(stations).map(s => s.coordinates);
+      if (allCoords.length > 0) {
+        map.fitBounds(L.latLngBounds(allCoords), { padding: [50, 50], animate: false });
+        initialNetworkFitted = true;
+        initialViewApplied = true;
+      }
+    }
+    if (!initialViewApplied) {
+      map.setView(CENTER, DEFAULT_ZOOM, { animate: false });
+    }
 
     // Dynamic zoom state for decluttering station labels and sizing trains.
     // Non-hub labels are deferred until zoom >= 13 so startup avoids mounting 40 invisible DOM markers.
@@ -1387,7 +1468,25 @@ longPressTimer = setTimeout(() => {
       keepBuffer: 3 // Keeps 49 tiles in memory instead of 625 tiles, saving massive RAM and GPU memory
     });
 
-        // Render metro routes directly from staticRouteSegments (zero network latency, single source of track geometry)
+    // Mount zoom control before first map frame so bottom-right attribution does not reflow later (CLS 0).
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    // Defer vector routes and station markers into small tasks so tile HTTP fetches
+    // start immediately and mounting 107 SVG paths + 69 markers stays under the 50ms TBT ceiling.
+    let overlaysDisposed = false;
+    let markersTimerId: ReturnType<typeof setTimeout> | undefined;
+    const overlaySubTimers: ReturnType<typeof setTimeout>[] = [];
+    const scheduleOverlayStep = (fn: () => void) => {
+      const id = setTimeout(() => {
+        if (!overlaysDisposed && mapRef.current) fn();
+      }, 0);
+      overlaySubTimers.push(id);
+    };
+    const overlaysTimerId = setTimeout(() => {
+      void loadRouteSegmentsData().then((staticRouteSegments) => {
+        if (overlaysDisposed || !mapRef.current) return;
+
+      // Render metro routes directly from staticRouteSegments (zero network latency, single source of track geometry)
     const blueFeatures: GeoJSON.Feature[] = [];
     const redFeatures: GeoJSON.Feature[] = [];
     const greenFeatures: GeoJSON.Feature[] = [];
@@ -1436,14 +1535,35 @@ longPressTimer = setTimeout(() => {
     if (blueLayer) lineLayersRef.current.set('blue', blueLayer);
     const purpleLayer = addRouteLayer(purpleFeatures, LINE_COLORS.purple);
     if (purpleLayer) lineLayersRef.current.set('purple', purpleLayer);
-    const redLayer = addRouteLayer(redFeatures, LINE_COLORS.red);
-    if (redLayer) lineLayersRef.current.set('red', redLayer);
-    const greenLayer = addRouteLayer(greenFeatures, LINE_COLORS.green);
-    if (greenLayer) lineLayersRef.current.set('green', greenLayer);
-    greenLayer?.bringToFront();
 
-    // Draw station markers in one batched LayerGroup to avoid repeated layout passes during mount
-    const stationsGroup = L.layerGroup();
+    // Yield between GeoJSON batches so mobile main thread stays under LongTask ceiling and tile fetches/input interleave
+    scheduleOverlayStep(() => {
+      const redLayer = addRouteLayer(redFeatures, LINE_COLORS.red);
+      if (redLayer) lineLayersRef.current.set('red', redLayer);
+      const greenLayer = addRouteLayer(greenFeatures, LINE_COLORS.green);
+      if (greenLayer) lineLayersRef.current.set('green', greenLayer);
+
+      // Apply initial active line highlight once all 4 route layers are mounted
+      const initialActiveLine = activeLineKeyRef.current;
+      if (initialActiveLine && lineLayersRef.current.size > 0) {
+        lineLayersRef.current.forEach((layer, key) => {
+          layer.setStyle(
+            key === initialActiveLine
+              ? { weight: 6.5, opacity: 1 }
+              : { weight: 4, opacity: 0.22 }
+          );
+          if (key === initialActiveLine) {
+            layer.bringToFront();
+          }
+        });
+      }
+
+      // Yield after GeoJSON vector layers before mounting 53 station + hub label DOM markers
+      markersTimerId = setTimeout(() => {
+      if (overlaysDisposed || !mapRef.current) return;
+
+      // Draw station markers in one batched LayerGroup to avoid repeated layout passes during mount
+      const stationsGroup = L.layerGroup();
     const hubLabelsGroup = L.layerGroup();
     const createdStationNodes: { marker: L.Marker; station: Station }[] = [];
 
@@ -1533,32 +1653,10 @@ longPressTimer = setTimeout(() => {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('ahm-map-ready'));
     }
-
-    // If a specific station, route, or line was requested via URL/path, focus map cleanly
-    const urlParams = new URLSearchParams(window.location.search);
-    const seoInitial = resolveSeoPathname(window.location.pathname);
-    const targetStationId = urlParams.get('station') || urlParams.get('st') || seoInitial.stationId;
-    const targetLineKey = slugToLineKey(urlParams.get('line') || '') || seoInitial.lineKey;
-
-    if (targetLineKey && lineStations[targetLineKey]?.length) {
-      const lineCoords = lineStations[targetLineKey]
-        .map(id => stations[id]?.coordinates)
-        .filter((c): c is [number, number] => Boolean(c));
-      if (lineCoords.length > 0) {
-        map.fitBounds(L.latLngBounds(lineCoords), { padding: [55, 55] });
-      }
-    } else if (targetStationId && stations[targetStationId]) {
-      map.setView(stations[targetStationId].coordinates, 15);
-    } else if (seoInitial.routePair) {
-      const parsed = seoInitial.routePair;
-      if (stations[parsed.fromId] && stations[parsed.toId]) {
-        const bounds = L.latLngBounds([
-          stations[parsed.fromId].coordinates,
-          stations[parsed.toId].coordinates,
-        ]);
-        map.fitBounds(bounds, { padding: [50, 50] });
-      }
-    }
+    }, 0);
+    });
+      });
+    }, 0);
 
     // User location: started only when permission is already granted, when location worked on a
     // previous visit, or when the user asks (welcome CTA / Locate button) — never as a cold
@@ -1567,7 +1665,7 @@ longPressTimer = setTimeout(() => {
     if ('geolocation' in navigator) {
       let isFirstPosition = true;
       let hasPosition = false;
-      let networkFitDone = false;
+      let networkFitDone = initialNetworkFitted;
       let geoStarted = false;
       let geoDisposed = false;
       let lastStatePushAt = 0;
@@ -1715,6 +1813,10 @@ longPressTimer = setTimeout(() => {
     }
 
     return () => {
+      overlaysDisposed = true;
+      clearTimeout(overlaysTimerId);
+      clearTimeout(markersTimerId);
+      overlaySubTimers.forEach(clearTimeout);
       geoCleanup?.();
       if (mapRef.current) {
         mapRef.current.remove();
@@ -1747,6 +1849,7 @@ longPressTimer = setTimeout(() => {
 
   return (
     <main className="w-full h-full absolute inset-0" aria-label="Ahmedabad Metro live map and route planner">
+      <h1 className="sr-only">AhmMetro — Ahmedabad Metro Live Map, Route Planner, Timings &amp; Fares</h1>
       <style>{`
         .station-label {
           background: transparent;
@@ -1866,7 +1969,7 @@ longPressTimer = setTimeout(() => {
         }
       `}</style>
 
-      <div ref={mapContainerRef} className="w-full h-full" style={{ pointerEvents: 'auto' }} />
+      <div ref={mapContainerRef} className="w-full h-full" style={{ pointerEvents: 'auto', contain: 'layout style' }} />
 
       <SearchBar onLocationSelect={handleLocationSelect} onStationSelect={handleStationSelect} />
       <SideMenu
@@ -1915,7 +2018,8 @@ longPressTimer = setTimeout(() => {
         >
           <button
             type="button"
-            onClick={() => {
+            onClick={async () => {
+              const { planRouteWithDeparture, getDayType } = await import('@/lib/routePlanner');
               const restored = planRouteWithDeparture(
                 friendsJourneyData.origin,
                 friendsJourneyData.dest,
@@ -1989,9 +2093,10 @@ longPressTimer = setTimeout(() => {
             friendDestination={friendsJourneyData?.dest}
             friendArrivalTime={friendsJourneyData?.arrivalTime}
             friendDayType={friendsJourneyData?.dayType}
-            onOpenFriendsViewer={friendsJourneyData ? () => {
+            onOpenFriendsViewer={friendsJourneyData ? async () => {
               setIsRoutePlannerOpen(false);
               setIsCoordinating(false);
+              const { planRouteWithDeparture, getDayType } = await import('@/lib/routePlanner');
               const restored = planRouteWithDeparture(
                 friendsJourneyData.origin,
                 friendsJourneyData.dest,
@@ -2077,7 +2182,7 @@ longPressTimer = setTimeout(() => {
 
       {/* Commute Card */}
       {commuteCard?.show && (
-        <CommuteCard
+        <React.Suspense fallback={null}><CommuteCard
           fromStation={commuteCard.fromStation}
           toStation={commuteCard.toStation}
           walkingTime={commuteCard.walkingTime}
@@ -2094,7 +2199,7 @@ longPressTimer = setTimeout(() => {
             setIsRoutePlannerOpen(true);
             setCommuteCard(null);
           }}
-        />
+        /></React.Suspense>
       )}
 
       {/* Train Share Popup */}
@@ -2105,6 +2210,7 @@ longPressTimer = setTimeout(() => {
         const fromStation = stations[selectedTrain.fromStationId];
         const toStation = stations[selectedTrain.toStationId];
         const lineColor = LINE_COLORS[selectedTrain.line as keyof typeof LINE_COLORS] || '#2563EB';
+        const selectedSchedule = cachedTimetableMod?.trainSchedules.find(s => s.id === selectedTrain.id);
 
         return (
           <div className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-sm" onClick={() => setSelectedTrain(null)}>
@@ -2131,10 +2237,9 @@ longPressTimer = setTimeout(() => {
                     <div>
                       <h3 id="train-popup-title" className="font-bold text-lg leading-tight">
                         {(() => {
-                          const sched = trainSchedules.find(s => s.id === selectedTrain.id);
-                          if (sched && sched.stations.length > 1) {
-                            const originSt = stations[sched.stations[0]];
-                            const destSt = stations[sched.stations[sched.stations.length - 1]];
+                          if (selectedSchedule && selectedSchedule.stations.length > 1) {
+                            const originSt = stations[selectedSchedule.stations[0]];
+                            const destSt = stations[selectedSchedule.stations[selectedSchedule.stations.length - 1]];
                             const lineBase = t(`route.${selectedTrain.line}Line` as Parameters<typeof t>[0], language);
                             if (originSt && destSt) {
                               return `${lineBase} (${getStationName(originSt, language)} ↔ ${getStationName(destSt, language)})`;
@@ -2146,8 +2251,7 @@ longPressTimer = setTimeout(() => {
                       <p className="text-xs text-white/85 font-medium mt-0.5">
                         {t('map.towards', language)}{' '}
                         {(() => {
-                          const sched = trainSchedules.find(s => s.id === selectedTrain.id);
-                          const destSt = sched ? stations[sched.stations[sched.stations.length - 1]] : null;
+                          const destSt = selectedSchedule ? stations[selectedSchedule.stations[selectedSchedule.stations.length - 1]] : null;
                           return destSt ? getStationName(destSt, language) : selectedTrain.destination;
                         })()}
                       </p>
@@ -2197,7 +2301,7 @@ longPressTimer = setTimeout(() => {
                 </div>
                 
                 {(() => {
-                  const schedule = trainSchedules.find(s => s.id === selectedTrain.id);
+                  const schedule = selectedSchedule;
                   if (schedule) {
                     const currentStationIndex = schedule.stations.indexOf(selectedTrain.fromStationId);
                     const crowd = getCrowdLevel(selectedTrain.line, selectedTrain.id, {
