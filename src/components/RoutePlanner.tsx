@@ -15,6 +15,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
 import { toast } from 'sonner';
 import { track } from '@vercel/analytics';
+import { trackAction, trackRouteSearch, trackShareClick } from '@/lib/analytics';
 
 const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
@@ -449,6 +450,10 @@ export const RoutePlanner = React.memo(({
             setTimeout(() => {
               try {
                 track('route_search', { origin, destination, dayType: effectiveDayType });
+                trackRouteSearch(origin, destination);
+                if (internalIsCoordinating && nextCoordStatus === 'synced') {
+                  trackAction('coordinate_complete');
+                }
               } catch {
                 // Ignore analytics error in dev/offline
               }
@@ -683,6 +688,7 @@ export const RoutePlanner = React.memo(({
           text: getJourneyShareText(),
           url: getJourneyShareUrl(depMins),
         });
+        trackShareClick(internalIsCoordinating ? 'coordinate_share' : 'native_share', origin, destination);
         return;
       } catch (err) {
         if ((err as DOMException)?.name === 'AbortError') return; // User closed the sheet
@@ -725,6 +731,7 @@ export const RoutePlanner = React.memo(({
       }
 
       if (copied) {
+        trackShareClick(internalIsCoordinating ? 'coordinate_share' : 'copy_link', origin, destination);
         setIsCopied(true);
         toast.success(t('dialog.copied', language));
         setTimeout(() => setIsCopied(false), 2000);
@@ -739,6 +746,7 @@ export const RoutePlanner = React.memo(({
   const handleWhatsAppShare = () => {
     if (!route || !route.departureTime) return;
     const depMins = route.departureMinutes ?? parseTimeToMinutes(route.departureTime);
+    trackShareClick('whatsapp', origin, destination);
     const text = `${getJourneyShareText()}\n${getJourneyShareUrl(depMins)}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };

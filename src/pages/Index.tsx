@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AppSplash } from '@/components/AppSplash';
 import { resolveSeoPathname } from '@/lib/seoRoutes';
+import { trackAction } from '@/lib/analytics';
 
 const loadRouteSeoLanding = () =>
   import('@/components/RouteSeoLanding').then((m) => ({ default: m.RouteSeoLanding }));
@@ -58,6 +59,7 @@ const Index = () => {
           fromId={seoResolved.routePair.fromId}
           toId={seoResolved.routePair.toId}
           onOpenLiveMap={() => {
+            trackAction('map_open_from_seo');
             void loadMetroMap();
             setForceInteractiveMap(true);
           }}
@@ -72,6 +74,7 @@ const Index = () => {
         <PlaceSeoLanding
           placeSlug={seoResolved.placeSlug}
           onOpenStationMap={(stationId) => {
+            trackAction('map_open_from_seo');
             void loadMetroMap();
             if (stationId) {
               navigate(`/?station=${encodeURIComponent(stationId)}&view=map`);

@@ -33,6 +33,7 @@ import {
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useMetroCard } from '@/contexts/MetroCardContext';
 import { getStationName, Language } from '@/lib/i18n';
+import { trackShareClick } from '@/lib/analytics';
 import { cn, getISTDate, getISTMinutes } from '@/lib/utils';
 
 interface RouteSeoLandingProps {
@@ -653,6 +654,7 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
             <button
               type="button"
               onClick={async () => {
+                trackShareClick('seo_share', fromId, toId);
                 const url = `https://www.ahmedabadmetro.site${routePath}`;
                 const summary = `${displayFrom} → ${displayTo} Metro: ~${metrics.travelTimeMins} min (${metrics.stopsCount} stops) · Fare ₹${metrics.fare} (Smart Card ₹${metrics.discountFare})${metrics.interchange ? ` · Transfer at ${metrics.interchange}` : ''}. Live trains: ${url}`;
                 if (navigator.share) {

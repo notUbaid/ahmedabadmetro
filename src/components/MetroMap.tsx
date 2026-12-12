@@ -37,6 +37,7 @@ const LiveTrainTrackingDialog = React.lazy(() => import('./LiveTrainTrackingDial
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
 import { track } from '@vercel/analytics';
+import { trackAction, trackStationClick } from '@/lib/analytics';
 
 const CENTER: [number, number] = [23.0700, 72.5900];
 const DEFAULT_ZOOM = 12;
@@ -602,6 +603,7 @@ export const MetroMap = () => {
 
       // Draw the walking route on the map only if user is within service area (<= 30km)
       if (walkingRoute.distance <= 30000) {
+        trackAction('walking_route');
         walkingRouteRef.current = L.polyline(walkingRoute.geometry, {
           color: '#3B82F6',
           weight: 4.5,
@@ -620,6 +622,7 @@ export const MetroMap = () => {
   // Handle location update (from locate button)
   const handleLocationUpdate = useCallback((lat: number, lng: number) => {
     markLocationWorked();
+    trackAction('gps_near_me');
     if (mapRef.current) {
       const isInsideServiceArea = lat >= 22.8 && lat <= 23.3 && lng >= 72.4 && lng <= 72.75;
       if (isInsideServiceArea) {
@@ -717,6 +720,7 @@ export const MetroMap = () => {
         mapRef.current?.setView(station.coordinates, 15);
         try {
           track('station_tap', { stationId: station.id, stationName: station.name, source: 'search' });
+          trackStationClick(station.id, 'search');
         } catch {
           // Ignore analytics in dev/offline
         }
@@ -1652,6 +1656,7 @@ longPressTimer = setTimeout(() => {
           }
           try {
             track('station_tap', { stationId: station.id, stationName: station.name, source: 'map_marker' });
+            trackStationClick(station.id, 'map');
           } catch {
             // Ignore analytics in dev/offline
           }
@@ -2080,6 +2085,7 @@ longPressTimer = setTimeout(() => {
           data={friendsJourneyData}
           nearestStation={nearestStation}
           onCoordinate={(customDest, customOrigin) => {
+            trackAction('coordinate_open');
             setIsFriendsViewerOpen(false);
             setIsCoordinating(true);
             setRoutePlannerDestination(customDest || friendsJourneyData?.dest);

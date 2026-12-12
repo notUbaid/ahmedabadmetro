@@ -61,6 +61,19 @@
       ]
     },
     {
+      "source": "/stats",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/sw.js",
       "headers": [
         {
@@ -174,6 +187,10 @@
     {
       "source": "/api/ors-geocode",
       "destination": "/api/geocode"
+    },
+    {
+      "source": "/stats",
+      "destination": "/index.html"
     }
   ]
 }

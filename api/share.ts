@@ -6,6 +6,31 @@ import {
   firstQueryValue,
   resolveSafeAppHost,
 } from './_lib/cors.js';
+import { getISTDateKey, getUpstashConfig, redisPipeline } from './_lib/upstash.js';
+
+const SHARE_DAILY_TTL_SECONDS = 400 * 24 * 60 * 60;
+
+async function recordShareEventSafe(origSlug: string | null, destSlug: string | null, isBot: boolean): Promise<void> {
+  if (!getUpstashConfig()) return;
+  const dateKey = getISTDateKey();
+  const dayKey = `stats:day:${dateKey}`;
+  const cmds: Array<Array<string | number>> = isBot
+    ? [['HINCRBY', 'stats:totals', 'share_bot_previews', 1]]
+    : [
+        ['HINCRBY', 'stats:totals', 'share_human_opens', 1],
+        ['HINCRBY', dayKey, 'share_human_opens', 1],
+        ['EXPIRE', dayKey, SHARE_DAILY_TTL_SECONDS],
+      ];
+
+  if (!isBot && origSlug && destSlug && origSlug !== destSlug) {
+    cmds.push(['ZINCRBY', 'stats:shared_routes:all', 1, `${origSlug.replace(/-/g, '_')}->${destSlug.replace(/-/g, '_')}`]);
+  }
+
+  await Promise.race([
+    redisPipeline(cmds, 350),
+    new Promise<void>((resolve) => setTimeout(resolve, 300)),
+  ]).catch(() => undefined);
+}
 
 function formatStationName(id: string): string {
   if (!id) return '';
@@ -156,11 +181,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // If a human visitor opens the share API link, redirect them directly into the app
   // Never allow a shared CDN cache to serve a UA-matched bot HTML stub over human redirects
   if (!isBot && !isExplicitPreview) {
+    await recordShareEventSafe(origSlug, destSlug, false);
     res.writeHead(302, {
       Location: appUrl.toString(),
       'Cache-Control': 'private, no-store',
     });
     return res.end();
+  }
+
+  if (isBot) {
+    await recordShareEventSafe(origSlug, destSlug, true);
   }
 
   const redirectScriptBody = `window.location.replace(${JSON.stringify(appUrl.toString())});`;

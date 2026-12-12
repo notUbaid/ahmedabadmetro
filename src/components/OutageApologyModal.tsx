@@ -51,6 +51,7 @@ export const OutageApologyModal = () => {
   useEffect(() => {
     try {
       if (typeof window === 'undefined' || !window.localStorage) return;
+      if (window.location.pathname === '/stats' || window.location.pathname.startsWith('/stats/')) return;
       if (!isApologyWindowOpen()) return;
 
       const hasDismissed = localStorage.getItem(APOLOGY_STORAGE_KEY);

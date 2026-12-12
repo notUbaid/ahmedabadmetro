@@ -8,7 +8,8 @@ import { getCommuteSettings } from '@/lib/commuteStorage';
 
 import { toast } from 'sonner';
 import { Languages } from 'lucide-react';
-import { t } from '@/lib/i18n';
+import { t, type Language } from '@/lib/i18n';
+import { trackAction } from '@/lib/analytics';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -176,6 +177,12 @@ export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => 
     }
 
     setIsDark(newIsDark);
+    trackAction('theme_toggle');
+  };
+
+  const handleSelectLanguage = (nextLang: Language) => {
+    if (nextLang !== language) trackAction('lang_switch');
+    setLanguage(nextLang);
   };
 
   const handleRoutePlanner = () => {
@@ -343,7 +350,7 @@ export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => 
             </div>
             <div className="grid grid-cols-3 gap-1 p-1 bg-background/80 rounded-lg border border-border/40">
               <button
-                onClick={() => setLanguage('en')}
+                onClick={() => handleSelectLanguage('en')}
                 className={`py-1.5 px-2 rounded-md text-xs font-semibold transition-all ${
                   language === 'en'
                     ? 'bg-primary text-primary-foreground shadow-xs'
@@ -353,7 +360,7 @@ export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => 
                 English
               </button>
               <button
-                onClick={() => setLanguage('gu')}
+                onClick={() => handleSelectLanguage('gu')}
                 className={`py-1.5 px-2 rounded-md text-xs font-semibold transition-all ${
                   language === 'gu'
                     ? 'bg-primary text-primary-foreground shadow-xs'
@@ -363,7 +370,7 @@ export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => 
                 ગુજરાતી
               </button>
               <button
-                onClick={() => setLanguage('hi')}
+                onClick={() => handleSelectLanguage('hi')}
                 className={`py-1.5 px-2 rounded-md text-xs font-semibold transition-all ${
                   language === 'hi'
                     ? 'bg-primary text-primary-foreground shadow-xs'

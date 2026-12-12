@@ -500,6 +500,15 @@ async function run() {
       errors
     );
 
+    const statsHeaderRule = (vercelConfig.headers || []).find((h) => h.source === '/stats');
+    const statsRobotsHdr = (statsHeaderRule?.headers || []).find((entry) => entry.key === 'X-Robots-Tag')?.value;
+    const statsRewrite = (vercelConfig.rewrites || []).find((r) => r.source === '/stats');
+    assert(
+      statsRobotsHdr === 'noindex, nofollow' && statsRewrite?.destination === '/index.html',
+      'vercel.json configures /stats SPA rewrite and X-Robots-Tag: noindex, nofollow',
+      errors
+    );
+
     const secCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const pageG = await secCtx.newPage();
     await pageG.addInitScript(() => {
@@ -515,10 +524,59 @@ async function run() {
       });
     });
     await pageG.route(`${BASE_URL}/**/*`, async (route) => {
+      const reqUrl = route.request().url();
+      if (reqUrl.endsWith('/api/stats') && route.request().method() === 'POST') {
+        const auth = route.request().headers()['authorization'] || '';
+        if (auth === 'Bearer e2e-pass') {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' },
+            body: JSON.stringify({
+              configured: true,
+              range: '30d',
+              generatedAt: '2026-12-12T01:00:00.000Z',
+              overview: {
+                totalPageViews: 4210,
+                totalUniqueVisitors: 1850,
+                totalRouteSearches: 920,
+                totalStationClicks: 640,
+                totalShareClicks: 112,
+                totalShareHumanOpens: 84,
+                totalShareBotPreviews: 43,
+                todayPageViews: 210,
+                todayUniqueVisitors: 115,
+                todayRouteSearches: 48,
+                todayShareClicks: 7,
+                todayShareHumanOpens: 5,
+              },
+              timeline: [
+                { date: '2026-12-11', pageViews: 190, uniqueVisitors: 95, routeSearches: 40, shareClicks: 5, shareHumanOpens: 4 },
+                { date: '2026-12-12', pageViews: 210, uniqueVisitors: 115, routeSearches: 48, shareClicks: 7, shareHumanOpens: 5 },
+              ],
+              topRoutes: [{ key: 'thaltej->vastral_gam', count: 312 }],
+              topStations: [{ key: 'old_high_court', count: 290 }],
+              topPages: [{ key: '/', count: 2500 }],
+              topSharedRoutes: [{ key: 'paldi->thaltej', count: 34 }],
+              actions: { 'share:whatsapp': 62, gps_near_me: 180 },
+              dimensions: {
+                surface: { mobile_web: 2900, play_app: 810, desktop_web: 500 },
+                os: { android: 2800, ios: 910, desktop: 500 },
+                browser: { chrome: 2700, safari: 900 },
+                lang: { en: 3600, gu: 410, hi: 200 },
+                theme: { light: 2900, dark: 1310 },
+                referrer: { 'google.com': 2200, direct: 2010 },
+              },
+            }),
+          });
+          return;
+        }
+      }
+
       const response = await route.fetch();
       const mergedHeaders = { ...response.headers() };
       for (const [key, val] of Object.entries(vercelSecurityHeaders)) {
-        if (key.toLowerCase() === 'cache-control' && route.request().url().includes('/assets/')) continue;
+        if (key.toLowerCase() === 'cache-control' && reqUrl.includes('/assets/')) continue;
         mergedHeaders[key.toLowerCase()] = val;
       }
       await route.fulfill({ response, headers: mergedHeaders });
@@ -544,6 +602,24 @@ async function run() {
         assert(await pageG.locator('.leaflet-container').isVisible(), `${secPath}: Leaflet map mounts cleanly under strict CSP`, errors);
       }
     }
+
+    // /stats protected telemetry dashboard under strict CSP
+    await pageG.goto(`${BASE_URL}/stats`, { waitUntil: 'networkidle' });
+    await sleep(400);
+    const statsRobotsMeta = await pageG.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute('content') || '');
+    assert(statsRobotsMeta.includes('noindex'), `/stats sets robots noindex (${statsRobotsMeta})`, errors);
+    assert(await pageG.locator('#stats-passcode').isVisible(), '/stats renders passcode lock screen', errors);
+    await pageG.locator('#stats-passcode').fill('e2e-pass');
+    await pageG.locator('button:has-text("Unlock Analytics")').click();
+    await pageG.waitForSelector('text=AhmMetro Telemetry', { timeout: 5000 });
+    assert(await pageG.locator('text=4,210').isVisible(), '/stats displays aggregated KPI views after unlock', errors);
+    assert(await pageG.locator('text=Play Store App (Android)').isVisible(), '/stats displays Play Store / Phone surface breakdown', errors);
+    await checkNoHorizontalOverflow(pageG, 'Mobile /stats', errors);
+    const statsViolations = await pageG.evaluate(() => window.__cspViolations || []);
+    assert(statsViolations.length === 0, `/stats: zero Content-Security-Policy violations (${JSON.stringify(statsViolations)})`, errors);
+    await pageG.locator('button:has-text("Lock")').click();
+    await pageG.waitForSelector('#stats-passcode', { timeout: 5000 });
+    assert(await pageG.locator('#stats-passcode').isVisible(), '/stats Lock wipes session and restores lock screen', errors);
     await secCtx.close();
 
     console.log(`\n=== E2E SUMMARY: ${errors.length} error(s) ===`);

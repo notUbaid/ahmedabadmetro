@@ -33,6 +33,7 @@ import {
 } from '@/lib/routePlanner';
 import { METRO_LINES, routeToSlug, stationToSlug } from '@/lib/seoRoutes';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trackShareClick } from '@/lib/analytics';
 import { useMetroCard } from '@/contexts/MetroCardContext';
 import { getStationName, type Language } from '@/lib/i18n';
 import { cn, getISTDate, getISTMinutes } from '@/lib/utils';
@@ -320,6 +321,7 @@ export const PlaceSeoLanding: React.FC<PlaceSeoLandingProps> = ({
   const handleShare = async () => {
     if (!landmark) return;
     const stName = landmark.primary.station.name;
+    trackShareClick('seo_share');
     const shareUrl = `https://www.ahmedabadmetro.site/near/${landmark.slug}`;
     const text = `Nearest Metro Station to ${landmark.place.n}: ${stName} (${landmark.primary.distanceKm} km · ${landmark.primary.lastMileMode === 'walk' ? `${landmark.primary.lastMileMins} min walk` : `${landmark.primary.lastMileMins} min auto`}). Routes & Fares: ${shareUrl}`;
     if (navigator.share) {

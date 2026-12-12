@@ -10,6 +10,9 @@ export const WelcomeOverlay = () => {
   const { language } = useLanguage();
 
   useEffect(() => {
+    if (window.location.pathname === '/stats' || window.location.pathname.startsWith('/stats/')) {
+      return;
+    }
     let hasSeenWelcome: string | null = null;
     try {
       hasSeenWelcome = localStorage.getItem('hasSeenWelcome');

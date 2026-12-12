@@ -275,6 +275,7 @@ export default defineConfig(({ mode }) => ({
             !dep.includes('LiveTrainTrackingDialog') &&
             !dep.includes('TransitGuideDrawer') &&
             !dep.includes('localPlaces') &&
+            !dep.includes('Stats') &&
             !dep.includes('NotFound')
         ),
     },

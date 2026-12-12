@@ -7,6 +7,7 @@ import { addBaseTileLayer } from '@/lib/mapTiles';
 import { cn, getISTDate } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
+import { trackShareClick } from '@/lib/analytics';
 
 interface LiveTrainTrackingDialogProps {
   isOpen: boolean;
@@ -307,8 +308,11 @@ export const LiveTrainTrackingDialog = ({
 
   const handleShare = async () => {
     const shareUrl = getShareUrl();
+    const orig = originStationId || schedule.stations[0];
+    const dest = destStationId || schedule.stations[schedule.stations.length - 1];
 
     if (navigator.share) {
+      trackShareClick('native_share', orig, dest);
       navigator.share({
         title: t('share.journeyTitle', language),
         text: fillShareTemplate(t('share.rideText', language)),
@@ -321,6 +325,9 @@ export const LiveTrainTrackingDialog = ({
 
   const handleCopyLink = () => {
     const shareUrl = getShareUrl();
+    const orig = originStationId || schedule.stations[0];
+    const dest = destStationId || schedule.stations[schedule.stations.length - 1];
+    trackShareClick('copy_link', orig, dest);
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(shareUrl).then(() => {
       setCopied(true);
@@ -330,6 +337,9 @@ export const LiveTrainTrackingDialog = ({
 
   const handleWhatsAppShare = () => {
     const shareUrl = getShareUrl();
+    const orig = originStationId || schedule.stations[0];
+    const dest = destStationId || schedule.stations[schedule.stations.length - 1];
+    trackShareClick('whatsapp', orig, dest);
     const text = `${fillShareTemplate(t('share.rideWhatsApp', language))}\n${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };

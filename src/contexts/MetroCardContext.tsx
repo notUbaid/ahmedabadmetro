@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { trackAction } from '@/lib/analytics';
 
 interface MetroCardContextType {
   hasMetroCard: boolean;
@@ -25,7 +26,12 @@ const writeMetroCardToStorage = (value: boolean): void => {
 };
 
 export const MetroCardProvider = ({ children }: { children: ReactNode }) => {
-  const [hasMetroCard, setHasMetroCard] = useState(() => readMetroCardFromStorage());
+  const [hasMetroCard, setHasMetroCardState] = useState(() => readMetroCardFromStorage());
+
+  const setHasMetroCard = (value: boolean) => {
+    setHasMetroCardState(value);
+    trackAction(value ? 'smart_card_on' : 'smart_card_off');
+  };
 
   useEffect(() => {
     writeMetroCardToStorage(hasMetroCard);

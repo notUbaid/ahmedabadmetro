@@ -5,11 +5,12 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import OfflineIndicator from "@/components/OfflineIndicator";
 import UpdateBanner from "@/components/UpdateBanner";
 import { MetroCardProvider } from "@/contexts/MetroCardContext";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 import { WelcomeOverlay } from "@/components/WelcomeOverlay";
 import { OutageApologyModal } from "@/components/OutageApologyModal";
 import { Analytics } from "@vercel/analytics/react";
 import { stationToSlug, extractLangFromPathname, STATIC_GUIDE_SLUGS, resolveSeoPathname, buildRouteSeoMeta } from "@/lib/seoRoutes";
+import { trackPageView, trackRouteSearch } from "@/lib/analytics";
 import Index from "./pages/Index";
 
 const upsertHeadLink = (rel: string, href: string, hreflang?: string) => {
@@ -52,6 +53,14 @@ function CanonicalHead() {
   const location = useLocation();
 
   useEffect(() => {
+    if (location.pathname === '/stats' || location.pathname.startsWith('/stats/')) {
+      document.title = 'AhmMetro Telemetry Stats';
+      upsertMeta('name', 'robots', 'noindex, nofollow');
+      upsertHeadLink('canonical', 'https://www.ahmedabadmetro.site/stats');
+      return;
+    }
+
+    upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     const params = new URLSearchParams(location.search);
     const from = params.get('from') || params.get('orig');
     const to = params.get('to') || params.get('dest');
@@ -205,8 +214,24 @@ function CanonicalHead() {
   return null;
 }
 
-// Lazy load NotFound; Index is imported directly so / and /route/* avoid a 2-step waterfall.
+function RouteTelemetry() {
+  const location = useLocation();
+  const { language } = useLanguage();
+
+  useEffect(() => {
+    trackPageView(location.pathname, language);
+    const resolved = resolveSeoPathname(location.pathname);
+    if (resolved.routePair) {
+      trackRouteSearch(resolved.routePair.fromId, resolved.routePair.toId);
+    }
+  }, [location.pathname, language]);
+
+  return null;
+}
+
+// Lazy load NotFound and Stats; Index is imported directly so / and /route/* avoid a 2-step waterfall.
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Stats = lazy(() => import("./pages/Stats"));
 
 const ROUTE_SUFFIXES = [
   '',
@@ -247,11 +272,13 @@ const App = () => (
       <ErrorBoundary>
         <BrowserRouter>
           <CanonicalHead />
+          <RouteTelemetry />
           <Suspense fallback={null}>
             <Routes>
               {APP_ROUTE_PATHS.map((routePath) => (
                 <Route key={routePath} path={routePath} element={<Index />} />
               ))}
+              <Route path="/stats" element={<Stats />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

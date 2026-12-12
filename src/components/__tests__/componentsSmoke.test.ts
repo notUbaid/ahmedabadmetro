@@ -55,6 +55,11 @@ describe('Component Module Integrity Smoke Tests', () => {
     expect(mod.default).toBeDefined();
   });
 
+  it('imports Stats telemetry dashboard without errors', async () => {
+    const mod = await import('../../pages/Stats');
+    expect(mod.default).toBeDefined();
+  });
+
   it('imports App root without errors', async () => {
     const mod = await import('../../App');
     expect(mod.default).toBeDefined();

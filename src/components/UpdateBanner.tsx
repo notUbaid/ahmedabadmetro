@@ -3,6 +3,7 @@ import { Sparkles, RefreshCw, X } from 'lucide-react';
 import { subscribeToUpdate, applyUpdate } from '@/lib/pwaUpdate';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t } from '@/lib/i18n';
+import { trackAction } from '@/lib/analytics';
 
 export const UpdateBanner = () => {
   const { language } = useLanguage();
@@ -37,6 +38,7 @@ export const UpdateBanner = () => {
 
   const handleUpdate = () => {
     setIsUpdating(true);
+    trackAction('pwa_update_accept');
     applyUpdate();
   };
 
