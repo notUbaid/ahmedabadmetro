@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { stations } from '../../data/metroData';
+import { stations, getStationById } from '../../data/metroData';
 import {
   stationToSlug,
   slugToStationId,
@@ -172,5 +172,16 @@ describe('SEO & SSG Route Engine (Gate 1)', () => {
     expect(meta.title.length).toBeLessThanOrEqual(63);
     expect(meta.h1).toBe('Sector 1 to Thaltej Metro Time, Route & Fare');
     expect(meta.description).toContain('Sector 1 to Thaltej Metro takes ~65 mins');
+  });
+
+  it('rejects Object.prototype property names in station lookups without crashing', () => {
+    const prototypeKeys = ['toString', 'valueOf', 'constructor', '__proto__', 'hasOwnProperty'];
+    for (const key of prototypeKeys) {
+      expect(getStationById(key)).toBeUndefined();
+      expect(slugToStationId(key)).toBeNull();
+      expect(getStationFromSlug(key)).toBeNull();
+      expect(stationToSlug(key)).toBe(key.toLowerCase().replace(/_/g, '-'));
+    }
+    expect(Object.getPrototypeOf(stations)).toBeNull();
   });
 });

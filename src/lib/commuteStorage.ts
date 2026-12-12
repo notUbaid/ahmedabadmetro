@@ -1,4 +1,5 @@
 import { getISTDate } from './utils';
+import { getStationById } from '@/data/metroData';
 
 const STORAGE_KEY = 'ahmedabad_metro_commute';
 
@@ -24,10 +25,25 @@ export const getISTDateString = (date: Date = getISTDate()): string => {
 export const getCommuteSettings = (): CommuteSettings | null => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      return JSON.parse(stored);
-    }
-  } catch (e) {
+    if (!stored) return null;
+    const parsed: unknown = JSON.parse(stored);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const rec = parsed as Record<string, unknown>;
+    if (!getStationById(typeof rec.homeStation === 'string' ? rec.homeStation : null)) return null;
+    if (!getStationById(typeof rec.workStation === 'string' ? rec.workStation : null)) return null;
+    return {
+      homeStation: rec.homeStation as string,
+      workStation: rec.workStation as string,
+      ...(typeof rec.lastShownHomeToWorkDate === 'string' ? { lastShownHomeToWorkDate: rec.lastShownHomeToWorkDate } : {}),
+      ...(typeof rec.lastShownWorkToHomeDate === 'string' ? { lastShownWorkToHomeDate: rec.lastShownWorkToHomeDate } : {}),
+      ...(typeof rec.homeToWorkDismissCount === 'number' && Number.isFinite(rec.homeToWorkDismissCount)
+        ? { homeToWorkDismissCount: rec.homeToWorkDismissCount }
+        : {}),
+      ...(typeof rec.workToHomeDismissCount === 'number' && Number.isFinite(rec.workToHomeDismissCount)
+        ? { workToHomeDismissCount: rec.workToHomeDismissCount }
+        : {}),
+    };
+  } catch {
     // Gracefully handle malformed or corrupt storage
   }
   return null;

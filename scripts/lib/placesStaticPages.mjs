@@ -36,7 +36,7 @@ function wrapHtml({
   includeLocalizedAlternates = false,
 }) {
   const jsonLdScripts = jsonLdArray
-    .map((obj) => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>`)
+    .map((obj) => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/</g, '\\u003c')}\n</script>`)
     .join('\n    ');
 
   const hreflangs = includeLocalizedAlternates
@@ -52,14 +52,7 @@ function wrapHtml({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script>
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
-    </script>
+    <script>try{var savedTheme=localStorage.getItem('theme');if(savedTheme==='dark'||(!savedTheme&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}</script>
     <title>${title}</title>
     <meta name="title" content="${title}" />
     <meta name="description" content="${description}" />

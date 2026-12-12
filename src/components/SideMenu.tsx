@@ -222,7 +222,7 @@ export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => 
     {
       icon: Coffee,
       label: t('menu.buyCoffee', language),
-      onClick: () => window.open('https://buymeacoffee.com/notUbaid', '_blank'),
+      onClick: () => window.open('https://buymeacoffee.com/notUbaid', '_blank', 'noopener,noreferrer'),
       description: t('menu.buyCoffeeDesc', language),
       customIconColor: 'text-yellow-600 dark:text-yellow-400',
       customBgColor: 'bg-yellow-500/15'

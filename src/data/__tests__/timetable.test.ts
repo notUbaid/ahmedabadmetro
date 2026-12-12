@@ -108,7 +108,8 @@ describe('Timetable Deduplication Logic', () => {
   });
 });
 
-import { getDirectionStr, getCurrentHeadway } from '../timetable';
+import { getDirectionStr, getCurrentHeadway, getAllTrainsForStation, getLastTrainWarnings, getServiceWindow } from '../timetable';
+import { getPlaceLabel } from '../popularPlaces';
 import { stations } from '../metroData';
 
 describe('Timetable Utility Functions', () => {
@@ -145,6 +146,36 @@ describe('Timetable Utility Functions', () => {
     expect(pdpuStation.name).toBe('PDEU');
     expect(pdpuStation.aliases).toContain('PDPU');
     expect(pdpuStation.aliases).toContain('Pandit Deendayal Energy University');
+  });
+
+  it('returns deduplicated daily trains, last-train warnings, service windows, and localized place labels', () => {
+    const wedMorning = new Date('2024-01-03T08:10:00+05:30');
+    const allOhcEn = getAllTrainsForStation('old_high_court', 'en', wedMorning);
+    const allOhcGu = getAllTrainsForStation('old_high_court', 'gu', wedMorning);
+    const allOhcHi = getAllTrainsForStation('old_high_court', 'hi', wedMorning);
+    // 08:15 Red + 08:16 Red deduplicate to one 08:15 Red, plus 08:15 Green = 2 trains
+    expect(allOhcEn).toHaveLength(2);
+    expect(allOhcGu).toHaveLength(2);
+    expect(allOhcHi).toHaveLength(2);
+
+    // Sunday branch check
+    const sunday = new Date('2024-01-07T08:10:00+05:30');
+    expect(Array.isArray(getAllTrainsForStation('pdpu', 'en', sunday))).toBe(true);
+
+    // Afternoon mock train reaches PDPU at 16:06 -> at 15:30 it is 36 mins away (within 60 min warning window)
+    const beforeLastPdpu = new Date('2024-01-03T15:30:00+05:30');
+    const warnings = getLastTrainWarnings('pdpu', 'en', beforeLastPdpu);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0].lastTrainTime).toBe('16:06');
+    expect(warnings[0].minutesRemaining).toBe(36);
+    expect(getLastTrainWarnings('old_high_court', 'gu', new Date('2024-01-03T07:50:00+05:30'))[0].lastTrainTime).toBe('08:16');
+
+    expect(getServiceWindow('old_high_court', wedMorning)).toEqual({ first: '08:15', last: '08:16' });
+    expect(getServiceWindow('unknown_station_id', wedMorning)).toBeNull();
+
+    expect(getPlaceLabel('stadium', 'en')).toBeTruthy();
+    expect(getPlaceLabel('stadium', 'gu')).toBeTruthy();
+    expect(getPlaceLabel('stadium', 'hi')).toBeTruthy();
   });
 });
 

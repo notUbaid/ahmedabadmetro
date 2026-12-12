@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   getCrowdLevel,
   getSimpleCrowdLevel,
@@ -291,6 +291,58 @@ describe('GIFT City Commuter Crowding', () => {
       const crowd = getCrowdAtStation('blue', 'L1-EB-001', 5, 10, ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10']);
       expect(crowd).toBeDefined();
       expect(crowd.level).toBeDefined();
+    });
+
+    it('handles terminal taper-down, weekend moderation, and L4 peak getSimpleCrowdLevel windows', () => {
+      const wedEvening = new Date('2024-01-03T17:30:00+05:30');
+      const sunEvening = new Date('2024-01-07T17:30:00+05:30');
+      const wedMorning = new Date('2024-01-03T09:00:00+05:30');
+      const sunMorning = new Date('2024-01-07T09:00:00+05:30');
+
+      vi.useFakeTimers();
+      vi.setSystemTime(wedEvening);
+      expect(getSimpleCrowdLevel('purple', 'L4-SB-030').level).toBe('heavy');
+
+      vi.setSystemTime(sunEvening);
+      expect(getSimpleCrowdLevel('purple', 'L4-SB-030').level).toBe('moderate');
+
+      vi.setSystemTime(wedMorning);
+      expect(getSimpleCrowdLevel('purple', 'L4-NB-007').level).toBe('heavy');
+
+      vi.setSystemTime(sunMorning);
+      expect(getSimpleCrowdLevel('purple', 'L4-NB-007').level).toBe('moderate');
+      vi.useRealTimers();
+
+      // Fallback without stationList hits early-return service summary
+      const fallbackCorridor = getCrowdLevel('green', 'L3-NB-001', {
+        stationIndex: 2,
+        totalStations: 10,
+        date: wedMorning,
+      });
+      expect(fallbackCorridor.level).toBe('heavy');
+
+      // With stationList, universal terminal taper and weekend moderation apply cleanly
+      const syntheticCorridorStations = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'];
+      const atStartTapering = getCrowdLevel('green', 'L3-NB-001', {
+        stationIndex: 2,
+        stationList: syntheticCorridorStations,
+        date: wedMorning,
+      });
+      expect(atStartTapering.level).toBe('moderate');
+
+      const nearEndTapering = getCrowdLevel('green', 'L3-NB-001', {
+        stationIndex: 6,
+        stationList: syntheticCorridorStations,
+        date: wedMorning,
+      });
+      expect(nearEndTapering.level).toBe('moderate');
+
+      const weekendCorridor = getCrowdLevel('green', 'L3-NB-001', {
+        stationIndex: 5,
+        stationList: syntheticCorridorStations,
+        date: sunMorning,
+      });
+      expect(weekendCorridor.level).toBe('moderate');
     });
   });
 });

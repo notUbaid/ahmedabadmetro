@@ -338,7 +338,7 @@ export const BottomPanel = React.memo(({
                         if (originLocation) {
                           url += `&origin=${originLocation[0]},${originLocation[1]}`;
                         }
-                        window.open(url, '_blank');
+                        window.open(url, '_blank', 'noopener,noreferrer');
                       }}
                       className="flex-1 py-2.5 px-3.5 bg-muted border border-border text-foreground font-medium text-xs sm:text-sm rounded-xl hover:bg-muted/80 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[40px]"
                     >
@@ -359,7 +359,7 @@ export const BottomPanel = React.memo(({
                         if (originLocation) {
                           url += `&origin=${originLocation[0]},${originLocation[1]}`;
                         }
-                        window.open(url, '_blank');
+                        window.open(url, '_blank', 'noopener,noreferrer');
                       }}
                       className="flex-1 py-2.5 px-3.5 bg-blue-600 text-white font-semibold text-xs sm:text-sm rounded-xl shadow-md shadow-blue-600/25 hover:bg-blue-700 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[40px]"
                     >

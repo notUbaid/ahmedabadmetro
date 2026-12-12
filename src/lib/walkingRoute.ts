@@ -64,10 +64,14 @@ export const fetchWalkingRoute = async (
   // 2. Vercel Serverless ORS proxy, foot-walking profile (if deployed with ORS_API_KEY)
   // 3. Public OSRM demo — last resort only: it serves the CAR profile whatever the URL says
   //    (verified: /foot/ and /driving/ return identical routes), so paths follow car roads.
+  const reqLat = userLat.toFixed(4);
+  const reqLng = userLng.toFixed(4);
+  const stLat = stationLat.toFixed(4);
+  const stLng = stationLng.toFixed(4);
   const endpoints = [
-    `${FOOT_ROUTER_BASE}/${userLng},${userLat};${stationLng},${stationLat}?overview=full&geometries=geojson`,
-    `/api/walking-route?startLng=${userLng}&startLat=${userLat}&endLng=${stationLng}&endLat=${stationLat}`,
-    `https://router.project-osrm.org/route/v1/foot/${userLng},${userLat};${stationLng},${stationLat}?overview=full&geometries=geojson`
+    `${FOOT_ROUTER_BASE}/${reqLng},${reqLat};${stLng},${stLat}?overview=full&geometries=geojson`,
+    `/api/walking-route?startLng=${reqLng}&startLat=${reqLat}&endLng=${stLng}&endLat=${stLat}`,
+    `https://router.project-osrm.org/route/v1/foot/${reqLng},${reqLat};${stLng},${stLat}?overview=full&geometries=geojson`
   ];
 
   for (const url of endpoints) {
@@ -98,9 +102,9 @@ export const fetchWalkingRoute = async (
               // Attempt to test an offset towards the street network
               const inlandAngle = Math.atan2(stationLat - userLat, stationLng - userLng);
               const offsetDist = 70; // 70 meters
-              const offsetLat = userLat + (offsetDist / 111320) * Math.sin(inlandAngle);
-              const offsetLng = userLng + (offsetDist / (111320 * Math.cos(userLat * Math.PI / 180))) * Math.cos(inlandAngle);
-              const offsetUrl = `${FOOT_ROUTER_BASE}/${offsetLng},${offsetLat};${stationLng},${stationLat}?overview=full&geometries=geojson`;
+              const offsetLat = (userLat + (offsetDist / 111320) * Math.sin(inlandAngle)).toFixed(4);
+              const offsetLng = (userLng + (offsetDist / (111320 * Math.cos(userLat * Math.PI / 180))) * Math.cos(inlandAngle)).toFixed(4);
+              const offsetUrl = `${FOOT_ROUTER_BASE}/${offsetLng},${offsetLat};${stLng},${stLat}?overview=full&geometries=geojson`;
               const offsetRes = await fetch(offsetUrl, { signal: AbortSignal.timeout(2500) });
               if (offsetRes.ok) {
                 const offsetData = await offsetRes.json();

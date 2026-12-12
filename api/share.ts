@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import {
   type VercelRequest,
   type VercelResponse,
@@ -150,12 +151,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const rawUserAgent = firstQueryValue(req.headers['user-agent']).toLowerCase();
   const isBot = /facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|linkedinbot|discordbot|applebot|applebot-extended|bingbot|googlebot|gptbot|chatgpt-user|perplexitybot|claudebot|anthropic-ai|google-extended|bytespider|ccbot|diffbot|cohere-ai|youbot/i.test(rawUserAgent);
+  const isExplicitPreview = Boolean(firstQueryValue(req.query.preview));
 
   // If a human visitor opens the share API link, redirect them directly into the app
-  if (!isBot && !firstQueryValue(req.query.preview)) {
-    res.writeHead(302, { Location: appUrl.toString() });
+  // Never allow a shared CDN cache to serve a UA-matched bot HTML stub over human redirects
+  if (!isBot && !isExplicitPreview) {
+    res.writeHead(302, {
+      Location: appUrl.toString(),
+      'Cache-Control': 'private, no-store',
+    });
     return res.end();
   }
+
+  const redirectScriptBody = `window.location.replace(${JSON.stringify(appUrl.toString())});`;
+  const redirectScriptHash = createHash('sha256').update(redirectScriptBody, 'utf8').digest('base64');
 
   // Otherwise return full HTML with OpenGraph tags and JSON-LD for rich preview cards and AI engine parsing
   const html = `<!DOCTYPE html>
@@ -188,9 +197,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   <!-- Instant fallback redirect for browsers that render HTML -->
   <meta http-equiv="refresh" content="0;url=${escapeHtml(appUrl.toString())}" />
-  <script>
-    window.location.replace(${JSON.stringify(appUrl.toString())});
-  </script>
+  <script>${redirectScriptBody}</script>
 </head>
 <body style="font-family: system-ui, -apple-system, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #0f172a; color: #f8fafc;">
   <div style="text-align: center; padding: 24px; max-width: 600px;">
@@ -201,7 +208,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 </body>
 </html>`;
 
+  res.setHeader(
+    'Content-Security-Policy',
+    `default-src 'none'; script-src 'sha256-${redirectScriptHash}'; style-src 'unsafe-inline'; img-src 'self' https://www.ahmedabadmetro.site; base-uri 'none'; frame-ancestors 'self'; form-action 'none'`
+  );
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+  if (isExplicitPreview) {
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
+  } else {
+    res.setHeader('Vary', 'Origin, User-Agent');
+    res.setHeader('Cache-Control', 'private, no-store');
+  }
   return res.status(200).send(html);
 }

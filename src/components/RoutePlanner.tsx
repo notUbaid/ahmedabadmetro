@@ -740,7 +740,7 @@ export const RoutePlanner = React.memo(({
     if (!route || !route.departureTime) return;
     const depMins = route.departureMinutes ?? parseTimeToMinutes(route.departureTime);
     const text = `${getJourneyShareText()}\n${getJourneyShareUrl(depMins)}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   const getLineColor = (line?: keyof typeof LINE_COLORS) => {

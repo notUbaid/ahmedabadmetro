@@ -3,8 +3,19 @@ import {
   type VercelResponse,
   AHMEDABAD_BOUNDS,
   applyCorsHeaders,
-  firstQueryValue,
+  checkRateLimit,
+  mapUpstreamStatus,
+  resetRateLimitsForTests,
 } from './_lib/cors.js';
+
+const MAX_CACHE_ENTRIES = 300;
+const CACHE_TTL_MS = 60 * 60 * 1000;
+const routeCache = new Map<string, { timestamp: number; data: unknown }>();
+
+export function resetWalkingRouteStateForTests(): void {
+  routeCache.clear();
+  resetRateLimitsForTests();
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { originAllowed } = applyCorsHeaders(req, res, 'GET, OPTIONS');
@@ -49,6 +60,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
+  // Quantize to ~11m (4 decimals) to minimize GPS precision exposure and prevent cache-busting DoS
+  const qStartLng = sLng.toFixed(4);
+  const qStartLat = sLat.toFixed(4);
+  const qEndLng = eLng.toFixed(4);
+  const qEndLat = eLat.toFixed(4);
+  const cacheKey = `${qStartLng},${qStartLat}->${qEndLng},${qEndLat}`;
+
+  const cached = routeCache.get(cacheKey);
+  if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
+    res.setHeader('X-Cache', 'HIT');
+    return res.status(200).json(cached.data);
+  }
+
   const apiKey = process.env.ORS_API_KEY;
 
   if (!apiKey) {
@@ -58,21 +83,38 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  try {
-    const url = `https://api.openrouteservice.org/v2/directions/foot-walking?api_key=${encodeURIComponent(apiKey)}&start=${rawCoords[0]},${rawCoords[1]}&end=${rawCoords[2]},${rawCoords[3]}`;
+  if (!checkRateLimit(req, 'walking', 40)) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: 'Rate limit exceeded. Please try again shortly.' });
+  }
 
-    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  try {
+    const url = `https://api.openrouteservice.org/v2/directions/foot-walking?start=${encodeURIComponent(qStartLng)},${encodeURIComponent(qStartLat)}&end=${encodeURIComponent(qEndLng)},${encodeURIComponent(qEndLat)}`;
+
+    const response = await fetch(url, {
+      headers: {
+        Authorization: apiKey,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(8000),
+    });
 
     if (!response.ok) {
       const errorData = await response.text();
       console.error('ORS API error response:', response.status, errorData);
-      return res.status(response.status).json({
+      const safeStatus = mapUpstreamStatus(response.status);
+      return res.status(safeStatus).json({
         error: 'ORS API error',
-        status: response.status
+        status: safeStatus,
       });
     }
 
     const data = await response.json();
+    if (routeCache.size >= MAX_CACHE_ENTRIES) {
+      const oldest = routeCache.keys().next().value;
+      if (oldest !== undefined) routeCache.delete(oldest);
+    }
+    routeCache.set(cacheKey, { timestamp: Date.now(), data });
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
     return res.status(200).json(data);
   } catch (error) {

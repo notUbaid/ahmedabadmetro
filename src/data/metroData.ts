@@ -19,8 +19,12 @@ export const LINE_COLORS = {
   purple: '#9333EA',
 } as const;
 
-// All 53 operational stations across Ahmedabad and Gandhinagar
-export const stations: Record<string, Station> = {
+// All 53 operational stations across Ahmedabad and Gandhinagar.
+// Uses a null-prototype dictionary so inherited keys ("toString", "constructor", "__proto__")
+// from crafted URL parameters never resolve as truthy Station records.
+export const stations: Record<string, Station> = Object.assign(
+  Object.create(null) as Record<string, Station>,
+  {
   // Blue Line (East-West) - Thaltej Gam to Vastral Gam
   thaltej_gam: {
     id: 'thaltej_gam',
@@ -505,4 +509,11 @@ export const stations: Record<string, Station> = {
     coordinates: [23.1533555, 72.6855536],
     lines: ['purple']
   },
-};
+}
+);
+
+/** Own-property safe lookup for station IDs from untrusted URL/storage inputs. */
+export const getStationById = (id?: string | null): Station | undefined =>
+  typeof id === 'string' && Object.prototype.hasOwnProperty.call(stations, id)
+    ? stations[id]
+    : undefined;

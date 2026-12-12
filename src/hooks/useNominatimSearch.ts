@@ -40,10 +40,27 @@ export const fetchNominatimSearch = async (
     if (typeof window !== 'undefined' && window.sessionStorage) {
       const stored = sessionStorage.getItem(`nom_${cacheKey}`);
       if (stored) {
-        const parsed = JSON.parse(stored);
+        const parsed: unknown = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          nominatimCache.set(cacheKey, parsed);
-          return parsed;
+          const safeItems: NominatimItem[] = parsed
+            .filter((item): item is NominatimItem =>
+              typeof item === 'object' &&
+              item !== null &&
+              !Array.isArray(item) &&
+              typeof (item as NominatimItem).display_name === 'string'
+            )
+            .slice(0, 10)
+            .map((item) => ({
+              display_name: item.display_name,
+              ...(typeof item.name === 'string' ? { name: item.name } : {}),
+              ...(typeof item.osm_id === 'number' && Number.isFinite(item.osm_id) ? { osm_id: item.osm_id } : {}),
+              ...(typeof item.lat === 'string' ? { lat: item.lat } : {}),
+              ...(typeof item.lon === 'string' ? { lon: item.lon } : {}),
+              ...(typeof item.importance === 'number' && Number.isFinite(item.importance) ? { importance: item.importance } : {}),
+              ...(item.address && typeof item.address === 'object' && !Array.isArray(item.address) ? { address: item.address } : {}),
+            }));
+          nominatimCache.set(cacheKey, safeItems);
+          return safeItems;
         }
       }
     }

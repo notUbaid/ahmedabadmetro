@@ -1,5 +1,21 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { findCommonTrainRoute, analyzeSharedJourneyOverlap, getRouteStopTimes, planRoute, calculateFare, planRouteWithDeparture, calculateJourneyProgress, getAvailableDepartures, type PlannedRoute } from '../routePlanner';
+import {
+  findCommonTrainRoute,
+  analyzeSharedJourneyOverlap,
+  getRouteStopTimes,
+  planRoute,
+  calculateFare,
+  planRouteWithDeparture,
+  planRepresentativeRoute,
+  calculateJourneyProgress,
+  getAvailableDepartures,
+  getDayType,
+  getTransferBufferMinutes,
+  getStationsBetween,
+  getStationOptions,
+  getOrganizedStations,
+  type PlannedRoute,
+} from '../routePlanner';
 import { trainSchedules } from '../../data/timetable';
 import { stations } from '../../data/metroData';
 
@@ -489,6 +505,129 @@ describe('Coordinate with Friend - findCommonTrainRoute', () => {
       expect(overlap!.isSameOriginAsMeetup).toBe(true);
       expect(overlap!.meetupStationId).toBe('paldi');
       expect(overlap!.lastSharedStationId).toBe('vadaj');
+    });
+  });
+
+  describe('Route Utilities & Full Journey Progress Lifecycle', () => {
+    it('resolves dayType, transfer buffers, line station slices, station options, and representative routes', () => {
+      expect(getDayType(new Date('2024-01-03T10:00:00+05:30'))).toBe('Mon-Fri');
+      expect(getDayType(new Date('2024-01-06T10:00:00+05:30'))).toBe('Saturday');
+      expect(getDayType(new Date('2024-01-07T10:00:00+05:30'))).toBe('Sunday');
+
+      expect(getTransferBufferMinutes('old_high_court')).toBeGreaterThanOrEqual(2);
+      expect(getTransferBufferMinutes(undefined)).toBeGreaterThanOrEqual(2);
+
+      const forward = getStationsBetween('blue', 'paldi', 'thaltej');
+      expect(Array.isArray(forward)).toBe(true);
+      const redForward = getStationsBetween('red', 'apmc', 'ranip');
+      expect(redForward.length).toBeGreaterThan(2);
+      const redReverse = getStationsBetween('red', 'ranip', 'apmc');
+      expect(redReverse.length).toBe(redForward.length);
+      expect(getStationsBetween('red', 'unknown_a', 'unknown_b')).toEqual([]);
+
+      const opts = getStationOptions();
+      expect(opts.length).toBeGreaterThanOrEqual(45);
+      const organized = getOrganizedStations();
+      expect(organized.interchanges.length).toBeGreaterThanOrEqual(2);
+      expect(organized.byLine.length).toBeGreaterThanOrEqual(3);
+
+      const rep = planRepresentativeRoute('thaltej_gam', 'vastral_gam', 'Mon-Fri', 540);
+      expect(rep).not.toBeNull();
+      expect(rep!.origin.id).toBe('thaltej_gam');
+      expect(rep!.destination.id).toBe('vastral_gam');
+      expect(planRepresentativeRoute('unknown_origin', 'vastral_gam')).toBeNull();
+
+      expect(analyzeSharedJourneyOverlap(null, [])).toBeNull();
+      expect(getRouteStopTimes(null)).toEqual({});
+    });
+
+    it('tracks upcoming, dwelling, en-route, interchange, bus, unscheduled fallback, and completed journey states', () => {
+      // Multi-line route with Old High Court interchange
+      const route = planRoute('vastral_gam', 'motera_stadium', 'Mon-Fri', 540);
+      expect(route).not.toBeNull();
+      if (!route) return;
+
+      const depMins = route.departureMinutes!;
+      const arrMins = route.arrivalMinutes!;
+
+      const upcomingFar = calculateJourneyProgress(route, depMins - 10, 'en');
+      expect(upcomingFar.status).toBe('upcoming');
+      expect(upcomingFar.progress).toBe(0);
+      expect(upcomingFar.currentStationId).toBe('vastral_gam');
+
+      const upcomingImminent = calculateJourneyProgress(route, depMins - 0.2, 'gu');
+      expect(upcomingImminent.status).toBe('upcoming');
+
+      // Find exact dwell & moving timestamps on first scheduled travel leg
+      const firstTravel = route.steps.find((s) => s.type === 'travel' && s.trainId);
+      expect(firstTravel?.trainId).toBeDefined();
+      const sched = trainSchedules.find((s) => s.id === firstTravel!.trainId)!;
+      const startMins = Number(sched.startTime.split(':')[0]) * 60 + Number(sched.startTime.split(':')[1]);
+      const midStationId = firstTravel!.allStations![1];
+      const midArrMins = startMins + sched.stationTimes[sched.stations.indexOf(midStationId)];
+
+      const dwelling = calculateJourneyProgress(route, midArrMins + 0.1, 'en');
+      expect(dwelling.status).toBe('ongoing');
+      expect(dwelling.isAtStation).toBe(true);
+      expect(dwelling.currentStationId).toBe(midStationId);
+
+      const approaching = calculateJourneyProgress(route, midArrMins - 0.4, 'en');
+      expect(approaching.status).toBe('ongoing');
+      expect(approaching.isAtStation).toBe(false);
+
+      // Interchange window check
+      const ohcIdx = sched.stations.indexOf('old_high_court');
+      if (ohcIdx !== -1) {
+        const interchangeStep = route.steps.find((s) => s.type === 'interchange');
+        if (interchangeStep) {
+          const icStartMins = startMins + sched.stationTimes[ohcIdx];
+          const duringInterchange = calculateJourneyProgress(route, icStartMins + 0.6, 'en');
+          expect(duringInterchange.status).toBe('ongoing');
+          expect(duringInterchange.isAtStation).toBe(true);
+          expect(duringInterchange.currentStationId).toBe('old_high_court');
+        }
+      }
+
+      const completed = calculateJourneyProgress(route, arrMins + 5, 'en');
+      expect(completed.status).toBe('completed');
+      expect(completed.progress).toBe(1);
+      expect(completed.passedStationIds.length).toBeGreaterThan(0);
+
+      // Synthetic fallback (unscheduled travel + feeder bus) branch coverage
+      const syntheticRoute: PlannedRoute = {
+        origin: stations['gnlu'],
+        destination: stations['gift_city'],
+        steps: [
+          { type: 'board', line: 'purple', station: stations['gnlu'] },
+          {
+            type: 'travel',
+            line: 'purple',
+            station: stations['pdpu'],
+            stations: [stations['gnlu'], stations['pdpu']],
+            allStations: ['gnlu', 'pdpu'],
+            stationCount: 1,
+          },
+          {
+            type: 'bus',
+            line: 'purple',
+            station: stations['gnlu'],
+            busDestination: 'GIFT City',
+          },
+        ],
+        totalTime: 25,
+        totalStations: 2,
+        fare: 20,
+        interchangeCount: 0,
+        departureMinutes: 600,
+        arrivalMinutes: 625,
+        departureTime: '10:00',
+        arrivalTime: '10:25',
+      };
+
+      const syntheticMid = calculateJourneyProgress(syntheticRoute, 601, 'en');
+      expect(syntheticMid.status).toBe('ongoing');
+      const syntheticBus = calculateJourneyProgress(syntheticRoute, 622, 'en');
+      expect(syntheticBus.status).toBe('ongoing');
     });
   });
 });

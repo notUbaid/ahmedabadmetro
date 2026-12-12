@@ -331,7 +331,7 @@ export const LiveTrainTrackingDialog = ({
   const handleWhatsAppShare = () => {
     const shareUrl = getShareUrl();
     const text = `${fillShareTemplate(t('share.rideWhatsApp', language))}\n${shareUrl}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

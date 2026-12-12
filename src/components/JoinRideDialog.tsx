@@ -3,7 +3,7 @@ import {
     Train, MapPin, X, ArrowRight, Clock, AlertTriangle,
     CircleDot, Navigation
 } from 'lucide-react';
-import { stations, LINE_COLORS } from '@/data/metroData';
+import { stations, getStationById, LINE_COLORS } from '@/data/metroData';
 import { trainSchedules } from '@/data/timetable';
 import { getStationOptions } from '@/lib/routePlanner';
 import { cn, getISTDate, minutesUntil } from '@/lib/utils';
@@ -79,7 +79,7 @@ export const JoinRideDialog = ({
         // Get destination from params or end of line
         const destStationId = initialDestination || sharedTrain.stations[sharedTrain.stations.length - 1];
         const destIdx = sharedTrain.stations.indexOf(destStationId);
-        const destStation = stations[destStationId];
+        const destStation = getStationById(destStationId);
 
         let direction = 'unknown';
         if (destIdx > -1) {

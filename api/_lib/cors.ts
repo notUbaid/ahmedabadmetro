@@ -102,3 +102,55 @@ export function applyCorsHeaders(
     originAllowed,
   };
 }
+
+const RATE_WINDOW_MS = 60_000;
+const MAX_RATE_BUCKETS = 1000;
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+export function extractClientIp(req: VercelRequest): string {
+  const realIp = firstQueryValue(req.headers?.['x-real-ip']).trim();
+  if (realIp) return realIp;
+  const xff = firstQueryValue(req.headers?.['x-forwarded-for']).trim();
+  if (xff) {
+    const parts = xff.split(',').map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+export function checkRateLimit(req: VercelRequest, scope: string, maxRequestsPerMin = 40): boolean {
+  const now = Date.now();
+  const key = `${scope}:${extractClientIp(req)}`;
+  const entry = rateBuckets.get(key);
+
+  if (!entry || now >= entry.resetAt) {
+    if (rateBuckets.size >= MAX_RATE_BUCKETS) {
+      for (const [k, v] of rateBuckets) {
+        if (now >= v.resetAt) rateBuckets.delete(k);
+      }
+      if (rateBuckets.size >= MAX_RATE_BUCKETS) {
+        const oldest = rateBuckets.keys().next().value;
+        if (oldest !== undefined) rateBuckets.delete(oldest);
+      }
+    }
+    rateBuckets.set(key, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return true;
+  }
+
+  if (entry.count >= maxRequestsPerMin) {
+    return false;
+  }
+
+  entry.count += 1;
+  return true;
+}
+
+export function resetRateLimitsForTests(): void {
+  rateBuckets.clear();
+}
+
+export function mapUpstreamStatus(status: number): number {
+  if (status === 429) return 429;
+  if (status >= 500 && status <= 599) return status;
+  return 502;
+}

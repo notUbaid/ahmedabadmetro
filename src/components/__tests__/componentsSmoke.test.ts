@@ -1,4 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+vi.mock('virtual:pwa-register', () => ({
+  registerSW: vi.fn(() => vi.fn()),
+}));
 
 describe('Component Module Integrity Smoke Tests', () => {
   it('imports RoutePlanner without runtime syntax or reference errors', async () => {

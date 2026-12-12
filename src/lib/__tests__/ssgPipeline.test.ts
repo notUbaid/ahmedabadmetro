@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 import { execSync } from 'child_process';
 import { stations } from '../../data/metroData';
 import { stationToSlug, routeToSlug, METRO_LINES } from '../seoRoutes';
+import { getLandmarkBySlug, getLandmarksNearStation, buildLandmarkSeoMeta, getAllEnrichedLandmarks } from '../landmarkUtils';
 
 const PROJECT_ROOT = process.cwd();
 const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
@@ -266,6 +268,34 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
       expect(fs.existsSync(ardPath)).toBe(true);
       const ard = JSON.parse(fs.readFileSync(ardPath, 'utf8'));
       expect(Array.isArray(ard.entries)).toBe(true);
+      expect(ard.entries.length).toBeGreaterThanOrEqual(3);
+
+      // Verify index.html inline theme script hash matches vercel.json CSP script-src
+      const rootHtml = fs.readFileSync(path.join(PROJECT_ROOT, 'index.html'), 'utf8');
+      const themeMatch = rootHtml.match(/<script>(try\{var savedTheme=[\s\S]*?)<\/script>/);
+      expect(themeMatch).toBeTruthy();
+      const themeHash = createHash('sha256').update(themeMatch![1], 'utf8').digest('base64');
+      const vercelCfg = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'vercel.json'), 'utf8'));
+      const rootHeader = (vercelCfg.headers || []).find((h: { source: string }) => h.source === '/(.*)');
+      const cspHeader = (rootHeader?.headers || []).find((h: { key: string; value: string }) => h.key === 'Content-Security-Policy')?.value || '';
+      expect(cspHeader).toContain(`'sha256-${themeHash}'`);
+
+      // Exercise landmarkUtils resolution, near-station ranking, and SEO meta formatting
+      expect(getLandmarkBySlug('')).toBeNull();
+      expect(getLandmarkBySlug('does-not-exist-xyz')).toBeNull();
+      const kankaria = getLandmarkBySlug('kankaria-lakefront/');
+      expect(kankaria).not.toBeNull();
+      if (kankaria) {
+        const meta = buildLandmarkSeoMeta(kankaria);
+        expect(meta.title.length).toBeGreaterThan(10);
+        expect(meta.description).toContain('Nearest metro station to');
+      }
+      const nearKalupur = getLandmarksNearStation('kalupur', 5);
+      expect(nearKalupur.length).toBeGreaterThan(0);
+      const autoLandmark = getAllEnrichedLandmarks().find((l) => l.primary.lastMileMode !== 'walk' || l.place.n.length > 35);
+      if (autoLandmark) {
+        expect(buildLandmarkSeoMeta(autoLandmark).h1).toContain('Nearest Metro Station');
+      }
 
       const timingsPath = path.join(DIST_DIR, 'timings', 'index.html');
       if (fs.existsSync(timingsPath)) {

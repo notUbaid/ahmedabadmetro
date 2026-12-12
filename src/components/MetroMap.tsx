@@ -2,7 +2,15 @@ import { X, Route, Share2, ArrowRight, Train, Clock, MapPin, Check, Users } from
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { stations, LINE_COLORS, Station } from '@/data/metroData';
+import { stations, getStationById, LINE_COLORS, Station } from '@/data/metroData';
+
+const escapeLeafletHtml = (value: string): string =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 import type { TrainPosition } from '@/data/timetable';
 import { lineStations } from '@/data/segmentTimings';
 import { findNearestByWalking, findClosestStations, getHaversineDistance, estimateWalkingTime } from '@/lib/walkingRoute';
@@ -357,7 +365,7 @@ export const MetroMap = () => {
       setJoinRide({
         isOpen: true,
         trainId: joinTrainId,
-        destination: dest || undefined
+        destination: getStationById(dest)?.id
       });
       // Clean URL (handled below)
     }
@@ -426,20 +434,24 @@ export const MetroMap = () => {
     const routeTo = seoResolved.routePair
       ? seoResolved.routePair.toId
       : (params.get('to') || params.get('destination'));
-    if (routeFrom && routeTo && stations[routeFrom] && stations[routeTo]) {
-      setRoutePlannerOrigin(routeFrom);
-      setRoutePlannerDestination(routeTo);
+    const validatedOrigin = getStationById(routeFrom);
+    const validatedDest = getStationById(routeTo);
+    const resolvedSeoStation = getStationById(seoResolved.stationId);
+    if (validatedOrigin && validatedDest) {
+      setRoutePlannerOrigin(validatedOrigin.id);
+      setRoutePlannerDestination(validatedDest.id);
       setIsRoutePlannerOpen(true);
       setIsPanelExpanded(false);
-    } else if (seoResolved.stationId && stations[seoResolved.stationId]) {
-      setSelectedStation(stations[seoResolved.stationId]);
+    } else if (resolvedSeoStation) {
+      setSelectedStation(resolvedSeoStation);
       if (!seoResolved.guideKey && !effectiveLineKey) {
         setIsPanelExpanded(true);
       }
     } else {
       const stationParam = params.get('station') || params.get('st');
-      if (stationParam && stations[stationParam]) {
-        setSelectedStation(stations[stationParam]);
+      const validatedStation = getStationById(stationParam);
+      if (validatedStation) {
+        setSelectedStation(validatedStation);
         setIsPanelExpanded(true);
       }
     }
@@ -536,7 +548,7 @@ export const MetroMap = () => {
         const isHub = station.isInterchange || ['apmc', 'thaltej_gam', 'vastral_gam', 'mahatma_mandir', 'gift_city', 'kalupur'].includes(station.id);
         const labelIcon = L.divIcon({
           className: `station-label ${isHub ? 'hub-label' : ''}`,
-          html: `<div aria-hidden="true" class="station-name ${station.isUnderground ? 'underground' : ''} ${station.isInterchange ? 'interchange' : ''}">${getStationName(station, language)}</div>`,
+          html: `<div aria-hidden="true" class="station-name ${station.isUnderground ? 'underground' : ''} ${station.isInterchange ? 'interchange' : ''}">${escapeLeafletHtml(getStationName(station, language))}</div>`,
           iconSize: [100, 20],
           iconAnchor: [50, -10],
         });
@@ -1239,8 +1251,12 @@ export const MetroMap = () => {
             }
           };
 
-          // Add tooltip showing train direction
-          marker.bindTooltip(pos.destination, {
+          // Add tooltip showing train direction via text node to avoid raw HTML string interpretation
+          marker.bindTooltip(() => {
+            const span = document.createElement('span');
+            span.textContent = pos.destination;
+            return span;
+          }, {
             permanent: false,
             direction: 'top',
             offset: [0, -8],

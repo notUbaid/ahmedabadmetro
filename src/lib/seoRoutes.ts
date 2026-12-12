@@ -25,7 +25,7 @@ const SLUG_TO_ID_OVERRIDES: Record<string, string> = {
  * e.g. "motera_stadium" -> "motera-stadium", "stadium" -> "sp-stadium"
  */
 export function stationToSlug(stationId: string): string {
-  if (ID_TO_SLUG_OVERRIDES[stationId]) {
+  if (Object.prototype.hasOwnProperty.call(ID_TO_SLUG_OVERRIDES, stationId)) {
     return ID_TO_SLUG_OVERRIDES[stationId];
   }
   return stationId.toLowerCase().replace(/_/g, '-');
@@ -39,19 +39,19 @@ export function slugToStationId(slug: string): string | null {
   if (!slug) return null;
   const normalized = slug.toLowerCase().trim();
 
-  // Check explicit overrides first
-  if (SLUG_TO_ID_OVERRIDES[normalized]) {
+  // Check explicit overrides first (own-property check blocks Object.prototype keys)
+  if (Object.prototype.hasOwnProperty.call(SLUG_TO_ID_OVERRIDES, normalized)) {
     return SLUG_TO_ID_OVERRIDES[normalized];
   }
 
   // Check direct match in station registry
-  if (stations[normalized]) {
+  if (Object.prototype.hasOwnProperty.call(stations, normalized)) {
     return normalized;
   }
 
   // Check underscore conversion
   const withUnderscore = normalized.replace(/-/g, '_');
-  if (stations[withUnderscore]) {
+  if (Object.prototype.hasOwnProperty.call(stations, withUnderscore)) {
     return withUnderscore;
   }
 
@@ -73,7 +73,7 @@ export function slugToStationId(slug: string): string | null {
  */
 export function getStationFromSlug(slug: string): Station | null {
   const id = slugToStationId(slug);
-  return id ? stations[id] || null : null;
+  return id && Object.prototype.hasOwnProperty.call(stations, id) ? stations[id] : null;
 }
 
 /**

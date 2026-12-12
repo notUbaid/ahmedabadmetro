@@ -9,8 +9,9 @@ import {
   isAllowedOrigin,
   resolveSafeAppHost,
 } from '../_lib/cors.js';
+import { createHash } from 'node:crypto';
 import geocodeHandler, { resetGeocodeStateForTests } from '../geocode.js';
-import walkingRouteHandler from '../walking-route.js';
+import walkingRouteHandler, { resetWalkingRouteStateForTests } from '../walking-route.js';
 import shareHandler from '../share.js';
 
 interface MockResState {
@@ -296,6 +297,41 @@ describe('/api/geocode CORS, caching, rate limiting & fallback matrix', () => {
     expect(JSON.stringify(failReq.state.body)).not.toContain('secret-ors-key');
     expect(failReq.state.headers['access-control-allow-origin']).toBe('https://www.ahmedabadmetro.site');
   });
+
+  it('enforces per-IP sliding-window rate limiting on /api/geocode', async () => {
+    resetGeocodeStateForTests();
+    process.env.ORS_API_KEY = 'rate-limit-test-key';
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        features: [
+          {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [72.57, 23.02] },
+            properties: { id: 'mock-spot', name: 'Mock Spot' },
+          },
+        ],
+      }),
+    } as Response);
+
+    for (let i = 0; i < 40; i++) {
+      const { req, res, state } = createMockReqRes({
+        headers: { 'x-forwarded-for': '203.0.113.44' },
+        query: { q: `Unique Uncached Query Spot ${i}` },
+      });
+      await geocodeHandler(req, res);
+      expect(state.statusCode).toBe(200);
+    }
+
+    const blocked = createMockReqRes({
+      headers: { 'x-forwarded-for': '203.0.113.44' },
+      query: { q: 'Unique Uncached Query Spot 41' },
+    });
+    await geocodeHandler(blocked.req, blocked.res);
+    expect(blocked.state.statusCode).toBe(429);
+    expect(blocked.state.headers['retry-after']).toBe('60');
+  });
 });
 
 describe('/api/walking-route CORS, bounds validation & upstream safety', () => {
@@ -304,6 +340,7 @@ describe('/api/walking-route CORS, bounds validation & upstream safety', () => {
 
   beforeEach(() => {
     process.env = { ...originalEnv, ORS_API_KEY: 'test-walking-key' };
+    resetWalkingRouteStateForTests();
     vi.restoreAllMocks();
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected unmocked live fetch'));
   });
@@ -400,6 +437,80 @@ describe('/api/walking-route CORS, bounds validation & upstream safety', () => {
     await walkingRouteHandler(upstreamErr.req, upstreamErr.res);
     expect(upstreamErr.state.statusCode).toBe(502);
     expect(JSON.stringify(upstreamErr.state.body)).not.toContain('secret-walk-key');
+
+    // Upstream 401/403 must also sanitize to 502 without leaking auth state
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 403,
+      text: async () => 'Forbidden',
+    } as Response);
+    const authErr = createMockReqRes({
+      query: { startLng: '72.58', startLat: '23.02', endLng: '72.59', endLat: '23.03' },
+    });
+    await walkingRouteHandler(authErr.req, authErr.res);
+    expect(authErr.state.statusCode).toBe(502);
+  });
+
+  it('sends ORS_API_KEY in Authorization header, quantizes to 4 decimals, caches, and rate-limits', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ features: [{ properties: { summary: { distance: 310, duration: 220 } } }] }),
+    } as Response);
+
+    const first = createMockReqRes({
+      headers: { origin: 'https://www.ahmedabadmetro.site', 'x-forwarded-for': '198.51.100.9' },
+      query: {
+        startLng: '72.571234',
+        startLat: '23.022519',
+        endLng: '72.581149',
+        endLat: '23.031911',
+      },
+    });
+    await walkingRouteHandler(first.req, first.res);
+    expect(first.state.statusCode).toBe(200);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    const [upstreamUrl, upstreamInit] = fetchSpy.mock.calls[0] as [string, RequestInit];
+    expect(upstreamUrl).not.toContain('api_key');
+    expect(upstreamUrl).not.toContain('test-walking-key');
+    expect(upstreamUrl).toContain('start=72.5712,23.0225');
+    expect(upstreamUrl).toContain('end=72.5811,23.0319');
+    expect((upstreamInit?.headers as Record<string, string>)?.Authorization).toBe('test-walking-key');
+
+    // Second request rounding to the same 4 decimals serves quantized memory cache
+    const second = createMockReqRes({
+      headers: { origin: 'https://www.ahmedabadmetro.site', 'x-forwarded-for': '198.51.100.9' },
+      query: {
+        startLng: '72.571249',
+        startLat: '23.022501',
+        endLng: '72.581101',
+        endLat: '23.031944',
+      },
+    });
+    await walkingRouteHandler(second.req, second.res);
+    expect(second.state.statusCode).toBe(200);
+    expect(second.state.headers['x-cache']).toBe('HIT');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    // Exhaust 40-request sliding window for unique coordinate pairs from one IP
+    for (let i = 1; i < 40; i++) {
+      const lng = (72.5 + i * 0.001).toFixed(4);
+      const resRun = createMockReqRes({
+        headers: { 'x-forwarded-for': '198.51.100.9' },
+        query: { startLng: lng, startLat: '23.0200', endLng: '72.5800', endLat: '23.0300' },
+      });
+      await walkingRouteHandler(resRun.req, resRun.res);
+      expect(resRun.state.statusCode).toBe(200);
+    }
+
+    const limited = createMockReqRes({
+      headers: { 'x-forwarded-for': '198.51.100.9' },
+      query: { startLng: '72.6500', startLat: '23.0200', endLng: '72.5800', endLat: '23.0300' },
+    });
+    await walkingRouteHandler(limited.req, limited.res);
+    expect(limited.state.statusCode).toBe(429);
+    expect(limited.state.headers['retry-after']).toBe('60');
   });
 });
 
@@ -466,5 +577,43 @@ describe('/api/share XSS, Host Header Open Redirect & Bot/Human routing', () => 
     expect(html).toContain('Old High Court');
     expect(html).toContain('Gift City');
     expect(html).toContain('9:05 AM');
+  });
+
+  it('prevents human/bot CDN cache poisoning and binds per-response SHA-256 CSP on /api/share', async () => {
+    const human = createMockReqRes({
+      headers: { host: 'www.ahmedabadmetro.site', 'user-agent': 'Mozilla/5.0' },
+      query: { orig: 'paldi', dest: 'thaltej', depMins: '540' },
+    });
+    await shareHandler(human.req, human.res);
+    expect(human.state.statusCode).toBe(302);
+    expect(human.state.headers['cache-control']).toBe('private, no-store');
+
+    const botNonPreview = createMockReqRes({
+      headers: { host: 'www.ahmedabadmetro.site', 'user-agent': 'WhatsApp/2.24' },
+      query: { orig: 'paldi', dest: 'thaltej', depMins: '540' },
+    });
+    await shareHandler(botNonPreview.req, botNonPreview.res);
+    expect(botNonPreview.state.statusCode).toBe(200);
+    expect(botNonPreview.state.headers['cache-control']).toBe('private, no-store');
+    expect(botNonPreview.state.headers['vary']).toBe('Origin, User-Agent');
+
+    const bodyHtml = String(botNonPreview.state.body);
+    const scriptMatch = bodyHtml.match(/<script>(window\.location\.replace\([\s\S]*?\));<\/script>/);
+    expect(scriptMatch).toBeTruthy();
+    const expectedHash = createHash('sha256').update(`${scriptMatch![1]};`, 'utf8').digest('base64');
+    const csp = botNonPreview.state.headers['content-security-policy'];
+    expect(csp).toContain(`'sha256-${expectedHash}'`);
+    const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src')) ?? '';
+    expect(scriptSrc).toContain(`'sha256-${expectedHash}'`);
+    expect(scriptSrc).not.toContain("'unsafe-inline'");
+
+    const explicitPreview = createMockReqRes({
+      headers: { host: 'www.ahmedabadmetro.site', 'user-agent': 'Mozilla/5.0' },
+      query: { orig: 'paldi', dest: 'thaltej', depMins: '540', preview: '1' },
+    });
+    await shareHandler(explicitPreview.req, explicitPreview.res);
+    expect(explicitPreview.state.statusCode).toBe(200);
+    expect(explicitPreview.state.headers['cache-control']).toContain('s-maxage=86400');
+    expect(explicitPreview.state.headers['content-security-policy']).toContain("'sha256-");
   });
 });

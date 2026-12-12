@@ -3,7 +3,10 @@ import {
   type VercelResponse,
   AHMEDABAD_BOUNDS,
   applyCorsHeaders,
+  checkRateLimit,
   firstQueryValue,
+  mapUpstreamStatus,
+  resetRateLimitsForTests,
 } from './_lib/cors.js';
 
 export { AHMEDABAD_BOUNDS };
@@ -133,6 +136,7 @@ function setBoundedCache(key: string, data: unknown): void {
 export function resetGeocodeStateForTests(): void {
   cache.clear();
   lastNominatimTimestamp = 0;
+  resetRateLimitsForTests();
 }
 
 // Upstream rate limit throttling for OSM Nominatim fallback (~1 req/sec)
@@ -222,6 +226,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json(outData);
   }
 
+  if (!checkRateLimit(req, 'geocode', 40)) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: 'Rate limit exceeded. Please try again shortly.' });
+  }
+
   // 3. OpenRouteService geocoding bounded to Ahmedabad/Gandhinagar region
   const apiKey = process.env.ORS_API_KEY;
   if (apiKey) {
@@ -284,7 +293,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json(outData);
     }
 
-    return res.status(response.status).json({ error: 'Geocoding upstream service unavailable' });
+    return res.status(mapUpstreamStatus(response.status)).json({ error: 'Geocoding upstream service unavailable' });
   } catch (error) {
     console.error('All geocoding providers failed:', error);
     return res.status(500).json({ error: 'Failed to geocode query' });

@@ -1,3 +1,20 @@
 {
-  "entries": []
+  "schema": "https://www.ahmedabadmetro.site/.well-known/ard.json",
+  "entries": [
+    {
+      "name": "AhmMetro Concise Guide (llms.txt)",
+      "url": "https://www.ahmedabadmetro.site/llms.txt",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "AhmMetro Full Timetable & Route Matrix (llms-full.txt)",
+      "url": "https://www.ahmedabadmetro.site/llms-full.txt",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "AhmMetro XML Sitemap",
+      "url": "https://www.ahmedabadmetro.site/sitemap.xml",
+      "mediaType": "application/xml"
+    }
+  ]
 }

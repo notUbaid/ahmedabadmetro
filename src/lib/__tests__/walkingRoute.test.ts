@@ -200,5 +200,78 @@ describe('Walking Route Engine', () => {
       expect(route).not.toBeNull();
       expect(route?.station.id).toBe('paldi');
     });
+
+    it('quantizes outbound walking coords to 4 decimals, skips non-JSON OSRM responses, falls back to ORS features, and resolves short/detour paths', async () => {
+      const fetchSpy = vi
+        .spyOn(globalThis, 'fetch')
+        .mockResolvedValueOnce({
+          ok: true,
+          headers: new Headers({ 'content-type': 'text/html' }),
+          json: async () => ({}),
+        } as Response)
+        .mockResolvedValueOnce({
+          ok: true,
+          headers: new Headers({ 'content-type': 'application/json' }),
+          json: async () => ({
+            features: [
+              {
+                properties: { summary: { distance: 540 } },
+                geometry: { coordinates: [[72.5612, 23.0123], [72.564, 23.015]] },
+              },
+            ],
+          }),
+        } as Response);
+
+      const orsResult = await fetchWalkingRoute(23.012349, 72.561234, stations['paldi']);
+      expect(orsResult?.distance).toBe(540);
+      expect(fetchSpy.mock.calls[0][0]).toContain('72.5612,23.0123');
+      expect(fetchSpy.mock.calls[1][0]).toContain('startLng=72.5612&startLat=23.0123');
+
+      // Riverfront-style excessive detour triggers offset inland lookup and uses shorter path
+      vi.spyOn(globalThis, 'fetch')
+        .mockResolvedValueOnce({
+          ok: true,
+          headers: new Headers({ 'content-type': 'application/json' }),
+          json: async () => ({
+            code: 'Ok',
+            routes: [
+              {
+                distance: 3500,
+                duration: 2800,
+                geometry: { coordinates: [[72.5811, 23.0211], [72.563, 23.013]] },
+              },
+            ],
+          }),
+        } as Response)
+        .mockResolvedValueOnce({
+          ok: true,
+          headers: new Headers({ 'content-type': 'application/json' }),
+          json: async () => ({
+            code: 'Ok',
+            routes: [
+              {
+                distance: 1100,
+                duration: 880,
+                geometry: { coordinates: [[72.5805, 23.021], [72.563, 23.013]] },
+              },
+            ],
+          }),
+        } as Response);
+
+      const detourResult = await fetchWalkingRoute(
+        stations['paldi'].coordinates[0] + 0.005,
+        stations['paldi'].coordinates[1],
+        stations['paldi']
+      );
+      expect(detourResult?.distance).toBe(1170);
+
+      // Short (< 150m) L-turn fallback route branch
+      const shortFallback = createFallbackRoute(
+        stations['paldi'].coordinates[0] + 0.0004,
+        stations['paldi'].coordinates[1] + 0.0004,
+        stations['paldi']
+      );
+      expect(shortFallback.geometry).toHaveLength(3);
+    });
   });
 });

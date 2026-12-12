@@ -19,10 +19,33 @@ interface RecentSearch {
   type: 'station' | 'place' | 'landmark' | 'address';
 }
 
+const VALID_RECENT_TYPES = new Set(['station', 'place', 'landmark', 'address']);
+
 const getRecentSearches = (): RecentSearch[] => {
   try {
     const stored = localStorage.getItem(RECENT_SEARCHES_KEY);
-    return stored ? JSON.parse(stored) : [];
+    if (!stored) return [];
+    const parsed: unknown = JSON.parse(stored);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item): item is RecentSearch =>
+        typeof item === 'object' &&
+        item !== null &&
+        typeof (item as RecentSearch).name === 'string' &&
+        typeof (item as RecentSearch).lat === 'number' &&
+        Number.isFinite((item as RecentSearch).lat) &&
+        typeof (item as RecentSearch).lng === 'number' &&
+        Number.isFinite((item as RecentSearch).lng) &&
+        typeof (item as RecentSearch).type === 'string' &&
+        VALID_RECENT_TYPES.has((item as RecentSearch).type)
+      )
+      .slice(0, MAX_RECENT_SEARCHES)
+      .map((item) => ({
+        name: item.name,
+        lat: item.lat,
+        lng: item.lng,
+        type: item.type,
+      }));
   } catch {
     return [];
   }

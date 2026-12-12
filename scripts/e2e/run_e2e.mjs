@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
@@ -482,6 +483,68 @@ async function run() {
     await sleep(400);
     assert(await pageF.locator('text=/404/').isVisible(), 'Unknown path renders 404 NotFound cleanly', errors);
     await seoCtx.close();
+
+    // =========================================================================
+    // SUITE G: Security Hardening, Prototype Lookup Safety & Strict Vercel CSP
+    // =========================================================================
+    console.log('\n[Suite G] Prototype Query Safety & Live Strict Vercel CSP Enforcement');
+    const vercelConfig = JSON.parse(readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
+    const rootHeadersRule = (vercelConfig.headers || []).find((h) => h.source === '/(.*)');
+    const vercelSecurityHeaders = Object.fromEntries(
+      (rootHeadersRule?.headers || []).map((entry) => [entry.key, entry.value])
+    );
+    assert(
+      Boolean(vercelSecurityHeaders['Content-Security-Policy']) &&
+        vercelSecurityHeaders['Cross-Origin-Opener-Policy'] === 'same-origin-allow-popups',
+      'vercel.json exports strict Content-Security-Policy and COOP headers',
+      errors
+    );
+
+    const secCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const pageG = await secCtx.newPage();
+    await pageG.addInitScript(() => {
+      window.__cspViolations = [];
+      document.addEventListener('securitypolicyviolation', (e) => {
+        window.__cspViolations.push({
+          directive: e.violatedDirective,
+          effective: e.effectiveDirective,
+          blockedURI: e.blockedURI,
+          sourceFile: e.sourceFile,
+          lineNumber: e.lineNumber,
+        });
+      });
+    });
+    await pageG.route(`${BASE_URL}/**/*`, async (route) => {
+      const response = await route.fetch();
+      const mergedHeaders = { ...response.headers() };
+      for (const [key, val] of Object.entries(vercelSecurityHeaders)) {
+        if (key.toLowerCase() === 'cache-control' && route.request().url().includes('/assets/')) continue;
+        mergedHeaders[key.toLowerCase()] = val;
+      }
+      await route.fulfill({ response, headers: mergedHeaders });
+    });
+    attachStrictListeners(pageG, 'SuiteG', errors, {
+      ignoreHttpPatterns: [/tile\.openstreetmap\./, /openstreetmap\.fr/],
+    });
+
+    const secRoutes = ['/', '/?station=toString', '/?from=toString&to=valueOf', '/places', '/route/sector-1-to-thaltej'];
+    for (const secPath of secRoutes) {
+      await pageG.goto(`${BASE_URL}${secPath}`, { waitUntil: 'networkidle' });
+      await sleep(500);
+      const hasErrorBoundary = await pageG.locator('#app-error-title').count();
+      assert(hasErrorBoundary === 0, `${secPath}: zero ErrorBoundary crashes under prototype/CSP checks`, errors);
+      const violations = await pageG.evaluate(() => window.__cspViolations || []);
+      assert(
+        violations.length === 0,
+        `${secPath}: zero Content-Security-Policy violations (${JSON.stringify(violations)})`,
+        errors
+      );
+      if (secPath === '/' || secPath.startsWith('/?')) {
+        await pageG.waitForSelector('.leaflet-container', { timeout: 10000 });
+        assert(await pageG.locator('.leaflet-container').isVisible(), `${secPath}: Leaflet map mounts cleanly under strict CSP`, errors);
+      }
+    }
+    await secCtx.close();
 
     console.log(`\n=== E2E SUMMARY: ${errors.length} error(s) ===`);
     if (errors.length > 0) {

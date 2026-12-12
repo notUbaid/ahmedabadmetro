@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { VitePWA } from "vite-plugin-pwa";
@@ -75,16 +75,11 @@ export default defineConfig(({ mode }) => ({
             icons: [{ src: "/pwa-192x192.png", sizes: "192x192" }],
           },
         ],
-        file_handlers: [{ action: "/", accept: { "application/json": [".metro"] } }],
         launch_handler: { client_mode: ["navigate-existing", "auto"] },
-        protocol_handlers: [{ protocol: "web+metro", url: "/?route=%s" }],
         prefer_related_applications: false,
         related_applications: [],
-        share_target: { action: "/share", method: "GET", enctype: "application/x-www-form-urlencoded", params: { title: "title", text: "text", url: "url" } },
         iarc_rating_id: "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
-        widgets: [{ name: "Metro Route", description: "Quick route", tag: "metro-widget", ms_ac_filepath: "/" }],
         edge_side_panel: { preferred_width: 400 },
-        note_taking: { new_note_url: "/" },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any,
       workbox: {
@@ -182,7 +177,7 @@ export default defineConfig(({ mode }) => ({
                 maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
               },
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
               networkTimeoutSeconds: 5,
             },
@@ -253,7 +248,7 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     preserveSymlinks: true,
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   assetsInclude: ["**/*.geojson"],
@@ -285,10 +280,26 @@ export default defineConfig(({ mode }) => ({
     },
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router-dom", "lucide-react"],
-          leaflet: ["leaflet"],
-          data: ["./src/data/metroData.ts", "./src/data/segmentTimings.ts"],
+        manualChunks(id: string) {
+          const normalized = id.replace(/\\/g, '/');
+          if (
+            normalized.includes('/node_modules/react/') ||
+            normalized.includes('/node_modules/react-dom/') ||
+            normalized.includes('/node_modules/react-router/') ||
+            normalized.includes('/node_modules/react-router-dom/') ||
+            normalized.includes('/node_modules/lucide-react/')
+          ) {
+            return 'vendor';
+          }
+          if (normalized.includes('/node_modules/leaflet/')) {
+            return 'leaflet';
+          }
+          if (
+            normalized.endsWith('/src/data/metroData.ts') ||
+            normalized.endsWith('/src/data/segmentTimings.ts')
+          ) {
+            return 'data';
+          }
         },
       },
     },
