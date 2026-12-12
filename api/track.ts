@@ -28,6 +28,7 @@ const VALID_ACTIONS = new Set([
   'coordinate_complete',
   'train_details_open',
   'live_track_click',
+  'guide_open',
   'lang_switch',
   'theme_toggle',
   'pwa_update_accept',
@@ -49,6 +50,7 @@ interface RawTrackEvent {
   theme?: unknown;
   surface?: unknown;
   referrer?: unknown;
+  includeDims?: unknown;
 }
 
 function sanitizePath(rawPath: unknown): string | null {
@@ -104,18 +106,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(429).json({ error: 'Rate limit exceeded' });
   }
 
-  let parsedBody: unknown = req.body;
-  if (typeof req.body === 'string') {
-    if (req.body.length > MAX_BODY_CHARS) {
+  const rawInputBody: unknown = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : req.body;
+  let parsedBody: unknown = rawInputBody;
+  if (typeof rawInputBody === 'string') {
+    if (rawInputBody.length > MAX_BODY_CHARS) {
       return res.status(400).json({ error: 'Payload too large' });
     }
     try {
-      parsedBody = JSON.parse(req.body);
+      parsedBody = JSON.parse(rawInputBody);
     } catch {
       return res.status(400).json({ error: 'Invalid JSON body' });
     }
-  } else if (req.body && typeof req.body === 'object') {
-    const serialized = JSON.stringify(req.body);
+  } else if (rawInputBody && typeof rawInputBody === 'object') {
+    const serialized = JSON.stringify(rawInputBody);
     if (serialized.length > MAX_BODY_CHARS) {
       return res.status(400).json({ error: 'Payload too large' });
     }
@@ -170,14 +173,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ['PFADD', 'stats:uv:all', visitorHash],
         ['PFADD', dayUvKey, visitorHash],
         ['ZINCRBY', 'stats:pages:all', 1, cleanPath],
-        ['ZINCRBY', dayPagesKey, 1, cleanPath],
-        ['HINCRBY', 'stats:dim:surface', surface, 1],
-        ['HINCRBY', 'stats:dim:os', uaInfo.os, 1],
-        ['HINCRBY', 'stats:dim:browser', uaInfo.browser, 1],
-        ['HINCRBY', 'stats:dim:lang', lang, 1],
-        ['HINCRBY', 'stats:dim:theme', theme, 1],
-        ['HINCRBY', 'stats:dim:referrer', referrer, 1]
+        ['ZINCRBY', dayPagesKey, 1, cleanPath]
       );
+      if (ev.includeDims !== false) {
+        commands.push(
+          ['HINCRBY', 'stats:dim:surface', surface, 1],
+          ['HINCRBY', 'stats:dim:os', uaInfo.os, 1],
+          ['HINCRBY', 'stats:dim:browser', uaInfo.browser, 1],
+          ['HINCRBY', 'stats:dim:lang', lang, 1],
+          ['HINCRBY', 'stats:dim:theme', theme, 1],
+          ['HINCRBY', 'stats:dim:referrer', referrer, 1]
+        );
+      }
       touchedDayKey = true;
       touchedDayPages = true;
       touchedDayUv = true;

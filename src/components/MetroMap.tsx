@@ -2008,6 +2008,7 @@ longPressTimer = setTimeout(() => {
           setIsRoutePlannerOpen(true);
         }}
         onOpenGuide={(guide) => {
+          trackAction('guide_open');
           setIsRoutePlannerOpen(false);
           setIsFriendsViewerOpen(false);
           setActiveLineKey(null);
@@ -2156,16 +2157,19 @@ longPressTimer = setTimeout(() => {
             activeGuide={activeGuide}
             activeLineKey={activeLineKey}
             onSelectGuide={(guide) => {
+              if (guide) trackAction('guide_open');
               setActiveLineKey(null);
               setActiveGuide(guide);
             }}
             onSelectLine={(line) => {
+              if (line) trackAction('guide_open');
               setActiveLineKey(line);
               if (line) setActiveGuide(null);
             }}
             onSelectStation={(stationId) => {
               const st = stations[stationId];
               if (!st) return;
+              trackStationClick(st.id, 'guide');
               setActiveGuide(null);
               setActiveLineKey(null);
               setSelectedStation(st);
@@ -2355,6 +2359,7 @@ longPressTimer = setTimeout(() => {
                 <div className="space-y-2 pt-1">
                   <button
                     onClick={() => {
+                      trackAction('live_track_click');
                       setLiveTrackingDialogOpen(true);
                     }}
                     className="w-full py-3 px-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.98] shadow-sm cursor-pointer min-h-[44px]"
@@ -2366,6 +2371,7 @@ longPressTimer = setTimeout(() => {
                   
                   <button
                     onClick={() => {
+                      trackAction('train_details_open');
                       setTrainDetailsDialogOpen(true);
                     }}
                     className="w-full py-3 px-4 rounded-xl font-medium border border-border bg-muted/40 hover:bg-muted text-foreground flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer min-h-[44px]"

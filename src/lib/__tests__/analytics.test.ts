@@ -129,31 +129,47 @@ describe('First-Party Telemetry Client (analytics.ts)', () => {
     expect(detectAppSurface()).toBe('play_app');
   });
 
-  it('ignores /stats page views, deduplicates rapid identical views, and batches non-share events cleanly', async () => {
+  it('ignores /stats page views, flushes page_view immediately once per path with single-session dims, and batches interaction events', async () => {
     vi.useFakeTimers();
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     trackPageView('/stats', 'en');
     flushTelemetry();
-    expect(navigator.sendBeacon).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
 
     trackPageView('/route/paldi-to-thaltej/', 'gu');
     trackPageView('/route/paldi-to-thaltej', 'gu'); // duplicate within 3s window
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const firstBody = JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body)) as {
+      events: Array<{ type: string; path?: string; includeDims?: boolean }>;
+    };
+    expect(firstBody.events).toHaveLength(1);
+    expect(firstBody.events[0].path).toBe('/route/paldi-to-thaltej');
+    expect(firstBody.events[0].includeDims).toBe(true);
+
+    trackPageView('/places', 'en');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const secondBody = JSON.parse(String((fetchMock.mock.calls[1][1] as RequestInit).body)) as {
+      events: Array<{ includeDims?: boolean }>;
+    };
+    expect(secondBody.events[0].includeDims).toBe(false);
+
     trackRouteSearch('paldi', 'thaltej');
     trackStationClick('paldi', 'map');
     trackAction('gps_near_me');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
 
-    expect(navigator.sendBeacon).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(3600);
-    expect(navigator.sendBeacon).toHaveBeenCalledTimes(1);
-
-    const [, blobArg] = (navigator.sendBeacon as ReturnType<typeof vi.fn>).mock.calls[0] as [string, Blob];
-    const parsed = JSON.parse(await blobArg.text()) as { events: Array<{ type: string; path?: string }> };
-    expect(parsed.events.map((e) => e.type)).toEqual(['page_view', 'route_search', 'station_click', 'action']);
-    expect(parsed.events[0].path).toBe('/route/paldi-to-thaltej');
+    vi.advanceTimersByTime(900);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    const batchBody = JSON.parse(String((fetchMock.mock.calls[2][1] as RequestInit).body)) as {
+      events: Array<{ type: string }>;
+    };
+    expect(batchBody.events.map((e) => e.type)).toEqual(['route_search', 'station_click', 'action']);
   });
 
-  it('flushes share_click immediately and falls back to keepalive fetch when sendBeacon fails', () => {
-    const sendBeaconMock = vi.fn(() => false);
+  it('flushes share_click immediately via fetch and uses sendBeacon on visibility hidden unload', () => {
+    const sendBeaconMock = vi.fn(() => true);
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     Object.defineProperty(globalThis, 'navigator', {
       value: { webdriver: false, sendBeacon: sendBeaconMock },
@@ -162,16 +178,15 @@ describe('First-Party Telemetry Client (analytics.ts)', () => {
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     trackShareClick('whatsapp', 'kalupur', 'thaltej');
-    expect(sendBeaconMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe('/api/track');
     expect(init.keepalive).toBe(true);
 
-    // Visibility hidden flush check
+    // Visibility hidden unload flush uses sendBeacon cleanly
     enqueueTelemetry({ type: 'action', name: 'theme_toggle' });
     visibilityStateValue = 'hidden';
     (listeners['visibilitychange'] || []).forEach((fn) => fn());
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(sendBeaconMock).toHaveBeenCalledTimes(1);
   });
 });

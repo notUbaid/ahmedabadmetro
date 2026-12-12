@@ -9,8 +9,9 @@ import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 import { WelcomeOverlay } from "@/components/WelcomeOverlay";
 import { OutageApologyModal } from "@/components/OutageApologyModal";
 import { Analytics } from "@vercel/analytics/react";
-import { stationToSlug, extractLangFromPathname, STATIC_GUIDE_SLUGS, resolveSeoPathname, buildRouteSeoMeta } from "@/lib/seoRoutes";
-import { trackPageView, trackRouteSearch } from "@/lib/analytics";
+import { stationToSlug, slugToStationId, extractLangFromPathname, STATIC_GUIDE_SLUGS, resolveSeoPathname, buildRouteSeoMeta } from "@/lib/seoRoutes";
+import { getStationById } from "@/data/metroData";
+import { trackPageView, trackRouteSearch, trackStationClick } from "@/lib/analytics";
 import Index from "./pages/Index";
 
 const upsertHeadLink = (rel: string, href: string, hreflang?: string) => {
@@ -223,8 +224,29 @@ function RouteTelemetry() {
     const resolved = resolveSeoPathname(location.pathname);
     if (resolved.routePair) {
       trackRouteSearch(resolved.routePair.fromId, resolved.routePair.toId);
+      return;
     }
-  }, [location.pathname, language]);
+
+    const params = new URLSearchParams(location.search);
+    const rawFrom = params.get('orig') || params.get('from');
+    const rawTo = params.get('dest') || params.get('to');
+    if (rawFrom && rawTo) {
+      const fromId = getStationById(rawFrom)?.id || slugToStationId(rawFrom);
+      const toId = getStationById(rawTo)?.id || slugToStationId(rawTo);
+      if (fromId && toId && fromId !== toId) {
+        trackRouteSearch(fromId, toId);
+        return;
+      }
+    }
+
+    const rawStation = params.get('station') || params.get('st');
+    if (rawStation) {
+      const stationId = getStationById(rawStation)?.id || slugToStationId(rawStation);
+      if (stationId) {
+        trackStationClick(stationId, 'seo');
+      }
+    }
+  }, [location.pathname, location.search, language]);
 
   return null;
 }

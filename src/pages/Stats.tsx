@@ -1,27 +1,25 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Activity,
   ArrowLeft,
-  Compass,
+  CheckCircle2,
   Database,
+  Download,
   Eye,
   EyeOff,
-  Globe,
   Lock,
   LogOut,
-  MonitorSmartphone,
+  Radio,
   RefreshCw,
-  Route,
-  Share2,
   ShieldCheck,
-  Smartphone,
-  Train,
-  Users,
 } from 'lucide-react';
-import { getStationById } from '@/data/metroData';
+import { getStationById, LINE_COLORS } from '@/data/metroData';
 
-type RangeOption = 'today' | '7d' | '30d' | '90d' | 'all';
+type RangeOption = 'today' | '7d' | '30d' | '90d';
+type ChartSeriesMode = 'traffic' | 'unique' | 'shares';
+type DemandTab = 'routes' | 'shares' | 'stations';
+type ContentTab = 'pages' | 'actions' | 'referrers';
 
 interface RankedItem {
   key: string;
@@ -39,7 +37,9 @@ interface TimelinePoint {
 
 interface StatsResponse {
   configured: boolean;
-  range: RangeOption;
+  range: string;
+  latencyMs?: number;
+  region?: string;
   generatedAt?: string;
   overview: {
     totalPageViews: number;
@@ -73,62 +73,101 @@ interface StatsResponse {
 
 const SESSION_KEY = 'ahm_stats_admin_token';
 
-const SURFACE_LABELS: Record<string, string> = {
-  play_app: 'Play Store App (Android)',
-  pwa: 'Installed Home PWA',
-  mobile_web: 'Phone Browser',
-  desktop_web: 'Desktop Browser',
+const SURFACE_LABELS: Record<string, { label: string; color: string }> = {
+  play_app: { label: 'Play Store App', color: '#10b981' },
+  pwa: { label: 'Installed PWA', color: '#8b5cf6' },
+  mobile_web: { label: 'Phone Browser', color: '#2563eb' },
+  desktop_web: { label: 'Desktop Browser', color: '#64748b' },
 };
 
-const OS_LABELS: Record<string, string> = {
-  android: 'Android',
-  ios: 'iPhone / iPad (iOS)',
-  desktop: 'Windows / macOS / Linux',
-  other: 'Other OS',
+const OS_LABELS: Record<string, { label: string; color: string }> = {
+  android: { label: 'Android', color: '#10b981' },
+  ios: { label: 'iPhone / iPad', color: '#3b82f6' },
+  desktop: { label: 'Desktop OS', color: '#64748b' },
+  other: { label: 'Other', color: '#94a3b8' },
 };
 
-const BROWSER_LABELS: Record<string, string> = {
-  chrome: 'Chrome / WebView',
-  safari: 'Safari',
-  samsung: 'Samsung Internet',
-  edge: 'Microsoft Edge',
-  firefox: 'Firefox',
-  other: 'Other Browser',
+const BROWSER_LABELS: Record<string, { label: string; color: string }> = {
+  chrome: { label: 'Chrome / WebView', color: '#2563eb' },
+  safari: { label: 'Safari', color: '#0ea5e9' },
+  samsung: { label: 'Samsung Internet', color: '#6366f1' },
+  edge: { label: 'Edge', color: '#0284c7' },
+  firefox: { label: 'Firefox', color: '#f97316' },
+  other: { label: 'Other', color: '#94a3b8' },
 };
 
 const LANG_LABELS: Record<string, string> = {
   en: 'English',
-  gu: 'Gujarati (ગુજરાતી)',
-  hi: 'Hindi (हिन्दी)',
+  gu: 'ગુજરાતી',
+  hi: 'हिन्दी',
 };
 
 const THEME_LABELS: Record<string, string> = {
-  light: 'Light Mode',
-  dark: 'Dark Mode',
+  light: 'Light',
+  dark: 'Dark',
 };
 
 const ACTION_LABELS: Record<string, string> = {
+  route_search: 'Route Searches',
+  station_click: 'Station Taps',
+  fare_view: 'Fare Calculations',
+  timetable_view: 'Timetable Views',
+  share_click: 'Route Share Taps',
   'share:whatsapp': 'WhatsApp Share Taps',
-  'share:native_share': 'Mobile System Share Taps',
-  'share:copy_link': 'Copy Link Share Taps',
-  'share:coordinate_share': 'Coordinated Journey Shares',
-  'share:seo_share': 'SEO Guide/Route Shares',
-  gps_near_me: 'GPS "Near Me" Uses',
+  'share:native_share': 'Mobile System Share Sheet',
+  'share:copy_link': 'Copy Route Link Taps',
+  'share:coordinate_share': 'Coordinated Trip Shares',
+  'share:seo_share': 'SEO Guide Shares',
+  gps_near_me: 'GPS "Near Me" Locate',
   walking_route: 'Walking Routes Drawn',
   coordinate_open: 'Coordinate Viewer Opens',
-  coordinate_complete: 'Coordinated Trips Planned',
-  smart_card_on: 'Smart Card Toggled On',
-  smart_card_off: 'Smart Card Toggled Off',
-  map_open_from_seo: 'SEO Guide -> Live Map Clicks',
+  coordinate_complete: 'Coordinated Trips Synced',
+  live_track_click: 'Live Train Map Opens',
+  train_details_open: 'Train Schedule Dialogs',
+  guide_open: 'Transit Guide Tabs',
+  smart_card_on: 'Smart Card Enabled',
+  smart_card_off: 'Smart Card Disabled',
+  map_open_from_seo: 'SEO -> Live Map Transitions',
   lang_switch: 'Language Switches',
-  theme_toggle: 'Dark/Light Theme Toggles',
-  pwa_update_accept: 'PWA Updates Accepted',
-  'station_source:map': 'Station Taps (Map)',
+  language_switch: 'Language Switches',
+  theme_toggle: 'Dark/Light Toggles',
+  pwa_update_accept: 'PWA Updates Applied',
+  'station_source:map': 'Station Taps (Map Marker)',
   'station_source:search': 'Station Taps (Search)',
+  'station_source:guide': 'Station Taps (Guide)',
+  'station_source:seo': 'Station Taps (Deep Link)',
 };
+
+const REFERRER_LABELS: Record<string, string> = {
+  direct: 'Direct / App Launch',
+  search_google: 'Google Search',
+  share_link: 'Shared Route Link',
+  social: 'Social Referral',
+  referral: 'External Site',
+};
+
+function formatHumanKey(raw: string): string {
+  return raw
+    .replace(/[:_]+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
 
 function fmtNum(n: number | undefined): string {
   return new Intl.NumberFormat('en-IN').format(n || 0);
+}
+
+function fmtShortDate(isoDate: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
+  const [, m, d] = isoDate.split('-');
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${months[Math.max(0, Number(m) - 1)] || m} ${Number(d)}`;
+}
+
+function getLineDotColor(stationId: string): string {
+  const st = getStationById(stationId);
+  const firstLine = st?.lines?.[0];
+  return firstLine ? LINE_COLORS[firstLine] : '#64748b';
 }
 
 function formatPairLabel(pairKey: string): string {
@@ -136,76 +175,341 @@ function formatPairLabel(pairKey: string): string {
   if (parts.length !== 2) return pairKey;
   const fromSt = getStationById(parts[0]);
   const toSt = getStationById(parts[1]);
-  return `${fromSt?.name || parts[0]} → ${toSt?.name || parts[1]}`;
+  return `${fromSt?.name || parts[0]} -> ${toSt?.name || parts[1]}`;
 }
 
-function formatStationLabel(stationId: string): string {
-  return getStationById(stationId)?.name || stationId;
+function formatPageBadge(path: string): string {
+  if (path === '/') return 'App';
+  if (path.startsWith('/route/')) return 'Route';
+  if (path.startsWith('/station/')) return 'Station';
+  if (path.startsWith('/near/') || path === '/places') return 'Place';
+  if (path.startsWith('/gu') || path.startsWith('/hi')) return 'i18n';
+  return 'Guide';
 }
 
-function sortDimension(map: Record<string, number> | undefined, labels?: Record<string, string>): RankedItem[] {
+function normalizeDimension(
+  map: Record<string, number> | undefined,
+  meta?: Record<string, { label: string; color: string }>
+): Array<{ key: string; label: string; count: number; pct: number; color: string }> {
   if (!map) return [];
-  return Object.entries(map)
-    .filter(([, count]) => count > 0)
-    .sort((a, b) => b[1] - a[1])
-    .map(([key, count]) => ({ key: labels?.[key] || key, count }));
+  const entries = Object.entries(map).filter(([, c]) => Number(c) > 0);
+  const total = entries.reduce((acc, [, c]) => acc + Number(c), 0) || 1;
+  return entries
+    .sort((a, b) => Number(b[1]) - Number(a[1]))
+    .map(([key, count]) => ({
+      key,
+      label: meta?.[key]?.label || key,
+      count: Number(count),
+      pct: Math.round((Number(count) / total) * 100),
+      color: meta?.[key]?.color || '#3b82f6',
+    }));
 }
 
-function RankedBarList({
-  title,
-  items,
-  emptyLabel,
-  formatKey,
-  accentClass = 'bg-blue-600 dark:bg-blue-500',
+function TrafficChart({
+  timeline,
+  mode,
+  onModeChange,
 }: {
-  title: string;
-  items: RankedItem[];
-  emptyLabel: string;
-  formatKey?: (key: string) => string;
-  accentClass?: string;
+  timeline: TimelinePoint[];
+  mode: ChartSeriesMode;
+  onModeChange: (m: ChartSeriesMode) => void;
 }) {
-  const maxVal = items[0]?.count || 1;
-  const sum = items.reduce((acc, item) => acc + item.count, 0) || 1;
+  const gradId = useId().replace(/:/g, '');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [chartWidth, setChartWidth] = useState(860);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const syncWidth = () => {
+      const next = Math.round(el.clientWidth);
+      if (next >= 240) setChartWidth(next);
+    };
+    syncWidth();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const seriesMeta = useMemo(() => {
+    if (mode === 'unique') {
+      return {
+        primaryLabel: 'Unique Visitors',
+        primaryColor: '#10b981',
+        secondaryLabel: 'Total Views',
+        secondaryColor: '#64748b',
+        getPrimary: (p: TimelinePoint) => p.uniqueVisitors,
+        getSecondary: (p: TimelinePoint) => p.pageViews,
+      };
+    }
+    if (mode === 'shares') {
+      return {
+        primaryLabel: 'Share Link Opens',
+        primaryColor: '#eab308',
+        secondaryLabel: 'Share Clicks',
+        secondaryColor: '#3b82f6',
+        getPrimary: (p: TimelinePoint) => p.shareHumanOpens,
+        getSecondary: (p: TimelinePoint) => p.shareClicks,
+      };
+    }
+    return {
+      primaryLabel: 'Page Views',
+      primaryColor: '#2563eb',
+      secondaryLabel: 'Route Searches',
+      secondaryColor: '#f59e0b',
+      getPrimary: (p: TimelinePoint) => p.pageViews,
+      getSecondary: (p: TimelinePoint) => p.routeSearches,
+    };
+  }, [mode]);
+
+  const points = timeline.length > 0 ? timeline : [{ date: '', pageViews: 0, uniqueVisitors: 0, routeSearches: 0, shareClicks: 0, shareHumanOpens: 0 }];
+  const maxVal = Math.max(
+    1,
+    ...points.map((p) => Math.max(seriesMeta.getPrimary(p), seriesMeta.getSecondary(p)))
+  );
+  const hasAnySignal = points.some((p) => seriesMeta.getPrimary(p) > 0 || seriesMeta.getSecondary(p) > 0);
+
+  const width = chartWidth;
+  const height = chartWidth < 480 ? 154 : 182;
+  const padL = 8;
+  const padR = 44;
+  const padT = 14;
+  const padB = 22;
+  const plotW = width - padL - padR;
+  const plotH = height - padT - padB;
+
+  const getX = (i: number) =>
+    points.length <= 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
+  const getY = (val: number) => padT + plotH - (Math.max(0, val) / maxVal) * plotH;
+
+  const primaryCoords = points.map((p, i) => ({ x: getX(i), y: getY(seriesMeta.getPrimary(p)) }));
+  const secondaryCoords = points.map((p, i) => ({ x: getX(i), y: getY(seriesMeta.getSecondary(p)) }));
+
+  const primaryLine = primaryCoords.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+  const secondaryLine = secondaryCoords.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+  const areaPath =
+    primaryCoords.length > 0
+      ? `${primaryLine} L${primaryCoords[primaryCoords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${primaryCoords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`
+      : '';
+
+  const activeIdx = hoveredIdx !== null && hoveredIdx < points.length ? hoveredIdx : points.length - 1;
+  const activePoint = points[activeIdx];
+  const tickIndices =
+    points.length <= 2
+      ? points.map((_, i) => i)
+      : [0, Math.floor((points.length - 1) / 2), points.length - 1];
 
   return (
-    <section className="bg-card border border-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-bold text-foreground tracking-tight">{title}</h2>
-        <span className="text-[11px] text-muted-foreground tabular-nums">
-          {items.length} tracked
-        </span>
+    <section className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="text-sm font-bold text-foreground">Activity Trend</h2>
+            <span className="inline-flex items-center gap-2 text-[11px] text-muted-foreground tabular-nums">
+              <span className="inline-flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: seriesMeta.primaryColor }} />
+                {seriesMeta.primaryLabel}:{' '}
+                <strong className="text-foreground font-semibold">{fmtNum(seriesMeta.getPrimary(activePoint))}</strong>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: seriesMeta.secondaryColor }} />
+                {seriesMeta.secondaryLabel}:{' '}
+                <strong className="text-foreground font-semibold">{fmtNum(seriesMeta.getSecondary(activePoint))}</strong>
+              </span>
+              {activePoint.date && (
+                <span className="text-muted-foreground/80">({fmtShortDate(activePoint.date)})</span>
+              )}
+            </span>
+          </div>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-border bg-muted/40 p-0.5">
+          {(
+            [
+              { id: 'traffic', label: 'Views' },
+              { id: 'unique', label: 'Unique' },
+              { id: 'shares', label: 'Shares' },
+            ] as Array<{ id: ChartSeriesMode; label: string }>
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onModeChange(tab.id)}
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                mode === tab.id
+                  ? 'bg-background text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {items.length === 0 ? (
-        <p className="text-xs text-muted-foreground py-6 text-center">{emptyLabel}</p>
-      ) : (
-        <ul className="space-y-2.5">
-          {items.slice(0, 12).map((item) => {
-            const pctWidth = Math.max(4, Math.round((item.count / maxVal) * 100));
-            const sharePct = Math.round((item.count / sum) * 100);
-            const label = formatKey ? formatKey(item.key) : item.key;
+      <div ref={containerRef} className="relative w-full">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="w-full h-auto block overflow-visible select-none touch-pan-y"
+          role="img"
+          aria-label="Daily telemetry trend chart"
+          onMouseLeave={() => setHoveredIdx(null)}
+        >
+          <defs>
+            <linearGradient id={`area-${gradId}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={seriesMeta.primaryColor} stopOpacity="0.24" />
+              <stop offset="100%" stopColor={seriesMeta.primaryColor} stopOpacity="0.01" />
+            </linearGradient>
+          </defs>
+
+          {[0, 0.5, 1].map((frac) => {
+            const y = padT + plotH * (1 - frac);
+            const labelVal = hasAnySignal ? Math.round(maxVal * frac) : Math.round(frac * 10);
             return (
-              <li key={item.key} className="space-y-1">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-medium text-foreground truncate" title={label}>
-                    {label}
-                  </span>
-                  <span className="tabular-nums text-muted-foreground shrink-0">
-                    <strong className="text-foreground font-semibold">{fmtNum(item.count)}</strong>{' '}
-                    <span className="text-[10px]">({sharePct}%)</span>
-                  </span>
-                </div>
-                <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${accentClass} transition-all duration-300`}
-                    style={{ width: `${pctWidth}%` }}
-                  />
-                </div>
-              </li>
+              <g key={frac}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={padL + plotW}
+                  y2={y}
+                  stroke="currentColor"
+                  className="text-border"
+                  strokeDasharray={frac === 0 ? undefined : '3 3'}
+                  strokeWidth="1"
+                />
+                <text
+                  x={padL + plotW + 6}
+                  y={y + 3.5}
+                  fontSize="10"
+                  fill="currentColor"
+                  className="text-muted-foreground tabular-nums"
+                >
+                  {fmtNum(labelVal)}
+                </text>
+              </g>
             );
           })}
-        </ul>
-      )}
+
+          {hasAnySignal && areaPath && (
+            <path d={areaPath} fill={`url(#area-${gradId})`} />
+          )}
+
+          {hasAnySignal && points.length > 1 && (
+            <>
+              <path
+                d={secondaryLine}
+                fill="none"
+                stroke={seriesMeta.secondaryColor}
+                strokeWidth="1.75"
+                strokeDasharray="4 3"
+                strokeLinejoin="round"
+              />
+              <path
+                d={primaryLine}
+                fill="none"
+                stroke={seriesMeta.primaryColor}
+                strokeWidth="2.25"
+                strokeLinejoin="round"
+              />
+            </>
+          )}
+
+          {hasAnySignal && points.length === 1 && (
+            <circle
+              cx={primaryCoords[0].x}
+              cy={primaryCoords[0].y}
+              r="5"
+              fill={seriesMeta.primaryColor}
+            />
+          )}
+
+          {hoveredIdx !== null && primaryCoords[hoveredIdx] && (
+            <g>
+              <line
+                x1={primaryCoords[hoveredIdx].x}
+                y1={padT}
+                x2={primaryCoords[hoveredIdx].x}
+                y2={padT + plotH}
+                stroke="currentColor"
+                className="text-muted-foreground/40"
+                strokeWidth="1"
+              />
+              <circle
+                cx={primaryCoords[hoveredIdx].x}
+                cy={primaryCoords[hoveredIdx].y}
+                r="4"
+                fill={seriesMeta.primaryColor}
+                stroke="hsl(var(--card))"
+                strokeWidth="2"
+              />
+              <circle
+                cx={secondaryCoords[hoveredIdx].x}
+                cy={secondaryCoords[hoveredIdx].y}
+                r="3.5"
+                fill={seriesMeta.secondaryColor}
+                stroke="hsl(var(--card))"
+                strokeWidth="1.5"
+              />
+            </g>
+          )}
+
+          {tickIndices.map((idx) => (
+            <text
+              key={idx}
+              x={getX(idx)}
+              y={height - 4}
+              textAnchor={idx === 0 ? 'start' : idx === points.length - 1 ? 'end' : 'middle'}
+              fontSize="10"
+              fill="currentColor"
+              className="text-muted-foreground tabular-nums"
+            >
+              {fmtShortDate(points[idx]?.date || '')}
+            </text>
+          ))}
+
+          {points.length > 0 && (
+            <rect
+              x={padL}
+              y={padT}
+              width={plotW}
+              height={plotH}
+              fill="transparent"
+              onPointerMove={(e) => {
+                if (points.length <= 1) {
+                  setHoveredIdx(0);
+                  return;
+                }
+                const svgRect = e.currentTarget.ownerSVGElement?.getBoundingClientRect();
+                if (!svgRect || svgRect.width <= 0) return;
+                const localX = ((e.clientX - svgRect.left) / svgRect.width) * width;
+                const ratio = Math.min(1, Math.max(0, (localX - padL) / Math.max(1, plotW)));
+                setHoveredIdx(Math.round(ratio * (points.length - 1)));
+              }}
+              onClick={(e) => {
+                if (points.length <= 1) {
+                  setHoveredIdx(0);
+                  return;
+                }
+                const svgRect = e.currentTarget.ownerSVGElement?.getBoundingClientRect();
+                if (!svgRect || svgRect.width <= 0) return;
+                const localX = ((e.clientX - svgRect.left) / svgRect.width) * width;
+                const ratio = Math.min(1, Math.max(0, (localX - padL) / Math.max(1, plotW)));
+                setHoveredIdx(Math.round(ratio * (points.length - 1)));
+              }}
+            />
+          )}
+        </svg>
+
+        {!hasAnySignal && (
+          <div className="pointer-events-none absolute inset-x-0 top-10 flex justify-center">
+            <span className="px-3 py-1 rounded-full border border-border bg-card/95 text-[11px] text-muted-foreground shadow-sm">
+              No {seriesMeta.primaryLabel.toLowerCase()} recorded in this window yet
+            </span>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -221,15 +525,22 @@ const Stats = () => {
   const [inputCode, setInputCode] = useState('');
   const [showInputCode, setShowInputCode] = useState(false);
   const [range, setRange] = useState<RangeOption>('30d');
+  const [chartMode, setChartMode] = useState<ChartSeriesMode>('traffic');
+  const [demandTab, setDemandTab] = useState<DemandTab>('routes');
+  const [contentTab, setContentTab] = useState<ContentTab>('pages');
+  const [autoRefresh, setAutoRefresh] = useState(true);
   const [data, setData] = useState<StatsResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSetupMissing, setIsSetupMissing] = useState(false);
+  const [trackPingStatus, setTrackPingStatus] = useState<string | null>(null);
 
-  const loadStats = useCallback(async (secret: string, selectedRange: RangeOption) => {
+  const loadStats = useCallback(async (secret: string, selectedRange: RangeOption, silent = false) => {
     if (!secret.trim()) return;
-    setIsLoading(true);
-    setErrorMsg(null);
+    if (!silent) {
+      setIsLoading(true);
+      setErrorMsg(null);
+    }
     setIsSetupMissing(false);
 
     try {
@@ -246,7 +557,6 @@ const Stats = () => {
       const body = (await res.json().catch(() => ({}))) as Partial<StatsResponse> & {
         error?: string;
         code?: string;
-        retryAfterSeconds?: number;
       };
 
       if (res.status === 503 && body.code === 'ADMIN_KEY_NOT_CONFIGURED') {
@@ -268,7 +578,7 @@ const Stats = () => {
       }
 
       if (!res.ok) {
-        setErrorMsg(body.error || `Request failed (${res.status})`);
+        if (!silent) setErrorMsg(body.error || `Request failed (${res.status})`);
         return;
       }
 
@@ -280,9 +590,9 @@ const Stats = () => {
       setPasscode(secret.trim());
       setData(body as StatsResponse);
     } catch {
-      setErrorMsg('Unable to reach /api/stats right now.');
+      if (!silent) setErrorMsg('Unable to reach /api/stats right now.');
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   }, []);
 
@@ -291,6 +601,16 @@ const Stats = () => {
       void loadStats(passcode, range);
     }
   }, [passcode, range, loadStats]);
+
+  useEffect(() => {
+    if (!passcode || !data || !autoRefresh) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadStats(passcode, range, true);
+      }
+    }, 15000);
+    return () => clearInterval(timer);
+  }, [passcode, data, autoRefresh, range, loadStats]);
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -308,52 +628,135 @@ const Stats = () => {
     setInputCode('');
     setData(null);
     setErrorMsg(null);
+    setTrackPingStatus(null);
   };
 
-  const maxTimelinePv = useMemo(() => {
-    if (!data?.timeline?.length) return 1;
-    return Math.max(1, ...data.timeline.map((p) => p.pageViews));
-  }, [data]);
+  const handlePingTrack = async () => {
+    setTrackPingStatus('Checking…');
+    const started = performance.now();
+    try {
+      const res = await fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ events: [] }),
+        credentials: 'same-origin',
+      });
+      const elapsed = Math.round(performance.now() - started);
+      setTrackPingStatus(res.ok ? `Endpoint OK (${res.status} · ${elapsed}ms)` : `HTTP ${res.status}`);
+    } catch {
+      setTrackPingStatus('Unreachable');
+    }
+  };
 
-  const actionItems = useMemo(() => {
-    if (!data?.actions) return [];
-    return Object.entries(data.actions)
-      .filter(([, count]) => count > 0)
-      .sort((a, b) => b[1] - a[1])
-      .map(([key, count]) => ({
-        key,
-        label: ACTION_LABELS[key] || key,
-        count,
+  const handleExportJson = () => {
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ahmmetro-stats-${data.range}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const activeDemandRows = useMemo(() => {
+    if (!data) return [];
+    if (demandTab === 'shares') {
+      return data.topSharedRoutes.map((item) => {
+        const [fromId] = item.key.split('->');
+        return { ...item, label: formatPairLabel(item.key), dot: getLineDotColor(fromId) };
+      });
+    }
+    if (demandTab === 'stations') {
+      return data.topStations.map((item) => ({
+        ...item,
+        label: getStationById(item.key)?.name || item.key,
+        dot: getLineDotColor(item.key),
       }));
+    }
+    return data.topRoutes.map((item) => {
+      const [fromId] = item.key.split('->');
+      return { ...item, label: formatPairLabel(item.key), dot: getLineDotColor(fromId) };
+    });
+  }, [data, demandTab]);
+
+  const activeContentRows = useMemo(() => {
+    if (!data) return [];
+    if (contentTab === 'actions') {
+      return Object.entries(data.actions || {})
+        .filter(([, count]) => count > 0)
+        .sort((a, b) => b[1] - a[1])
+        .map(([key, count]) => ({
+          key,
+          label: ACTION_LABELS[key] || formatHumanKey(key),
+          badge: key.startsWith('share:') ? 'Share' : 'Action',
+          count,
+        }));
+    }
+    if (contentTab === 'referrers') {
+      return Object.entries(data.dimensions?.referrer || {})
+        .filter(([, count]) => count > 0)
+        .sort((a, b) => b[1] - a[1])
+        .map(([key, count]) => ({
+          key,
+          label: REFERRER_LABELS[key] || formatHumanKey(key),
+          badge: key === 'direct' ? 'Direct' : 'Source',
+          count,
+        }));
+    }
+    return data.topPages.map((item) => ({
+      key: item.key,
+      label: item.key,
+      badge: formatPageBadge(item.key),
+      count: item.count,
+    }));
+  }, [data, contentTab]);
+
+  const surfaces = useMemo(() => normalizeDimension(data?.dimensions.surface, SURFACE_LABELS), [data]);
+  const osList = useMemo(() => normalizeDimension(data?.dimensions.os, OS_LABELS), [data]);
+  const browsers = useMemo(() => normalizeDimension(data?.dimensions.browser, BROWSER_LABELS), [data]);
+  const langs = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data.dimensions.lang || {})
+      .filter(([, c]) => c > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, c]) => ({ key: k, label: LANG_LABELS[k] || k, count: c }));
+  }, [data]);
+  const themes = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data.dimensions.theme || {})
+      .filter(([, c]) => c > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, c]) => ({ key: k, label: THEME_LABELS[k] || k, count: c }));
   }, [data]);
 
   if (!data) {
     return (
       <main className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-md bg-card border border-border rounded-3xl p-6 sm:p-7 shadow-xl space-y-5">
+        <div className="w-full max-w-sm bg-card border border-border rounded-2xl p-6 shadow-md space-y-5">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                <Lock className="w-5 h-5" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <Lock className="w-4 h-4" />
               </div>
               <div>
-                <h1 className="text-lg font-extrabold tracking-tight">AhmMetro Stats</h1>
-                <p className="text-xs text-muted-foreground">Protected owner telemetry console</p>
+                <h1 className="text-base font-bold tracking-tight">AhmMetro Telemetry</h1>
+                <p className="text-xs text-muted-foreground">Owner analytics access</p>
               </div>
             </div>
             <Link
               to="/"
-              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground px-2 py-1.5 rounded-lg hover:bg-muted transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Map</span>
             </Link>
           </div>
 
-          <form onSubmit={handleUnlock} className="space-y-3.5">
+          <form onSubmit={handleUnlock} className="space-y-3">
             <div className="space-y-1.5">
-              <label htmlFor="stats-passcode" className="block text-xs font-semibold text-foreground">
-                Admin Passcode
+              <label htmlFor="stats-passcode" className="block text-xs font-medium text-foreground">
+                Passcode
               </label>
               <div className="relative">
                 <input
@@ -365,7 +768,7 @@ const Stats = () => {
                   onChange={(e) => setInputCode(e.target.value)}
                   placeholder="Enter passcode"
                   autoFocus
-                  className="w-full h-11 px-3.5 pr-11 rounded-xl border border-input bg-background text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600/40"
+                  className="w-full h-10 px-3 pr-10 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/40"
                 />
                 <button
                   type="button"
@@ -381,302 +784,424 @@ const Stats = () => {
             {errorMsg && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300 font-medium leading-relaxed"
+                className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300"
               >
                 {errorMsg}
               </div>
             )}
 
             {isSetupMissing && (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-xs space-y-1.5 text-amber-800 dark:text-amber-300">
-                <p className="font-semibold">Vercel Environment Setup Required</p>
-                <p>Set <code className="font-mono">STATS_ADMIN_KEY</code> plus Upstash Redis variables in Vercel Project Settings:</p>
-                <ul className="list-disc pl-4 space-y-0.5 font-mono text-[11px]">
-                  <li>STATS_ADMIN_KEY</li>
-                  <li>UPSTASH_REDIS_REST_URL</li>
-                  <li>UPSTASH_REDIS_REST_TOKEN</li>
-                </ul>
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs space-y-1 text-amber-800 dark:text-amber-300">
+                <p className="font-semibold">Missing Vercel Env Variables</p>
+                <p className="font-mono text-[11px]">STATS_ADMIN_KEY · KV_REST_API_URL · KV_REST_API_TOKEN</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={isLoading || !inputCode.trim()}
-              className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
             >
               {isLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
               <span>{isLoading ? 'Verifying…' : 'Unlock Analytics'}</span>
             </button>
           </form>
-
-          <p className="text-[11px] text-muted-foreground text-center leading-relaxed">
-            Zero-PII telemetry. Protected by constant-time hashing and strict 5-attempt brute-force lockout.
-          </p>
         </div>
       </main>
     );
   }
 
+  const demandMax = activeDemandRows[0]?.count || 1;
+  const demandSum = activeDemandRows.reduce((a, b) => a + b.count, 0) || 1;
+  const contentMax = activeContentRows[0]?.count || 1;
+  const contentSum = activeContentRows.reduce((a, b) => a + b.count, 0) || 1;
+  const langSum = langs.reduce((a, b) => a + b.count, 0) || 1;
+  const themeSum = themes.reduce((a, b) => a + b.count, 0) || 1;
+
   return (
     <main className="min-h-screen bg-background text-foreground pb-10">
-      <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link
-              to="/"
-              className="p-2 rounded-xl border border-border bg-background hover:bg-muted transition-colors"
-              aria-label="Back to AhmMetro Map"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-            <div>
-              <h1 className="text-base sm:text-lg font-extrabold tracking-tight flex items-center gap-2">
-                <Activity className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span>AhmMetro Telemetry</span>
-              </h1>
-              <p className="text-[11px] text-muted-foreground">
-                First-party · Cookie-less · Upstash Redis
-              </p>
+      <header className="md:sticky md:top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2.5 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Link
+                to="/"
+                className="p-2 rounded-lg border border-border bg-card hover:bg-muted transition-colors shrink-0"
+                aria-label="Back to AhmMetro Map"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </Link>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h1 className="text-base font-bold tracking-tight truncate">AhmMetro Telemetry</h1>
+                  {data.configured && (
+                    <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      Redis {data.region || 'bom1'} {data.latencyMs !== undefined ? `· ${data.latencyMs}ms` : ''}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  Cookie-less transit analytics · IST timezone
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-border bg-muted/40 p-0.5">
-              {(['today', '7d', '30d', '90d', 'all'] as RangeOption[]).map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => setRange(opt)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                    range === opt
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {opt === 'today' ? 'Today' : opt === 'all' ? 'All' : opt.toUpperCase()}
-                </button>
-              ))}
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto">
+            <div className="flex items-center gap-1 sm:gap-1.5">
+              <div className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5">
+                {(['today', '7d', '30d', '90d'] as RangeOption[]).map((opt) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setRange(opt)}
+                    className={`px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                      range === opt
+                        ? 'bg-card text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {opt === 'today' ? 'Today' : opt.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setAutoRefresh((v) => !v)}
+                aria-pressed={autoRefresh}
+                className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
+                  autoRefresh
+                    ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                    : 'border-border bg-card text-muted-foreground hover:text-foreground'
+                }`}
+                title="Auto-refresh every 15s"
+              >
+                <Radio className="w-3.5 h-3.5" />
+                <span>Live</span>
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => void loadStats(passcode, range)}
-              disabled={isLoading}
-              aria-label="Refresh statistics"
-              className="p-2 rounded-xl border border-border bg-background hover:bg-muted transition-colors disabled:opacity-50 cursor-pointer"
-            >
-              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            </button>
+            <div className="flex items-center gap-1 sm:gap-1.5">
+              <button
+                type="button"
+                onClick={() => void loadStats(passcode, range)}
+                disabled={isLoading}
+                aria-label="Refresh statistics"
+                className="p-1.5 sm:p-2 rounded-lg border border-border bg-card hover:bg-muted transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              </button>
 
-            <button
-              type="button"
-              onClick={handleLockOut}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-background hover:bg-muted text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Lock</span>
-            </button>
+              <button
+                type="button"
+                onClick={handleExportJson}
+                aria-label="Export JSON snapshot"
+                className="p-1.5 sm:p-2 rounded-lg border border-border bg-card hover:bg-muted transition-colors cursor-pointer"
+                title="Export JSON"
+              >
+                <Download className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleLockOut}
+                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Lock</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
         {!data.configured && (
-          <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 flex items-start gap-3">
-            <Database className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-            <div className="text-xs space-y-1">
-              <p className="font-bold text-foreground">Upstash Redis is not connected yet</p>
-              <p className="text-muted-foreground leading-relaxed">
-                Passcode authentication succeeded, but persistent counters need Upstash Redis enabled. Add the Upstash integration on Vercel (<code className="font-mono">UPSTASH_REDIS_REST_URL</code> and <code className="font-mono">UPSTASH_REDIS_REST_TOKEN</code>) and redeploy to start recording long-term analytics.
+          <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 flex items-start gap-2.5 text-xs">
+            <Database className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="space-y-0.5">
+              <p className="font-semibold text-foreground">Upstash Redis env variables missing</p>
+              <p className="text-muted-foreground">
+                Add <code className="font-mono">KV_REST_API_URL</code> and <code className="font-mono">KV_REST_API_TOKEN</code> in Vercel and redeploy.
               </p>
             </div>
           </div>
         )}
 
-        {/* Primary KPI Row */}
-        <section className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        {/* Unified KPI Ledger (crisp 1px hairlines on 2x2 mobile & 4x1 desktop) */}
+        <section className="bg-border border border-border rounded-2xl grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden">
           {[
             {
               label: 'Page Visits',
-              val: data.overview.totalPageViews,
-              sub: `${fmtNum(data.overview.todayPageViews)} today`,
-              icon: Globe,
+              val: fmtNum(data.overview.totalPageViews),
+              sub: `+${fmtNum(data.overview.todayPageViews)} today`,
             },
             {
               label: 'Unique Visitors',
-              val: data.overview.totalUniqueVisitors,
-              sub: `${fmtNum(data.overview.todayUniqueVisitors)} today`,
-              icon: Users,
+              val: fmtNum(data.overview.totalUniqueVisitors),
+              sub: `+${fmtNum(data.overview.todayUniqueVisitors)} today`,
             },
             {
-              label: 'Route Searches',
-              val: data.overview.totalRouteSearches,
-              sub: `${fmtNum(data.overview.todayRouteSearches)} today`,
-              icon: Route,
+              label: 'Route Plans & Stations',
+              val: fmtNum(data.overview.totalRouteSearches),
+              sub: `${fmtNum(data.overview.totalStationClicks)} station taps · +${fmtNum(data.overview.todayRouteSearches)} today`,
             },
             {
-              label: 'Station Clicks',
-              val: data.overview.totalStationClicks,
-              sub: `${fmtNum(data.topStations.length)} stations`,
-              icon: Train,
-            },
-            {
-              label: 'Share Clicks / Opens',
-              val: data.overview.totalShareClicks + data.overview.totalShareHumanOpens,
-              sub: `${fmtNum(data.overview.totalShareHumanOpens)} link opens · ${fmtNum(data.overview.totalShareBotPreviews)} previews`,
-              icon: Share2,
+              label: 'Shares & Link Opens',
+              val: fmtNum(data.overview.totalShareClicks + data.overview.totalShareHumanOpens),
+              sub: `${fmtNum(data.overview.totalShareHumanOpens)} opened · ${fmtNum(data.overview.totalShareBotPreviews)} previews`,
             },
           ].map((kpi) => (
-            <div key={kpi.label} className="bg-card border border-border rounded-2xl p-4 space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-muted-foreground">
-                <span className="text-xs font-medium">{kpi.label}</span>
-                <kpi.icon className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              </div>
-              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-foreground">
-                {fmtNum(kpi.val)}
+            <div key={kpi.label} className="bg-card p-4 sm:px-5 sm:py-4 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">{kpi.label}</p>
+              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground">
+                {kpi.val}
               </p>
               <p className="text-[11px] text-muted-foreground tabular-nums truncate">{kpi.sub}</p>
             </div>
           ))}
         </section>
 
-        {/* Daily Time Series Bar Chart */}
-        <section className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-sm font-bold text-foreground">Daily Traffic & Search Volume (IST)</h2>
-              <p className="text-[11px] text-muted-foreground">
-                Page views (blue) overlaid with route searches per day
-              </p>
-            </div>
-            <span className="text-[11px] text-muted-foreground tabular-nums">
-              {data.timeline[0]?.date} — {data.timeline[data.timeline.length - 1]?.date}
-            </span>
-          </div>
+        {/* Interactive Activity Chart */}
+        <TrafficChart timeline={data.timeline} mode={chartMode} onModeChange={setChartMode} />
 
-          <div className="h-36 flex items-end gap-1 pt-2 overflow-x-auto">
-            {data.timeline.map((point) => {
-              const pvH = point.pageViews > 0 ? Math.max(8, Math.round((point.pageViews / maxTimelinePv) * 100)) : 3;
-              const rsH = point.routeSearches > 0 ? Math.max(6, Math.round((point.routeSearches / maxTimelinePv) * 100)) : 0;
-              return (
-                <div
-                  key={point.date}
-                  title={`${point.date}: ${point.pageViews} views · ${point.uniqueVisitors} unique · ${point.routeSearches} searches · ${point.shareClicks} shares`}
-                  className="flex-1 min-w-[8px] h-full flex flex-col justify-end items-center gap-0.5 group relative"
-                >
-                  <div className="w-full h-full flex items-end justify-center gap-px">
-                    <div
-                      className="w-full max-w-[14px] rounded-t bg-blue-600/80 dark:bg-blue-500/80 group-hover:bg-blue-600 transition-all"
-                      style={{ height: `${pvH}%` }}
-                    />
-                    {rsH > 0 && (
-                      <div
-                        className="w-1/2 max-w-[7px] rounded-t bg-amber-500/90 transition-all"
-                        style={{ height: `${rsH}%` }}
-                      />
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Rankings: Routes, Stations, Pages, Shared Links */}
+        {/* Dual Tabbed Data Workbench */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <RankedBarList
-            title="Most Searched Routes"
-            items={data.topRoutes}
-            formatKey={formatPairLabel}
-            emptyLabel="No route searches recorded yet."
-            accentClass="bg-blue-600 dark:bg-blue-500"
-          />
-          <RankedBarList
-            title="Most Explored Stations"
-            items={data.topStations}
-            formatKey={formatStationLabel}
-            emptyLabel="No station clicks recorded yet."
-            accentClass="bg-emerald-600 dark:bg-emerald-500"
-          />
-          <RankedBarList
-            title="Top Pages Visited"
-            items={data.topPages}
-            emptyLabel="No page views recorded yet."
-            accentClass="bg-indigo-600 dark:bg-indigo-400"
-          />
-          <RankedBarList
-            title="Most Shared Routes (/api/share)"
-            items={data.topSharedRoutes}
-            formatKey={formatPairLabel}
-            emptyLabel="No shared route clicks recorded yet."
-            accentClass="bg-amber-500"
-          />
-        </section>
+          {/* Metro Demand Panel */}
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-foreground">Metro Demand</h2>
+              <div className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5">
+                {(
+                  [
+                    { id: 'routes', label: `Routes (${data.topRoutes.length})` },
+                    { id: 'shares', label: `Shared (${data.topSharedRoutes.length})` },
+                    { id: 'stations', label: `Stations (${data.topStations.length})` },
+                  ] as Array<{ id: DemandTab; label: string }>
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setDemandTab(t.id)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                      demandTab === t.id
+                        ? 'bg-background text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-        {/* Device, App Surface & Locale Split */}
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <RankedBarList
-            title="App Surface (Phone vs Play App vs PWA)"
-            items={sortDimension(data.dimensions.surface, SURFACE_LABELS)}
-            emptyLabel="No surface data yet."
-            accentClass="bg-cyan-600 dark:bg-cyan-400"
-          />
-          <RankedBarList
-            title="Operating Systems & Browsers"
-            items={[
-              ...sortDimension(data.dimensions.os, OS_LABELS),
-              ...sortDimension(data.dimensions.browser, BROWSER_LABELS),
-            ]}
-            emptyLabel="No device/browser data yet."
-            accentClass="bg-sky-600 dark:bg-sky-400"
-          />
-          <RankedBarList
-            title="Referrers, Language & Theme"
-            items={[
-              ...sortDimension(data.dimensions.referrer),
-              ...sortDimension(data.dimensions.lang, LANG_LABELS),
-              ...sortDimension(data.dimensions.theme, THEME_LABELS),
-            ]}
-            emptyLabel="No locale or referrer data yet."
-            accentClass="bg-purple-600 dark:bg-purple-400"
-          />
-        </section>
-
-        {/* User Actions Breakdown */}
-        <section className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold text-foreground flex items-center gap-2">
-              <Compass className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Feature Interactions & Funnel Actions</span>
-            </h2>
-            <span className="text-[11px] text-muted-foreground">Cumulative events</span>
+            {activeDemandRows.length === 0 ? (
+              <p className="text-xs text-muted-foreground py-8 text-center">
+                {demandTab === 'routes'
+                  ? 'Route plans from RoutePlanner and shared links appear here.'
+                  : demandTab === 'shares'
+                    ? 'Opened /api/share links and share taps appear here.'
+                    : 'Tapped map stations and search selections appear here.'}
+              </p>
+            ) : (
+              <ul className="divide-y divide-border/60">
+                {activeDemandRows.slice(0, 12).map((row, idx) => {
+                  const pctBar = Math.max(4, Math.round((row.count / demandMax) * 100));
+                  const pctShare = Math.round((row.count / demandSum) * 100);
+                  return (
+                    <li key={row.key} className="py-2 first:pt-0 last:pb-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="flex items-center gap-2 min-w-0 font-medium text-foreground">
+                          <span className="text-[11px] text-muted-foreground w-4 tabular-nums shrink-0">{idx + 1}.</span>
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: row.dot }} />
+                          <span className="truncate">{row.label}</span>
+                        </span>
+                        <span className="tabular-nums text-muted-foreground shrink-0">
+                          <strong className="text-foreground font-semibold">{fmtNum(row.count)}</strong>{' '}
+                          <span className="text-[10px]">({pctShare}%)</span>
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
+                          style={{ width: `${pctBar}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
 
-          {actionItems.length === 0 ? (
-            <p className="text-xs text-muted-foreground py-4 text-center">No feature actions logged yet.</p>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-              {actionItems.map((act) => (
-                <div key={act.key} className="rounded-xl border border-border/70 bg-muted/25 px-3 py-2.5 space-y-0.5">
-                  <p className="text-[11px] text-muted-foreground truncate" title={act.label}>
-                    {act.label}
-                  </p>
-                  <p className="text-lg font-bold tabular-nums text-foreground">{fmtNum(act.count)}</p>
-                </div>
-              ))}
+          {/* Content & Actions Panel */}
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-foreground">Pages & Interactions</h2>
+              <div className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5">
+                {(
+                  [
+                    { id: 'pages', label: `Pages (${data.topPages.length})` },
+                    { id: 'actions', label: 'Actions' },
+                    { id: 'referrers', label: 'Sources' },
+                  ] as Array<{ id: ContentTab; label: string }>
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setContentTab(t.id)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                      contentTab === t.id
+                        ? 'bg-background text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
+
+            {activeContentRows.length === 0 ? (
+              <p className="text-xs text-muted-foreground py-8 text-center">
+                {contentTab === 'pages'
+                  ? 'Visited pages across /, /route/*, /station/*, and guides appear here.'
+                  : contentTab === 'actions'
+                    ? 'GPS taps, walking routes, WhatsApp shares, and Smart Card toggles appear here.'
+                    : 'Google Search, Direct, and WhatsApp referrers appear here.'}
+              </p>
+            ) : (
+              <ul className="divide-y divide-border/60">
+                {activeContentRows.slice(0, 12).map((row) => {
+                  const pctBar = Math.max(4, Math.round((row.count / contentMax) * 100));
+                  const pctShare = Math.round((row.count / contentSum) * 100);
+                  return (
+                    <li key={row.key} className="py-2 first:pt-0 last:pb-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-semibold text-muted-foreground shrink-0">
+                            {row.badge}
+                          </span>
+                          <span className="font-medium text-foreground truncate">{row.label}</span>
+                        </span>
+                        <span className="tabular-nums text-muted-foreground shrink-0">
+                          <strong className="text-foreground font-semibold">{fmtNum(row.count)}</strong>{' '}
+                          <span className="text-[10px]">({pctShare}%)</span>
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300"
+                          style={{ width: `${pctBar}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
         </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground pt-1">
-          <span className="inline-flex items-center gap-1.5">
-            <MonitorSmartphone className="w-3.5 h-3.5" />
-            <span>Zero PII stored: no IP addresses, no GPS coordinates, no cross-site cookies.</span>
-          </span>
+        {/* Audience & Environment Breakdown — cleanly separated per dimension */}
+        <section className="bg-border border border-border rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden">
+          {[
+            { title: 'App Surface', rows: surfaces, empty: 'No surface sessions yet.' },
+            { title: 'Operating System', rows: osList, empty: 'No OS sessions yet.' },
+            { title: 'Phone & Web Browsers', rows: browsers, empty: 'No browser sessions yet.' },
+          ].map((col) => (
+            <div key={col.title} className="bg-card p-4 sm:p-5 space-y-3">
+              <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{col.title}</h2>
+              {col.rows.length === 0 ? (
+                <p className="text-xs text-muted-foreground py-2">{col.empty}</p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {col.rows.map((item) => (
+                    <li key={item.key} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-medium text-foreground truncate">{item.label}</span>
+                        <span className="tabular-nums text-muted-foreground shrink-0">
+                          <strong className="text-foreground font-semibold">{fmtNum(item.count)}</strong> · {item.pct}%
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{ width: `${Math.max(4, item.pct)}%`, backgroundColor: item.color }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+
+          {/* Language & Theme Ratio Column */}
+          <div className="bg-card p-4 sm:p-5 space-y-4">
+            <div className="space-y-2">
+              <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Language</h2>
+              {langs.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No locale data yet.</p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {langs.map((l) => (
+                    <span
+                      key={l.key}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-muted/60 text-xs font-medium tabular-nums"
+                    >
+                      <span>{l.label}</span>
+                      <strong className="text-foreground">{Math.round((l.count / langSum) * 100)}%</strong>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Theme</h2>
+              {themes.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No theme data yet.</p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {themes.map((th) => (
+                    <span
+                      key={th.key}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-muted/60 text-xs font-medium tabular-nums"
+                    >
+                      <span>{th.label}</span>
+                      <strong className="text-foreground">{Math.round((th.count / themeSum) * 100)}%</strong>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Footer Diagnostics */}
+        <footer className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground pt-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePingTrack}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-card hover:bg-muted text-foreground font-medium transition-colors cursor-pointer"
+            >
+              <Activity className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <span>Verify /api/track</span>
+            </button>
+            {trackPingStatus && (
+              <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                {trackPingStatus}
+              </span>
+            )}
+          </div>
           {data.generatedAt && (
-            <span className="inline-flex items-center gap-1">
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>Snapshot {new Date(data.generatedAt).toLocaleString()}</span>
+            <span className="text-[11px] tabular-nums">
+              Zero PII stored · Synced {new Date(data.generatedAt).toLocaleTimeString()}
             </span>
           )}
         </footer>

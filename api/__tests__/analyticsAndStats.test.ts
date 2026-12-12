@@ -529,5 +529,29 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
     });
     await statsHandler(upstreamFail.req, upstreamFail.res);
     expect(upstreamFail.state.statusCode).toBe(502);
+
+    // Verify raw Buffer request body parsing on both /api/track and /api/stats + includeDims: false savings
+    resetRateLimitsForTests();
+    const bufferFetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => [{ result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }],
+    } as Response);
+    const bufferTrack = createMockReqRes({
+      method: 'POST',
+      body: Buffer.from(JSON.stringify({ events: [{ type: 'page_view', path: '/fare', includeDims: false }] }), 'utf8'),
+    });
+    await trackHandler(bufferTrack.req, bufferTrack.res);
+    expect(bufferTrack.state.statusCode).toBe(202);
+    expect(bufferTrack.state.body).toEqual({ ok: true, accepted: 1, persisted: true });
+    expect(String((bufferFetchSpy.mock.calls[0][1] as RequestInit).body)).not.toContain('stats:dim:');
+
+    delete process.env.UPSTASH_REDIS_REST_URL;
+    const bufferStats = createMockReqRes({
+      method: 'POST',
+      headers: { 'x-real-ip': '198.51.100.201' },
+      body: Buffer.from(JSON.stringify({ passcode: 'test-passcode-xyz', range: '30d' }), 'utf8'),
+    });
+    await statsHandler(bufferStats.req, bufferStats.res);
+    expect(bufferStats.state.statusCode).toBe(200);
   });
 });

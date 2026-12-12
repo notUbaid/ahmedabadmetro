@@ -43,24 +43,33 @@ function extractAdminSecretConfigured(): { ok: boolean; expectedHash: Buffer | n
   return { ok: false, expectedHash: null };
 }
 
+function parseRequestBody(req: VercelRequest): Record<string, unknown> | null {
+  const raw: unknown = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : req.body;
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    return raw as Record<string, unknown>;
+  }
+  if (typeof raw === 'string') {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed as Record<string, unknown>;
+      }
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 function extractProvidedPasscode(req: VercelRequest): string {
   const authHeader = firstQueryValue(req.headers?.authorization).trim();
   if (/^bearer\s+/i.test(authHeader)) {
     return authHeader.replace(/^bearer\s+/i, '').trim();
   }
 
-  if (req.body && typeof req.body === 'object' && !Array.isArray(req.body)) {
-    const bodyRec = req.body as Record<string, unknown>;
-    if (typeof bodyRec.passcode === 'string') return bodyRec.passcode.trim();
-  }
-
-  if (typeof req.body === 'string') {
-    try {
-      const parsed = JSON.parse(req.body) as Record<string, unknown>;
-      if (parsed && typeof parsed.passcode === 'string') return parsed.passcode.trim();
-    } catch {
-      return '';
-    }
+  const body = parseRequestBody(req);
+  if (body && typeof body.passcode === 'string') {
+    return body.passcode.trim();
   }
 
   return '';
@@ -68,16 +77,9 @@ function extractProvidedPasscode(req: VercelRequest): string {
 
 function parseRangeDays(req: VercelRequest): { label: string; days: number } {
   let rawRange = '30d';
-  if (req.body && typeof req.body === 'object' && !Array.isArray(req.body)) {
-    const val = (req.body as Record<string, unknown>).range;
-    if (typeof val === 'string') rawRange = val.trim().toLowerCase();
-  } else if (typeof req.body === 'string') {
-    try {
-      const parsed = JSON.parse(req.body) as Record<string, unknown>;
-      if (parsed && typeof parsed.range === 'string') rawRange = parsed.range.trim().toLowerCase();
-    } catch {
-      // keep default
-    }
+  const body = parseRequestBody(req);
+  if (body && typeof body.range === 'string') {
+    rawRange = body.range.trim().toLowerCase();
   }
 
   switch (rawRange) {
@@ -275,7 +277,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     commands.push(['PFCOUNT', `stats:day:${d}:uv`]);
   }
 
+  const t0 = Date.now();
   const results = await redisPipeline(commands);
+  const latencyMs = Date.now() - t0;
   if (!results) {
     return res.status(502).json({ error: 'Unable to query Upstash Redis analytics store' });
   }
@@ -308,6 +312,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   return res.status(200).json({
     configured: true,
     range: rangeInfo.label,
+    latencyMs,
+    region: process.env.VERCEL_REGION || 'local',
     generatedAt: new Date().toISOString(),
     overview: {
       totalPageViews: totals.page_views || 0,

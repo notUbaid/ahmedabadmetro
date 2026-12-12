@@ -12,6 +12,7 @@ export type TelemetryActionName =
   | 'coordinate_complete'
   | 'train_details_open'
   | 'live_track_click'
+  | 'guide_open'
   | 'lang_switch'
   | 'theme_toggle'
   | 'pwa_update_accept'
@@ -26,6 +27,7 @@ export type TelemetryEvent =
       theme: 'light' | 'dark';
       surface: AppSurface;
       referrer?: string;
+      includeDims?: boolean;
     }
   | { type: 'route_search'; from: string; to: string }
   | { type: 'station_click'; stationId: string; source: StationClickSource }
@@ -34,8 +36,9 @@ export type TelemetryEvent =
 
 const ENDPOINT = '/api/track';
 const SURFACE_SESSION_KEY = 'ahm_app_surface';
+const DIMS_SENT_SESSION_KEY = 'ahm_dims_sent';
 const MAX_QUEUE_SIZE = 25;
-const FLUSH_INTERVAL_MS = 3500;
+const FLUSH_INTERVAL_MS = 800;
 
 let queue: TelemetryEvent[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -96,18 +99,31 @@ export function getActiveTheme(): 'light' | 'dark' {
   return 'light';
 }
 
-function sendPayload(events: TelemetryEvent[]): void {
+function consumeSessionDimensionFlag(): boolean {
+  try {
+    if (sessionStorage.getItem(DIMS_SENT_SESSION_KEY) === '1') {
+      return false;
+    }
+    sessionStorage.setItem(DIMS_SENT_SESSION_KEY, '1');
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+function sendPayload(events: TelemetryEvent[], useBeacon = false): void {
   if (events.length === 0) return;
   const payload = JSON.stringify({ events });
 
-  try {
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([payload], { type: 'application/json' });
-      const sent = navigator.sendBeacon(ENDPOINT, blob);
-      if (sent) return;
+  if (useBeacon) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        const blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon(ENDPOINT, blob)) return;
+      }
+    } catch {
+      // Fall back to keepalive fetch
     }
-  } catch {
-    // Fall back to keepalive fetch
   }
 
   try {
@@ -119,20 +135,30 @@ function sendPayload(events: TelemetryEvent[]): void {
         keepalive: true,
         credentials: 'same-origin',
       }).catch(() => undefined);
+      return;
+    }
+  } catch {
+    // Fall back to sendBeacon if fetch throws
+  }
+
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+      const blob = new Blob([payload], { type: 'application/json' });
+      navigator.sendBeacon(ENDPOINT, blob);
     }
   } catch {
     // Never interrupt UX on telemetry failures
   }
 }
 
-export function flushTelemetry(): void {
+export function flushTelemetry(useBeacon = false): void {
   if (flushTimer) {
     clearTimeout(flushTimer);
     flushTimer = null;
   }
   if (queue.length === 0) return;
   const batch = queue.splice(0, MAX_QUEUE_SIZE);
-  sendPayload(batch);
+  sendPayload(batch, useBeacon);
 }
 
 function ensureLifecycleFlush(): void {
@@ -141,10 +167,10 @@ function ensureLifecycleFlush(): void {
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      flushTelemetry();
+      flushTelemetry(true);
     }
   });
-  window.addEventListener('pagehide', () => flushTelemetry());
+  window.addEventListener('pagehide', () => flushTelemetry(true));
 }
 
 export function enqueueTelemetry(event: TelemetryEvent, immediate = false): void {
@@ -152,19 +178,19 @@ export function enqueueTelemetry(event: TelemetryEvent, immediate = false): void
 
   ensureLifecycleFlush();
   if (queue.length >= MAX_QUEUE_SIZE) {
-    flushTelemetry();
+    flushTelemetry(false);
   }
   queue.push(event);
 
   if (immediate || queue.length >= MAX_QUEUE_SIZE) {
-    flushTelemetry();
+    flushTelemetry(false);
     return;
   }
 
   if (!flushTimer) {
     flushTimer = setTimeout(() => {
       flushTimer = null;
-      flushTelemetry();
+      flushTelemetry(false);
     }, FLUSH_INTERVAL_MS);
   }
 }
@@ -178,14 +204,19 @@ export function trackPageView(pathname: string, lang: Language): void {
   lastTrackedPath = normalizedPath;
   lastTrackedAt = now;
 
-  enqueueTelemetry({
-    type: 'page_view',
-    path: normalizedPath,
-    lang,
-    theme: getActiveTheme(),
-    surface: detectAppSurface(),
-    referrer: typeof document !== 'undefined' ? document.referrer : undefined,
-  });
+  // Flush page views immediately so fast sessions and external deep-link redirects are never lost.
+  enqueueTelemetry(
+    {
+      type: 'page_view',
+      path: normalizedPath,
+      lang,
+      theme: getActiveTheme(),
+      surface: detectAppSurface(),
+      referrer: typeof document !== 'undefined' ? document.referrer : undefined,
+      includeDims: consumeSessionDimensionFlag(),
+    },
+    true
+  );
 }
 
 export function trackRouteSearch(from: string, to: string): void {

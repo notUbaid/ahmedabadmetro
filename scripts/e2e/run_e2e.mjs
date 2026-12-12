@@ -525,6 +525,15 @@ async function run() {
     });
     await pageG.route(`${BASE_URL}/**/*`, async (route) => {
       const reqUrl = route.request().url();
+      if (reqUrl.endsWith('/api/track') && route.request().method() === 'POST') {
+        await route.fulfill({
+          status: 202,
+          contentType: 'application/json',
+          body: JSON.stringify({ ok: true, accepted: 0 }),
+        });
+        return;
+      }
+
       if (reqUrl.endsWith('/api/stats') && route.request().method() === 'POST') {
         const auth = route.request().headers()['authorization'] || '';
         if (auth === 'Bearer e2e-pass') {
@@ -535,6 +544,8 @@ async function run() {
             body: JSON.stringify({
               configured: true,
               range: '30d',
+              latencyMs: 18,
+              region: 'bom1',
               generatedAt: '2026-12-12T01:00:00.000Z',
               overview: {
                 totalPageViews: 4210,
@@ -613,7 +624,12 @@ async function run() {
     await pageG.locator('button:has-text("Unlock Analytics")').click();
     await pageG.waitForSelector('text=AhmMetro Telemetry', { timeout: 5000 });
     assert(await pageG.locator('text=4,210').isVisible(), '/stats displays aggregated KPI views after unlock', errors);
-    assert(await pageG.locator('text=Play Store App (Android)').isVisible(), '/stats displays Play Store / Phone surface breakdown', errors);
+    assert(await pageG.locator('text=Play Store App').isVisible(), '/stats displays Play Store / Phone surface breakdown', errors);
+    await pageG.locator('button:has-text("Unique")').click();
+    await pageG.locator('button:has-text("Stations")').click();
+    assert(await pageG.locator('text=Old High Court').isVisible(), '/stats Stations tab displays station rankings cleanly', errors);
+    await pageG.locator('button:has-text("Verify /api/track")').click();
+    await pageG.waitForSelector('text=Endpoint OK (202', { timeout: 3000 });
     await checkNoHorizontalOverflow(pageG, 'Mobile /stats', errors);
     const statsViolations = await pageG.evaluate(() => window.__cspViolations || []);
     assert(statsViolations.length === 0, `/stats: zero Content-Security-Policy violations (${JSON.stringify(statsViolations)})`, errors);
