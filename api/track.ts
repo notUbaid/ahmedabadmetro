@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from './_lib/cors.js';
-import { applyCorsHeaders, checkRateLimit } from './_lib/cors.js';
+import { applyCorsHeaders, checkRateLimit, firstQueryValue } from './_lib/cors.js';
 import {
   classifyUserAgent,
   computeDailyVisitorHash,
@@ -17,6 +17,7 @@ const SAFE_ID_REGEX = /^[a-z0-9_-]{2,40}$/;
 const VALID_SURFACES = new Set(['play_app', 'pwa', 'mobile_web', 'desktop_web']);
 const VALID_LANGS = new Set(['en', 'gu', 'hi']);
 const VALID_THEMES = new Set(['light', 'dark']);
+const VALID_INSTALL_STATES = new Set(['in_play_app', 'has_play_app', 'has_pwa', 'not_installed', 'unsupported']);
 const VALID_STATION_SOURCES = new Set(['map', 'search', 'near_me', 'guide', 'seo']);
 const VALID_SHARE_CHANNELS = new Set(['whatsapp', 'native_share', 'copy_link', 'coordinate_share', 'seo_share']);
 const VALID_ACTIONS = new Set([
@@ -32,6 +33,8 @@ const VALID_ACTIONS = new Set([
   'lang_switch',
   'theme_toggle',
   'pwa_update_accept',
+  'pwa_installed',
+  'play_store_click',
   'map_open_from_seo',
   'timings_open',
 ]);
@@ -49,6 +52,9 @@ interface RawTrackEvent {
   lang?: unknown;
   theme?: unknown;
   surface?: unknown;
+  installState?: unknown;
+  state?: unknown;
+  sourceTag?: unknown;
   referrer?: unknown;
   includeDims?: unknown;
 }
@@ -65,19 +71,106 @@ function sanitizePath(rawPath: unknown): string | null {
   return trimmed;
 }
 
+const ANDROID_REFERRER_ALIASES: Record<string, string> = {
+  'ahmedabadmetro.site': 'Play Store TWA',
+  'com.google.android.googlequicksearchbox': 'Google App (Android)',
+  'com.whatsapp': 'WhatsApp App',
+  'com.whatsapp.w4b': 'WhatsApp App',
+  'org.telegram.messenger': 'Telegram App',
+  'com.instagram.android': 'Instagram App',
+  'com.facebook.katana': 'Facebook App',
+  'com.twitter.android': 'X / Twitter App',
+};
+
 function sanitizeReferrerHost(rawRef: unknown): string {
   if (typeof rawRef !== 'string') return 'direct';
   const trimmed = rawRef.trim();
   if (!trimmed) return 'direct';
   try {
-    const host = new URL(trimmed).hostname.toLowerCase();
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    if (parsed.protocol === 'android-app:') {
+      if (host && host in ANDROID_REFERRER_ALIASES) {
+        return ANDROID_REFERRER_ALIASES[host];
+      }
+      return host ? host.slice(0, 64) : 'direct';
+    }
     if (!host || host.includes('ahmedabadmetro.site') || host === 'localhost' || host === '127.0.0.1') {
       return 'direct';
     }
-    return host.replace(/^www\./, '').slice(0, 64);
+    return host.slice(0, 64);
   } catch {
     return 'direct';
   }
+}
+
+function classifyAcquisitionSource(
+  referrerHost: string,
+  surface: string,
+  rawSourceTag: unknown
+): string {
+  const sourceTag = typeof rawSourceTag === 'string' ? rawSourceTag.trim().toLowerCase() : '';
+  if (surface === 'play_app' || referrerHost === 'Play Store TWA' || referrerHost.includes('play.google.com')) {
+    return 'play_store_app';
+  }
+  if (referrerHost === 'Google App (Android)' || /(^|\.)google\./i.test(referrerHost)) {
+    return 'google_search';
+  }
+  if (
+    referrerHost === 'WhatsApp App' ||
+    referrerHost === 'Telegram App' ||
+    referrerHost.includes('wa.me') ||
+    (referrerHost === 'direct' && (sourceTag === 'shared_route' || sourceTag === 'utm:whatsapp'))
+  ) {
+    return 'shared_link';
+  }
+  if (/(chatgpt|openai|perplexity|gemini\.google|claude\.ai|copilot\.microsoft|you\.com|phind)/i.test(referrerHost)) {
+    return 'ai_search';
+  }
+  if (
+    /(instagram|facebook|fb\.com|t\.co|twitter|x\.com|reddit|linkedin|youtube|threads\.net)/i.test(referrerHost) ||
+    referrerHost.includes('Instagram') ||
+    referrerHost.includes('Facebook') ||
+    referrerHost.includes('Twitter')
+  ) {
+    return 'social';
+  }
+  if (/(bing\.com|duckduckgo\.com|yahoo\.com|yandex|ecosia|search\.brave)/i.test(referrerHost)) {
+    return 'other_search';
+  }
+  if (referrerHost === 'direct') {
+    if (sourceTag === 'utm:playstore') return 'play_store_app';
+    if (sourceTag.startsWith('utm:')) return 'referral';
+    return 'direct';
+  }
+  return 'referral';
+}
+
+function extractCoarseGeo(req: VercelRequest): { country: string | null; cityLabel: string | null } {
+  const rawCountry = firstQueryValue(req.headers?.['x-vercel-ip-country']).trim().toUpperCase();
+  const country = /^[A-Z]{2}$/.test(rawCountry) && rawCountry !== 'XX' && rawCountry !== 'T1' ? rawCountry : null;
+
+  const rawRegion = firstQueryValue(req.headers?.['x-vercel-ip-country-region']).trim().toUpperCase();
+  const region = /^[A-Z0-9]{1,8}$/.test(rawRegion) ? rawRegion : null;
+
+  let city = '';
+  const rawCity = firstQueryValue(req.headers?.['x-vercel-ip-city']).trim();
+  if (rawCity) {
+    try {
+      city = decodeURIComponent(rawCity);
+    } catch {
+      city = rawCity;
+    }
+    city = city.replace(/[^a-zA-Z0-9 .'-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48);
+  }
+
+  if (!city || !/^[a-zA-Z0-9 .'-]{2,48}$/.test(city)) {
+    return { country, cityLabel: null };
+  }
+
+  const suffix = region || country;
+  const cityLabel = suffix ? `${city}, ${suffix}` : city;
+  return { country, cityLabel };
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -144,6 +237,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const dayRoutesKey = `${dayKey}:routes`;
   const dayUvKey = `${dayKey}:uv`;
   const uaInfo = classifyUserAgent(req.headers?.['user-agent']);
+  const geoInfo = extractCoarseGeo(req);
   const visitorHash = computeDailyVisitorHash(req, dateKey);
 
   const commands: Array<Array<string | number>> = [];
@@ -166,6 +260,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const defaultSurface = uaInfo.isMobile ? 'mobile_web' : 'desktop_web';
       const surface = typeof ev.surface === 'string' && VALID_SURFACES.has(ev.surface) ? ev.surface : defaultSurface;
       const referrer = sanitizeReferrerHost(ev.referrer);
+      const sourceChannel = classifyAcquisitionSource(referrer, surface, ev.sourceTag);
 
       commands.push(
         ['HINCRBY', 'stats:totals', 'page_views', 1],
@@ -182,12 +277,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           ['HINCRBY', 'stats:dim:browser', uaInfo.browser, 1],
           ['HINCRBY', 'stats:dim:lang', lang, 1],
           ['HINCRBY', 'stats:dim:theme', theme, 1],
-          ['HINCRBY', 'stats:dim:referrer', referrer, 1]
+          ['HINCRBY', 'stats:dim:referrer', referrer, 1],
+          ['HINCRBY', 'stats:dim:source', sourceChannel, 1],
+          ['ZINCRBY', 'stats:entries:all', 1, cleanPath]
         );
+        if (typeof ev.installState === 'string' && VALID_INSTALL_STATES.has(ev.installState)) {
+          commands.push(['HINCRBY', 'stats:dim:app_install', ev.installState, 1]);
+        }
+        if (geoInfo.country) {
+          commands.push(['HINCRBY', 'stats:dim:country', geoInfo.country, 1]);
+        }
+        if (geoInfo.cityLabel) {
+          commands.push(['ZINCRBY', 'stats:geo:cities', 1, geoInfo.cityLabel]);
+        }
       }
       touchedDayKey = true;
       touchedDayPages = true;
       touchedDayUv = true;
+      accepted++;
+      continue;
+    }
+
+    if (ev.type === 'install_state') {
+      const installState = typeof ev.state === 'string' ? ev.state.trim() : '';
+      if (!VALID_INSTALL_STATES.has(installState)) continue;
+      commands.push(['HINCRBY', 'stats:dim:app_install', installState, 1]);
       accepted++;
       continue;
     }

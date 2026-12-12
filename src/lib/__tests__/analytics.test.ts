@@ -4,6 +4,7 @@ import {
   enqueueTelemetry,
   flushTelemetry,
   getActiveTheme,
+  probeInstalledRelatedApps,
   resetAnalyticsForTests,
   trackAction,
   trackPageView,
@@ -188,5 +189,50 @@ describe('First-Party Telemetry Client (analytics.ts)', () => {
     visibilityStateValue = 'hidden';
     (listeners['visibilitychange'] || []).forEach((fn) => fn());
     expect(sendBeaconMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('probes Play Store and PWA install status via getInstalledRelatedApps without breaking unsupported browsers', async () => {
+    expect(await probeInstalledRelatedApps()).toBe('unsupported');
+
+    Object.defineProperty(globalThis, 'navigator', {
+      value: {
+        webdriver: false,
+        sendBeacon: vi.fn(() => true),
+        getInstalledRelatedApps: vi.fn(async () => [{ platform: 'play', id: 'ahmedabadmetro.site' }]),
+      },
+      configurable: true,
+    });
+    expect(await probeInstalledRelatedApps()).toBe('has_play_app');
+
+    Object.defineProperty(globalThis, 'navigator', {
+      value: {
+        webdriver: false,
+        sendBeacon: vi.fn(() => true),
+        getInstalledRelatedApps: vi.fn(async () => [{ platform: 'webapp', url: 'https://www.ahmedabadmetro.site/manifest.webmanifest' }]),
+      },
+      configurable: true,
+    });
+    expect(await probeInstalledRelatedApps()).toBe('has_pwa');
+
+    Object.defineProperty(globalThis, 'navigator', {
+      value: {
+        webdriver: false,
+        sendBeacon: vi.fn(() => true),
+        getInstalledRelatedApps: vi.fn(async () => []),
+      },
+      configurable: true,
+    });
+    expect(await probeInstalledRelatedApps()).toBe('not_installed');
+
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+    trackPageView('/airport', 'en');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const secondPayload = JSON.parse(String((fetchMock.mock.calls[1][1] as RequestInit).body)) as {
+      events: Array<{ type: string; state?: string }>;
+    };
+    expect(secondPayload.events[0]).toEqual({ type: 'install_state', state: 'not_installed' });
   });
 });

@@ -77,7 +77,17 @@ export default defineConfig(({ mode }) => ({
         ],
         launch_handler: { client_mode: ["navigate-existing", "auto"] },
         prefer_related_applications: false,
-        related_applications: [],
+        related_applications: [
+          {
+            platform: "play",
+            id: "ahmedabadmetro.site",
+            url: "https://play.google.com/store/apps/details?id=ahmedabadmetro.site",
+          },
+          {
+            platform: "webapp",
+            url: "https://www.ahmedabadmetro.site/manifest.webmanifest",
+          },
+        ],
         iarc_rating_id: "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
         edge_side_panel: { preferred_width: 400 },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

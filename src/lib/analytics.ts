@@ -1,6 +1,7 @@
 import type { Language } from '@/lib/i18n';
 
 export type AppSurface = 'play_app' | 'pwa' | 'mobile_web' | 'desktop_web';
+export type AppInstallState = 'in_play_app' | 'has_play_app' | 'has_pwa' | 'not_installed' | 'unsupported';
 export type StationClickSource = 'map' | 'search' | 'near_me' | 'guide' | 'seo';
 export type ShareChannel = 'whatsapp' | 'native_share' | 'copy_link' | 'coordinate_share' | 'seo_share';
 export type TelemetryActionName =
@@ -16,6 +17,8 @@ export type TelemetryActionName =
   | 'lang_switch'
   | 'theme_toggle'
   | 'pwa_update_accept'
+  | 'pwa_installed'
+  | 'play_store_click'
   | 'map_open_from_seo'
   | 'timings_open';
 
@@ -26,9 +29,12 @@ export type TelemetryEvent =
       lang: Language;
       theme: 'light' | 'dark';
       surface: AppSurface;
+      installState?: AppInstallState | 'probing';
+      sourceTag?: string;
       referrer?: string;
       includeDims?: boolean;
     }
+  | { type: 'install_state'; state: AppInstallState }
   | { type: 'route_search'; from: string; to: string }
   | { type: 'station_click'; stationId: string; source: StationClickSource }
   | { type: 'share_click'; channel: ShareChannel; pair?: string }
@@ -37,6 +43,7 @@ export type TelemetryEvent =
 const ENDPOINT = '/api/track';
 const SURFACE_SESSION_KEY = 'ahm_app_surface';
 const DIMS_SENT_SESSION_KEY = 'ahm_dims_sent';
+const INSTALL_CHECKED_SESSION_KEY = 'ahm_install_checked';
 const MAX_QUEUE_SIZE = 25;
 const FLUSH_INTERVAL_MS = 800;
 
@@ -97,6 +104,68 @@ export function getActiveTheme(): 'light' | 'dark' {
     return 'dark';
   }
   return 'light';
+}
+
+interface RelatedAppEntry {
+  platform?: string;
+  id?: string;
+  url?: string;
+}
+
+function canProbeInstalledRelatedApps(): boolean {
+  return (
+    typeof navigator !== 'undefined' &&
+    typeof (navigator as { getInstalledRelatedApps?: unknown }).getInstalledRelatedApps === 'function'
+  );
+}
+
+function extractSourceTag(): string | undefined {
+  if (typeof window === 'undefined' || !window.location?.search) return undefined;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utm = (params.get('utm_source') || params.get('ref') || '').trim().toLowerCase();
+    if (/^[a-z0-9_-]{1,32}$/.test(utm)) {
+      return `utm:${utm}`;
+    }
+    if ((params.has('orig') && params.has('dest')) || (params.has('from') && params.has('to'))) {
+      return 'shared_route';
+    }
+    if (params.has('station') || params.has('st')) {
+      return 'deep_link';
+    }
+  } catch {
+    // Ignore malformed query strings
+  }
+  return undefined;
+}
+
+export async function probeInstalledRelatedApps(): Promise<AppInstallState> {
+  if (isTestOrServerEnv()) return 'unsupported';
+  const surface = detectAppSurface();
+  if (surface === 'play_app') return 'in_play_app';
+  if (!canProbeInstalledRelatedApps()) {
+    return surface === 'pwa' ? 'has_pwa' : 'unsupported';
+  }
+  try {
+    const navWithApps = navigator as Navigator & {
+      getInstalledRelatedApps?: () => Promise<RelatedAppEntry[]>;
+    };
+    const fn = navWithApps.getInstalledRelatedApps?.bind(navigator);
+    if (!fn) return surface === 'pwa' ? 'has_pwa' : 'unsupported';
+    const related = await fn();
+    if (Array.isArray(related)) {
+      if (related.some((app) => app?.platform === 'play' || app?.id === 'ahmedabadmetro.site')) {
+        return 'has_play_app';
+      }
+      if (surface === 'pwa' || related.some((app) => app?.platform === 'webapp')) {
+        return 'has_pwa';
+      }
+      return 'not_installed';
+    }
+  } catch {
+    // Ignore restricted/sandboxed browser error
+  }
+  return surface === 'pwa' ? 'has_pwa' : 'unsupported';
 }
 
 function consumeSessionDimensionFlag(): boolean {
@@ -171,6 +240,7 @@ function ensureLifecycleFlush(): void {
     }
   });
   window.addEventListener('pagehide', () => flushTelemetry(true));
+  window.addEventListener('appinstalled', () => trackAction('pwa_installed'));
 }
 
 export function enqueueTelemetry(event: TelemetryEvent, immediate = false): void {
@@ -204,6 +274,19 @@ export function trackPageView(pathname: string, lang: Language): void {
   lastTrackedPath = normalizedPath;
   lastTrackedAt = now;
 
+  const includeDims = consumeSessionDimensionFlag();
+  const surface = detectAppSurface();
+  const canProbe = includeDims && surface !== 'play_app' && surface !== 'pwa' && canProbeInstalledRelatedApps();
+  const initialInstallState: AppInstallState | 'probing' | undefined = includeDims
+    ? surface === 'play_app'
+      ? 'in_play_app'
+      : surface === 'pwa'
+        ? 'has_pwa'
+        : canProbe
+          ? 'probing'
+          : 'unsupported'
+    : undefined;
+
   // Flush page views immediately so fast sessions and external deep-link redirects are never lost.
   enqueueTelemetry(
     {
@@ -211,12 +294,29 @@ export function trackPageView(pathname: string, lang: Language): void {
       path: normalizedPath,
       lang,
       theme: getActiveTheme(),
-      surface: detectAppSurface(),
+      surface,
+      installState: initialInstallState,
+      sourceTag: includeDims ? extractSourceTag() : undefined,
       referrer: typeof document !== 'undefined' ? document.referrer : undefined,
-      includeDims: consumeSessionDimensionFlag(),
+      includeDims,
     },
     true
   );
+
+  if (canProbe) {
+    let alreadyChecked = false;
+    try {
+      alreadyChecked = sessionStorage.getItem(INSTALL_CHECKED_SESSION_KEY) === '1';
+      if (!alreadyChecked) sessionStorage.setItem(INSTALL_CHECKED_SESSION_KEY, '1');
+    } catch {
+      alreadyChecked = false;
+    }
+    if (!alreadyChecked) {
+      void probeInstalledRelatedApps().then((state) => {
+        enqueueTelemetry({ type: 'install_state', state }, true);
+      });
+    }
+  }
 }
 
 export function trackRouteSearch(from: string, to: string): void {

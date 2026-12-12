@@ -569,7 +569,9 @@ async function run() {
               topStations: [{ key: 'old_high_court', count: 290 }],
               topPages: [{ key: '/', count: 2500 }],
               topSharedRoutes: [{ key: 'paldi->thaltej', count: 34 }],
-              actions: { 'share:whatsapp': 62, gps_near_me: 180 },
+              topCities: [{ key: 'Ahmedabad, GJ', count: 2840 }, { key: 'Gandhinagar, GJ', count: 720 }],
+              topEntryPages: [{ key: '/', count: 1850 }, { key: '/route/thaltej-to-vastral-gam', count: 620 }],
+              actions: { 'share:whatsapp': 62, gps_near_me: 180, play_store_click: 45, pwa_installed: 28 },
               dimensions: {
                 surface: { mobile_web: 2900, play_app: 810, desktop_web: 500 },
                 os: { android: 2800, ios: 910, desktop: 500 },
@@ -577,6 +579,9 @@ async function run() {
                 lang: { en: 3600, gu: 410, hi: 200 },
                 theme: { light: 2900, dark: 1310 },
                 referrer: { 'google.com': 2200, direct: 2010 },
+                source: { google_search: 2200, direct: 1410, shared_link: 600 },
+                country: { IN: 4050, US: 160 },
+                appInstall: { in_play_app: 810, has_play_app: 420, not_installed: 1570, unsupported: 910 },
               },
             }),
           });
@@ -624,7 +629,12 @@ async function run() {
     await pageG.locator('button:has-text("Unlock Analytics")').click();
     await pageG.waitForSelector('text=AhmMetro Telemetry', { timeout: 5000 });
     assert(await pageG.locator('text=4,210').isVisible(), '/stats displays aggregated KPI views after unlock', errors);
-    assert(await pageG.locator('text=Play Store App').isVisible(), '/stats displays Play Store / Phone surface breakdown', errors);
+    assert(await pageG.locator('text=Where Users Come From').isVisible(), '/stats displays Where Users Come From panel', errors);
+    assert(await pageG.locator('text=Play Store App Install Status').isVisible(), '/stats displays Play Store App Install Status panel', errors);
+    assert(await pageG.locator('text=Google Search').isVisible(), '/stats displays acquisition source channel', errors);
+    await pageG.locator('button:has-text("Cities (2)")').click();
+    assert(await pageG.locator('text=Ahmedabad, GJ').isVisible(), '/stats Cities tab displays top cities cleanly', errors);
+    assert(await pageG.locator('text=Play Store App').first().isVisible(), '/stats displays Play Store / Phone surface breakdown', errors);
     await pageG.locator('button:has-text("Unique")').click();
     await pageG.locator('button:has-text("Stations")').click();
     assert(await pageG.locator('text=Old High Court').isVisible(), '/stats Stations tab displays station rankings cleanly', errors);

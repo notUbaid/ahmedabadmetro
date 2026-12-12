@@ -243,6 +243,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       topStations: [],
       topPages: [],
       topSharedRoutes: [],
+      topCities: [],
+      topEntryPages: [],
       actions: {},
       dimensions: {
         surface: {},
@@ -251,6 +253,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         lang: {},
         theme: {},
         referrer: {},
+        source: {},
+        country: {},
+        appInstall: {},
       },
     });
   }
@@ -269,6 +274,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ['HGETALL', 'stats:dim:lang'], // 10
     ['HGETALL', 'stats:dim:theme'], // 11
     ['HGETALL', 'stats:dim:referrer'], // 12
+    ['ZREVRANGE', 'stats:geo:cities', 0, 24, 'WITHSCORES'], // 13
+    ['ZREVRANGE', 'stats:entries:all', 0, 24, 'WITHSCORES'], // 14
+    ['HGETALL', 'stats:dim:source'], // 15
+    ['HGETALL', 'stats:dim:country'], // 16
+    ['HGETALL', 'stats:dim:app_install'], // 17
   ];
 
   const baseCount = commands.length;
@@ -334,6 +344,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     topStations: parseZRangeWithScores(results[3]),
     topPages: parseZRangeWithScores(results[4]),
     topSharedRoutes: parseZRangeWithScores(results[5]),
+    topCities: parseZRangeWithScores(results[13]),
+    topEntryPages: parseZRangeWithScores(results[14]),
     actions: parseHashNumberMap(results[6]),
     dimensions: {
       surface: parseHashNumberMap(results[7]),
@@ -342,6 +354,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       lang: parseHashNumberMap(results[10]),
       theme: parseHashNumberMap(results[11]),
       referrer: parseHashNumberMap(results[12]),
+      source: parseHashNumberMap(results[15]),
+      country: parseHashNumberMap(results[16]),
+      appInstall: parseHashNumberMap(results[17]),
     },
   });
 }

@@ -397,7 +397,7 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
       if (cmds.length === 1 && cmds[0][0] === 'DEL') {
         return { ok: true, json: async () => [{ result: 1 }] } as Response;
       }
-      // Third call: full stats pipeline (13 fixed + 7*2 day entries = 27)
+      // Third call: full stats pipeline (18 fixed + 7*2 day entries = 32)
       const results = [
         { result: ['page_views', '1240', 'route_searches', '410', 'station_clicks', '320', 'share_clicks', '45', 'share_human_opens', '28', 'share_bot_previews', '19'] },
         { result: 512 },
@@ -412,6 +412,11 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
         { result: ['en', '1000', 'gu', '180', 'hi', '60'] },
         { result: ['light', '850', 'dark', '390'] },
         { result: ['google.com', '620', 'direct', '620'] },
+        { result: ['Ahmedabad, GJ', '610', 'Gandhinagar, GJ', '190'] },
+        { result: ['/route/thaltej-to-vastral-gam', '310', '/', '280'] },
+        { result: ['google_search', '710', 'direct', '320', 'shared_link', '210'] },
+        { result: ['IN', '1180', 'US', '60'] },
+        { result: ['in_play_app', '220', 'has_play_app', '180', 'not_installed', '400'] },
       ];
       for (let i = 0; i < 7; i++) {
         results.push({ result: ['page_views', '50', 'route_searches', '18', 'share_clicks', '3', 'share_human_opens', '2'] });
@@ -438,7 +443,14 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
       timeline: Array<{ date: string; pageViews: number }>;
       topRoutes: Array<{ key: string; count: number }>;
       topStations: Array<{ key: string; count: number }>;
-      dimensions: { surface: Record<string, number> };
+      topCities: Array<{ key: string; count: number }>;
+      topEntryPages: Array<{ key: string; count: number }>;
+      dimensions: {
+        surface: Record<string, number>;
+        source: Record<string, number>;
+        country: Record<string, number>;
+        appInstall: Record<string, number>;
+      };
     };
     expect(data.configured).toBe(true);
     expect(data.range).toBe('7d');
@@ -448,7 +460,12 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
     expect(data.timeline).toHaveLength(7);
     expect(data.topRoutes[0]).toEqual({ key: 'thaltej->vastral_gam', count: 140 });
     expect(data.topStations[0]).toEqual({ key: 'old_high_court', count: 120 });
+    expect(data.topCities[0]).toEqual({ key: 'Ahmedabad, GJ', count: 610 });
+    expect(data.topEntryPages[0]).toEqual({ key: '/route/thaltej-to-vastral-gam', count: 310 });
     expect(data.dimensions.surface.play_app).toBe(220);
+    expect(data.dimensions.source.google_search).toBe(710);
+    expect(data.dimensions.country.IN).toBe(1180);
+    expect(data.dimensions.appInstall.has_play_app).toBe(180);
   });
 
   it('covers CORS preflight, disallowed origins, range options, remote IP lockouts, 502 upstream errors, and /api/track edge cases', async () => {
@@ -531,6 +548,7 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
     expect(upstreamFail.state.statusCode).toBe(502);
 
     // Verify raw Buffer request body parsing on both /api/track and /api/stats + includeDims: false savings
+    vi.restoreAllMocks();
     resetRateLimitsForTests();
     const bufferFetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: true,
@@ -553,5 +571,43 @@ describe('/api/stats Passcode Auth, Brute-Force Lockout & Aggregation', () => {
     });
     await statsHandler(bufferStats.req, bufferStats.res);
     expect(bufferStats.state.statusCode).toBe(200);
+
+    // Verify Vercel Edge Geo + Android package referrer aliasing + Play Store install_state ingestion
+    vi.restoreAllMocks();
+    process.env.UPSTASH_REDIS_REST_URL = 'https://test.upstash.io';
+    resetRateLimitsForTests();
+    const geoSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => new Array(16).fill({ result: 1 }),
+    } as Response);
+    const geoTrack = createMockReqRes({
+      method: 'POST',
+      headers: {
+        'x-vercel-ip-country': 'IN',
+        'x-vercel-ip-country-region': 'GJ',
+        'x-vercel-ip-city': 'Ahmedabad%20City',
+      },
+      body: {
+        events: [
+          {
+            type: 'page_view',
+            path: '/route/paldi-to-gnlu',
+            referrer: 'android-app://com.google.android.googlequicksearchbox/',
+            includeDims: true,
+          },
+          { type: 'install_state', state: 'has_play_app' },
+        ],
+      },
+    });
+    await trackHandler(geoTrack.req, geoTrack.res);
+    expect(geoTrack.state.statusCode).toBe(202);
+    expect(geoTrack.state.body).toEqual({ ok: true, accepted: 2, persisted: true });
+    const geoCmds = JSON.parse(String((geoSpy.mock.calls[0][1] as RequestInit).body)) as Array<unknown[]>;
+    expect(geoCmds).toContainEqual(['HINCRBY', 'stats:dim:referrer', 'Google App (Android)', 1]);
+    expect(geoCmds).toContainEqual(['HINCRBY', 'stats:dim:source', 'google_search', 1]);
+    expect(geoCmds).toContainEqual(['HINCRBY', 'stats:dim:country', 'IN', 1]);
+    expect(geoCmds).toContainEqual(['ZINCRBY', 'stats:geo:cities', 1, 'Ahmedabad City, GJ']);
+    expect(geoCmds).toContainEqual(['ZINCRBY', 'stats:entries:all', 1, '/route/paldi-to-gnlu']);
+    expect(geoCmds).toContainEqual(['HINCRBY', 'stats:dim:app_install', 'has_play_app', 1]);
   });
 });

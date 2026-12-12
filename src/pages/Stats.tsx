@@ -19,7 +19,8 @@ import { getStationById, LINE_COLORS } from '@/data/metroData';
 type RangeOption = 'today' | '7d' | '30d' | '90d';
 type ChartSeriesMode = 'traffic' | 'unique' | 'shares';
 type DemandTab = 'routes' | 'shares' | 'stations';
-type ContentTab = 'pages' | 'actions' | 'referrers';
+type AcquisitionTab = 'sources' | 'cities' | 'domains' | 'entries';
+type ContentTab = 'pages' | 'actions';
 
 interface RankedItem {
   key: string;
@@ -60,6 +61,8 @@ interface StatsResponse {
   topStations: RankedItem[];
   topPages: RankedItem[];
   topSharedRoutes: RankedItem[];
+  topCities?: RankedItem[];
+  topEntryPages?: RankedItem[];
   actions: Record<string, number>;
   dimensions: {
     surface: Record<string, number>;
@@ -68,6 +71,9 @@ interface StatsResponse {
     lang: Record<string, number>;
     theme: Record<string, number>;
     referrer: Record<string, number>;
+    source?: Record<string, number>;
+    country?: Record<string, number>;
+    appInstall?: Record<string, number>;
   };
 }
 
@@ -132,14 +138,61 @@ const ACTION_LABELS: Record<string, string> = {
   language_switch: 'Language Switches',
   theme_toggle: 'Dark/Light Toggles',
   pwa_update_accept: 'PWA Updates Applied',
+  pwa_installed: 'PWA Home Installs',
+  play_store_click: 'Play Store CTA Taps',
   'station_source:map': 'Station Taps (Map Marker)',
   'station_source:search': 'Station Taps (Search)',
   'station_source:guide': 'Station Taps (Guide)',
   'station_source:seo': 'Station Taps (Deep Link)',
 };
 
+const SOURCE_LABELS: Record<string, { label: string; color: string }> = {
+  google_search: { label: 'Google Search', color: '#2563eb' },
+  shared_link: { label: 'Shared Links & WhatsApp', color: '#10b981' },
+  direct: { label: 'Direct / Bookmarked', color: '#64748b' },
+  play_store_app: { label: 'Play Store App', color: '#059669' },
+  ai_search: { label: 'AI Search (ChatGPT / Perplexity)', color: '#8b5cf6' },
+  social: { label: 'Social Media', color: '#ec4899' },
+  other_search: { label: 'Bing / Other Search', color: '#0ea5e9' },
+  referral: { label: 'External Referral Sites', color: '#f59e0b' },
+};
+
+const APP_INSTALL_LABELS: Record<string, { label: string; color: string }> = {
+  in_play_app: { label: 'Using Play Store App (TWA)', color: '#10b981' },
+  has_play_app: { label: 'Play Store App Installed (on Web)', color: '#06b6d4' },
+  has_pwa: { label: 'Installed PWA (Home Screen)', color: '#8b5cf6' },
+  not_installed: { label: 'Not Installed (Android Chrome)', color: '#f59e0b' },
+  unsupported: { label: 'iOS / Uncheckable Browser', color: '#64748b' },
+};
+
+const countryDisplay =
+  typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function'
+    ? new Intl.DisplayNames(['en'], { type: 'region' })
+    : null;
+
+function formatCountryLabel(code: string): string {
+  const upper = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(upper)) return code;
+  try {
+    return countryDisplay?.of(upper) || upper;
+  } catch {
+    return upper;
+  }
+}
+
+function classifyLegacyReferrer(host: string): string {
+  const lower = host.toLowerCase();
+  if (lower === 'direct') return 'direct';
+  if (lower.includes('google') || lower.includes('play.google')) return lower.includes('play.google') ? 'play_store_app' : 'google_search';
+  if (lower.includes('whatsapp') || lower.includes('wa.me') || lower.includes('telegram')) return 'shared_link';
+  if (/(chatgpt|openai|perplexity|claude|copilot|gemini)/.test(lower)) return 'ai_search';
+  if (/(instagram|facebook|t\.co|twitter|x\.com|reddit|linkedin|youtube)/.test(lower)) return 'social';
+  if (/(bing\.com|duckduckgo|yahoo)/.test(lower)) return 'other_search';
+  return 'referral';
+}
+
 const REFERRER_LABELS: Record<string, string> = {
-  direct: 'Direct / App Launch',
+  direct: 'Direct / No Referrer',
   search_google: 'Google Search',
   share_link: 'Shared Route Link',
   social: 'Social Referral',
@@ -527,6 +580,7 @@ const Stats = () => {
   const [range, setRange] = useState<RangeOption>('30d');
   const [chartMode, setChartMode] = useState<ChartSeriesMode>('traffic');
   const [demandTab, setDemandTab] = useState<DemandTab>('routes');
+  const [acqTab, setAcqTab] = useState<AcquisitionTab>('sources');
   const [contentTab, setContentTab] = useState<ContentTab>('pages');
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [data, setData] = useState<StatsResponse | null>(null);
@@ -689,18 +743,7 @@ const Stats = () => {
         .map(([key, count]) => ({
           key,
           label: ACTION_LABELS[key] || formatHumanKey(key),
-          badge: key.startsWith('share:') ? 'Share' : 'Action',
-          count,
-        }));
-    }
-    if (contentTab === 'referrers') {
-      return Object.entries(data.dimensions?.referrer || {})
-        .filter(([, count]) => count > 0)
-        .sort((a, b) => b[1] - a[1])
-        .map(([key, count]) => ({
-          key,
-          label: REFERRER_LABELS[key] || formatHumanKey(key),
-          badge: key === 'direct' ? 'Direct' : 'Source',
+          badge: key.startsWith('share:') ? 'Share' : key.includes('play') || key.includes('pwa') ? 'App' : 'Action',
           count,
         }));
     }
@@ -711,6 +754,60 @@ const Stats = () => {
       count: item.count,
     }));
   }, [data, contentTab]);
+
+  const effectiveSourceMap = useMemo(() => {
+    if (!data) return {};
+    const native = data.dimensions?.source || {};
+    if (Object.keys(native).length > 0) return native;
+    const derived: Record<string, number> = {};
+    for (const [host, count] of Object.entries(data.dimensions?.referrer || {})) {
+      if (count <= 0) continue;
+      const bucket = classifyLegacyReferrer(host);
+      derived[bucket] = (derived[bucket] || 0) + count;
+    }
+    return derived;
+  }, [data]);
+
+  const acquisitionSources = useMemo(() => normalizeDimension(effectiveSourceMap, SOURCE_LABELS), [effectiveSourceMap]);
+  const appInstalls = useMemo(() => normalizeDimension(data?.dimensions?.appInstall, APP_INSTALL_LABELS), [data]);
+  const countries = useMemo(() => {
+    if (!data?.dimensions?.country) return [];
+    const entries = Object.entries(data.dimensions.country).filter(([, c]) => c > 0);
+    const total = entries.reduce((acc, [, c]) => acc + c, 0) || 1;
+    return entries
+      .sort((a, b) => b[1] - a[1])
+      .map(([code, count]) => ({
+        code,
+        label: formatCountryLabel(code),
+        count,
+        pct: Math.round((count / total) * 100),
+      }));
+  }, [data]);
+  const referrerDomains = useMemo(() => {
+    if (!data?.dimensions?.referrer) return [];
+    const entries = Object.entries(data.dimensions.referrer).filter(([, c]) => c > 0);
+    const total = entries.reduce((acc, [, c]) => acc + c, 0) || 1;
+    return entries
+      .sort((a, b) => b[1] - a[1])
+      .map(([key, count]) => ({
+        key,
+        label: REFERRER_LABELS[key] || key,
+        count,
+        pct: Math.round((count / total) * 100),
+      }));
+  }, [data]);
+
+  const playAdoptionSummary = useMemo(() => {
+    const raw = data?.dimensions?.appInstall || {};
+    const inApp = raw.in_play_app || 0;
+    const onWebInstalled = raw.has_play_app || 0;
+    const pwa = raw.has_pwa || 0;
+    const notInstalled = raw.not_installed || 0;
+    const measurable = inApp + onWebInstalled + pwa + notInstalled;
+    const totalPlay = inApp + onWebInstalled;
+    const pct = measurable > 0 ? Math.round((totalPlay / measurable) * 100) : null;
+    return { inApp, onWebInstalled, totalPlay, pwa, notInstalled, measurable, pct };
+  }, [data]);
 
   const surfaces = useMemo(() => normalizeDimension(data?.dimensions.surface, SURFACE_LABELS), [data]);
   const osList = useMemo(() => normalizeDimension(data?.dimensions.os, OS_LABELS), [data]);
@@ -967,6 +1064,268 @@ const Stats = () => {
         {/* Interactive Activity Chart */}
         <TrafficChart timeline={data.timeline} mode={chartMode} onModeChange={setChartMode} />
 
+        {/* Acquisition Origin & Play Store Install Status */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Where Users Come From Panel */}
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-foreground">Where Users Come From</h2>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  Traffic channels, referral hosts, cities, and entry pages
+                </p>
+              </div>
+              <div className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5">
+                {(
+                  [
+                    { id: 'sources', label: 'Sources' },
+                    { id: 'cities', label: `Cities (${data.topCities?.length || 0})` },
+                    { id: 'domains', label: `Domains (${referrerDomains.length})` },
+                    { id: 'entries', label: 'Entry' },
+                  ] as Array<{ id: AcquisitionTab; label: string }>
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setAcqTab(t.id)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                      acqTab === t.id
+                        ? 'bg-background text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {acqTab === 'sources' && (
+              <>
+                {acquisitionSources.length === 0 ? (
+                  <p className="text-xs text-muted-foreground py-8 text-center">
+                    Google Search, Shared Route Links, Direct visits, and AI Search arrivals appear here.
+                  </p>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {acquisitionSources.map((src) => (
+                      <li key={src.key} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-medium text-foreground truncate">{src.label}</span>
+                          <span className="tabular-nums text-muted-foreground shrink-0">
+                            <strong className="text-foreground font-semibold">{fmtNum(src.count)}</strong>{' '}
+                            <span className="text-[10px]">({src.pct}%)</span>
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{ width: `${Math.max(4, src.pct)}%`, backgroundColor: src.color }}
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {(countries.length > 0 || (data.topCities && data.topCities.length > 0)) && (
+                  <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                    {data.topCities?.[0] && (
+                      <span className="px-2 py-0.5 rounded-md bg-muted/60 text-foreground font-medium">
+                        Top City: {data.topCities[0].key} ({fmtNum(data.topCities[0].count)})
+                      </span>
+                    )}
+                    {countries.slice(0, 3).map((c) => (
+                      <span key={c.code} className="px-2 py-0.5 rounded-md bg-muted/60 tabular-nums">
+                        {c.label} <strong className="text-foreground">{c.pct}%</strong>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+
+            {acqTab === 'cities' && (
+              <div className="space-y-3">
+                {countries.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {countries.map((c) => (
+                      <span
+                        key={c.code}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-muted/60 text-[11px] tabular-nums"
+                      >
+                        <span className="text-muted-foreground">{c.label}</span>
+                        <strong className="text-foreground">{fmtNum(c.count)}</strong>
+                        <span className="text-muted-foreground">({c.pct}%)</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {!data.topCities || data.topCities.length === 0 ? (
+                  <p className="text-xs text-muted-foreground py-6 text-center">
+                    Vercel Edge city distribution (Ahmedabad, Gandhinagar, Surat, etc.) records cleanly on live visits.
+                  </p>
+                ) : (
+                  <ul className="divide-y divide-border/60">
+                    {(() => {
+                      const cityMax = data.topCities[0]?.count || 1;
+                      const citySum = data.topCities.reduce((a, b) => a + b.count, 0) || 1;
+                      return data.topCities.slice(0, 10).map((city, idx) => (
+                        <li key={city.key} className="py-1.5 first:pt-0 last:pb-0 space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="flex items-center gap-2 min-w-0 font-medium text-foreground">
+                              <span className="text-[11px] text-muted-foreground w-4 tabular-nums shrink-0">{idx + 1}.</span>
+                              <span className="truncate">{city.key}</span>
+                            </span>
+                            <span className="tabular-nums text-muted-foreground shrink-0">
+                              <strong className="text-foreground font-semibold">{fmtNum(city.count)}</strong>{' '}
+                              <span className="text-[10px]">({Math.round((city.count / citySum) * 100)}%)</span>
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
+                              style={{ width: `${Math.max(4, Math.round((city.count / cityMax) * 100))}%` }}
+                            />
+                          </div>
+                        </li>
+                      ));
+                    })()}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {acqTab === 'domains' && (
+              referrerDomains.length === 0 ? (
+                <p className="text-xs text-muted-foreground py-8 text-center">No referring hosts recorded yet.</p>
+              ) : (
+                <ul className="divide-y divide-border/60">
+                  {referrerDomains.slice(0, 10).map((dom) => (
+                    <li key={dom.key} className="py-2 first:pt-0 last:pb-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-medium text-foreground truncate">{dom.label}</span>
+                        <span className="tabular-nums text-muted-foreground shrink-0">
+                          <strong className="text-foreground font-semibold">{fmtNum(dom.count)}</strong>{' '}
+                          <span className="text-[10px]">({dom.pct}%)</span>
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-indigo-500 transition-all duration-300"
+                          style={{ width: `${Math.max(4, dom.pct)}%` }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )
+            )}
+
+            {acqTab === 'entries' && (
+              !data.topEntryPages || data.topEntryPages.length === 0 ? (
+                <p className="text-xs text-muted-foreground py-8 text-center">
+                  First landing page of each session appears here once new visits arrive.
+                </p>
+              ) : (
+                <ul className="divide-y divide-border/60">
+                  {(() => {
+                    const entryMax = data.topEntryPages[0]?.count || 1;
+                    const entrySum = data.topEntryPages.reduce((a, b) => a + b.count, 0) || 1;
+                    return data.topEntryPages.slice(0, 10).map((entry) => (
+                      <li key={entry.key} className="py-1.5 first:pt-0 last:pb-0 space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="flex items-center gap-2 min-w-0">
+                            <span className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-semibold text-muted-foreground shrink-0">
+                              {formatPageBadge(entry.key)}
+                            </span>
+                            <span className="font-medium text-foreground truncate">{entry.key}</span>
+                          </span>
+                          <span className="tabular-nums text-muted-foreground shrink-0">
+                            <strong className="text-foreground font-semibold">{fmtNum(entry.count)}</strong>{' '}
+                            <span className="text-[10px]">({Math.round((entry.count / entrySum) * 100)}%)</span>
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300"
+                            style={{ width: `${Math.max(4, Math.round((entry.count / entryMax) * 100))}%` }}
+                          />
+                        </div>
+                      </li>
+                    ));
+                  })()}
+                </ul>
+              )
+            )}
+          </div>
+
+          {/* Play Store App Install Status Panel */}
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-foreground">Play Store App Install Status</h2>
+                  <p className="text-[11px] text-muted-foreground">
+                    Verified via Android TWA launch &amp; Chrome installed-app API
+                  </p>
+                </div>
+                {playAdoptionSummary.pct !== null && (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tabular-nums bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 shrink-0">
+                    {playAdoptionSummary.pct}% Play Store Rate
+                  </span>
+                )}
+              </div>
+
+              {appInstalls.length === 0 ? (
+                <p className="text-xs text-muted-foreground py-6 text-center">
+                  Chrome &amp; Play Store TWA install detection starts recording automatically on new sessions (meanwhile Play App sessions also appear in App Surface below).
+                </p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {appInstalls.map((item) => (
+                    <li key={item.key} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-medium text-foreground truncate">{item.label}</span>
+                        <span className="tabular-nums text-muted-foreground shrink-0">
+                          <strong className="text-foreground font-semibold">{fmtNum(item.count)}</strong>{' '}
+                          <span className="text-[10px]">({item.pct}%)</span>
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{ width: `${Math.max(4, item.pct)}%`, backgroundColor: item.color }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="pt-2.5 border-t border-border/60 grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <p className="text-[11px] text-muted-foreground">Play App Confirmed</p>
+                <p className="font-bold tabular-nums text-foreground">
+                  {fmtNum(playAdoptionSummary.totalPlay)}
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-muted-foreground">Play Store CTA Taps</p>
+                <p className="font-bold tabular-nums text-foreground">
+                  {fmtNum(data.actions.play_store_click || 0)}
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-muted-foreground">PWA Home Installs</p>
+                <p className="font-bold tabular-nums text-foreground">
+                  {fmtNum(data.actions.pwa_installed || 0)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Dual Tabbed Data Workbench */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Metro Demand Panel */}
@@ -1045,7 +1404,6 @@ const Stats = () => {
                   [
                     { id: 'pages', label: `Pages (${data.topPages.length})` },
                     { id: 'actions', label: 'Actions' },
-                    { id: 'referrers', label: 'Sources' },
                   ] as Array<{ id: ContentTab; label: string }>
                 ).map((t) => (
                   <button
@@ -1068,9 +1426,7 @@ const Stats = () => {
               <p className="text-xs text-muted-foreground py-8 text-center">
                 {contentTab === 'pages'
                   ? 'Visited pages across /, /route/*, /station/*, and guides appear here.'
-                  : contentTab === 'actions'
-                    ? 'GPS taps, walking routes, WhatsApp shares, and Smart Card toggles appear here.'
-                    : 'Google Search, Direct, and WhatsApp referrers appear here.'}
+                  : 'GPS taps, walking routes, WhatsApp shares, Play Store taps, and Smart Card toggles appear here.'}
               </p>
             ) : (
               <ul className="divide-y divide-border/60">

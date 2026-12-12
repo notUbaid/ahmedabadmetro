@@ -259,6 +259,7 @@ export const SideMenu = ({ onOpenRoutePlanner, onOpenGuide }: SideMenuProps) => 
       icon: GooglePlayIcon,
       label: t('menu.playStore', language),
       onClick: () => {
+        trackAction('play_store_click');
         setIsOpen(false);
         window.open('https://play.google.com/store/apps/details?id=ahmedabadmetro.site', '_blank', 'noopener,noreferrer');
       },
