@@ -627,7 +627,7 @@ async function run() {
     assert(await pageG.locator('#stats-passcode').isVisible(), '/stats renders passcode lock screen', errors);
     await pageG.locator('#stats-passcode').fill('e2e-pass');
     await pageG.locator('button:has-text("Unlock Analytics")').click();
-    await pageG.waitForSelector('text=AhmMetro Telemetry', { timeout: 5000 });
+    await pageG.waitForSelector('text=Where Users Come From', { timeout: 5000 });
     assert(await pageG.locator('text=4,210').isVisible(), '/stats displays aggregated KPI views after unlock', errors);
     assert(await pageG.locator('text=Where Users Come From').isVisible(), '/stats displays Where Users Come From panel', errors);
     assert(await pageG.locator('text=Play Store App Install Status').isVisible(), '/stats displays Play Store App Install Status panel', errors);

@@ -12,6 +12,9 @@ import {
   resolveSeoPathname,
   formatSeoStationName,
   buildRouteSeoMeta,
+  getPriorityRouteDestinations,
+  isPriorityTravelRoute,
+  PRIORITY_TRAVEL_CORRIDORS,
 } from '../seoRoutes';
 
 describe('SEO & SSG Route Engine (Gate 1)', () => {
@@ -183,5 +186,17 @@ describe('SEO & SSG Route Engine (Gate 1)', () => {
       expect(stationToSlug(key)).toBe(key.toLowerCase().replace(/_/g, '-'));
     }
     expect(Object.getPrototypeOf(stations)).toBeNull();
+  });
+
+  it('prioritizes high-search commuter routes and popular hubs in travel route helpers', () => {
+    expect(isPriorityTravelRoute('sector_16', 'thaltej')).toBe(true);
+    expect(isPriorityTravelRoute('sector_24', 'tapovan_circle')).toBe(true);
+    expect(isPriorityTravelRoute('jivraj_park', 'infocity')).toBe(true);
+    expect(isPriorityTravelRoute('doordarshan_kendra', 'stadium')).toBe(true);
+    expect(isPriorityTravelRoute('randesan', 'kalupur')).toBe(true);
+    expect(isPriorityTravelRoute('vadaj', 'apparel_park')).toBe(true);
+    expect(PRIORITY_TRAVEL_CORRIDORS.length).toBeGreaterThanOrEqual(80);
+    expect(getPriorityRouteDestinations('sector_16', 5)).toContain('thaltej');
+    expect(getPriorityRouteDestinations('doordarshan_kendra', 5)).toContain('stadium');
   });
 });

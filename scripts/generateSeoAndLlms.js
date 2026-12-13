@@ -39,6 +39,7 @@ for (const fromId of KEY_HUBS) {
     ROUTE_PAIRS.push(computeRouteDetails(fromId, toId, stationStats, directPairs));
   }
 }
+ROUTE_PAIRS.sort((a, b) => (a.priorityRank ?? 9999) - (b.priorityRank ?? 9999));
 
 console.log(`Generated ${ROUTE_PAIRS.length} comprehensive route pairs using live timetable/segment timings.`);
 
@@ -47,6 +48,7 @@ console.log(`Generated ${ROUTE_PAIRS.length} comprehensive route pairs using liv
 // ==========================================
 const landmarksList = getAllEnrichedLandmarks();
 const featuredLandmarks = landmarksList.slice(0, 18);
+const highDemandRoutes = ROUTE_PAIRS.filter(r => r.isHighDemand).slice(0, 180);
 
 const llmsTxtContent = `# AhmMetro — Ahmedabad & Gandhinagar Metro Timetable, Route Planner & Fare Guide
 
@@ -92,6 +94,16 @@ ${featuredLandmarks
   .map(
     (lm) =>
       `- [${lm.place.n}](https://www.ahmedabadmetro.site/near/${lm.slug}): Nearest station ${lm.primary.station.name} (${lm.primary.distanceKm} km, ~${lm.primary.lastMileMins} min ${lm.primary.lastMileMode}).`
+  )
+  .join('\n')}
+
+## Top Searched & Commuter Travel Routes
+
+${highDemandRoutes
+  .slice(0, 24)
+  .map(
+    (r) =>
+      `- [${r.fromName} to ${r.toName}](https://www.ahmedabadmetro.site/route/${r.routeSlug}): ₹${r.fare} token (₹${r.discountFare} Card), ~${r.travelTimeMins} min (${r.stopsCount} stops${r.interchange ? `, transfer at ${r.interchange}` : ', direct'}).`
   )
   .join('\n')}
 `;
@@ -171,11 +183,10 @@ llmsFullContent += `
 
 ---
 
-## 4. High-Demand Travel Routes
+## 4. High-Demand Travel Routes (Prioritized)
 
 `;
 
-const highDemandRoutes = ROUTE_PAIRS.filter(r => r.isHighDemand).slice(0, 120);
 for (const r of highDemandRoutes) {
   llmsFullContent += `### ${r.fromName} ➔ ${r.toName}
 - **Route & Live Schedule**: https://www.ahmedabadmetro.site/route/${r.routeSlug}
@@ -294,7 +305,7 @@ for (const [id, st] of Object.entries(stationStats)) {
 
 sitemapXml += `\n  <!-- High-Demand & Complete Metro Commuter Routes (Tiered Priorities) -->\n`;
 for (const r of ROUTE_PAIRS) {
-  const priority = r.isHighDemand ? '0.85' : '0.65';
+  const priority = r.isFeaturedPriority ? '0.90' : r.isHighDemand ? '0.85' : '0.65';
   const freq = r.isHighDemand ? 'weekly' : 'monthly';
   sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/route/${r.routeSlug}`, freq, priority);
 }
@@ -302,8 +313,8 @@ for (const r of ROUTE_PAIRS) {
 sitemapXml += `\n  <!-- High-Demand Gujarati & Hindi Commuter Routes -->\n`;
 for (const r of ROUTE_PAIRS) {
   if (!r.isHighDemand) continue;
-  sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/gu/route/${r.routeSlug}`, 'weekly', '0.80');
-  sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/hi/route/${r.routeSlug}`, 'weekly', '0.80');
+  sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/gu/route/${r.routeSlug}`, 'weekly', '0.82');
+  sitemapXml += urlEntry(`https://www.ahmedabadmetro.site/hi/route/${r.routeSlug}`, 'weekly', '0.82');
 }
 
 sitemapXml += `\n  <!-- Popular Places, Landmarks & Nearest Metro Station Guides -->\n`;
@@ -378,7 +389,7 @@ if (fs.existsSync(INDEX_HTML_PATH)) {
     .join('\n          ');
 
   const topRoutesLinksHtml = highDemandRoutes
-    .slice(0, 30)
+    .slice(0, 40)
     .map(
       (r) =>
         `<li><a href="https://www.ahmedabadmetro.site/route/${r.routeSlug}">${r.fromName} to ${r.toName}</a>: ₹${r.fare}, ~${r.travelTimeMins} min (${r.interchange ? `Transfer: ${r.interchange}` : 'Direct'})</li>`

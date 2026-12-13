@@ -56,3 +56,30 @@ AhmMetro covers all 53 operational metro stations across 4 corridors: Blue Line 
 - [Calico Museum of Textiles](https://www.ahmedabadmetro.site/near/calico-museum-of-textiles): Nearest station Shahpur (0.9 km, ~4 min auto).
 - [Sardar Vallabhbhai Patel National Memorial](https://www.ahmedabadmetro.site/near/sardar-vallabhbhai-patel-national-memorial): Nearest station Ranip (1.4 km, ~5 min auto).
 - [Lalbhai Dalpatbhai Museum](https://www.ahmedabadmetro.site/near/lalbhai-dalpatbhai-museum): Nearest station Gujarat University (0.9 km, ~4 min auto).
+
+## Top Searched & Commuter Travel Routes
+
+- [Sector 16 to Thaltej](https://www.ahmedabadmetro.site/route/sector-16-to-thaltej): ₹35 token (₹31.50 Card), ~78 min (31 stops, transfer at Old High Court).
+- [Sector 24 to Tapovan Circle](https://www.ahmedabadmetro.site/route/sector-24-to-tapovan-circle): ₹25 token (₹22.50 Card), ~39 min (16 stops, direct).
+- [Jivraj Park to Infocity](https://www.ahmedabadmetro.site/route/jivraj-park-to-infocity): ₹30 token (₹27.00 Card), ~58 min (24 stops, direct).
+- [Doordarshan Kendra to S P Stadium](https://www.ahmedabadmetro.site/route/doordarshan-kendra-to-sp-stadium): ₹10 token (₹9.00 Card), ~9 min (4 stops, direct).
+- [Randesan to Kalupur](https://www.ahmedabadmetro.site/route/randesan-to-kalupur): ₹30 token (₹27.00 Card), ~55 min (20 stops, transfer at Old High Court).
+- [Vishwakarma College to Randesan](https://www.ahmedabadmetro.site/route/vishwakarma-college-to-randesan): ₹15 token (₹13.50 Card), ~17 min (8 stops, direct).
+- [Thaltej to Rabari Colony](https://www.ahmedabadmetro.site/route/thaltej-to-rabari-colony): ₹20 token (₹18.00 Card), ~35 min (13 stops, direct).
+- [Tapovan Circle to Kalupur](https://www.ahmedabadmetro.site/route/tapovan-circle-to-kalupur): ₹25 token (₹22.50 Card), ~38 min (13 stops, transfer at Old High Court).
+- [Akshardham to Tapovan Circle](https://www.ahmedabadmetro.site/route/akshardham-to-tapovan-circle): ₹20 token (₹18.00 Card), ~32 min (13 stops, direct).
+- [Vadaj to Apparel Park](https://www.ahmedabadmetro.site/route/vadaj-to-apparel-park): ₹15 token (₹13.50 Card), ~27 min (8 stops, transfer at Old High Court).
+- [S P Stadium to Kalupur](https://www.ahmedabadmetro.site/route/sp-stadium-to-kalupur): ₹10 token (₹9.00 Card), ~12 min (4 stops, direct).
+- [Kalupur to Thaltej](https://www.ahmedabadmetro.site/route/kalupur-to-thaltej): ₹15 token (₹13.50 Card), ~23 min (9 stops, direct).
+- [Kalupur to Thaltej Gam](https://www.ahmedabadmetro.site/route/kalupur-to-thaltej-gam): ₹15 token (₹13.50 Card), ~25 min (10 stops, direct).
+- [Kalupur to Vastral Gam](https://www.ahmedabadmetro.site/route/kalupur-to-vastral-gam): ₹15 token (₹13.50 Card), ~21 min (7 stops, direct).
+- [Kalupur to Motera Stadium](https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium): ₹20 token (₹18.00 Card), ~31 min (10 stops, transfer at Old High Court).
+- [Kalupur to GIFT City](https://www.ahmedabadmetro.site/route/kalupur-to-gift-city): ₹30 token (₹27.00 Card), ~60 min (20 stops, transfer at Old High Court & GNLU).
+- [Kalupur to Old High Court](https://www.ahmedabadmetro.site/route/kalupur-to-old-high-court): ₹10 token (₹9.00 Card), ~10 min (3 stops, direct).
+- [Kalupur to Paldi](https://www.ahmedabadmetro.site/route/kalupur-to-paldi): ₹15 token (₹13.50 Card), ~18 min (5 stops, transfer at Old High Court).
+- [Kalupur to Ranip](https://www.ahmedabadmetro.site/route/kalupur-to-ranip): ₹15 token (₹13.50 Card), ~23 min (7 stops, transfer at Old High Court).
+- [Kalupur to Sabarmati](https://www.ahmedabadmetro.site/route/kalupur-to-sabarmati): ₹20 token (₹18.00 Card), ~28 min (9 stops, transfer at Old High Court).
+- [Kalupur to Koteshwar Road](https://www.ahmedabadmetro.site/route/kalupur-to-koteshwar-road): ₹20 token (₹18.00 Card), ~33 min (11 stops, transfer at Old High Court).
+- [Kalupur to GNLU](https://www.ahmedabadmetro.site/route/kalupur-to-gnlu): ₹30 token (₹27.00 Card), ~49 min (18 stops, transfer at Old High Court).
+- [Kalupur to Infocity](https://www.ahmedabadmetro.site/route/kalupur-to-infocity): ₹30 token (₹27.00 Card), ~58 min (22 stops, transfer at Old High Court).
+- [Kalupur to Sector-1](https://www.ahmedabadmetro.site/route/kalupur-to-sector-1): ₹30 token (₹27.00 Card), ~60 min (23 stops, transfer at Old High Court).

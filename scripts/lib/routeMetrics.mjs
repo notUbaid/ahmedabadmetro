@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { stations } from '../../src/data/metroData.ts';
 import { NETWORK_FARE_MATRIX, ALL_STATIONS_INDEX } from '../../src/data/fareData.ts';
 import { LINE_TIMINGS, CORRIDOR_TIMINGS, REVERSE_CORRIDOR_TIMINGS } from '../../src/data/segmentTimings.ts';
-import { stationToSlug, routeToSlug, METRO_LINES } from '../../src/lib/seoRoutes.ts';
+import { stationToSlug, routeToSlug, METRO_LINES, getRoutePriorityRank, isPriorityTravelRoute } from '../../src/lib/seoRoutes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -481,6 +481,9 @@ export function computeRouteDetails(fromId, toId, stationStats, directPairs) {
     boardingGuideHtml = `Follow the interchange sequence (${interchanges.join(' → ')}) from <strong>${fromSt.name}</strong> to reach <strong>${toSt.name}</strong> on a single GMRC token or Smart Card.`;
   }
 
+  const priorityRank = getRoutePriorityRank(fromId, toId);
+  const isFeaturedPriority = isPriorityTravelRoute(fromId, toId);
+
   return {
     fromId,
     fromName: fromSt.name,
@@ -518,6 +521,8 @@ export function computeRouteDetails(fromId, toId, stationStats, directPairs) {
     toLines: toSt.lines,
     pathStationIds,
     boardingGuideHtml,
-    isHighDemand: HIGH_DEMAND_HUBS.has(fromId) && HIGH_DEMAND_HUBS.has(toId),
+    priorityRank,
+    isFeaturedPriority,
+    isHighDemand: isFeaturedPriority || (HIGH_DEMAND_HUBS.has(fromId) && HIGH_DEMAND_HUBS.has(toId)),
   };
 }

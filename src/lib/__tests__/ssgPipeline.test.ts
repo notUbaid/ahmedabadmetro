@@ -95,6 +95,17 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         'old-high-court-to-motera-stadium',
         'apmc-to-motera-stadium',
         'sector-1-to-thaltej',
+        'sector-16-to-thaltej',
+        'sector-24-to-tapovan-circle',
+        'jivraj-park-to-infocity',
+        'doordarshan-kendra-to-sp-stadium',
+        'randesan-to-kalupur',
+        'vishwakarma-college-to-randesan',
+        'thaltej-to-rabari-colony',
+        'tapovan-circle-to-kalupur',
+        'akshardham-to-tapovan-circle',
+        'vadaj-to-apparel-park',
+        'sp-stadium-to-kalupur',
       ];
 
       for (const routeSlug of sampleRoutes) {
@@ -216,6 +227,9 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/station/motera-stadium</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/route/sector-1-to-thaltej</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/route/sector-16-to-thaltej</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gu/route/sector-16-to-thaltej</loc>');
+      expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/route/jivraj-park-to-infocity</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/gu/route/sector-1-to-thaltej</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/hi/route/sector-1-to-thaltej</loc>');
       expect(sitemapXml).toContain('<loc>https://www.ahmedabadmetro.site/line/blue-line</loc>');

@@ -26,6 +26,7 @@ import {
 import {
   buildRouteSeoMeta,
   formatSeoStationName,
+  getPriorityRouteDestinations,
   METRO_LINES,
   routeToSlug,
   stationToSlug,
@@ -41,19 +42,6 @@ interface RouteSeoLandingProps {
   toId: string;
   onOpenLiveMap: () => void;
 }
-
-const HUB_LINKS = [
-  'kalupur',
-  'old_high_court',
-  'thaltej',
-  'motera_stadium',
-  'apmc',
-  'gift_city',
-  'paldi',
-  'sector_1',
-  'infocity',
-  'sabarmati',
-] as const;
 
 const DAY_OPTIONS = [
   { key: 'Mon-Fri', label: { en: 'Mon – Fri', gu: 'સોમ – શુક્ર', hi: 'सोम – शुक्र' } },
@@ -472,8 +460,8 @@ export const RouteSeoLanding: React.FC<RouteSeoLandingProps> = ({
   const reverseSlug = routeToSlug(toId, fromId);
   const routePath = `/route/${routeToSlug(fromId, toId)}`;
 
-  const relatedFromTargets = HUB_LINKS.filter((id) => id !== fromId && id !== toId).slice(0, 6);
-  const relatedToOrigins = HUB_LINKS.filter((id) => id !== fromId && id !== toId).slice(0, 4);
+  const relatedFromTargets = getPriorityRouteDestinations(fromId, 8).filter((id) => id !== toId).slice(0, 6);
+  const relatedToOrigins = getPriorityRouteDestinations(toId, 6).filter((id) => id !== fromId).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">

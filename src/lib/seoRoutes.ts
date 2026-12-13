@@ -342,8 +342,204 @@ export function slugToLineKey(slug: string): MetroLineKey | null {
 const SEO_DISPLAY_NAME_OVERRIDES: Record<string, string> = {
   'Sector-1': 'Sector 1',
   'Sector-10A': 'Sector 10A',
+  'Sector-16': 'Sector 16',
+  'Sector-24': 'Sector 24',
   'S P Stadium': 'SP Stadium',
 };
+
+/**
+ * Curated priority commuter, campus, airport, stadium, and live high-search corridors.
+ * Drives sitemap weighting, llms.txt/llms-full.txt ordering, /routes showcase, and cross-linking.
+ */
+export const PRIORITY_TRAVEL_CORRIDORS: ReadonlyArray<readonly [string, string]> = [
+  // Live production highest-searched commuter pairs & reverses
+  ['sector_16', 'thaltej'],
+  ['sector_24', 'tapovan_circle'],
+  ['jivraj_park', 'infocity'],
+  ['doordarshan_kendra', 'stadium'],
+  ['stadium', 'doordarshan_kendra'],
+  ['randesan', 'kalupur'],
+  ['vishwakarma_college', 'randesan'],
+  ['thaltej', 'rabari_colony'],
+  ['tapovan_circle', 'kalupur'],
+  ['akshardham', 'tapovan_circle'],
+  ['vadaj', 'apparel_park'],
+  ['stadium', 'kalupur'],
+  ['thaltej', 'sector_16'],
+  ['tapovan_circle', 'sector_24'],
+  ['infocity', 'jivraj_park'],
+  ['kalupur', 'randesan'],
+  ['kalupur', 'tapovan_circle'],
+  ['apparel_park', 'vadaj'],
+
+  // Major Rail, Airport, Stadium, IT & Secretariat travel corridors
+  ['kalupur', 'thaltej'],
+  ['kalupur', 'thaltej_gam'],
+  ['kalupur', 'vastral_gam'],
+  ['kalupur', 'motera_stadium'],
+  ['kalupur', 'gift_city'],
+  ['kalupur', 'old_high_court'],
+  ['kalupur', 'paldi'],
+  ['kalupur', 'ranip'],
+  ['kalupur', 'sabarmati'],
+  ['kalupur', 'koteshwar_road'],
+  ['kalupur', 'gnlu'],
+  ['kalupur', 'infocity'],
+  ['kalupur', 'sector_1'],
+  ['kalupur', 'sachivalaya'],
+  ['kalupur', 'akshardham'],
+  ['kalupur', 'mahatma_mandir'],
+  ['kalupur', 'apmc'],
+  ['kalupur', 'gujarat_university'],
+  ['kalupur', 'commerce_six_road'],
+  ['kalupur', 'gandhigram'],
+  ['kalupur', 'kankaria_east'],
+  ['kalupur', 'pdpu'],
+  ['kalupur', 'apparel_park'],
+  ['kalupur', 'shahpur'],
+
+  // East-West & West-Gandhinagar daily commuter backbone
+  ['thaltej', 'vastral_gam'],
+  ['thaltej_gam', 'vastral_gam'],
+  ['thaltej', 'old_high_court'],
+  ['thaltej', 'motera_stadium'],
+  ['thaltej', 'gift_city'],
+  ['thaltej', 'sector_1'],
+  ['thaltej', 'infocity'],
+  ['thaltej', 'gnlu'],
+  ['thaltej', 'mahatma_mandir'],
+  ['thaltej', 'paldi'],
+  ['thaltej', 'apmc'],
+  ['thaltej', 'kankaria_east'],
+  ['thaltej', 'koteshwar_road'],
+  ['thaltej', 'sabarmati'],
+  ['thaltej', 'ranip'],
+  ['thaltej', 'vadaj'],
+
+  // North-South Red Line & Central Interchange connectors
+  ['apmc', 'motera_stadium'],
+  ['apmc', 'koteshwar_road'],
+  ['apmc', 'mahatma_mandir'],
+  ['apmc', 'old_high_court'],
+  ['apmc', 'sabarmati'],
+  ['apmc', 'ranip'],
+  ['apmc', 'gift_city'],
+  ['apmc', 'gnlu'],
+  ['apmc', 'vastral_gam'],
+  ['old_high_court', 'motera_stadium'],
+  ['old_high_court', 'gift_city'],
+  ['old_high_court', 'sector_1'],
+  ['old_high_court', 'infocity'],
+  ['old_high_court', 'gnlu'],
+  ['old_high_court', 'mahatma_mandir'],
+  ['old_high_court', 'vastral_gam'],
+  ['old_high_court', 'kankaria_east'],
+  ['old_high_court', 'sabarmati'],
+  ['old_high_court', 'ranip'],
+  ['old_high_court', 'koteshwar_road'],
+
+  // University, GIFT City, Sabarmati HSR & Airport corridors
+  ['paldi', 'gnlu'],
+  ['paldi', 'gift_city'],
+  ['paldi', 'motera_stadium'],
+  ['paldi', 'sector_1'],
+  ['paldi', 'infocity'],
+  ['paldi', 'mahatma_mandir'],
+  ['paldi', 'vastral_gam'],
+  ['gnlu', 'gift_city'],
+  ['gnlu', 'pdpu'],
+  ['gnlu', 'motera_stadium'],
+  ['gnlu', 'sector_1'],
+  ['gnlu', 'infocity'],
+  ['gnlu', 'mahatma_mandir'],
+  ['gujarat_university', 'infocity'],
+  ['gujarat_university', 'gnlu'],
+  ['gujarat_university', 'gift_city'],
+  ['gujarat_university', 'motera_stadium'],
+  ['gujarat_university', 'vastral_gam'],
+  ['sabarmati', 'motera_stadium'],
+  ['sabarmati', 'sector_1'],
+  ['sabarmati', 'gift_city'],
+  ['sabarmati', 'koteshwar_road'],
+  ['ranip', 'motera_stadium'],
+  ['ranip', 'mahatma_mandir'],
+  ['ranip', 'sector_1'],
+  ['ranip', 'gift_city'],
+  ['koteshwar_road', 'gift_city'],
+  ['koteshwar_road', 'motera_stadium'],
+  ['koteshwar_road', 'sector_1'],
+  ['koteshwar_road', 'mahatma_mandir'],
+  ['kankaria_east', 'motera_stadium'],
+  ['kankaria_east', 'gift_city'],
+  ['kankaria_east', 'apmc'],
+  ['jivraj_park', 'kalupur'],
+  ['jivraj_park', 'old_high_court'],
+  ['vadaj', 'kalupur'],
+  ['rabari_colony', 'kalupur'],
+  ['infocity', 'mahatma_mandir'],
+  ['infocity', 'gift_city'],
+  ['sachivalaya', 'mahatma_mandir'],
+  ['sachivalaya', 'old_high_court'],
+];
+
+const PRIORITY_CORRIDOR_RANK: Map<string, number> = (() => {
+  const rankMap = new Map<string, number>();
+  let idx = 0;
+  for (const [a, b] of PRIORITY_TRAVEL_CORRIDORS) {
+    const fwd = `${a}->${b}`;
+    if (!rankMap.has(fwd)) rankMap.set(fwd, idx++);
+    const rev = `${b}->${a}`;
+    if (!rankMap.has(rev)) rankMap.set(rev, idx + 500);
+  }
+  return rankMap;
+})();
+
+const DEFAULT_FALLBACK_HUBS = [
+  'kalupur',
+  'old_high_court',
+  'thaltej',
+  'motera_stadium',
+  'gift_city',
+  'sector_1',
+  'infocity',
+  'gnlu',
+  'sabarmati',
+  'paldi',
+  'apmc',
+  'vastral_gam',
+] as const;
+
+export function getRoutePriorityRank(fromId: string, toId: string): number {
+  return PRIORITY_CORRIDOR_RANK.get(`${fromId}->${toId}`) ?? 9999;
+}
+
+export function isPriorityTravelRoute(fromId: string, toId: string): boolean {
+  return PRIORITY_CORRIDOR_RANK.has(`${fromId}->${toId}`);
+}
+
+export function getPriorityRouteDestinations(originId: string, limit = 10): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>([originId]);
+
+  for (const [a, b] of PRIORITY_TRAVEL_CORRIDORS) {
+    const candidate = a === originId ? b : b === originId ? a : null;
+    if (candidate && !seen.has(candidate) && Object.prototype.hasOwnProperty.call(stations, candidate)) {
+      seen.add(candidate);
+      out.push(candidate);
+      if (out.length >= limit) return out;
+    }
+  }
+
+  for (const hub of DEFAULT_FALLBACK_HUBS) {
+    if (!seen.has(hub) && Object.prototype.hasOwnProperty.call(stations, hub)) {
+      seen.add(hub);
+      out.push(hub);
+      if (out.length >= limit) return out;
+    }
+  }
+
+  return out;
+}
 
 /**
  * Formats station names to match natural commuter search queries (e.g. "Sector-1" -> "Sector 1").
@@ -386,7 +582,7 @@ export function buildRouteSeoMeta(
       : `${fromSeo} to ${toSeo} Metro Time & Fare | AhmMetro`;
 
   const hopNote = info.interchange ? `Change at ${info.interchange}` : 'Direct train';
-  const description = `${fromSeo} to ${toSeo} Metro takes ~${info.travelTimeMins} mins (${info.stopsCount} stops, ${hopNote}). Token ₹${info.fare}, Smart Card ₹${info.discountFare}. First ${info.firstTrain}, last ${info.lastTrain} + live trains.`;
+  const description = `${fromSeo} to ${toSeo} Metro takes ~${info.travelTimeMins} mins (${info.stopsCount} stops, ${hopNote}). Fare ₹${info.fare}, Card ₹${info.discountFare}. First ${info.firstTrain}, last ${info.lastTrain}, route map & live trains.`;
   const h1 = `${fromSeo} to ${toSeo} Metro Time, Route & Fare`;
 
   return { fromSeo, toSeo, title, description, h1 };

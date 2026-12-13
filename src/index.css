@@ -94,6 +94,43 @@ All colors MUST be HSL.
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  /* Scoped neutral graphite/obsidian surface for /stats telemetry workbench */
+  .stats-workbench {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 240 10% 8%;
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 4% 44%;
+    --accent: 240 5% 92%;
+    --accent-foreground: 240 10% 8%;
+    --border: 240 6% 89%;
+    --input: 240 6% 86%;
+    --ring: 240 6% 50%;
+  }
+
+  .dark .stats-workbench {
+    --background: 240 6% 4%;
+    --foreground: 0 0% 96%;
+    --card: 240 5% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 5% 8%;
+    --popover-foreground: 0 0% 96%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 96%;
+    --border: 240 4% 16%;
+    --input: 240 4% 18%;
+    --ring: 240 5% 65%;
+  }
 }
 
 @layer base {

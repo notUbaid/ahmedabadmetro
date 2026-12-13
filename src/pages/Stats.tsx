@@ -254,8 +254,59 @@ function normalizeDimension(
       label: meta?.[key]?.label || key,
       count: Number(count),
       pct: Math.round((Number(count) / total) * 100),
-      color: meta?.[key]?.color || '#3b82f6',
+      color: meta?.[key]?.color || '#71717a',
     }));
+}
+
+function LedgerRow({
+  rank,
+  dotColor,
+  badge,
+  label,
+  count,
+  pct,
+  fillPct,
+  tintColor,
+}: {
+  rank?: number;
+  dotColor?: string;
+  badge?: string;
+  label: string;
+  count: number;
+  pct: number;
+  fillPct: number;
+  tintColor?: string;
+}) {
+  return (
+    <li className="relative overflow-hidden rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs hover:bg-muted/40 transition-colors">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 rounded-lg transition-all duration-300"
+        style={{
+          width: `${Math.max(3, fillPct)}%`,
+          backgroundColor: tintColor ? `${tintColor}18` : 'hsl(var(--foreground) / 0.065)',
+        }}
+      />
+      <span className="relative flex items-center gap-2 min-w-0 font-medium text-foreground">
+        {rank !== undefined && (
+          <span className="text-[11px] text-muted-foreground w-4 tabular-nums shrink-0">{rank}.</span>
+        )}
+        {dotColor && (
+          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: dotColor }} />
+        )}
+        {badge && (
+          <span className="px-1.5 py-0.5 rounded bg-muted/90 text-[10px] font-semibold text-muted-foreground shrink-0">
+            {badge}
+          </span>
+        )}
+        <span className="truncate">{label}</span>
+      </span>
+      <span className="relative tabular-nums text-muted-foreground shrink-0">
+        <strong className="text-foreground font-semibold">{fmtNum(count)}</strong>{' '}
+        <span className="text-[11px]">({pct}%)</span>
+      </span>
+    </li>
+  );
 }
 
 function TrafficChart({
@@ -309,7 +360,7 @@ function TrafficChart({
     }
     return {
       primaryLabel: 'Page Views',
-      primaryColor: '#2563eb',
+      primaryColor: '#38bdf8',
       secondaryLabel: 'Route Searches',
       secondaryColor: '#f59e0b',
       getPrimary: (p: TimelinePoint) => p.pageViews,
@@ -412,8 +463,8 @@ function TrafficChart({
         >
           <defs>
             <linearGradient id={`area-${gradId}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={seriesMeta.primaryColor} stopOpacity="0.24" />
-              <stop offset="100%" stopColor={seriesMeta.primaryColor} stopOpacity="0.01" />
+              <stop offset="0%" stopColor={seriesMeta.primaryColor} stopOpacity="0.14" />
+              <stop offset="100%" stopColor={seriesMeta.primaryColor} stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -829,11 +880,11 @@ const Stats = () => {
 
   if (!data) {
     return (
-      <main className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
+      <main className="stats-workbench min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-sm bg-card border border-border rounded-2xl p-6 shadow-md space-y-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-muted text-foreground flex items-center justify-center border border-border">
                 <Lock className="w-4 h-4" />
               </div>
               <div>
@@ -865,7 +916,7 @@ const Stats = () => {
                   onChange={(e) => setInputCode(e.target.value)}
                   placeholder="Enter passcode"
                   autoFocus
-                  className="w-full h-10 px-3 pr-10 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/40"
+                  className="w-full h-10 px-3 pr-10 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40"
                 />
                 <button
                   type="button"
@@ -897,7 +948,7 @@ const Stats = () => {
             <button
               type="submit"
               disabled={isLoading || !inputCode.trim()}
-              className="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-10 rounded-xl bg-foreground hover:opacity-90 text-background font-semibold text-sm transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
             >
               {isLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
               <span>{isLoading ? 'Verifying…' : 'Unlock Analytics'}</span>
@@ -916,7 +967,7 @@ const Stats = () => {
   const themeSum = themes.reduce((a, b) => a + b.count, 0) || 1;
 
   return (
-    <main className="min-h-screen bg-background text-foreground pb-10">
+    <main className="stats-workbench min-h-screen bg-background text-foreground pb-10">
       <header className="md:sticky md:top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2.5 min-w-0">
@@ -1107,24 +1158,21 @@ const Stats = () => {
                     Google Search, Shared Route Links, Direct visits, and AI Search arrivals appear here.
                   </p>
                 ) : (
-                  <ul className="space-y-2.5">
-                    {acquisitionSources.map((src) => (
-                      <li key={src.key} className="space-y-1">
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-medium text-foreground truncate">{src.label}</span>
-                          <span className="tabular-nums text-muted-foreground shrink-0">
-                            <strong className="text-foreground font-semibold">{fmtNum(src.count)}</strong>{' '}
-                            <span className="text-[10px]">({src.pct}%)</span>
-                          </span>
-                        </div>
-                        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                          <div
-                            className="h-full rounded-full transition-all duration-300"
-                            style={{ width: `${Math.max(4, src.pct)}%`, backgroundColor: src.color }}
-                          />
-                        </div>
-                      </li>
-                    ))}
+                  <ul className="space-y-1">
+                    {acquisitionSources.map((src) => {
+                      const srcMax = acquisitionSources[0]?.count || 1;
+                      return (
+                        <LedgerRow
+                          key={src.key}
+                          dotColor={src.color}
+                          label={src.label}
+                          count={src.count}
+                          pct={src.pct}
+                          fillPct={Math.round((src.count / srcMax) * 100)}
+                          tintColor={src.color}
+                        />
+                      );
+                    })}
                   </ul>
                 )}
                 {(countries.length > 0 || (data.topCities && data.topCities.length > 0)) && (
@@ -1165,29 +1213,19 @@ const Stats = () => {
                     Vercel Edge city distribution (Ahmedabad, Gandhinagar, Surat, etc.) records cleanly on live visits.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-border/60">
+                  <ul className="space-y-1">
                     {(() => {
                       const cityMax = data.topCities[0]?.count || 1;
                       const citySum = data.topCities.reduce((a, b) => a + b.count, 0) || 1;
                       return data.topCities.slice(0, 10).map((city, idx) => (
-                        <li key={city.key} className="py-1.5 first:pt-0 last:pb-0 space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="flex items-center gap-2 min-w-0 font-medium text-foreground">
-                              <span className="text-[11px] text-muted-foreground w-4 tabular-nums shrink-0">{idx + 1}.</span>
-                              <span className="truncate">{city.key}</span>
-                            </span>
-                            <span className="tabular-nums text-muted-foreground shrink-0">
-                              <strong className="text-foreground font-semibold">{fmtNum(city.count)}</strong>{' '}
-                              <span className="text-[10px]">({Math.round((city.count / citySum) * 100)}%)</span>
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
-                              style={{ width: `${Math.max(4, Math.round((city.count / cityMax) * 100))}%` }}
-                            />
-                          </div>
-                        </li>
+                        <LedgerRow
+                          key={city.key}
+                          rank={idx + 1}
+                          label={city.key}
+                          count={city.count}
+                          pct={Math.round((city.count / citySum) * 100)}
+                          fillPct={Math.round((city.count / cityMax) * 100)}
+                        />
                       ));
                     })()}
                   </ul>
@@ -1199,23 +1237,15 @@ const Stats = () => {
               referrerDomains.length === 0 ? (
                 <p className="text-xs text-muted-foreground py-8 text-center">No referring hosts recorded yet.</p>
               ) : (
-                <ul className="divide-y divide-border/60">
+                <ul className="space-y-1">
                   {referrerDomains.slice(0, 10).map((dom) => (
-                    <li key={dom.key} className="py-2 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-medium text-foreground truncate">{dom.label}</span>
-                        <span className="tabular-nums text-muted-foreground shrink-0">
-                          <strong className="text-foreground font-semibold">{fmtNum(dom.count)}</strong>{' '}
-                          <span className="text-[10px]">({dom.pct}%)</span>
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-indigo-500 transition-all duration-300"
-                          style={{ width: `${Math.max(4, dom.pct)}%` }}
-                        />
-                      </div>
-                    </li>
+                    <LedgerRow
+                      key={dom.key}
+                      label={dom.label}
+                      count={dom.count}
+                      pct={dom.pct}
+                      fillPct={Math.round((dom.count / (referrerDomains[0]?.count || 1)) * 100)}
+                    />
                   ))}
                 </ul>
               )
@@ -1227,31 +1257,19 @@ const Stats = () => {
                   First landing page of each session appears here once new visits arrive.
                 </p>
               ) : (
-                <ul className="divide-y divide-border/60">
+                <ul className="space-y-1">
                   {(() => {
                     const entryMax = data.topEntryPages[0]?.count || 1;
                     const entrySum = data.topEntryPages.reduce((a, b) => a + b.count, 0) || 1;
                     return data.topEntryPages.slice(0, 10).map((entry) => (
-                      <li key={entry.key} className="py-1.5 first:pt-0 last:pb-0 space-y-1">
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="flex items-center gap-2 min-w-0">
-                            <span className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-semibold text-muted-foreground shrink-0">
-                              {formatPageBadge(entry.key)}
-                            </span>
-                            <span className="font-medium text-foreground truncate">{entry.key}</span>
-                          </span>
-                          <span className="tabular-nums text-muted-foreground shrink-0">
-                            <strong className="text-foreground font-semibold">{fmtNum(entry.count)}</strong>{' '}
-                            <span className="text-[10px]">({Math.round((entry.count / entrySum) * 100)}%)</span>
-                          </span>
-                        </div>
-                        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300"
-                            style={{ width: `${Math.max(4, Math.round((entry.count / entryMax) * 100))}%` }}
-                          />
-                        </div>
-                      </li>
+                      <LedgerRow
+                        key={entry.key}
+                        badge={formatPageBadge(entry.key)}
+                        label={entry.key}
+                        count={entry.count}
+                        pct={Math.round((entry.count / entrySum) * 100)}
+                        fillPct={Math.round((entry.count / entryMax) * 100)}
+                      />
                     ));
                   })()}
                 </ul>
@@ -1281,23 +1299,17 @@ const Stats = () => {
                   Chrome &amp; Play Store TWA install detection starts recording automatically on new sessions (meanwhile Play App sessions also appear in App Surface below).
                 </p>
               ) : (
-                <ul className="space-y-2.5">
+                <ul className="space-y-1">
                   {appInstalls.map((item) => (
-                    <li key={item.key} className="space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-medium text-foreground truncate">{item.label}</span>
-                        <span className="tabular-nums text-muted-foreground shrink-0">
-                          <strong className="text-foreground font-semibold">{fmtNum(item.count)}</strong>{' '}
-                          <span className="text-[10px]">({item.pct}%)</span>
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-300"
-                          style={{ width: `${Math.max(4, item.pct)}%`, backgroundColor: item.color }}
-                        />
-                      </div>
-                    </li>
+                    <LedgerRow
+                      key={item.key}
+                      dotColor={item.color}
+                      label={item.label}
+                      count={item.count}
+                      pct={item.pct}
+                      fillPct={Math.round((item.count / (appInstalls[0]?.count || 1)) * 100)}
+                      tintColor={item.color}
+                    />
                   ))}
                 </ul>
               )}
@@ -1365,32 +1377,19 @@ const Stats = () => {
                     : 'Tapped map stations and search selections appear here.'}
               </p>
             ) : (
-              <ul className="divide-y divide-border/60">
-                {activeDemandRows.slice(0, 12).map((row, idx) => {
-                  const pctBar = Math.max(4, Math.round((row.count / demandMax) * 100));
-                  const pctShare = Math.round((row.count / demandSum) * 100);
-                  return (
-                    <li key={row.key} className="py-2 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="flex items-center gap-2 min-w-0 font-medium text-foreground">
-                          <span className="text-[11px] text-muted-foreground w-4 tabular-nums shrink-0">{idx + 1}.</span>
-                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: row.dot }} />
-                          <span className="truncate">{row.label}</span>
-                        </span>
-                        <span className="tabular-nums text-muted-foreground shrink-0">
-                          <strong className="text-foreground font-semibold">{fmtNum(row.count)}</strong>{' '}
-                          <span className="text-[10px]">({pctShare}%)</span>
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
-                          style={{ width: `${pctBar}%` }}
-                        />
-                      </div>
-                    </li>
-                  );
-                })}
+              <ul className="space-y-1">
+                {activeDemandRows.slice(0, 12).map((row, idx) => (
+                  <LedgerRow
+                    key={row.key}
+                    rank={idx + 1}
+                    dotColor={row.dot}
+                    label={row.label}
+                    count={row.count}
+                    pct={Math.round((row.count / demandSum) * 100)}
+                    fillPct={Math.round((row.count / demandMax) * 100)}
+                    tintColor={row.dot}
+                  />
+                ))}
               </ul>
             )}
           </div>
@@ -1429,33 +1428,17 @@ const Stats = () => {
                   : 'GPS taps, walking routes, WhatsApp shares, Play Store taps, and Smart Card toggles appear here.'}
               </p>
             ) : (
-              <ul className="divide-y divide-border/60">
-                {activeContentRows.slice(0, 12).map((row) => {
-                  const pctBar = Math.max(4, Math.round((row.count / contentMax) * 100));
-                  const pctShare = Math.round((row.count / contentSum) * 100);
-                  return (
-                    <li key={row.key} className="py-2 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="flex items-center gap-2 min-w-0">
-                          <span className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-semibold text-muted-foreground shrink-0">
-                            {row.badge}
-                          </span>
-                          <span className="font-medium text-foreground truncate">{row.label}</span>
-                        </span>
-                        <span className="tabular-nums text-muted-foreground shrink-0">
-                          <strong className="text-foreground font-semibold">{fmtNum(row.count)}</strong>{' '}
-                          <span className="text-[10px]">({pctShare}%)</span>
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300"
-                          style={{ width: `${pctBar}%` }}
-                        />
-                      </div>
-                    </li>
-                  );
-                })}
+              <ul className="space-y-1">
+                {activeContentRows.slice(0, 12).map((row) => (
+                  <LedgerRow
+                    key={row.key}
+                    badge={row.badge}
+                    label={row.label}
+                    count={row.count}
+                    pct={Math.round((row.count / contentSum) * 100)}
+                    fillPct={Math.round((row.count / contentMax) * 100)}
+                  />
+                ))}
               </ul>
             )}
           </div>
@@ -1473,22 +1456,17 @@ const Stats = () => {
               {col.rows.length === 0 ? (
                 <p className="text-xs text-muted-foreground py-2">{col.empty}</p>
               ) : (
-                <ul className="space-y-2.5">
+                <ul className="space-y-1">
                   {col.rows.map((item) => (
-                    <li key={item.key} className="space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-medium text-foreground truncate">{item.label}</span>
-                        <span className="tabular-nums text-muted-foreground shrink-0">
-                          <strong className="text-foreground font-semibold">{fmtNum(item.count)}</strong> · {item.pct}%
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-300"
-                          style={{ width: `${Math.max(4, item.pct)}%`, backgroundColor: item.color }}
-                        />
-                      </div>
-                    </li>
+                    <LedgerRow
+                      key={item.key}
+                      dotColor={item.color}
+                      label={item.label}
+                      count={item.count}
+                      pct={item.pct}
+                      fillPct={Math.round((item.count / (col.rows[0]?.count || 1)) * 100)}
+                      tintColor={item.color}
+                    />
                   ))}
                 </ul>
               )}
@@ -1545,7 +1523,7 @@ const Stats = () => {
               onClick={handlePingTrack}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-card hover:bg-muted text-foreground font-medium transition-colors cursor-pointer"
             >
-              <Activity className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <Activity className="w-3.5 h-3.5 text-muted-foreground" />
               <span>Verify /api/track</span>
             </button>
             {trackPingStatus && (

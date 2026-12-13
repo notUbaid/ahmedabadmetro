@@ -1028,6 +1028,7 @@ export function generateGrowthAndLocalizedPages({
       const facts = STATION_FACTS[id];
       const topTargets = routeList
         .filter((r) => r.fromId === id && (r.isHighDemand || highDemandOriginList.includes(r.toId)))
+        .sort((a, b) => (a.priorityRank ?? 9999) - (b.priorityRank ?? 9999))
         .slice(0, 8);
 
       const title = isGu

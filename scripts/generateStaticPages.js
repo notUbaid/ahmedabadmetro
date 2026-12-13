@@ -22,7 +22,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { stations } from '../src/data/metroData.ts';
 import { ALL_STATIONS_INDEX } from '../src/data/fareData.ts';
-import { stationToSlug, routeToSlug, METRO_LINES, formatSeoStationName, buildRouteSeoMeta } from '../src/lib/seoRoutes.ts';
+import {
+  stationToSlug,
+  routeToSlug,
+  METRO_LINES,
+  formatSeoStationName,
+  buildRouteSeoMeta,
+  getPriorityRouteDestinations,
+} from '../src/lib/seoRoutes.ts';
 import { STATION_FACTS } from '../src/data/stationFacts.ts';
 import { getLandmarksNearStation } from '../src/lib/landmarkUtils.ts';
 import {
@@ -731,13 +738,11 @@ for (const [id, st] of Object.entries(stationStats)) {
         ? 'Through-trains via Red Line'
         : 'Off-peak: 10–15 min';
 
-  const popularDests = ['kalupur', 'old_high_court', 'thaltej', 'sector_1', 'mahatma_mandir', 'gift_city', 'motera_stadium', 'gnlu', 'sabarmati', 'vastral_gam', 'apmc']
-    .filter(destId => destId !== id)
-    .slice(0, 12)
+  const popularDests = getPriorityRouteDestinations(id, 12)
     .map(destId => {
       const r = computeRouteDetails(id, destId, stationStats, directPairs);
       return {
-        destName: r.toName,
+        destName: formatSeoStationName(r.toName),
         destSlug: r.toSlug,
         routeSlug: r.routeSlug,
         fare: r.fare,
@@ -1005,19 +1010,6 @@ console.log(`Generated ${stationCount} station static pages successfully.`);
 console.log(`Generating Commuter Route Static Pages (Total: ${ROUTE_LIST.length})...`);
 let routeCount = 0;
 
-const RELATED_ROUTE_HUBS = [
-  'kalupur',
-  'old_high_court',
-  'thaltej',
-  'motera_stadium',
-  'apmc',
-  'gift_city',
-  'sector_1',
-  'infocity',
-  'sabarmati',
-  'paldi',
-];
-
 for (const r of ROUTE_LIST) {
   const canonicalUrl = `https://www.ahmedabadmetro.site/route/${r.routeSlug}`;
   const seoMeta = buildRouteSeoMeta(r.fromName, r.toName, r);
@@ -1130,8 +1122,8 @@ for (const r of ROUTE_LIST) {
   };
 
   const reverseRouteSlug = routeToSlug(r.toId, r.fromId);
-  const relatedFromTargets = RELATED_ROUTE_HUBS.filter(id => id !== r.fromId && id !== r.toId && stations[id]).slice(0, 6);
-  const relatedToOrigins = RELATED_ROUTE_HUBS.filter(id => id !== r.fromId && id !== r.toId && stations[id]).slice(0, 4);
+  const relatedFromTargets = getPriorityRouteDestinations(r.fromId, 8).filter(id => id !== r.toId && stations[id]).slice(0, 6);
+  const relatedToOrigins = getPriorityRouteDestinations(r.toId, 6).filter(id => id !== r.fromId && stations[id]).slice(0, 4);
 
   const relatedRoutesHtml = [
     ...relatedFromTargets.map(targetId => {
@@ -1998,11 +1990,13 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
     ],
   };
 
-  // Filter top routes by category
-  const blueRoutes = ROUTE_LIST.filter(r => r.fromLines.includes('blue') && r.toLines.includes('blue')).slice(0, 8);
-  const redRoutes = ROUTE_LIST.filter(r => r.fromLines.includes('red') && r.toLines.includes('red')).slice(0, 8);
-  const gnGfitRoutes = ROUTE_LIST.filter(r => r.toLines.includes('green') || r.toLines.includes('purple') || r.fromLines.includes('green') || r.fromLines.includes('purple')).slice(0, 8);
-  const transitHubRoutes = ROUTE_LIST.filter(r => ['kalupur', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.fromId) || ['kalupur', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.toId)).slice(0, 8);
+  // Filter top routes by category ranked by real search & transit priority
+  const byPriority = (a, b) => (a.priorityRank ?? 9999) - (b.priorityRank ?? 9999);
+  const mostSearchedRoutes = ROUTE_LIST.filter(r => r.isFeaturedPriority).sort(byPriority).slice(0, 16);
+  const blueRoutes = ROUTE_LIST.filter(r => r.fromLines.includes('blue') && r.toLines.includes('blue')).sort(byPriority).slice(0, 8);
+  const redRoutes = ROUTE_LIST.filter(r => r.fromLines.includes('red') && r.toLines.includes('red')).sort(byPriority).slice(0, 8);
+  const gnGfitRoutes = ROUTE_LIST.filter(r => r.toLines.includes('green') || r.toLines.includes('purple') || r.fromLines.includes('green') || r.fromLines.includes('purple')).sort(byPriority).slice(0, 8);
+  const transitHubRoutes = ROUTE_LIST.filter(r => ['kalupur', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.fromId) || ['kalupur', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.toId)).sort(byPriority).slice(0, 8);
 
   const bodyContent = `
     ${renderHeader()}
@@ -2032,6 +2026,23 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
           </a>
         </div>
       </section>
+
+      <h2 class="section-title">🔥 Most Searched &amp; Popular Travel Routes</h2>
+      <div class="route-cards-grid">
+        ${mostSearchedRoutes.map(r => `
+          <a href="/route/${r.routeSlug}" class="route-card">
+            <div class="route-card-header">
+              <span class="route-dest">${formatSeoStationName(r.fromName)} → ${formatSeoStationName(r.toName)}</span>
+              <span class="route-fare">₹${r.fare}</span>
+            </div>
+            <div class="route-details">
+              <span>⏱️ ~${r.travelTimeMins} mins</span>
+              <span>•</span>
+              <span>${r.interchange ? `Transfer at ${r.interchange}` : 'Direct Train'}</span>
+            </div>
+          </a>
+        `).join('')}
+      </div>
 
       <h2 class="section-title">🚆 East-West Corridor (Blue Line) Top Routes</h2>
       <div class="route-cards-grid">
