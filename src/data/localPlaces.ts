@@ -1,28714 +1,4976 @@
+// Expanded offline POIs, residential societies, apartments, commercial complexes & neighbourhoods across Ahmedabad & Gandhinagar.
 export const localPlaces = [
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0578961,
-      72.5900564
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0432293,
-      72.5963197
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.051653,
-      72.3919794
-    ]
-  },
-  {
-    "n": "Deen Dayal Bridge",
-    "t": "rail",
-    "c": [
-      23.0804501,
-      72.5561043
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0476274,
-      72.5643793
-    ]
-  },
-  {
-    "n": "Gita Mandir Bus Station",
-    "t": "bus_station",
-    "c": [
-      23.0154853,
-      72.5918516
-    ]
-  },
-  {
-    "n": "National Institute of Design (NID)",
-    "t": "college",
-    "c": [
-      23.0099844,
-      72.5703024
-    ]
-  },
-  {
-    "n": "Harkuvar Setanin Haveli",
-    "t": "attraction",
-    "c": [
-      23.0251644,
-      72.5906633
-    ]
-  },
-  {
-    "n": "Canteen",
-    "t": "fast_food",
-    "c": [
-      23.0112367,
-      72.5690552
-    ]
-  },
-  {
-    "n": "fruit and vegetable market",
-    "t": "marketplace",
-    "c": [
-      23.0231436,
-      72.5870618
-    ]
-  },
-  {
-    "n": "Hostel C",
-    "t": "hostel",
-    "c": [
-      23.0080608,
-      72.5700895
-    ]
-  },
-  {
-    "n": "Hostel B",
-    "t": "hostel",
-    "c": [
-      23.0086229,
-      72.570262
-    ]
-  },
-  {
-    "n": "Sardar Garden",
-    "t": "park",
-    "c": [
-      23.241399,
-      72.4955645
-    ]
-  },
-  {
-    "n": "Sector 28 Garden",
-    "t": "park",
-    "c": [
-      23.2487208,
-      72.6592997
-    ]
-  },
-  {
-    "n": "Gandhinagar Athletic Complex",
-    "t": "stadium",
-    "c": [
-      23.2328854,
-      72.635294
-    ]
-  },
-  {
-    "n": "Students Mess",
-    "t": "restaurant",
-    "c": [
-      23.0089219,
-      72.5704264
-    ]
-  },
-  {
-    "n": "BBC",
-    "t": "pitch",
-    "c": [
-      23.0086873,
-      72.5704074
-    ]
-  },
-  {
-    "n": "Volleyball Court",
-    "t": "pitch",
-    "c": [
-      23.0085392,
-      72.5700552
-    ]
-  },
-  {
-    "n": "Hostel C",
-    "t": "hostel",
-    "c": [
-      23.0082428,
-      72.5699972
-    ]
-  },
-  {
-    "n": "Cambay Sapphire",
-    "t": "hotel",
-    "c": [
-      23.2472875,
-      72.6345089
-    ]
-  },
-  {
-    "n": "Adalaj Ni Vav",
-    "t": "attraction",
-    "c": [
-      23.1670407,
-      72.5801598
-    ]
-  },
-  {
-    "n": "Patang - The Revolving Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.026352,
-      72.5721737
-    ]
-  },
-  {
-    "n": "House of MG",
-    "t": "hotel",
-    "c": [
-      23.0270884,
-      72.5816631
-    ]
-  },
-  {
-    "n": "D-cabin",
-    "t": "place",
-    "c": [
-      23.103873,
-      72.5710868
-    ]
-  },
-  {
-    "n": "Railway Stadium",
-    "t": "pitch",
-    "c": [
-      23.0726136,
-      72.5900354
-    ]
-  },
-  {
-    "n": "Smriti Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0806483,
-      72.5896346
-    ]
-  },
-  {
-    "n": "Sabarmati Police Station",
-    "t": "police",
-    "c": [
-      23.0852665,
-      72.5916232
-    ]
-  },
-  {
-    "n": "Sardar Patel Sports Complex",
-    "t": "sports_centre",
-    "c": [
-      23.0926232,
-      72.5978697
-    ]
-  },
-  {
-    "n": "Vishwakarma Government Engineering College, Chandkheda",
-    "t": "college",
-    "c": [
-      23.1059291,
-      72.5943276
-    ]
-  },
-  {
-    "n": "Regional Transport Office, Ahmedabad",
-    "t": "public_building",
-    "c": [
-      23.0667216,
-      72.5813723
-    ]
-  },
-  {
-    "n": "Sabarmati Jail",
-    "t": "prison",
-    "c": [
-      23.0749049,
-      72.5841213
-    ]
-  },
-  {
-    "n": "St Josheph School",
-    "t": "school",
-    "c": [
-      23.1039088,
-      72.5694846
-    ]
-  },
-  {
-    "n": "IP School",
-    "t": "school",
-    "c": [
-      23.106,
-      72.576326
-    ]
-  },
-  {
-    "n": "Shalby Hospital",
-    "t": "hospital",
-    "c": [
-      23.0190188,
-      72.5066273
-    ]
-  },
-  {
-    "n": "Akshar Arcade",
-    "t": "mall",
-    "c": [
-      23.0455354,
-      72.5520524
-    ]
-  },
-  {
-    "n": "Bhakt Kavi Narsinh Mehta Sarovar",
-    "t": "park",
-    "c": [
-      23.0385017,
-      72.5289046
-    ]
-  },
-  {
-    "n": "Law Garden",
-    "t": "park",
-    "c": [
-      23.0264488,
-      72.560956
-    ]
-  },
-  {
-    "n": "Lion Sharad Mehta Garden",
-    "t": "park",
-    "c": [
-      23.0449782,
-      72.5473439
-    ]
-  },
-  {
-    "n": "Ahmedabad Airport Car Park",
-    "t": "parking",
-    "c": [
-      23.0742451,
-      72.6204539
-    ]
-  },
-  {
-    "n": "Domestic Airport Parking",
-    "t": "parking",
-    "c": [
-      23.0726267,
-      72.6212963
-    ]
-  },
-  {
-    "n": "Domestic Airport Parking",
-    "t": "parking",
-    "c": [
-      23.0735863,
-      72.620741
-    ]
-  },
-  {
-    "n": "Naginawadi",
-    "t": "park",
-    "c": [
-      23.0053137,
-      72.6012282
-    ]
-  },
-  {
-    "n": "The Gujarat Club",
-    "t": "sports_centre",
-    "c": [
-      23.0228132,
-      72.5800386
-    ]
-  },
-  {
-    "n": "Ahmedabad Bar Association Advocate Library",
-    "t": "library",
-    "c": [
-      23.0233048,
-      72.5802512
-    ]
-  },
-  {
-    "n": "Sunset Drive-in Cinema",
-    "t": "cinema",
-    "c": [
-      23.0484868,
-      72.5283219
-    ]
-  },
-  {
-    "n": "St. Xavier's School, Loyola Hall, Navrangpura",
-    "t": "school",
-    "c": [
-      23.0486498,
-      72.549049
-    ]
-  },
-  {
-    "n": "Gandhi Memorial Museum",
-    "t": "museum",
-    "c": [
-      23.0606611,
-      72.5808925
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0265099,
-      72.5685469
-    ]
-  },
-  {
-    "n": "CEPT University",
-    "t": "university",
-    "c": [
-      23.0374895,
-      72.5498173
-    ]
-  },
-  {
-    "n": "Gujarat College",
-    "t": "college",
-    "c": [
-      23.0218553,
-      72.5634841
-    ]
-  },
-  {
-    "n": "Kalasagar Mall",
-    "t": "supermarket",
-    "c": [
-      23.0663718,
-      72.5316863
-    ]
-  },
-  {
-    "n": "AUDA Garden",
-    "t": "park",
-    "c": [
-      23.0644175,
-      72.526213
-    ]
-  },
-  {
-    "n": "J.G. International School",
-    "t": "school",
-    "c": [
-      23.0650872,
-      72.5261349
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0021372,
-      72.6100938
-    ]
-  },
-  {
-    "n": "Bagban Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.050961,
-      72.4987713
-    ]
-  },
-  {
-    "n": "Thaltej Fire Dpt.",
-    "t": "fire_station",
-    "c": [
-      23.0537528,
-      72.499106
-    ]
-  },
-  {
-    "n": "Morarji Desai Park",
-    "t": "park",
-    "c": [
-      23.0614876,
-      72.5825542
-    ]
-  },
-  {
-    "n": "Indroda Nature Park",
-    "t": "zoo",
-    "c": [
-      23.1928037,
-      72.6505269
-    ]
-  },
-  {
-    "n": "Sai Baba Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0662082,
-      72.5325949
-    ]
-  },
-  {
-    "n": "Ahmedabad",
-    "t": "place",
-    "c": [
-      23.0215374,
-      72.5800568
-    ]
-  },
-  {
-    "n": "Kalol",
-    "t": "place",
-    "c": [
-      23.2452165,
-      72.4966223
-    ]
-  },
-  {
-    "n": "Chhatral",
-    "t": "place",
-    "c": [
-      23.2779379,
-      72.4450501
-    ]
-  },
-  {
-    "n": "Tapovan Adinath Jain Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.124715,
-      72.612378
-    ]
-  },
-  {
-    "n": "Sanjivani Super Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0402192,
-      72.5282011
-    ]
-  },
-  {
-    "n": "Nexus Ahmedabad One",
-    "t": "mall",
-    "c": [
-      23.0397708,
-      72.5311866
-    ]
-  },
-  {
-    "n": "HL Institute of Computer Applications and AES Institute of Computer Studies",
-    "t": "college",
-    "c": [
-      23.0395021,
-      72.5529328
-    ]
-  },
-  {
-    "n": "Knowlegde Consortium of Gujarat",
-    "t": "college",
-    "c": [
-      23.0326131,
-      72.5435992
-    ]
-  },
-  {
-    "n": "LD college of Engineering",
-    "t": "university",
-    "c": [
-      23.0331304,
-      72.5461238
-    ]
-  },
-  {
-    "n": "Marutidham",
-    "t": "place_of_worship",
-    "c": [
-      23.137038,
-      72.5420927
-    ]
-  },
-  {
-    "n": "Parimal Garden",
-    "t": "park",
-    "c": [
-      23.020428,
-      72.5561304
-    ]
-  },
-  {
-    "n": "Lokmanya Tilak Garden (Victoria Garden)",
-    "t": "park",
-    "c": [
-      23.021148,
-      72.579064
-    ]
-  },
-  {
-    "n": "Church of North India",
-    "t": "place_of_worship",
-    "c": [
-      23.0221564,
-      72.5805349
-    ]
-  },
-  {
-    "n": "Mother Teresa Square",
-    "t": "place",
-    "c": [
-      23.02263,
-      72.5819639
-    ]
-  },
-  {
-    "n": "Gujarat State Road Transport Corporation | Bus Station | Gita Mandir",
-    "t": "bus_station",
-    "c": [
-      23.0141035,
-      72.59246
-    ]
-  },
-  {
-    "n": "Railway Cricket Ground",
-    "t": "pitch",
-    "c": [
-      23.0023853,
-      72.6108506
-    ]
-  },
-  {
-    "n": "Columbia Asia Hospital",
-    "t": "hospital",
-    "c": [
-      23.058054,
-      72.5124183
-    ]
-  },
-  {
-    "n": "Shell Pump",
-    "t": "fuel",
-    "c": [
-      23.0573704,
-      72.5102076
-    ]
-  },
-  {
-    "n": "LH Volleybal Ground",
-    "t": "pitch",
-    "c": [
-      23.0597499,
-      72.5087477
-    ]
-  },
-  {
-    "n": "Smt. N.H.L. Municipal Medical College",
-    "t": "college",
-    "c": [
-      23.0185862,
-      72.5713797
-    ]
-  },
-  {
-    "n": "Bhikhbhai Garden",
-    "t": "garden",
-    "c": [
-      23.0241749,
-      72.5730631
-    ]
-  },
-  {
-    "n": "Thakorbhai Desai Hall",
-    "t": "community_centre",
-    "c": [
-      23.024477,
-      72.5600215
-    ]
-  },
-  {
-    "n": "Associated Petrol Pump",
-    "t": "fuel",
-    "c": [
-      23.025778,
-      72.5567895
-    ]
-  },
-  {
-    "n": "Bharat Petroleum",
-    "t": "fuel",
-    "c": [
-      23.0249593,
-      72.5563973
-    ]
-  },
-  {
-    "n": "Gujarat Law Society Grounds",
-    "t": "college",
-    "c": [
-      23.0269257,
-      72.5592322
-    ]
-  },
-  {
-    "n": "Rasala Nature Park",
-    "t": "park",
-    "c": [
-      23.0224067,
-      72.559329
-    ]
-  },
-  {
-    "n": "Four Points by Sheraton",
-    "t": "hotel",
-    "c": [
-      23.0225058,
-      72.5676734
-    ]
-  },
-  {
-    "n": "Inder Residency",
-    "t": "motel",
-    "c": [
-      23.0221531,
-      72.5675629
-    ]
-  },
-  {
-    "n": "Hotel Westend",
-    "t": "motel",
-    "c": [
-      23.0216768,
-      72.5679354
-    ]
-  },
-  {
-    "n": "LP Hutheesing Visual Art Center",
-    "t": "arts_centre",
-    "c": [
-      23.0372323,
-      72.5496386
-    ]
-  },
-  {
-    "n": "HL Institute of Business Administration",
-    "t": "college",
-    "c": [
-      23.0370426,
-      72.5558262
-    ]
-  },
-  {
-    "n": "Ahmedabad City Tennis Foundation",
-    "t": "pitch",
-    "c": [
-      23.0434236,
-      72.5630017
-    ]
-  },
-  {
-    "n": "The Orient Club",
-    "t": "sports_centre",
-    "c": [
-      23.0231555,
-      72.5682526
-    ]
-  },
-  {
-    "n": "Jivraj Mehta Hospital",
-    "t": "hospital",
-    "c": [
-      23.0082838,
-      72.5434118
-    ]
-  },
-  {
-    "n": "Park Plaza",
-    "t": "hotel",
-    "c": [
-      23.0239202,
-      72.5670516
-    ]
-  },
-  {
-    "n": "Bansidhar Garden",
-    "t": "park",
-    "c": [
-      23.0002104,
-      72.554556
-    ]
-  },
-  {
-    "n": "Municipal School",
-    "t": "school",
-    "c": [
-      23.015537,
-      72.5591118
-    ]
-  },
-  {
-    "n": "Anand Niketan School, Shilaj",
-    "t": "school",
-    "c": [
-      23.0498246,
-      72.4831793
-    ]
-  },
-  {
-    "n": "St. Xavier's College",
-    "t": "college",
-    "c": [
-      23.0315321,
-      72.5521013
-    ]
-  },
-  {
-    "n": "Thakorbaug Market",
-    "t": "marketplace",
-    "c": [
-      23.0326121,
-      72.561687
-    ]
-  },
-  {
-    "n": "Ahmedabad Town Hall",
-    "t": "townhall",
-    "c": [
-      23.0226743,
-      72.5707248
-    ]
-  },
-  {
-    "n": "Maneklal Jethalal Library",
-    "t": "library",
-    "c": [
-      23.0232887,
-      72.5706936
-    ]
-  },
-  {
-    "n": "Vejalpur Police Station",
-    "t": "police",
-    "c": [
-      22.9967189,
-      72.5371847
-    ]
-  },
-  {
-    "n": "Naranpura Police Station",
-    "t": "police",
-    "c": [
-      23.0634699,
-      72.5662069
-    ]
-  },
-  {
-    "n": "Satelite Police Station",
-    "t": "police",
-    "c": [
-      23.0276929,
-      72.5109956
-    ]
-  },
-  {
-    "n": "Karanj Police Station",
-    "t": "police",
-    "c": [
-      23.0306493,
-      72.5841315
-    ]
-  },
-  {
-    "n": "Relief Cinema",
-    "t": "cinema",
-    "c": [
-      23.0266292,
-      72.5829107
-    ]
-  },
-  {
-    "n": "Vastrapur Police Station",
-    "t": "police",
-    "c": [
-      23.0491783,
-      72.5232653
-    ]
-  },
-  {
-    "n": "The Metropole Hotel",
-    "t": "hotel",
-    "c": [
-      23.0652744,
-      72.5842644
-    ]
-  },
-  {
-    "n": "Narayana Hrudayalaya Hospital",
-    "t": "hospital",
-    "c": [
-      23.0226405,
-      72.6235578
-    ]
-  },
-  {
-    "n": "Navarangpura Police Station",
-    "t": "police",
-    "c": [
-      23.0350089,
-      72.5672227
-    ]
-  },
-  {
-    "n": "Maninagar Police Station",
-    "t": "police",
-    "c": [
-      22.9984499,
-      72.6023295
-    ]
-  },
-  {
-    "n": "Khokhra Municipal Garden",
-    "t": "garden",
-    "c": [
-      23.0006886,
-      72.6197501
-    ]
-  },
-  {
-    "n": "Khokhra Police Station",
-    "t": "police",
-    "c": [
-      23.0016625,
-      72.61969
-    ]
-  },
-  {
-    "n": "Anupam Cinema",
-    "t": "cinema",
-    "c": [
-      23.0066372,
-      72.6132447
-    ]
-  },
-  {
-    "n": "Danilimda Police Station",
-    "t": "police",
-    "c": [
-      22.9990162,
-      72.581254
-    ]
-  },
-  {
-    "n": "Gomptipur Police Station",
-    "t": "police",
-    "c": [
-      23.0210113,
-      72.612271
-    ]
-  },
-  {
-    "n": "Bapunagar Police Station",
-    "t": "police",
-    "c": [
-      23.0324357,
-      72.6313565
-    ]
-  },
-  {
-    "n": "Vatva Police Station",
-    "t": "police",
-    "c": [
-      22.9577075,
-      72.6117235
-    ]
-  },
-  {
-    "n": "Comfort Inn President",
-    "t": "hotel",
-    "c": [
-      23.0353005,
-      72.5601335
-    ]
-  },
-  {
-    "n": "Jain Hostel",
-    "t": "hostel",
-    "c": [
-      23.0366188,
-      72.5601717
-    ]
-  },
-  {
-    "n": "HL College of Commerce",
-    "t": "college",
-    "c": [
-      23.0370098,
-      72.555137
-    ]
-  },
-  {
-    "n": "Calico Textile Museum",
-    "t": "museum",
-    "c": [
-      23.0543762,
-      72.5920194
-    ]
-  },
-  {
-    "n": "Calico Textile Museum",
-    "t": "museum",
-    "c": [
-      23.0542325,
-      72.5924782
-    ]
-  },
-  {
-    "n": "Police Stadium",
-    "t": "stadium",
-    "c": [
-      23.0564212,
-      72.5863506
-    ]
-  },
-  {
-    "n": "JD Nagarwala Police Sports Centre",
-    "t": "sports_centre",
-    "c": [
-      23.0551547,
-      72.5881777
-    ]
-  },
-  {
-    "n": "Shahibaug Municipal Saraswati Mandir School",
-    "t": "school",
-    "c": [
-      23.0511869,
-      72.586465
-    ]
-  },
-  {
-    "n": "Kendriya Vidyalaya, Shahibaug",
-    "t": "school",
-    "c": [
-      23.0515752,
-      72.5888683
-    ]
-  },
-  {
-    "n": "Sardar Patel National Memorial",
-    "t": "museum",
-    "c": [
-      23.0613383,
-      72.5911974
-    ]
-  },
-  {
-    "n": "Reliance Market",
-    "t": "marketplace",
-    "c": [
-      23.044668,
-      72.588037
-    ]
-  },
-  {
-    "n": "Hajipura Garden",
-    "t": "garden",
-    "c": [
-      23.0425236,
-      72.5904943
-    ]
-  },
-  {
-    "n": "Hathi Singh Jain Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.04083,
-      72.5896633
-    ]
-  },
-  {
-    "n": "Madhupura Market",
-    "t": "marketplace",
-    "c": [
-      23.047609,
-      72.5887147
-    ]
-  },
-  {
-    "n": "Shahibaug Police Station",
-    "t": "police",
-    "c": [
-      23.0497846,
-      72.5888869
-    ]
-  },
-  {
-    "n": "BAPS Swaminarayan Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0454043,
-      72.5904455
-    ]
-  },
-  {
-    "n": "Naroda",
-    "t": "station",
-    "c": [
-      23.0854097,
-      72.6580946
-    ]
-  },
-  {
-    "n": "Vastrapur",
-    "t": "station",
-    "c": [
-      23.0079064,
-      72.5174367
-    ]
-  },
-  {
-    "n": "Shreyas Foundation School",
-    "t": "school",
-    "c": [
-      23.0145352,
-      72.5400992
-    ]
-  },
-  {
-    "n": "Maninagar",
-    "t": "station",
-    "c": [
-      22.9986596,
-      72.6114013
-    ]
-  },
-  {
-    "n": "Sabarmati",
-    "t": "station",
-    "c": [
-      23.0770712,
-      72.5890677
-    ]
-  },
-  {
-    "n": "Paldi Municipal Garden",
-    "t": "garden",
-    "c": [
-      23.012505,
-      72.5640763
-    ]
-  },
-  {
-    "n": "Cambay Grand",
-    "t": "hotel",
-    "c": [
-      23.0591096,
-      72.5228604
-    ]
-  },
-  {
-    "n": "BV Patel Pharmaceutical Education and Research Development",
-    "t": "college",
-    "c": [
-      23.0595939,
-      72.5215151
-    ]
-  },
-  {
-    "n": "Eklavya Sports Academy",
-    "t": "sports_centre",
-    "c": [
-      23.0570254,
-      72.5223064
-    ]
-  },
-  {
-    "n": "Doordarshan Kendra",
-    "t": "studio",
-    "c": [
-      23.0474509,
-      72.5243567
-    ]
-  },
-  {
-    "n": "Udgam School for Children",
-    "t": "school",
-    "c": [
-      23.0500649,
-      72.5193339
-    ]
-  },
-  {
-    "n": "Nava vadej bus stop",
-    "t": "bus_station",
-    "c": [
-      23.0550841,
-      72.5710994
-    ]
-  },
-  {
-    "n": "Ahmed Sah Mosque",
-    "t": "garden",
-    "c": [
-      23.0226897,
-      72.5792666
-    ]
-  },
-  {
-    "n": "Ahmed Shah Mosque",
-    "t": "place_of_worship",
-    "c": [
-      23.0227236,
-      72.5789596
-    ]
-  },
-  {
-    "n": "Sidi Saiyad Mosque",
-    "t": "place_of_worship",
-    "c": [
-      23.0270198,
-      72.58101
-    ]
-  },
-  {
-    "n": "Tagore Hall Parking",
-    "t": "parking_space",
-    "c": [
-      23.0124254,
-      72.5704942
-    ]
-  },
-  {
-    "n": "Akshardham Temple Complex",
-    "t": "place_of_worship",
-    "c": [
-      23.230803,
-      72.673642
-    ]
-  },
-  {
-    "n": "Indroda",
-    "t": "place",
-    "c": [
-      23.1975131,
-      72.6564616
-    ]
-  },
-  {
-    "n": "Udyog Bhavan",
-    "t": "public_building",
-    "c": [
-      23.2223994,
-      72.6466138
-    ]
-  },
-  {
-    "n": "Mahatma Mandir Convention and Exhibition Centre",
-    "t": "community_centre",
-    "c": [
-      23.2312802,
-      72.6342485
-    ]
-  },
-  {
-    "n": "Sports Authority of India",
-    "t": "sports_centre",
-    "c": [
-      23.2340824,
-      72.6367544
-    ]
-  },
-  {
-    "n": "Goverment Commerce College",
-    "t": "college",
-    "c": [
-      23.2310712,
-      72.6386667
-    ]
-  },
-  {
-    "n": "ITI college",
-    "t": "college",
-    "c": [
-      23.2371989,
-      72.6423812
-    ]
-  },
-  {
-    "n": "Technology and Research",
-    "t": "college",
-    "c": [
-      23.2388587,
-      72.6390405
-    ]
-  },
-  {
-    "n": "Gandhinagar Bus Stop",
-    "t": "bus_station",
-    "c": [
-      23.216783,
-      72.6421634
-    ]
-  },
-  {
-    "n": "Bhogilal Mistry (Lotikaka) Park",
-    "t": "park",
-    "c": [
-      23.0426458,
-      72.5796796
-    ]
-  },
-  {
-    "n": "Jamalpur Market",
-    "t": "marketplace",
-    "c": [
-      23.0110983,
-      72.5801475
-    ]
-  },
-  {
-    "n": "Kankaria Zoo",
-    "t": "zoo",
-    "c": [
-      23.0085445,
-      72.6024164
-    ]
-  },
-  {
-    "n": "Gita Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0121058,
-      72.5909562
-    ]
-  },
-  {
-    "n": "AMC MET Medical College",
-    "t": "college",
-    "c": [
-      22.9984674,
-      72.6044194
-    ]
-  },
-  {
-    "n": "Lallubhai Gordhanbhai Municipal General Hospital",
-    "t": "hospital",
-    "c": [
-      22.999395,
-      72.6046599
-    ]
-  },
-  {
-    "n": "Uttamnagar Garden",
-    "t": "park",
-    "c": [
-      22.992145,
-      72.606759
-    ]
-  },
-  {
-    "n": "Balvantray Pramodaray Thakor Hall",
-    "t": "townhall",
-    "c": [
-      23.0032064,
-      72.5984852
-    ]
-  },
-  {
-    "n": "Karanj Police Station",
-    "t": "police",
-    "c": [
-      23.0307558,
-      72.5842961
-    ]
-  },
-  {
-    "n": "Childrens Traffic Park",
-    "t": "park",
-    "c": [
-      23.0264516,
-      72.5791502
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0543578,
-      72.5907356
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0543391,
-      72.5906505
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0579108,
-      72.5901509
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0440298,
-      72.5961172
-    ]
-  },
-  {
-    "n": "Balghar",
-    "t": "school",
-    "c": [
-      23.025228,
-      72.57203
-    ]
-  },
-  {
-    "n": "The Reserve Bank of India",
-    "t": "bank",
-    "c": [
-      23.0330718,
-      72.5695781
-    ]
-  },
-  {
-    "n": "Ahmedabad Gymkhana Club",
-    "t": "sports_centre",
-    "c": [
-      23.0655342,
-      72.6055861
-    ]
-  },
-  {
-    "n": "Rupalee Cinema",
-    "t": "cinema",
-    "c": [
-      23.027835,
-      72.5798639
-    ]
-  },
-  {
-    "n": "Cama Hotel",
-    "t": "hotel",
-    "c": [
-      23.0320349,
-      72.5764614
-    ]
-  },
-  {
-    "n": "Pritamnagar Akhada",
-    "t": "sports_centre",
-    "c": [
-      23.0179535,
-      72.5651201
-    ]
-  },
-  {
-    "n": "Amrut Jyoti School",
-    "t": "school",
-    "c": [
-      23.018851,
-      72.5653353
-    ]
-  },
-  {
-    "n": "Ahmedabad University",
-    "t": "university",
-    "c": [
-      23.0371759,
-      72.552737
-    ]
-  },
-  {
-    "n": "Gujarat University",
-    "t": "university",
-    "c": [
-      23.0372742,
-      72.5439365
-    ]
-  },
-  {
-    "n": "Gujarat University",
-    "t": "university",
-    "c": [
-      23.0395287,
-      72.5478182
-    ]
-  },
-  {
-    "n": "Helmet Cross Roads Bus Station",
-    "t": "bus_station",
-    "c": [
-      23.044418,
-      72.5422948
-    ]
-  },
-  {
-    "n": "Vasna Bus Station",
-    "t": "bus_station",
-    "c": [
-      23.0022282,
-      72.5476347
-    ]
-  },
-  {
-    "n": "Lal Darwaja AMTS Bus Stop",
-    "t": "bus_station",
-    "c": [
-      23.0245732,
-      72.5784278
-    ]
-  },
-  {
-    "n": "Lal Darwaja Public Swimming Pool",
-    "t": "swimming_pool",
-    "c": [
-      23.0241733,
-      72.577535
-    ]
-  },
-  {
-    "n": "Sukhipura Park",
-    "t": "park",
-    "c": [
-      23.0125313,
-      72.5515981
-    ]
-  },
-  {
-    "n": "Shardamandir School",
-    "t": "school",
-    "c": [
-      23.0132942,
-      72.5494705
-    ]
-  },
-  {
-    "n": "Karnavati Club",
-    "t": "sports_centre",
-    "c": [
-      23.0200922,
-      72.5034617
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0310024,
-      72.5685723
-    ]
-  },
-  {
-    "n": "Victoria Jubilee Hospital",
-    "t": "hospital",
-    "c": [
-      23.0251531,
-      72.5993168
-    ]
-  },
-  {
-    "n": "Kashi Vishwanath Mandir",
-    "t": "place_of_worship",
-    "c": [
-      22.9947016,
-      72.6151749
-    ]
-  },
-  {
-    "n": "SRAG tennis academy",
-    "t": "pitch",
-    "c": [
-      23.0471389,
-      72.5344953
-    ]
-  },
-  {
-    "n": "Himalaya Mall",
-    "t": "mall",
-    "c": [
-      23.0468134,
-      72.5309543
-    ]
-  },
-  {
-    "n": "Shree Swaminarayan Gurukul Vishwavidya Pratishthanam - SGVP",
-    "t": "college",
-    "c": [
-      23.0453051,
-      72.5337617
-    ]
-  },
-  {
-    "n": "Swaminarayan Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.045063,
-      72.5337856
-    ]
-  },
-  {
-    "n": "Manav Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0462242,
-      72.5396723
-    ]
-  },
-  {
-    "n": "R3 Mall",
-    "t": "mall",
-    "c": [
-      23.0463742,
-      72.5403315
-    ]
-  },
-  {
-    "n": "Sukan Udyan",
-    "t": "park",
-    "c": [
-      23.0193101,
-      72.5408041
-    ]
-  },
-  {
-    "n": "Ahmedabad Management Association",
-    "t": "school",
-    "c": [
-      23.0299192,
-      72.5419468
-    ]
-  },
-  {
-    "n": "Trikonya Garden",
-    "t": "park",
-    "c": [
-      23.0253924,
-      72.5495025
-    ]
-  },
-  {
-    "n": "Sheth Chimanlal Nagindas Vidyavihar",
-    "t": "school",
-    "c": [
-      23.0190038,
-      72.5493843
-    ]
-  },
-  {
-    "n": "GMERS MEDICAL COLLEGE HOSPITAL GANDHINAGAR",
-    "t": "hospital",
-    "c": [
-      23.2182682,
-      72.6406327
-    ]
-  },
-  {
-    "n": "Gandhinagar Gymkhana",
-    "t": "stadium",
-    "c": [
-      23.2331274,
-      72.665853
-    ]
-  },
-  {
-    "n": "Sachivalaya Gymkhana",
-    "t": "sports_centre",
-    "c": [
-      23.2324427,
-      72.6673427
-    ]
-  },
-  {
-    "n": "Swaminarayan Akshardham Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.229403,
-      72.6740836
-    ]
-  },
-  {
-    "n": "Gandhinagar Bus Stop",
-    "t": "bus_station",
-    "c": [
-      23.2165853,
-      72.6423392
-    ]
-  },
-  {
-    "n": "Dandi Kutir (Salt Mount) Museum",
-    "t": "museum",
-    "c": [
-      23.2328056,
-      72.631196
-    ]
-  },
-  {
-    "n": "National Institute of Design - NID Gandhinagar",
-    "t": "college",
-    "c": [
-      23.1866814,
-      72.631531
-    ]
-  },
-  {
-    "n": "Ground",
-    "t": "pitch",
-    "c": [
-      23.1900993,
-      72.6269282
-    ]
-  },
-  {
-    "n": "Sargasan",
-    "t": "place",
-    "c": [
-      23.1844134,
-      72.6150186
-    ]
-  },
-  {
-    "n": "Municipality School",
-    "t": "school",
-    "c": [
-      23.0809117,
-      72.5924488
-    ]
-  },
-  {
-    "n": "Sabarmati Swimming pool",
-    "t": "swimming_pool",
-    "c": [
-      23.0806407,
-      72.5929062
-    ]
-  },
-  {
-    "n": "Parth Public Park",
-    "t": "park",
-    "c": [
-      23.0140245,
-      72.5232868
-    ]
-  },
-  {
-    "n": "VikramNagar Park",
-    "t": "park",
-    "c": [
-      23.0294714,
-      72.5006976
-    ]
-  },
-  {
-    "n": "FootBall Ground",
-    "t": "playground",
-    "c": [
-      23.0289428,
-      72.5025276
-    ]
-  },
-  {
-    "n": "VikramNagar Community Hall",
-    "t": "community_centre",
-    "c": [
-      23.0295876,
-      72.5025079
-    ]
-  },
-  {
-    "n": "Amul Parlor",
-    "t": "dairy",
-    "c": [
-      23.0277946,
-      72.5031327
-    ]
-  },
-  {
-    "n": "VikramNagar Park",
-    "t": "park",
-    "c": [
-      23.0283967,
-      72.5030527
-    ]
-  },
-  {
-    "n": "VikramNagar Play Ground",
-    "t": "playground",
-    "c": [
-      23.0287192,
-      72.5030664
-    ]
-  },
-  {
-    "n": "BasketBall Ground",
-    "t": "playground",
-    "c": [
-      23.0297165,
-      72.5039708
-    ]
-  },
-  {
-    "n": "VikramNagar Park",
-    "t": "park",
-    "c": [
-      23.0301277,
-      72.5030395
-    ]
-  },
-  {
-    "n": "VikramNagar Nursery",
-    "t": "park",
-    "c": [
-      23.0305444,
-      72.501632
-    ]
-  },
-  {
-    "n": "Dispensary",
-    "t": "doctors",
-    "c": [
-      23.0295041,
-      72.502031
-    ]
-  },
-  {
-    "n": "Volleyball Court",
-    "t": "playground",
-    "c": [
-      23.0294366,
-      72.5031839
-    ]
-  },
-  {
-    "n": "Tennis Court",
-    "t": "pitch",
-    "c": [
-      23.0293182,
-      72.5045372
-    ]
-  },
-  {
-    "n": "Gujarat National Law University",
-    "t": "university",
-    "c": [
-      23.15183,
-      72.6602639
-    ]
-  },
-  {
-    "n": "Pandit Deendayal Energy University",
-    "t": "university",
-    "c": [
-      23.1563699,
-      72.6650932
-    ]
-  },
-  {
-    "n": "Zebar School",
-    "t": "school",
-    "c": [
-      23.0484809,
-      72.4941941
-    ]
-  },
-  {
-    "n": "Vastrakutir",
-    "t": "clothes",
-    "c": [
-      23.0321822,
-      72.5115468
-    ]
-  },
-  {
-    "n": "Ahmedabad Racquet Academy",
-    "t": "sports_centre",
-    "c": [
-      23.0420795,
-      72.493406
-    ]
-  },
-  {
-    "n": "Pride Plaza",
-    "t": "hotel",
-    "c": [
-      23.0381324,
-      72.5145528
-    ]
-  },
-  {
-    "n": "Nirma Vidyavihar",
-    "t": "school",
-    "c": [
-      23.0425596,
-      72.5165143
-    ]
-  },
-  {
-    "n": "Sindhu Bhavan Banquet Hall",
-    "t": "events_venue",
-    "c": [
-      23.0411376,
-      72.5016756
-    ]
-  },
-  {
-    "n": "Sindhu Bhavan Park",
-    "t": "park",
-    "c": [
-      23.0415686,
-      72.5016929
-    ]
-  },
-  {
-    "n": "Ashvini Public Park",
-    "t": "park",
-    "c": [
-      23.0397411,
-      72.5199167
-    ]
-  },
-  {
-    "n": "Rohini Public Park",
-    "t": "park",
-    "c": [
-      23.0390263,
-      72.5204761
-    ]
-  },
-  {
-    "n": "Gurudwara Gobinddham",
-    "t": "place_of_worship",
-    "c": [
-      23.0468672,
-      72.5154043
-    ]
-  },
-  {
-    "n": "Bharat Petroleum",
-    "t": "fuel",
-    "c": [
-      23.0383542,
-      72.5133794
-    ]
-  },
-  {
-    "n": "Chitra Public Park",
-    "t": "park",
-    "c": [
-      23.0349585,
-      72.5218027
-    ]
-  },
-  {
-    "n": "@Mango",
-    "t": "restaurant",
-    "c": [
-      23.0400297,
-      72.5020608
-    ]
-  },
-  {
-    "n": "Mansi BAPS Swaminarayan Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0328203,
-      72.5253563
-    ]
-  },
-  {
-    "n": "Premvati",
-    "t": "food_court",
-    "c": [
-      23.033026,
-      72.5249975
-    ]
-  },
-  {
-    "n": "Revolution Bike Store",
-    "t": "bicycle",
-    "c": [
-      23.0321249,
-      72.5241176
-    ]
-  },
-  {
-    "n": "HP Petrol Pump",
-    "t": "fuel",
-    "c": [
-      23.0319638,
-      72.524468
-    ]
-  },
-  {
-    "n": "Sandipani Park",
-    "t": "park",
-    "c": [
-      23.0336586,
-      72.5169617
-    ]
-  },
-  {
-    "n": "Iskcon Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0283666,
-      72.5068576
-    ]
-  },
-  {
-    "n": "DoubleTree By Hilton Ahmedabad",
-    "t": "hotel",
-    "c": [
-      23.0284824,
-      72.5015985
-    ]
-  },
-  {
-    "n": "Iscon Mega Mall",
-    "t": "mall",
-    "c": [
-      23.0305242,
-      72.5071095
-    ]
-  },
-  {
-    "n": "Courtyard Ahmedabad",
-    "t": "hotel",
-    "c": [
-      23.0278787,
-      72.5121409
-    ]
-  },
-  {
-    "n": "Sardar Patel Institute of Public Administration",
-    "t": "college",
-    "c": [
-      23.0304228,
-      72.5227939
-    ]
-  },
-  {
-    "n": "CNG petrol pump",
-    "t": "fuel",
-    "c": [
-      23.026704,
-      72.5260465
-    ]
-  },
-  {
-    "n": "Petrol Pump -Indian Oil",
-    "t": "fuel",
-    "c": [
-      23.0269421,
-      72.5260659
-    ]
-  },
-  {
-    "n": "Shell Petrol Pump",
-    "t": "fuel",
-    "c": [
-      23.0281164,
-      72.4852273
-    ]
-  },
-  {
-    "n": "Shree Vishweshwar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.02913,
-      72.5279543
-    ]
-  },
-  {
-    "n": "Dormitory 16",
-    "t": "hostel",
-    "c": [
-      23.0319566,
-      72.5307635
-    ]
-  },
-  {
-    "n": "Dormitory 12",
-    "t": "hostel",
-    "c": [
-      23.0322869,
-      72.5306565
-    ]
-  },
-  {
-    "n": "Dormitory 19",
-    "t": "hostel",
-    "c": [
-      23.0318797,
-      72.5309285
-    ]
-  },
-  {
-    "n": "Dormitory 11",
-    "t": "hostel",
-    "c": [
-      23.0325269,
-      72.5307181
-    ]
-  },
-  {
-    "n": "Dormitory 17",
-    "t": "hostel",
-    "c": [
-      23.0323848,
-      72.5310444
-    ]
-  },
-  {
-    "n": "Dormitory 15",
-    "t": "hostel",
-    "c": [
-      23.0322052,
-      72.5308249
-    ]
-  },
-  {
-    "n": "Dormitory 20",
-    "t": "hostel",
-    "c": [
-      23.0322975,
-      72.5312119
-    ]
-  },
-  {
-    "n": "Dormitory 14",
-    "t": "hostel",
-    "c": [
-      23.0324552,
-      72.5308835
-    ]
-  },
-  {
-    "n": "Dormitory 10",
-    "t": "hostel",
-    "c": [
-      23.0326005,
-      72.5305494
-    ]
-  },
-  {
-    "n": "Dormitory 13",
-    "t": "hostel",
-    "c": [
-      23.0320361,
-      72.5306013
-    ]
-  },
-  {
-    "n": "Dormitory 18",
-    "t": "hostel",
-    "c": [
-      23.0321297,
-      72.5309853
-    ]
-  },
-  {
-    "n": "AISA Tennis Academy",
-    "t": "sports_centre",
-    "c": [
-      23.0327927,
-      72.4982736
-    ]
-  },
-  {
-    "n": "R J Tibrewal Commerce College",
-    "t": "college",
-    "c": [
-      23.0341161,
-      72.530924
-    ]
-  },
-  {
-    "n": "Sardar Patel Institute of Economic & Social Research",
-    "t": "college",
-    "c": [
-      23.0473278,
-      72.5203149
-    ]
-  },
-  {
-    "n": "Harivallabhdas Kalidas Library",
-    "t": "library",
-    "c": [
-      23.0468903,
-      72.5206104
-    ]
-  },
-  {
-    "n": "Upper crust cafe",
-    "t": "cafe",
-    "c": [
-      23.0410843,
-      72.5269296
-    ]
-  },
-  {
-    "n": "Sal Hospital and Medical Institute",
-    "t": "hospital",
-    "c": [
-      23.0494559,
-      72.5243964
-    ]
-  },
-  {
-    "n": "BAPS Swaminarayan Temple, Bopal",
-    "t": "place_of_worship",
-    "c": [
-      23.0338887,
-      72.477744
-    ]
-  },
-  {
-    "n": "Kushabhau Thakre Community Hall",
-    "t": "townhall",
-    "c": [
-      22.9898297,
-      72.6360768
-    ]
-  },
-  {
-    "n": "Public Bathroom",
-    "t": "public_bath",
-    "c": [
-      23.0138462,
-      72.5058317
-    ]
-  },
-  {
-    "n": "Seema Hall",
-    "t": "events_venue",
-    "c": [
-      23.0133886,
-      72.5200578
-    ]
-  },
-  {
-    "n": "Mangalya Vatika Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0134099,
-      72.5205275
-    ]
-  },
-  {
-    "n": "Zydus Hospitals",
-    "t": "hospital",
-    "c": [
-      23.0584983,
-      72.5174392
-    ]
-  },
-  {
-    "n": "M G Farm & Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.017102,
-      72.5234079
-    ]
-  },
-  {
-    "n": "Bandhan Farm & Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0169376,
-      72.5248587
-    ]
-  },
-  {
-    "n": "JBR Residency Garden",
-    "t": "park",
-    "c": [
-      23.0738524,
-      72.5112201
-    ]
-  },
-  {
-    "n": "Ratnamani Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0251083,
-      72.5211681
-    ]
-  },
-  {
-    "n": "Marichi Public Park",
-    "t": "park",
-    "c": [
-      23.0214401,
-      72.5277139
-    ]
-  },
-  {
-    "n": "DMart",
-    "t": "supermarket",
-    "c": [
-      23.0195548,
-      72.5287141
-    ]
-  },
-  {
-    "n": "Bileshwar Mahadev",
-    "t": "place_of_worship",
-    "c": [
-      23.0162537,
-      72.5281705
-    ]
-  },
-  {
-    "n": "Indian Oil Petrol Pump",
-    "t": "fuel",
-    "c": [
-      23.0195377,
-      72.5297475
-    ]
-  },
-  {
-    "n": "krupa",
-    "t": "park",
-    "c": [
-      22.9881045,
-      72.6348371
-    ]
-  },
-  {
-    "n": "Shree Bhagwat Vidhyapith",
-    "t": "place_of_worship",
-    "c": [
-      23.0892423,
-      72.5222521
-    ]
-  },
-  {
-    "n": "Utsav Public Park",
-    "t": "park",
-    "c": [
-      23.0116285,
-      72.515927
-    ]
-  },
-  {
-    "n": "Kahaani Sports Academy",
-    "t": "pitch",
-    "c": [
-      22.9979431,
-      72.5153918
-    ]
-  },
-  {
-    "n": "Vaijanath Mahadev Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0021166,
-      72.5136841
-    ]
-  },
-  {
-    "n": "Pancha Talav",
-    "t": "park",
-    "c": [
-      23.0092167,
-      72.5120951
-    ]
-  },
-  {
-    "n": "YMCA Club",
-    "t": "sports_centre",
-    "c": [
-      23.0046926,
-      72.5016792
-    ]
-  },
-  {
-    "n": "TIRUPATI TEMPLE",
-    "t": "place_of_worship",
-    "c": [
-      23.127553,
-      72.5383676
-    ]
-  },
-  {
-    "n": "Kankaria Football Ground",
-    "t": "park",
-    "c": [
-      23.0068362,
-      72.5969334
-    ]
-  },
-  {
-    "n": "green gujrat nursery",
-    "t": "garden",
-    "c": [
-      23.0542192,
-      72.5235002
-    ]
-  },
-  {
-    "n": "The Fern Hotel",
-    "t": "hotel",
-    "c": [
-      23.0644707,
-      72.5223196
-    ]
-  },
-  {
-    "n": "divya farm nursery",
-    "t": "garden",
-    "c": [
-      23.0578232,
-      72.5294217
-    ]
-  },
-  {
-    "n": "Agora Mall",
-    "t": "mall",
-    "c": [
-      23.1185285,
-      72.6246127
-    ]
-  },
-  {
-    "n": "Ranchoddray temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2063775,
-      72.6400002
-    ]
-  },
-  {
-    "n": "Sector 7 Garden",
-    "t": "park",
-    "c": [
-      23.210908,
-      72.6431641
-    ]
-  },
-  {
-    "n": "Jain Derasar",
-    "t": "place_of_worship",
-    "c": [
-      23.2112618,
-      72.6407458
-    ]
-  },
-  {
-    "n": "Akshar Hospital",
-    "t": "hospital",
-    "c": [
-      23.2152591,
-      72.6417108
-    ]
-  },
-  {
-    "n": "Dr. vipul prajapati",
-    "t": "hospital",
-    "c": [
-      23.2147844,
-      72.6420844
-    ]
-  },
-  {
-    "n": "Shiv temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2138819,
-      72.6411174
-    ]
-  },
-  {
-    "n": "chocolate room",
-    "t": "restaurant",
-    "c": [
-      23.0344702,
-      72.5611866
-    ]
-  },
-  {
-    "n": "waah",
-    "t": "restaurant",
-    "c": [
-      23.0342326,
-      72.5610089
-    ]
-  },
-  {
-    "n": "purohit",
-    "t": "restaurant",
-    "c": [
-      23.0342154,
-      72.5610967
-    ]
-  },
-  {
-    "n": "havmore",
-    "t": "restaurant",
-    "c": [
-      23.0342648,
-      72.5608419
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0415953,
-      72.5451785
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.041152,
-      72.5446689
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0411628,
-      72.5456929
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0407435,
-      72.5440252
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0403601,
-      72.5445453
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0399257,
-      72.5451073
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0427964,
-      72.5457355
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.042297,
-      72.5457503
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0433069,
-      72.5459589
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0415488,
-      72.5421552
-    ]
-  },
-  {
-    "n": "hostel",
-    "t": "hostel",
-    "c": [
-      23.0419611,
-      72.5416283
-    ]
-  },
-  {
-    "n": "North Lawns",
-    "t": "garden",
-    "c": [
-      23.0384285,
-      72.5500071
-    ]
-  },
-  {
-    "n": "Gujarat University Library",
-    "t": "library",
-    "c": [
-      23.0382715,
-      72.5478508
-    ]
-  },
-  {
-    "n": "Parasnagar Jain Derasar",
-    "t": "place_of_worship",
-    "c": [
-      23.0540776,
-      72.5442891
-    ]
-  },
-  {
-    "n": "Parasnagar BRTS stand",
-    "t": "bus_station",
-    "c": [
-      23.0555446,
-      72.5432309
-    ]
-  },
-  {
-    "n": "Sola cross road BRTS stand",
-    "t": "bus_station",
-    "c": [
-      23.0527423,
-      72.546803
-    ]
-  },
-  {
-    "n": "Resource Centre",
-    "t": "library",
-    "c": [
-      23.1889268,
-      72.6285805
-    ]
-  },
-  {
-    "n": "Usmanpura Garden",
-    "t": "park",
-    "c": [
-      23.0474932,
-      72.5685547
-    ]
-  },
-  {
-    "n": "Andhajan Mandal",
-    "t": "social_facility",
-    "c": [
-      23.0350199,
-      72.5352373
-    ]
-  },
-  {
-    "n": "Student Activity Center 1",
-    "t": "sports_centre",
-    "c": [
-      23.1893026,
-      72.6267421
-    ]
-  },
-  {
-    "n": "OAT",
-    "t": "theatre",
-    "c": [
-      23.1889666,
-      72.6268304
-    ]
-  },
-  {
-    "n": "NIFT",
-    "t": "college",
-    "c": [
-      23.19141,
-      72.6291626
-    ]
-  },
-  {
-    "n": "Dhirubhai Ambani Institute of Information and Communication Technology",
-    "t": "university",
-    "c": [
-      23.1883886,
-      72.6281518
-    ]
-  },
-  {
-    "n": "City Pulse",
-    "t": "cinema",
-    "c": [
-      23.1753268,
-      72.6392132
-    ]
-  },
-  {
-    "n": "MG Science Canteen",
-    "t": "cafe",
-    "c": [
-      23.0347461,
-      72.5514151
-    ]
-  },
-  {
-    "n": "PRL Guesthouse",
-    "t": "guest_house",
-    "c": [
-      23.0324927,
-      72.537816
-    ]
-  },
-  {
-    "n": "Swaminarayan Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2015347,
-      72.6379277
-    ]
-  },
-  {
-    "n": "Punit Van",
-    "t": "park",
-    "c": [
-      23.2170669,
-      72.6675987
-    ]
-  },
-  {
-    "n": "Hillwoods School",
-    "t": "school",
-    "c": [
-      23.2461803,
-      72.6336971
-    ]
-  },
-  {
-    "n": "BAPS sanskardham",
-    "t": "place_of_worship",
-    "c": [
-      23.0797554,
-      72.5604855
-    ]
-  },
-  {
-    "n": "Atlanta",
-    "t": "public_building",
-    "c": [
-      23.0265179,
-      72.5535161
-    ]
-  },
-  {
-    "n": "St. Xavier's High School, Loyola Hall",
-    "t": "school",
-    "c": [
-      23.047875,
-      72.5490839
-    ]
-  },
-  {
-    "n": "Mt. Carmel School",
-    "t": "school",
-    "c": [
-      23.0351192,
-      72.568061
-    ]
-  },
-  {
-    "n": "Bodakdev Fire Station",
-    "t": "fire_station",
-    "c": [
-      23.0398116,
-      72.5163171
-    ]
-  },
-  {
-    "n": "Rajpath Club",
-    "t": "sports_centre",
-    "c": [
-      23.034638,
-      72.5093477
-    ]
-  },
-  {
-    "n": "Thol Bird Sanctuary",
-    "t": "attraction",
-    "c": [
-      23.1317208,
-      72.3806857
-    ]
-  },
-  {
-    "n": "Navrang School",
-    "t": "school",
-    "c": [
-      23.0483604,
-      72.556364
-    ]
-  },
-  {
-    "n": "DPS - Delhi Public School, Bopal",
-    "t": "school",
-    "c": [
-      23.0419569,
-      72.4575053
-    ]
-  },
-  {
-    "n": "A. G. Teachers High School",
-    "t": "school",
-    "c": [
-      23.0403655,
-      72.5484846
-    ]
-  },
-  {
-    "n": "Manav Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0461532,
-      72.5396662
-    ]
-  },
-  {
-    "n": "Karnvanath Mahadev, Shiv Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0470512,
-      72.5498248
-    ]
-  },
-  {
-    "n": "Paramdham Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0279683,
-      72.5206423
-    ]
-  },
-  {
-    "n": "Gayatri Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0616617,
-      72.5914612
-    ]
-  },
-  {
-    "n": "Wide Angle",
-    "t": "cinema",
-    "c": [
-      23.0245953,
-      72.5072957
-    ]
-  },
-  {
-    "n": "St. Xavier's College",
-    "t": "college",
-    "c": [
-      23.0329052,
-      72.5517045
-    ]
-  },
-  {
-    "n": "SLIMS - Som Lalit Institute of Management Studies",
-    "t": "college",
-    "c": [
-      23.0337029,
-      72.5537987
-    ]
-  },
-  {
-    "n": "Mount Carmel School, Khanpur",
-    "t": "school",
-    "c": [
-      23.0329288,
-      72.5766297
-    ]
-  },
-  {
-    "n": "Sports Club of Gujarat",
-    "t": "sports_centre",
-    "c": [
-      23.0408384,
-      72.5646398
-    ]
-  },
-  {
-    "n": "Amola Chambers",
-    "t": "public_building",
-    "c": [
-      23.0322763,
-      72.5596359
-    ]
-  },
-  {
-    "n": "BSNL Navrangpura",
-    "t": "public_building",
-    "c": [
-      23.031785,
-      72.5592443
-    ]
-  },
-  {
-    "n": "Shilp",
-    "t": "public_building",
-    "c": [
-      23.0328924,
-      72.5604427
-    ]
-  },
-  {
-    "n": "City Centre",
-    "t": "public_building",
-    "c": [
-      23.0406632,
-      72.5567409
-    ]
-  },
-  {
-    "n": "Navdeep",
-    "t": "public_building",
-    "c": [
-      23.0405777,
-      72.5687511
-    ]
-  },
-  {
-    "n": "Memnagar Fire Station",
-    "t": "fire_station",
-    "c": [
-      23.0455062,
-      72.5510013
-    ]
-  },
-  {
-    "n": "Jalaram Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0180339,
-      72.5617653
-    ]
-  },
-  {
-    "n": "Sakar 2",
-    "t": "attraction",
-    "c": [
-      23.0229657,
-      72.5725025
-    ]
-  },
-  {
-    "n": "Sakar 4",
-    "t": "attraction",
-    "c": [
-      23.0235187,
-      72.5717901
-    ]
-  },
-  {
-    "n": "Sanskar Kendra",
-    "t": "museum",
-    "c": [
-      23.0130948,
-      72.5694038
-    ]
-  },
-  {
-    "n": "Suvidha Shopping Centre",
-    "t": "convenience",
-    "c": [
-      23.0144556,
-      72.5591462
-    ]
-  },
-  {
-    "n": "Jivraj Mehta Hospital",
-    "t": "hospital",
-    "c": [
-      23.0085819,
-      72.5432503
-    ]
-  },
-  {
-    "n": "Bhimnath Mahadev, Shiv Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0119553,
-      72.5499794
-    ]
-  },
-  {
-    "n": "Paldi Bus Stand",
-    "t": "bus_station",
-    "c": [
-      23.0140725,
-      72.5645878
-    ]
-  },
-  {
-    "n": "Adlabs, BIG Cinema",
-    "t": "cinema",
-    "c": [
-      23.0465768,
-      72.531028
-    ]
-  },
-  {
-    "n": "Sterling Hospital Div. Of Addlife Medical Institute Pvt. Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0487566,
-      72.5312683
-    ]
-  },
-  {
-    "n": "Lavanya Society",
-    "t": "place",
-    "c": [
-      23.0069624,
-      72.5440056
-    ]
-  },
-  {
-    "n": "Vishala",
-    "t": "restaurant",
-    "c": [
-      22.9936417,
-      72.5357058
-    ]
-  },
-  {
-    "n": "Rajvadu Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0042051,
-      72.5397742
-    ]
-  },
-  {
-    "n": "10 (Ten) Acres Mall",
-    "t": "supermarket",
-    "c": [
-      23.01524,
-      72.5965751
-    ]
-  },
-  {
-    "n": "Kankaria Zoo",
-    "t": "zoo",
-    "c": [
-      23.0081615,
-      72.6038792
-    ]
-  },
-  {
-    "n": "Raipur Gate",
-    "t": "attraction",
-    "c": [
-      23.0174361,
-      72.5947812
-    ]
-  },
-  {
-    "n": "Jagannath Mandir, Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0114213,
-      72.5810755
-    ]
-  },
-  {
-    "n": "Narol Circle",
-    "t": "attraction",
-    "c": [
-      22.9728189,
-      72.5883525
-    ]
-  },
-  {
-    "n": "Laxmi Bakery",
-    "t": "bakery",
-    "c": [
-      23.2313584,
-      72.6647593
-    ]
-  },
-  {
-    "n": "Circuit House",
-    "t": "attraction",
-    "c": [
-      23.2207141,
-      72.6743499
-    ]
-  },
-  {
-    "n": "Vejalpur Police Chowky",
-    "t": "police",
-    "c": [
-      23.0041013,
-      72.5226624
-    ]
-  },
-  {
-    "n": "Anand Niketan",
-    "t": "school",
-    "c": [
-      23.0218368,
-      72.5072725
-    ]
-  },
-  {
-    "n": "Appartment Park",
-    "t": "park",
-    "c": [
-      23.0775253,
-      72.6659135
-    ]
-  },
-  {
-    "n": "kAKA Ni Bhaji pav",
-    "t": "fast_food",
-    "c": [
-      23.1110174,
-      72.6719342
-    ]
-  },
-  {
-    "n": "Aslali",
-    "t": "place",
-    "c": [
-      22.9153515,
-      72.59129
-    ]
-  },
-  {
-    "n": "Ranip GSRTC",
-    "t": "bus_station",
-    "c": [
-      23.0683844,
-      72.5757899
-    ]
-  },
-  {
-    "n": "Madhuvan Green Party Plot ,Nikol",
-    "t": "park",
-    "c": [
-      23.0589119,
-      72.6718987
-    ]
-  },
-  {
-    "n": "Kathiyawadi",
-    "t": "restaurant",
-    "c": [
-      23.0581169,
-      72.6719773
-    ]
-  },
-  {
-    "n": "Rifle Club",
-    "t": "nightclub",
-    "c": [
-      23.0350894,
-      72.5762508
-    ]
-  },
-  {
-    "n": "Koteshwar Mahadev Temple / Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0945536,
-      72.6119015
-    ]
-  },
-  {
-    "n": "Koteshwar Village",
-    "t": "place",
-    "c": [
-      23.0962585,
-      72.6134019
-    ]
-  },
-  {
-    "n": "Institute For Plasma Research ,IPR,Bhat",
-    "t": "college",
-    "c": [
-      23.0981364,
-      72.6246059
-    ]
-  },
-  {
-    "n": "Gujrat Vidhyapeeth",
-    "t": "university",
-    "c": [
-      23.043903,
-      72.5692367
-    ]
-  },
-  {
-    "n": "Shiv Park",
-    "t": "place",
-    "c": [
-      23.0900791,
-      72.6505909
-    ]
-  },
-  {
-    "n": "Rajavir",
-    "t": "place",
-    "c": [
-      23.0804786,
-      72.6448443
-    ]
-  },
-  {
-    "n": "Chhara nagar",
-    "t": "place",
-    "c": [
-      23.0707732,
-      72.6407613
-    ]
-  },
-  {
-    "n": "Laxman Bajaj House -Mama",
-    "t": "place",
-    "c": [
-      23.07317,
-      72.6403792
-    ]
-  },
-  {
-    "n": "Kubernagar garden",
-    "t": "park",
-    "c": [
-      23.0750814,
-      72.6419973
-    ]
-  },
-  {
-    "n": "Gandhi corporation Parking",
-    "t": "parking",
-    "c": [
-      23.0447502,
-      72.5408669
-    ]
-  },
-  {
-    "n": "Shantigram",
-    "t": "place",
-    "c": [
-      23.161286,
-      72.5343268
-    ]
-  },
-  {
-    "n": "Cricket Field",
-    "t": "sports_centre",
-    "c": [
-      23.1675538,
-      72.5404713
-    ]
-  },
-  {
-    "n": "Shoppers’ Plaza",
-    "t": "mall",
-    "c": [
-      23.1639638,
-      72.5393604
-    ]
-  },
-  {
-    "n": "Tennis Courts",
-    "t": "pitch",
-    "c": [
-      23.1703453,
-      72.5375744
-    ]
-  },
-  {
-    "n": "Platform 8-9",
-    "t": "platform",
-    "c": [
-      23.0263337,
-      72.6022261
-    ]
-  },
-  {
-    "n": "Platform 1",
-    "t": "platform",
-    "c": [
-      23.0257067,
-      72.6010805
-    ]
-  },
-  {
-    "n": "Platform 2-2A-3",
-    "t": "platform",
-    "c": [
-      23.0262404,
-      72.6014522
-    ]
-  },
-  {
-    "n": "Platform 12",
-    "t": "platform",
-    "c": [
-      23.0246835,
-      72.6026586
-    ]
-  },
-  {
-    "n": "Platform 10-11",
-    "t": "platform",
-    "c": [
-      23.0255241,
-      72.6024441
-    ]
-  },
-  {
-    "n": "Platform 6-7",
-    "t": "platform",
-    "c": [
-      23.0250872,
-      72.6020256
-    ]
-  },
-  {
-    "n": "Platform 4-5",
-    "t": "platform",
-    "c": [
-      23.0264109,
-      72.6018983
-    ]
-  },
-  {
-    "n": "Novotel Ahmedabad",
-    "t": "hotel",
-    "c": [
-      23.0239815,
-      72.5072786
-    ]
-  },
-  {
-    "n": "Tomb of Ahmad Shah",
-    "t": "attraction",
-    "c": [
-      23.0237937,
-      72.5879246
-    ]
-  },
-  {
-    "n": "Kashi-Vishvanath Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0827193,
-      72.5656762
-    ]
-  },
-  {
-    "n": "Municipal Garden",
-    "t": "park",
-    "c": [
-      23.0789629,
-      72.5675013
-    ]
-  },
-  {
-    "n": "Senior Citizen Park-AMC",
-    "t": "park",
-    "c": [
-      23.0815581,
-      72.5669034
-    ]
-  },
-  {
-    "n": "Swaminarayan- BAPS Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0811383,
-      72.566533
-    ]
-  },
-  {
-    "n": "Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.08007,
-      72.5670261
-    ]
-  },
-  {
-    "n": "AMC-Garden",
-    "t": "park",
-    "c": [
-      23.0824005,
-      72.5623318
-    ]
-  },
-  {
-    "n": "AMC- Garden",
-    "t": "park",
-    "c": [
-      23.0809189,
-      72.5634564
-    ]
-  },
-  {
-    "n": "Gaytri mata Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2374944,
-      72.4944027
-    ]
-  },
-  {
-    "n": "Kapileswar Mahadev",
-    "t": "place_of_worship",
-    "c": [
-      23.2426043,
-      72.4904787
-    ]
-  },
-  {
-    "n": "Rotery Hospital",
-    "t": "hospital",
-    "c": [
-      23.2412483,
-      72.4894552
-    ]
-  },
-  {
-    "n": "Ambaji Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2443197,
-      72.491974
-    ]
-  },
-  {
-    "n": "Khodiyar Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2434801,
-      72.4914411
-    ]
-  },
-  {
-    "n": "Kalol Nagarpalika Park",
-    "t": "park",
-    "c": [
-      23.2439064,
-      72.490862
-    ]
-  },
-  {
-    "n": "Riverfront Park",
-    "t": "park",
-    "c": [
-      23.0564311,
-      72.5822249
-    ]
-  },
-  {
-    "n": "Jethabhai Parmar Garden",
-    "t": "park",
-    "c": [
-      23.0489793,
-      72.6009296
-    ]
-  },
-  {
-    "n": "Oxygen Park",
-    "t": "park",
-    "c": [
-      22.9845197,
-      72.6293912
-    ]
-  },
-  {
-    "n": "Malav Talav",
-    "t": "park",
-    "c": [
-      23.0068729,
-      72.5396669
-    ]
-  },
-  {
-    "n": "Vir Savarkar Vasna Municipal Swimming Pool",
-    "t": "sports_centre",
-    "c": [
-      23.0045314,
-      72.5498141
-    ]
-  },
-  {
-    "n": "Jalsa Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0553467,
-      72.518366
-    ]
-  },
-  {
-    "n": "Lilavati Lalbhai Library",
-    "t": "library",
-    "c": [
-      23.0372206,
-      72.5499962
-    ]
-  },
-  {
-    "n": "Infocus Diagnostics",
-    "t": "hospital",
-    "c": [
-      23.0393964,
-      72.5626804
-    ]
-  },
-  {
-    "n": "Deep Urosurgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0400468,
-      72.5626464
-    ]
-  },
-  {
-    "n": "Nidhi Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0400912,
-      72.5613966
-    ]
-  },
-  {
-    "n": "Platform 1",
-    "t": "platform",
-    "c": [
-      23.0773754,
-      72.588715
-    ]
-  },
-  {
-    "n": "Platform 2-3",
-    "t": "platform",
-    "c": [
-      23.0776757,
-      72.5881357
-    ]
-  },
-  {
-    "n": "Platform 4-5",
-    "t": "platform",
-    "c": [
-      23.0776066,
-      72.5879111
-    ]
-  },
-  {
-    "n": "Platform 2-3",
-    "t": "platform",
-    "c": [
-      23.072513,
-      72.5870925
-    ]
-  },
-  {
-    "n": "Platform 1",
-    "t": "platform",
-    "c": [
-      23.0716454,
-      72.5871317
-    ]
-  },
-  {
-    "n": "Gotila Garden Talav",
-    "t": "park",
-    "c": [
-      23.0398892,
-      72.4950941
-    ]
-  },
-  {
-    "n": "Monte Carlo Exclusive Showroom",
-    "t": "clothes",
-    "c": [
-      23.0399199,
-      72.5314567
-    ]
-  },
-  {
-    "n": "ShrenikBhai Plaza",
-    "t": "place",
-    "c": [
-      23.0376063,
-      72.5497905
-    ]
-  },
-  {
-    "n": "Samartheshwar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0282329,
-      72.5598023
-    ]
-  },
-  {
-    "n": "Church",
-    "t": "place_of_worship",
-    "c": [
-      23.3003383,
-      72.4387557
-    ]
-  },
-  {
-    "n": "Sarkhej Roza",
-    "t": "place_of_worship",
-    "c": [
-      22.9934153,
-      72.5053904
-    ]
-  },
-  {
-    "n": "Bhat Circle",
-    "t": "garden",
-    "c": [
-      23.1168109,
-      72.6312784
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0276562,
-      72.6015944
-    ]
-  },
-  {
-    "n": "Xerox and parlor",
-    "t": "copyshop",
-    "c": [
-      23.2413091,
-      72.5026311
-    ]
-  },
-  {
-    "n": "French Haveli",
-    "t": "hotel",
-    "c": [
-      23.0188634,
-      72.5917242
-    ]
-  },
-  {
-    "n": "Deewanji Ni Haveli",
-    "t": "attraction",
-    "c": [
-      23.0227013,
-      72.5912404
-    ]
-  },
-  {
-    "n": "Dodhia Haveli",
-    "t": "hotel",
-    "c": [
-      23.0271416,
-      72.5901916
-    ]
-  },
-  {
-    "n": "Old Gujari Bazaar (Sunday Market)",
-    "t": "marketplace",
-    "c": [
-      23.0214404,
-      72.5774421
-    ]
-  },
-  {
-    "n": "Flower Park, Sabarmati Riverfront",
-    "t": "park",
-    "c": [
-      23.0192148,
-      72.5736702
-    ]
-  },
-  {
-    "n": "Ganpati Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0376317,
-      72.5301619
-    ]
-  },
-  {
-    "n": "Science City",
-    "t": "theme_park",
-    "c": [
-      23.0776781,
-      72.494372
-    ]
-  },
-  {
-    "n": "Energy Park",
-    "t": "park",
-    "c": [
-      23.0807071,
-      72.4944648
-    ]
-  },
-  {
-    "n": "Life Science Park",
-    "t": "park",
-    "c": [
-      23.0796041,
-      72.4947909
-    ]
-  },
-  {
-    "n": "Musical Fountain",
-    "t": "fountain",
-    "c": [
-      23.0819209,
-      72.4941529
-    ]
-  },
-  {
-    "n": "Children Activity Centre",
-    "t": "adult_gaming_centre",
-    "c": [
-      23.08022,
-      72.4960067
-    ]
-  },
-  {
-    "n": "IMAX",
-    "t": "theatre",
-    "c": [
-      23.0792541,
-      72.4978107
-    ]
-  },
-  {
-    "n": "Amul Parlour",
-    "t": "dairy",
-    "c": [
-      23.0807468,
-      72.4955376
-    ]
-  },
-  {
-    "n": "Steps",
-    "t": "clothes",
-    "c": [
-      23.0816277,
-      72.4944066
-    ]
-  },
-  {
-    "n": "Tennis Court",
-    "t": "pitch",
-    "c": [
-      23.1259407,
-      72.5467192
-    ]
-  },
-  {
-    "n": "Botanical Garden",
-    "t": "park",
-    "c": [
-      23.1295185,
-      72.548291
-    ]
-  },
-  {
-    "n": "Cricket Ground",
-    "t": "pitch",
-    "c": [
-      23.1268773,
-      72.5468211
-    ]
-  },
-  {
-    "n": "Management Parking",
-    "t": "parking",
-    "c": [
-      23.130082,
-      72.5468345
-    ]
-  },
-  {
-    "n": "Pharma Canteen(F1)",
-    "t": "restaurant",
-    "c": [
-      23.1282802,
-      72.5473164
-    ]
-  },
-  {
-    "n": "Girls Hostel(H2)",
-    "t": "hostel",
-    "c": [
-      23.1275161,
-      72.5454986
-    ]
-  },
-  {
-    "n": "New Boys Hostel(H3)",
-    "t": "hostel",
-    "c": [
-      23.126323,
-      72.5457842
-    ]
-  },
-  {
-    "n": "Nirma Mess,  Nirma Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.1268674,
-      72.5457105
-    ]
-  },
-  {
-    "n": "Nirma Vidhya Vihar",
-    "t": "school",
-    "c": [
-      23.1252949,
-      72.5463206
-    ]
-  },
-  {
-    "n": "Law Canteen(F2)",
-    "t": "restaurant",
-    "c": [
-      23.1271067,
-      72.5450506
-    ]
-  },
-  {
-    "n": "Sarita Udhyan",
-    "t": "park",
-    "c": [
-      23.2026331,
-      72.6597828
-    ]
-  },
-  {
-    "n": "GIFT City",
-    "t": "place",
-    "c": [
-      23.162568,
-      72.6831993
-    ]
-  },
-  {
-    "n": "GIFT Fire Station",
-    "t": "fire_station",
-    "c": [
-      23.1663246,
-      72.6838274
-    ]
-  },
-  {
-    "n": "Boys Hostel",
-    "t": "hostel",
-    "c": [
-      23.1591308,
-      72.6646875
-    ]
-  },
-  {
-    "n": "Block A",
-    "t": "hostel",
-    "c": [
-      23.1591478,
-      72.6642052
-    ]
-  },
-  {
-    "n": "Block B",
-    "t": "hostel",
-    "c": [
-      23.1590293,
-      72.6644331
-    ]
-  },
-  {
-    "n": "Block C",
-    "t": "hostel",
-    "c": [
-      23.1589102,
-      72.6646654
-    ]
-  },
-  {
-    "n": "Block D",
-    "t": "hostel",
-    "c": [
-      23.1587835,
-      72.6648919
-    ]
-  },
-  {
-    "n": "Block E",
-    "t": "hostel",
-    "c": [
-      23.1586456,
-      72.6650823
-    ]
-  },
-  {
-    "n": "Kankaria Lake - Public Park",
-    "t": "attraction",
-    "c": [
-      23.00635,
-      72.6014368
-    ]
-  },
-  {
-    "n": "Apsara Aradhana Movie Theatre",
-    "t": "cinema",
-    "c": [
-      23.003983,
-      72.5973781
-    ]
-  },
-  {
-    "n": "High Court Garden",
-    "t": "garden",
-    "c": [
-      23.0791862,
-      72.5248963
-    ]
-  },
-  {
-    "n": "High Court Garden",
-    "t": "garden",
-    "c": [
-      23.0808656,
-      72.5253813
-    ]
-  },
-  {
-    "n": "High Court Garden",
-    "t": "garden",
-    "c": [
-      23.0800246,
-      72.5251353
-    ]
-  },
-  {
-    "n": "High Court Garden",
-    "t": "garden",
-    "c": [
-      23.0798429,
-      72.525794
-    ]
-  },
-  {
-    "n": "NIRMA University",
-    "t": "college",
-    "c": [
-      23.1280972,
-      72.5445785
-    ]
-  },
-  {
-    "n": "Shiv Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.1193168,
-      72.6516971
-    ]
-  },
-  {
-    "n": "Gujarat Police Academy, Karai",
-    "t": "school",
-    "c": [
-      23.1322424,
-      72.6506231
-    ]
-  },
-  {
-    "n": "EKA Arena (The Arena/TransStadia Arena)",
-    "t": "stadium",
-    "c": [
-      23.0107926,
-      72.5992222
-    ]
-  },
-  {
-    "n": "Ahmedabad Municipal Corporation Multi Level Automatic Car Parking & Two Wheeler Parking",
-    "t": "parking",
-    "c": [
-      23.0088085,
-      72.5982107
-    ]
-  },
-  {
-    "n": "Divan Ballubhai Madhyamik Shala",
-    "t": "school",
-    "c": [
-      23.0112802,
-      72.6000041
-    ]
-  },
-  {
-    "n": "AMC Mahila Udyan",
-    "t": "park",
-    "c": [
-      23.0320184,
-      72.5060635
-    ]
-  },
-  {
-    "n": "Green Gym",
-    "t": "playground",
-    "c": [
-      23.0319319,
-      72.5066413
-    ]
-  },
-  {
-    "n": "APMC Market",
-    "t": "marketplace",
-    "c": [
-      22.9971424,
-      72.5361301
-    ]
-  },
-  {
-    "n": "Shivranjani",
-    "t": "bus_station",
-    "c": [
-      23.0243043,
-      72.5312954
-    ]
-  },
-  {
-    "n": "Tapovan Sanskar Peeth",
-    "t": "school",
-    "c": [
-      23.1249437,
-      72.6133446
-    ]
-  },
-  {
-    "n": "SMS Multi-Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.1170397,
-      72.6078239
-    ]
-  },
-  {
-    "n": "IPR Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.0974373,
-      72.6284835
-    ]
-  },
-  {
-    "n": "Anand Niketan Sughad",
-    "t": "school",
-    "c": [
-      23.1222495,
-      72.6375445
-    ]
-  },
-  {
-    "n": "Kabhi B Bakery",
-    "t": "yes",
-    "c": [
-      23.0740949,
-      72.6226013
-    ]
-  },
-  {
-    "n": "Dena Bank ATM",
-    "t": "yes",
-    "c": [
-      23.0741916,
-      72.622704
-    ]
-  },
-  {
-    "n": "Airport Auto Stand",
-    "t": "parking",
-    "c": [
-      23.0736865,
-      72.6198413
-    ]
-  },
-  {
-    "n": "Apollo Hospitals International Limited",
-    "t": "hospital",
-    "c": [
-      23.1099846,
-      72.6261456
-    ]
-  },
-  {
-    "n": "Shaishya Tennis Acdemy",
-    "t": "pitch",
-    "c": [
-      23.0029057,
-      72.4975756
-    ]
-  },
-  {
-    "n": "Cosmos Castle International School",
-    "t": "school",
-    "c": [
-      23.0050032,
-      72.4940412
-    ]
-  },
-  {
-    "n": "Ecology Park",
-    "t": "park",
-    "c": [
-      23.046115,
-      72.4545627
-    ]
-  },
-  {
-    "n": "riverfront garden",
-    "t": "park",
-    "c": [
-      23.0432678,
-      72.5724274
-    ]
-  },
-  {
-    "n": "Shree Maharshi Arvind Garden",
-    "t": "park",
-    "c": [
-      23.0560575,
-      72.5557276
-    ]
-  },
-  {
-    "n": "AUDA garden",
-    "t": "park",
-    "c": [
-      23.0428431,
-      72.5318266
-    ]
-  },
-  {
-    "n": "Uday park",
-    "t": "park",
-    "c": [
-      23.0408594,
-      72.5285771
-    ]
-  },
-  {
-    "n": "vikram park",
-    "t": "park",
-    "c": [
-      23.0428865,
-      72.5085299
-    ]
-  },
-  {
-    "n": "Ishwarbhai patel garden",
-    "t": "park",
-    "c": [
-      23.0721907,
-      72.5720288
-    ]
-  },
-  {
-    "n": "Vande mataram park",
-    "t": "park",
-    "c": [
-      23.0649425,
-      72.5692068
-    ]
-  },
-  {
-    "n": "municipal park",
-    "t": "park",
-    "c": [
-      23.054204,
-      72.5620827
-    ]
-  },
-  {
-    "n": "Prahladbhai Patel Joggers Park",
-    "t": "park",
-    "c": [
-      23.0435206,
-      72.5543813
-    ]
-  },
-  {
-    "n": "Hotel Emerland",
-    "t": "restaurant",
-    "c": [
-      23.0741383,
-      72.650781
-    ]
-  },
-  {
-    "n": "Prahladnagar Garden",
-    "t": "park",
-    "c": [
-      23.0129686,
-      72.5060966
-    ]
-  },
-  {
-    "n": "Asarva",
-    "t": "station",
-    "c": [
-      23.0440925,
-      72.6132157
-    ]
-  },
-  {
-    "n": "Sardargram",
-    "t": "station",
-    "c": [
-      23.0715012,
-      72.6424393
-    ]
-  },
-  {
-    "n": "Dabhoda",
-    "t": "station",
-    "c": [
-      23.1647156,
-      72.7435768
-    ]
-  },
-  {
-    "n": "Parth Flavour",
-    "t": "restaurant",
-    "c": [
-      23.0483244,
-      72.5713265
-    ]
-  },
-  {
-    "n": "Aussizz Group Imigration Agent",
-    "t": "park",
-    "c": [
-      23.0484663,
-      72.5716479
-    ]
-  },
-  {
-    "n": "South Bopal",
-    "t": "place",
-    "c": [
-      23.022768,
-      72.4695099
-    ]
-  },
-  {
-    "n": "National Handloom Corporation",
-    "t": "supermarket",
-    "c": [
-      23.0274011,
-      72.5586831
-    ]
-  },
-  {
-    "n": "Bliss Garden",
-    "t": "park",
-    "c": [
-      23.185353,
-      72.5741673
-    ]
-  },
-  {
-    "n": "Government Hospital Ghodasar",
-    "t": "hospital",
-    "c": [
-      22.9913194,
-      72.6164016
-    ]
-  },
-  {
-    "n": "Jamiyatpura Swaminarayan Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1814625,
-      72.5674948
-    ]
-  },
-  {
-    "n": "Nehru Amphitheatre",
-    "t": "theatre",
-    "c": [
-      23.0393657,
-      72.5283388
-    ]
-  },
-  {
-    "n": "Pandav Park",
-    "t": "garden",
-    "c": [
-      23.0695711,
-      72.5359297
-    ]
-  },
-  {
-    "n": "Prabhat Chowk",
-    "t": "place",
-    "c": [
-      23.068199,
-      72.5439458
-    ]
-  },
-  {
-    "n": "Ankur",
-    "t": "place",
-    "c": [
-      23.0589077,
-      72.5554815
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0044523,
-      72.641643
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0247996,
-      72.5941704
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0411993,
-      72.5594502
-    ]
-  },
-  {
-    "n": "Gyaspur Depot",
-    "t": "depot",
-    "c": [
-      22.9849517,
-      72.5296387
-    ]
-  },
-  {
-    "n": "Baba Lului's Mosque",
-    "t": "place_of_worship",
-    "c": [
-      23.0088443,
-      72.5757865
-    ]
-  },
-  {
-    "n": "Chandkheda",
-    "t": "post_box",
-    "c": [
-      23.107121,
-      72.5848584
-    ]
-  },
-  {
-    "n": "Sant Asharamji Ashram",
-    "t": "place_of_worship",
-    "c": [
-      23.0931619,
-      72.6024491
-    ]
-  },
-  {
-    "n": "Sanand",
-    "t": "place",
-    "c": [
-      22.9924509,
-      72.3825613
-    ]
-  },
-  {
-    "n": "Staff Parking",
-    "t": "parking",
-    "c": [
-      23.0113878,
-      72.5687751
-    ]
-  },
-  {
-    "n": "Amphitheatre",
-    "t": "theatre",
-    "c": [
-      23.0111829,
-      72.5707945
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0718972,
-      72.587212
-    ]
-  },
-  {
-    "n": "Vechaar: Utensils Museum",
-    "t": "museum",
-    "c": [
-      22.9944376,
-      72.5357319
-    ]
-  },
-  {
-    "n": "Spice",
-    "t": "hotel",
-    "c": [
-      23.0125449,
-      72.5679747
-    ]
-  },
-  {
-    "n": "Dev Regency",
-    "t": "hotel",
-    "c": [
-      23.0156138,
-      72.5656966
-    ]
-  },
-  {
-    "n": "Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0151595,
-      72.5666935
-    ]
-  },
-  {
-    "n": "Comfort Inn",
-    "t": "hotel",
-    "c": [
-      23.0810988,
-      72.6169531
-    ]
-  },
-  {
-    "n": "Arihant Agency",
-    "t": "convenience",
-    "c": [
-      23.0235904,
-      72.5912229
-    ]
-  },
-  {
-    "n": "Vidyarthi",
-    "t": "books",
-    "c": [
-      23.0248237,
-      72.5902915
-    ]
-  },
-  {
-    "n": "Mangaldas Ni Haveli",
-    "t": "restaurant",
-    "c": [
-      23.0227338,
-      72.5920852
-    ]
-  },
-  {
-    "n": "Bird Feeder",
-    "t": "attraction",
-    "c": [
-      23.023616,
-      72.5907685
-    ]
-  },
-  {
-    "n": "Bird Feeder",
-    "t": "attraction",
-    "c": [
-      23.0234082,
-      72.5915706
-    ]
-  },
-  {
-    "n": "Sheth C. N. School Ground",
-    "t": "pitch",
-    "c": [
-      23.0202256,
-      72.5515823
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0288195,
-      72.601756
-    ]
-  },
-  {
-    "n": "Auda Gardern",
-    "t": "garden",
-    "c": [
-      23.0346027,
-      72.5123675
-    ]
-  },
-  {
-    "n": "Advait Mall",
-    "t": "mall",
-    "c": [
-      23.0408073,
-      72.5256613
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.009251,
-      72.623305
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0066296,
-      72.6319826
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0016953,
-      72.6531016
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      22.9985152,
-      72.66298
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0105663,
-      72.614996
-    ]
-  },
-  {
-    "n": "Duven Hostel",
-    "t": "hostel",
-    "c": [
-      23.2103818,
-      72.6854615
-    ]
-  },
-  {
-    "n": "Chimair Hostel",
-    "t": "hostel",
-    "c": [
-      23.2108802,
-      72.6852358
-    ]
-  },
-  {
-    "n": "Beauki Hostel",
-    "t": "hostel",
-    "c": [
-      23.2108542,
-      72.6847087
-    ]
-  },
-  {
-    "n": "Emiet Hostel",
-    "t": "hostel",
-    "c": [
-      23.2103667,
-      72.6848052
-    ]
-  },
-  {
-    "n": "Firpeal Hostel",
-    "t": "hostel",
-    "c": [
-      23.2103627,
-      72.6840888
-    ]
-  },
-  {
-    "n": "Aibaan Hostel",
-    "t": "hostel",
-    "c": [
-      23.2108485,
-      72.6841218
-    ]
-  },
-  {
-    "n": "Old Mess IIT Gandhinagar",
-    "t": "food_court",
-    "c": [
-      23.2107757,
-      72.6856605
-    ]
-  },
-  {
-    "n": "Parking Area",
-    "t": "parking",
-    "c": [
-      23.2125051,
-      72.6836026
-    ]
-  },
-  {
-    "n": "Academic Block",
-    "t": "university",
-    "c": [
-      23.2144387,
-      72.6855637
-    ]
-  },
-  {
-    "n": "Grass Field",
-    "t": "park",
-    "c": [
-      23.2138637,
-      72.6836555
-    ]
-  },
-  {
-    "n": "Volleyball Ground",
-    "t": "pitch",
-    "c": [
-      23.2115493,
-      72.6845625
-    ]
-  },
-  {
-    "n": "Basketball Ground",
-    "t": "playground",
-    "c": [
-      23.2112835,
-      72.6836198
-    ]
-  },
-  {
-    "n": "Basket Ball Court",
-    "t": "pitch",
-    "c": [
-      23.2112878,
-      72.6846697
-    ]
-  },
-  {
-    "n": "GUDA Garden",
-    "t": "park",
-    "c": [
-      23.1639271,
-      72.6505159
-    ]
-  },
-  {
-    "n": "SMVS Hospital",
-    "t": "hospital",
-    "c": [
-      23.1774456,
-      72.6410054
-    ]
-  },
-  {
-    "n": "Sector-24 Garden",
-    "t": "park",
-    "c": [
-      23.2429926,
-      72.644737
-    ]
-  },
-  {
-    "n": "Govt. Primery School",
-    "t": "school",
-    "c": [
-      23.2459173,
-      72.6454863
-    ]
-  },
-  {
-    "n": "School of Achiever",
-    "t": "school",
-    "c": [
-      23.1705549,
-      72.6286518
-    ]
-  },
-  {
-    "n": "GUDA Community Hall",
-    "t": "community_centre",
-    "c": [
-      23.1668822,
-      72.6576147
-    ]
-  },
-  {
-    "n": "Bhairavnath Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.1665575,
-      72.6491185
-    ]
-  },
-  {
-    "n": "Sabermati Ashram Guesthouse",
-    "t": "hotel",
-    "c": [
-      23.0613841,
-      72.579973
-    ]
-  },
-  {
-    "n": "ashram-managers guesthouse",
-    "t": "attraction",
-    "c": [
-      23.0616847,
-      72.5793767
-    ]
-  },
-  {
-    "n": "Prathana Bhoomi - Prayers ground",
-    "t": "attraction",
-    "c": [
-      23.0600285,
-      72.5811103
-    ]
-  },
-  {
-    "n": "Mahatma Gandhi statue",
-    "t": "artwork",
-    "c": [
-      23.060271,
-      72.580985
-    ]
-  },
-  {
-    "n": "Information Sign",
-    "t": "information",
-    "c": [
-      23.0605674,
-      72.5804035
-    ]
-  },
-  {
-    "n": "Imam Manzil - Khadi Weaving and Gramodhyog",
-    "t": "attraction",
-    "c": [
-      23.0615878,
-      72.5803317
-    ]
-  },
-  {
-    "n": "Handmade Paper Shop",
-    "t": "attraction",
-    "c": [
-      23.0635723,
-      72.5798948
-    ]
-  },
-  {
-    "n": "Kochrab Satyagraha Ashram",
-    "t": "attraction",
-    "c": [
-      23.0158902,
-      72.5667508
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0317635,
-      72.5701852
-    ]
-  },
-  {
-    "n": "Cyber Cafe",
-    "t": "cafe",
-    "c": [
-      23.0422876,
-      72.5699576
-    ]
-  },
-  {
-    "n": "Hotel Alkan",
-    "t": "hotel",
-    "c": [
-      23.0292295,
-      72.5834609
-    ]
-  },
-  {
-    "n": "Ambliyasan–Ambliyasan",
-    "t": "narrow_gauge",
-    "c": [
-      23.4185075,
-      72.6044727
-    ]
-  },
-  {
-    "n": "St. Xavier's High School",
-    "t": "school",
-    "c": [
-      23.2112143,
-      72.6486502
-    ]
-  },
-  {
-    "n": "Brighton Primary English School",
-    "t": "school",
-    "c": [
-      22.97988,
-      72.5727242
-    ]
-  },
-  {
-    "n": "Danilimda A.M.C Hospital",
-    "t": "hospital",
-    "c": [
-      22.9923729,
-      72.5839732
-    ]
-  },
-  {
-    "n": "Parsi Community Center",
-    "t": "events_venue",
-    "c": [
-      23.0108196,
-      72.5973393
-    ]
-  },
-  {
-    "n": "Sector 3 New Garden",
-    "t": "park",
-    "c": [
-      23.201142,
-      72.6257888
-    ]
-  },
-  {
-    "n": "Utkarsh hospital",
-    "t": "hospital",
-    "c": [
-      23.1079273,
-      72.5783784
-    ]
-  },
-  {
-    "n": "Khandwala Orthopeadic Hospital and Skin Clinic",
-    "t": "clinic",
-    "c": [
-      23.0221878,
-      72.5456793
-    ]
-  },
-  {
-    "n": "Vision Care Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0220709,
-      72.5462128
-    ]
-  },
-  {
-    "n": "Purusharth Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.2295596,
-      72.6485422
-    ]
-  },
-  {
-    "n": "Shaishav Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0592417,
-      72.5372689
-    ]
-  },
-  {
-    "n": "AUDA Garden South Bopal",
-    "t": "park",
-    "c": [
-      23.017489,
-      72.4722177
-    ]
-  },
-  {
-    "n": "Prince Bhaji Pav",
-    "t": "restaurant",
-    "c": [
-      22.9949985,
-      72.6050299
-    ]
-  },
-  {
-    "n": "Radhavallabh Mandir",
-    "t": "place_of_worship",
-    "c": [
-      22.9953739,
-      72.6066222
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      22.9970044,
-      72.6065519
-    ]
-  },
-  {
-    "n": "Bibi Achut Kuki masjid",
-    "t": "place_of_worship",
-    "c": [
-      23.0477365,
-      72.5813526
-    ]
-  },
-  {
-    "n": "Darya Khan tomb",
-    "t": "place_of_worship",
-    "c": [
-      23.0526177,
-      72.5866876
-    ]
-  },
-  {
-    "n": "Khan Chishti masijd",
-    "t": "place_of_worship",
-    "c": [
-      23.0601506,
-      72.5881446
-    ]
-  },
-  {
-    "n": "Khan Jahan masijd",
-    "t": "place_of_worship",
-    "c": [
-      23.012772,
-      72.5780188
-    ]
-  },
-  {
-    "n": "Hebat Khan ki masijd",
-    "t": "place_of_worship",
-    "c": [
-      23.0126498,
-      72.5822961
-    ]
-  },
-  {
-    "n": "Tomb of Sardar Khan",
-    "t": "place_of_worship",
-    "c": [
-      23.0154865,
-      72.5842146
-    ]
-  },
-  {
-    "n": "Fateh masjid",
-    "t": "place_of_worship",
-    "c": [
-      23.0368713,
-      72.590829
-    ]
-  },
-  {
-    "n": "Sultan Qutbuddin masijd",
-    "t": "place_of_worship",
-    "c": [
-      23.0354684,
-      72.5871291
-    ]
-  },
-  {
-    "n": "Christ church",
-    "t": "place_of_worship",
-    "c": [
-      23.0339341,
-      72.5863865
-    ]
-  },
-  {
-    "n": "Sakar Khan masijd",
-    "t": "place_of_worship",
-    "c": [
-      23.0304706,
-      72.5952104
-    ]
-  },
-  {
-    "n": "Sambharnath temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0247726,
-      72.5949541
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.075131,
-      72.5837601
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0751041,
-      72.5837299
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0021232,
-      72.6100426
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0217918,
-      72.6022923
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0200988,
-      72.60225
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0198012,
-      72.6023296
-    ]
-  },
-  {
-    "n": "Medilink Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0173915,
-      72.5304396
-    ]
-  },
-  {
-    "n": "City Gold Shyamal",
-    "t": "cinema",
-    "c": [
-      23.0156527,
-      72.5301088
-    ]
-  },
-  {
-    "n": "Medilink Medical Store",
-    "t": "pharmacy",
-    "c": [
-      23.0172124,
-      72.5303877
-    ]
-  },
-  {
-    "n": "Joggers Park",
-    "t": "park",
-    "c": [
-      23.1619462,
-      72.6503039
-    ]
-  },
-  {
-    "n": "Sanskriti Kunj",
-    "t": "park",
-    "c": [
-      23.2047741,
-      72.6620304
-    ]
-  },
-  {
-    "n": "santshree satramdas udyan",
-    "t": "park",
-    "c": [
-      23.0843076,
-      72.629419
-    ]
-  },
-  {
-    "n": "Manorama Garden",
-    "t": "garden",
-    "c": [
-      23.0896467,
-      72.6394369
-    ]
-  },
-  {
-    "n": "SardarNagar Community Garden",
-    "t": "garden",
-    "c": [
-      23.0810851,
-      72.6242233
-    ]
-  },
-  {
-    "n": "Hansol Garden",
-    "t": "garden",
-    "c": [
-      23.0837605,
-      72.6228854
-    ]
-  },
-  {
-    "n": "Shree Kaniyalal Nathuram Gurjar Park",
-    "t": "park",
-    "c": [
-      23.0807343,
-      72.6335245
-    ]
-  },
-  {
-    "n": "Pragatinagar Garden",
-    "t": "park",
-    "c": [
-      23.0642779,
-      72.5564202
-    ]
-  },
-  {
-    "n": "DAIRY RICH ICE CREAM",
-    "t": "dairy",
-    "c": [
-      23.0926469,
-      72.540593
-    ]
-  },
-  {
-    "n": "Hridaya Kunj",
-    "t": "attraction",
-    "c": [
-      23.0599248,
-      72.5807918
-    ]
-  },
-  {
-    "n": "Sabarmati Ashram",
-    "t": "attraction",
-    "c": [
-      23.0601415,
-      72.580716
-    ]
-  },
-  {
-    "n": "Narendra Modi Stadium",
-    "t": "stadium",
-    "c": [
-      23.0917935,
-      72.597333
-    ]
-  },
-  {
-    "n": "Kalol \"A' cabin",
-    "t": "level_crossing",
-    "c": [
-      23.2401492,
-      72.505467
-    ]
-  },
-  {
-    "n": "Kalol Junction",
-    "t": "station",
-    "c": [
-      23.2436683,
-      72.503355
-    ]
-  },
-  {
-    "n": "Gandhinagar",
-    "t": "place",
-    "c": [
-      23.2232877,
-      72.6492267
-    ]
-  },
-  {
-    "n": "Sardar Patel Garden",
-    "t": "park",
-    "c": [
-      23.068377,
-      72.5148566
-    ]
-  },
-  {
-    "n": "childrens park",
-    "t": "park",
-    "c": [
-      23.029924,
-      72.5242709
-    ]
-  },
-  {
-    "n": "fountain of joy",
-    "t": "fountain",
-    "c": [
-      23.0296717,
-      72.5250134
-    ]
-  },
-  {
-    "n": "Iscon Emporio",
-    "t": "mall",
-    "c": [
-      23.027076,
-      72.524603
-    ]
-  },
-  {
-    "n": "Sundarvan",
-    "t": "park",
-    "c": [
-      23.0265404,
-      72.5210638
-    ]
-  },
-  {
-    "n": "Shivani Apartment",
-    "t": "place",
-    "c": [
-      23.0272818,
-      72.5415243
-    ]
-  },
-  {
-    "n": "Mahila Police station West",
-    "t": "police",
-    "c": [
-      23.0291819,
-      72.5414129
-    ]
-  },
-  {
-    "n": "Temporary Football Field",
-    "t": "pitch",
-    "c": [
-      23.2143179,
-      72.6883129
-    ]
-  },
-  {
-    "n": "temporary cricket field",
-    "t": "pitch",
-    "c": [
-      23.2140553,
-      72.6894633
-    ]
-  },
-  {
-    "n": "Shaaheed vir rushikesh park",
-    "t": "park",
-    "c": [
-      23.0523788,
-      72.666465
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0193272,
-      72.6024869
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0215927,
-      72.6017839
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0321248,
-      72.6017064
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0273036,
-      72.601556
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0722118,
-      72.5870658
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0262053,
-      72.6020505
-    ]
-  },
-  {
-    "n": "Manikarnikeshwar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9978398,
-      72.6073978
-    ]
-  },
-  {
-    "n": "Physical Research Laboratory, Thaltej Campus",
-    "t": "university",
-    "c": [
-      23.0434499,
-      72.4942867
-    ]
-  },
-  {
-    "n": "Adani CNG Station",
-    "t": "fuel",
-    "c": [
-      22.9991585,
-      72.603628
-    ]
-  },
-  {
-    "n": "Janam Hospital",
-    "t": "hospital",
-    "c": [
-      23.0129957,
-      72.5304484
-    ]
-  },
-  {
-    "n": "Swarnim Gujarat Sports University",
-    "t": "university",
-    "c": [
-      23.2318282,
-      72.6384528
-    ]
-  },
-  {
-    "n": "House of Prayer",
-    "t": "place_of_worship",
-    "c": [
-      23.2305848,
-      72.6666919
-    ]
-  },
-  {
-    "n": "Shree Sai Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2070599,
-      72.6309517
-    ]
-  },
-  {
-    "n": "Mar Gregorios Orthodox Church",
-    "t": "place_of_worship",
-    "c": [
-      23.2065426,
-      72.6293929
-    ]
-  },
-  {
-    "n": "Sector 3 Park",
-    "t": "park",
-    "c": [
-      23.2066515,
-      72.6306223
-    ]
-  },
-  {
-    "n": "St Mary's Orthodox Cathedral",
-    "t": "place_of_worship",
-    "c": [
-      23.0066074,
-      72.5862758
-    ]
-  },
-  {
-    "n": "St. Mary's Cathedral",
-    "t": "place_of_worship",
-    "c": [
-      23.0067448,
-      72.5863489
-    ]
-  },
-  {
-    "n": "CNI Church Behrampura",
-    "t": "place_of_worship",
-    "c": [
-      23.0077461,
-      72.5856658
-    ]
-  },
-  {
-    "n": "Bhadra Fort",
-    "t": "attraction",
-    "c": [
-      23.0239713,
-      72.5812005
-    ]
-  },
-  {
-    "n": "City Civil And Sessions Court",
-    "t": "courthouse",
-    "c": [
-      23.0229787,
-      72.5809173
-    ]
-  },
-  {
-    "n": "Anand Hospital",
-    "t": "hospital",
-    "c": [
-      23.2269042,
-      72.6468732
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      22.9976903,
-      72.6660434
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      22.9963824,
-      72.6689455
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0107691,
-      72.619269
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0107877,
-      72.6169756
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0107816,
-      72.6156584
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0106838,
-      72.6165103
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      22.6779623,
-      72.719767
-    ]
-  },
-  {
-    "n": "Mumbai–Ahmedabad high-speed rail (under construction)",
-    "t": "construction",
-    "c": [
-      22.562491,
-      72.8750342
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      22.6780015,
-      72.719809
-    ]
-  },
-  {
-    "n": "Dadanagar Convention Center",
-    "t": "conference_centre",
-    "c": [
-      23.1868797,
-      72.5684703
-    ]
-  },
-  {
-    "n": "Nalanda School",
-    "t": "school",
-    "c": [
-      23.0718404,
-      72.5394906
-    ]
-  },
-  {
-    "n": "Vallabheswar mahadev mandir",
-    "t": "place_of_worship",
-    "c": [
-      22.9621323,
-      72.6073318
-    ]
-  },
-  {
-    "n": "Violet Line",
-    "t": "subway",
-    "c": [
-      23.1539782,
-      72.6668204
-    ]
-  },
-  {
-    "n": "Wyndham Ahmedabad",
-    "t": "hotel",
-    "c": [
-      23.0059018,
-      72.4541295
-    ]
-  },
-  {
-    "n": "Marigold Farm",
-    "t": "events_venue",
-    "c": [
-      22.9895143,
-      72.4728748
-    ]
-  },
-  {
-    "n": "Majmudar common plot",
-    "t": "park",
-    "c": [
-      23.0654742,
-      72.6342147
-    ]
-  },
-  {
-    "n": "Chai Gate",
-    "t": "bench",
-    "c": [
-      23.0120139,
-      72.5691915
-    ]
-  },
-  {
-    "n": "Umiya Mata Nu Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0543001,
-      72.4770873
-    ]
-  },
-  {
-    "n": "ACE Tennis Academy",
-    "t": "pitch",
-    "c": [
-      23.0568524,
-      72.4749222
-    ]
-  },
-  {
-    "n": "ICICI Bank",
-    "t": "bank",
-    "c": [
-      23.0188182,
-      72.557905
-    ]
-  },
-  {
-    "n": "SHOTT",
-    "t": "amusement_arcade",
-    "c": [
-      23.0438681,
-      72.4826481
-    ]
-  },
-  {
-    "n": "B star Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.0420994,
-      72.4929322
-    ]
-  },
-  {
-    "n": "Brand Factory",
-    "t": "mall",
-    "c": [
-      23.0155091,
-      72.5299721
-    ]
-  },
-  {
-    "n": "Iskcon Cross Road BRTS",
-    "t": "bus_station",
-    "c": [
-      23.0271523,
-      72.5085231
-    ]
-  },
-  {
-    "n": "Ashok Vatika BRTS",
-    "t": "bus_station",
-    "c": [
-      23.0279387,
-      72.495702
-    ]
-  },
-  {
-    "n": "Jaintilal Park BRTS",
-    "t": "bus_station",
-    "c": [
-      23.0284246,
-      72.4910095
-    ]
-  },
-  {
-    "n": "Swagat Bunglows BRTS",
-    "t": "bus_station",
-    "c": [
-      23.0278834,
-      72.4858847
-    ]
-  },
-  {
-    "n": "Ambli Gam BRTS",
-    "t": "bus_station",
-    "c": [
-      23.0264618,
-      72.4821927
-    ]
-  },
-  {
-    "n": "Bopal Appoach BRTS",
-    "t": "bus_station",
-    "c": [
-      23.0258481,
-      72.477914
-    ]
-  },
-  {
-    "n": "Jain Derasar (The Otherside)",
-    "t": "place_of_worship",
-    "c": [
-      23.0596705,
-      72.386961
-    ]
-  },
-  {
-    "n": "Vibes9 V9 Cafe",
-    "t": "cafe",
-    "c": [
-      23.0677778,
-      72.4870557
-    ]
-  },
-  {
-    "n": "Shrii Ganesh Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.1309281,
-      72.5772
-    ]
-  },
-  {
-    "n": "Zundal",
-    "t": "place",
-    "c": [
-      23.1353837,
-      72.5820874
-    ]
-  },
-  {
-    "n": "Gomti Villa Farm",
-    "t": "events_venue",
-    "c": [
-      23.061131,
-      72.4716251
-    ]
-  },
-  {
-    "n": "Kelika Badminton Academy",
-    "t": "pitch",
-    "c": [
-      23.05687,
-      72.4744649
-    ]
-  },
-  {
-    "n": "Botanical Garden",
-    "t": "garden",
-    "c": [
-      23.1933836,
-      72.647755
-    ]
-  },
-  {
-    "n": "Cactus Garden",
-    "t": "garden",
-    "c": [
-      23.1925239,
-      72.6485821
-    ]
-  },
-  {
-    "n": "Boys Hostel 1",
-    "t": "hostel",
-    "c": [
-      23.1073436,
-      72.5932729
-    ]
-  },
-  {
-    "n": "Boys Hostel 2",
-    "t": "hostel",
-    "c": [
-      23.107896,
-      72.5934433
-    ]
-  },
-  {
-    "n": "VGEC Girls Hostel",
-    "t": "hostel",
-    "c": [
-      23.107663,
-      72.5963371
-    ]
-  },
-  {
-    "n": "Karnavati University",
-    "t": "university",
-    "c": [
-      23.2022954,
-      72.5836088
-    ]
-  },
-  {
-    "n": "Girls' Hostel 3",
-    "t": "hostel",
-    "c": [
-      23.2010014,
-      72.5833657
-    ]
-  },
-  {
-    "n": "Girls' Hostel 1",
-    "t": "hostel",
-    "c": [
-      23.2012267,
-      72.5834454
-    ]
-  },
-  {
-    "n": "Girls' Hostel 2",
-    "t": "hostel",
-    "c": [
-      23.2011508,
-      72.583139
-    ]
-  },
-  {
-    "n": "Faculty Hostel 1",
-    "t": "hostel",
-    "c": [
-      23.2016846,
-      72.5833123
-    ]
-  },
-  {
-    "n": "Faculty Hostel 2",
-    "t": "hostel",
-    "c": [
-      23.2019893,
-      72.5834405
-    ]
-  },
-  {
-    "n": "Faculty Hostel 3",
-    "t": "hostel",
-    "c": [
-      23.2016962,
-      72.5835284
-    ]
-  },
-  {
-    "n": "Anticlock Canteen",
-    "t": "cafe",
-    "c": [
-      23.2024101,
-      72.5831926
-    ]
-  },
-  {
-    "n": "Karnavati University North Extension",
-    "t": "university",
-    "c": [
-      23.2068398,
-      72.582497
-    ]
-  },
-  {
-    "n": "Uvarsad Stepwell",
-    "t": "attraction",
-    "c": [
-      23.2102009,
-      72.5827095
-    ]
-  },
-  {
-    "n": "Uvarsad",
-    "t": "place",
-    "c": [
-      23.2090714,
-      72.5873513
-    ]
-  },
-  {
-    "n": "Indroda Broken Fort - K2",
-    "t": "attraction",
-    "c": [
-      23.198784,
-      72.6597295
-    ]
-  },
-  {
-    "n": "Punit Van Parking",
-    "t": "parking",
-    "c": [
-      23.2184401,
-      72.6676717
-    ]
-  },
-  {
-    "n": "MYBYK NID sardar bridge",
-    "t": "bicycle_rental",
-    "c": [
-      23.0114758,
-      72.573324
-    ]
-  },
-  {
-    "n": "Unodari Bhavan Parking",
-    "t": "parking",
-    "c": [
-      23.1812091,
-      72.573126
-    ]
-  },
-  {
-    "n": "Aalloa Hills Golf Course",
-    "t": "golf_course",
-    "c": [
-      23.3435875,
-      72.7121324
-    ]
-  },
-  {
-    "n": "Aalloa Hills Resort",
-    "t": "resort",
-    "c": [
-      23.3352754,
-      72.7169138
-    ]
-  },
-  {
-    "n": "Balva",
-    "t": "place",
-    "c": [
-      23.3532462,
-      72.6584461
-    ]
-  },
-  {
-    "n": "Sterling Greenwoods Lake Resort",
-    "t": "resort",
-    "c": [
-      23.1358841,
-      72.5164951
-    ]
-  },
-  {
-    "n": "Walking and Jogging Track",
-    "t": "track",
-    "c": [
-      23.2170017,
-      72.6678034
-    ]
-  },
-  {
-    "n": "Panchvati Van",
-    "t": "garden",
-    "c": [
-      23.2174378,
-      72.6682841
-    ]
-  },
-  {
-    "n": "Nakshatra Van",
-    "t": "garden",
-    "c": [
-      23.2169301,
-      72.6678253
-    ]
-  },
-  {
-    "n": "Arogya Van",
-    "t": "garden",
-    "c": [
-      23.2168905,
-      72.6671366
-    ]
-  },
-  {
-    "n": "Play Area and Open Gym",
-    "t": "playground",
-    "c": [
-      23.2178649,
-      72.6673117
-    ]
-  },
-  {
-    "n": "Rashi Van",
-    "t": "garden",
-    "c": [
-      23.2173704,
-      72.6663038
-    ]
-  },
-  {
-    "n": "Nav Grah Van",
-    "t": "garden",
-    "c": [
-      23.2180929,
-      72.6665274
-    ]
-  },
-  {
-    "n": "Star Bazaar",
-    "t": "supermarket",
-    "c": [
-      23.0168463,
-      72.5155042
-    ]
-  },
-  {
-    "n": "Rising Star Tennis Academy",
-    "t": "pitch",
-    "c": [
-      23.0216503,
-      72.5179907
-    ]
-  },
-  {
-    "n": "Krishnakunj Society",
-    "t": "place",
-    "c": [
-      23.0272917,
-      72.5646661
-    ]
-  },
-  {
-    "n": "AUDA garden, Gota",
-    "t": "park",
-    "c": [
-      23.1007229,
-      72.5397182
-    ]
-  },
-  {
-    "n": "Ageta Tennis Academy",
-    "t": "pitch",
-    "c": [
-      23.0491994,
-      72.5328024
-    ]
-  },
-  {
-    "n": "Eklavya Basketball",
-    "t": "sports_centre",
-    "c": [
-      23.0561536,
-      72.5227974
-    ]
-  },
-  {
-    "n": "Eklavya Swimming Pool",
-    "t": "swimming_pool",
-    "c": [
-      23.0574356,
-      72.5218915
-    ]
-  },
-  {
-    "n": "Eklavya Tennis",
-    "t": "sports_centre",
-    "c": [
-      23.0568393,
-      72.5230055
-    ]
-  },
-  {
-    "n": "AMC Symphony Forest Park",
-    "t": "garden",
-    "c": [
-      23.0444818,
-      72.511712
-    ]
-  },
-  {
-    "n": "Asopalav",
-    "t": "clothes",
-    "c": [
-      23.0279453,
-      72.5321012
-    ]
-  },
-  {
-    "n": "Keshavbaug Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0288573,
-      72.5308913
-    ]
-  },
-  {
-    "n": "Kitchen & Dining Complex",
-    "t": "kitchen",
-    "c": [
-      23.0314638,
-      72.5346964
-    ]
-  },
-  {
-    "n": "Vikram Sarabhai Library",
-    "t": "library",
-    "c": [
-      23.0316322,
-      72.5363514
-    ]
-  },
-  {
-    "n": "Louis Kahn Plaza",
-    "t": "events_venue",
-    "c": [
-      23.0319249,
-      72.5356799
-    ]
-  },
-  {
-    "n": "Kolat",
-    "t": "place",
-    "c": [
-      22.9548543,
-      72.4211119
-    ]
-  },
-  {
-    "n": "Lapkaman",
-    "t": "place",
-    "c": [
-      23.1314635,
-      72.4983189
-    ]
-  },
-  {
-    "n": "Dhanvantari Garden",
-    "t": "park",
-    "c": [
-      23.0036235,
-      72.5592538
-    ]
-  },
-  {
-    "n": "BAPS Swaminarayan Temple Paldi",
-    "t": "place_of_worship",
-    "c": [
-      23.0028846,
-      72.5576491
-    ]
-  },
-  {
-    "n": "Smt. Manekba Swadhyay Khand",
-    "t": "food_court",
-    "c": [
-      23.0201714,
-      72.5507544
-    ]
-  },
-  {
-    "n": "Rangbhavan",
-    "t": "theatre",
-    "c": [
-      23.018535,
-      72.5474473
-    ]
-  },
-  {
-    "n": "Derasar",
-    "t": "place_of_worship",
-    "c": [
-      23.0211912,
-      72.5513057
-    ]
-  },
-  {
-    "n": "Tennis Academy of Ahmedabad",
-    "t": "pitch",
-    "c": [
-      23.0105316,
-      72.5659739
-    ]
-  },
-  {
-    "n": "4 Seasons",
-    "t": "resort",
-    "c": [
-      22.9617348,
-      72.4155503
-    ]
-  },
-  {
-    "n": "Club House",
-    "t": "resort",
-    "c": [
-      22.9621884,
-      72.4220084
-    ]
-  },
-  {
-    "n": "Naroda Gam",
-    "t": "bus_station",
-    "c": [
-      23.0771064,
-      72.6557867
-    ]
-  },
-  {
-    "n": "Orchard Building park",
-    "t": "park",
-    "c": [
-      23.115209,
-      72.5539247
-    ]
-  },
-  {
-    "n": "Harenbhai Viththalbhai Pandya Udhyan",
-    "t": "park",
-    "c": [
-      23.0081971,
-      72.5446759
-    ]
-  },
-  {
-    "n": "Shardanagar Park",
-    "t": "park",
-    "c": [
-      23.0101406,
-      72.550444
-    ]
-  },
-  {
-    "n": "Popatlal Chhotalal Dani Udhyan",
-    "t": "park",
-    "c": [
-      23.011935,
-      72.5430526
-    ]
-  },
-  {
-    "n": "Adventure Park",
-    "t": "theme_park",
-    "c": [
-      23.0391435,
-      72.529512
-    ]
-  },
-  {
-    "n": "Vishwamitra Public Park",
-    "t": "park",
-    "c": [
-      23.018015,
-      72.5252554
-    ]
-  },
-  {
-    "n": "Driving License Test Practice Area",
-    "t": "driving_school",
-    "c": [
-      23.0056048,
-      72.5033786
-    ]
-  },
-  {
-    "n": "Ambapur ni Vav",
-    "t": "attraction",
-    "c": [
-      23.1520417,
-      72.6109998
-    ]
-  },
-  {
-    "n": "Apple Global School",
-    "t": "school",
-    "c": [
-      22.9889258,
-      72.4178879
-    ]
-  },
-  {
-    "n": "Shree Jalarambapa Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0885134,
-      72.5219271
-    ]
-  },
-  {
-    "n": "Shree Rang Avadhut Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0887047,
-      72.521687
-    ]
-  },
-  {
-    "n": "Gaushala",
-    "t": "animal_shelter",
-    "c": [
-      23.0891006,
-      72.5234794
-    ]
-  },
-  {
-    "n": "Vidyaben Vasant Gajendragadkar Udyan",
-    "t": "park",
-    "c": [
-      23.0264517,
-      72.5404146
-    ]
-  },
-  {
-    "n": "Chandrashekhar Azad Garden",
-    "t": "park",
-    "c": [
-      23.0292132,
-      72.5327756
-    ]
-  },
-  {
-    "n": "Shravan Public Park",
-    "t": "park",
-    "c": [
-      23.037051,
-      72.5234395
-    ]
-  },
-  {
-    "n": "Sola-Thaltej Overbridge",
-    "t": "artwork",
-    "c": [
-      23.0632786,
-      72.5152616
-    ]
-  },
-  {
-    "n": "Sola-Thaltej Overbridge",
-    "t": "artwork",
-    "c": [
-      23.0632818,
-      72.5151771
-    ]
-  },
-  {
-    "n": "Glade One",
-    "t": "golf_course",
-    "c": [
-      22.9211554,
-      72.3630864
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0106165,
-      72.6149953
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0092986,
-      72.6233192
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.005715,
-      72.6380616
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0017558,
-      72.653136
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      22.9985945,
-      72.6630203
-    ]
-  },
-  {
-    "n": "Sadara Fort",
-    "t": "attraction",
-    "c": [
-      23.3438187,
-      72.7249202
-    ]
-  },
-  {
-    "n": "Central Government Touring Officers Guest House",
-    "t": "guest_house",
-    "c": [
-      23.2176806,
-      72.6373398
-    ]
-  },
-  {
-    "n": "SMVS Swaminarayan Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0944679,
-      72.5449833
-    ]
-  },
-  {
-    "n": "Kamla Cafe",
-    "t": "restaurant",
-    "c": [
-      23.0442392,
-      72.5175621
-    ]
-  },
-  {
-    "n": "Meditation Ground",
-    "t": "pitch",
-    "c": [
-      23.0198556,
-      72.5559868
-    ]
-  },
-  {
-    "n": "Play Court",
-    "t": "pitch",
-    "c": [
-      23.0210323,
-      72.5562146
-    ]
-  },
-  {
-    "n": "Gymnasium",
-    "t": "fitness_centre",
-    "c": [
-      23.0210231,
-      72.5555209
-    ]
-  },
-  {
-    "n": "Amphitheatre",
-    "t": "theatre",
-    "c": [
-      23.0206425,
-      72.5555998
-    ]
-  },
-  {
-    "n": "Chitibang Law Garden",
-    "t": "amusement_arcade",
-    "c": [
-      23.0246546,
-      72.5602636
-    ]
-  },
-  {
-    "n": "SRP RUNNING TRACK",
-    "t": "track",
-    "c": [
-      23.0594782,
-      72.6482317
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.024884,
-      72.5941519
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0412513,
-      72.5594424
-    ]
-  },
-  {
-    "n": "APMC",
-    "t": "train_station",
-    "c": [
-      22.9977445,
-      72.5371222
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0472876,
-      72.5645086
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0472939,
-      72.5644587
-    ]
-  },
-  {
-    "n": "Ranip",
-    "t": "train_station",
-    "c": [
-      23.0676741,
-      72.5740838
-    ]
-  },
-  {
-    "n": "Shreyas",
-    "t": "train_station",
-    "c": [
-      23.0135977,
-      72.5492225
-    ]
-  },
-  {
-    "n": "Rajiv Nagar",
-    "t": "train_station",
-    "c": [
-      23.0097229,
-      72.5367523
-    ]
-  },
-  {
-    "n": "Jivraj Park",
-    "t": "train_station",
-    "c": [
-      23.0054989,
-      72.5334928
-    ]
-  },
-  {
-    "n": "Swagat Mall",
-    "t": "mall",
-    "c": [
-      23.1602551,
-      72.5873744
-    ]
-  },
-  {
-    "n": "Gandhinagar",
-    "t": "place",
-    "c": [
-      23.2209896,
-      72.6458186
-    ]
-  },
-  {
-    "n": "Gandhigram",
-    "t": "information",
-    "c": [
-      23.0270955,
-      72.5690238
-    ]
-  },
-  {
-    "n": "Chandlodiya Garden 1",
-    "t": "park",
-    "c": [
-      23.0842473,
-      72.5532804
-    ]
-  },
-  {
-    "n": "Chandlodiya Garden 2",
-    "t": "park",
-    "c": [
-      23.0840042,
-      72.5536627
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0725056,
-      72.5581162
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0763446,
-      72.5571425
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0850976,
-      72.5783808
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0851426,
-      72.5783914
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0832726,
-      72.5671903
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0833345,
-      72.5671978
-    ]
-  },
-  {
-    "n": "Nayara",
-    "t": "fuel",
-    "c": [
-      23.1116452,
-      72.5022104
-    ]
-  },
-  {
-    "n": "Agrasen Foundation",
-    "t": "events_venue",
-    "c": [
-      23.0071159,
-      72.4640969
-    ]
-  },
-  {
-    "n": "Mumbai–Ahmedabad high-speed rail (under construction)",
-    "t": "construction",
-    "c": [
-      22.799265,
-      72.8080882
-    ]
-  },
-  {
-    "n": "Jurqia Hostel",
-    "t": "hostel",
-    "c": [
-      23.2098256,
-      72.6855525
-    ]
-  },
-  {
-    "n": "Kyzeel Hostel",
-    "t": "hostel",
-    "c": [
-      23.2091718,
-      72.6855545
-    ]
-  },
-  {
-    "n": "Ijokha Hostel",
-    "t": "hostel",
-    "c": [
-      23.2098188,
-      72.6849481
-    ]
-  },
-  {
-    "n": "Lekhaag Hostel",
-    "t": "hostel",
-    "c": [
-      23.2093059,
-      72.6849203
-    ]
-  },
-  {
-    "n": "New Panchayat Circle (New PC)",
-    "t": "theatre",
-    "c": [
-      23.2098374,
-      72.684346
-    ]
-  },
-  {
-    "n": "IITGN Cricket Ground",
-    "t": "pitch",
-    "c": [
-      23.2125804,
-      72.6887359
-    ]
-  },
-  {
-    "n": "Lawn Tennis Court",
-    "t": "pitch",
-    "c": [
-      23.2106167,
-      72.6861404
-    ]
-  },
-  {
-    "n": "Jal Mandap",
-    "t": "park",
-    "c": [
-      23.2074572,
-      72.6862558
-    ]
-  },
-  {
-    "n": "Student Mess (Jaiswal + Mohani)",
-    "t": "food_court",
-    "c": [
-      23.2107357,
-      72.6835749
-    ]
-  },
-  {
-    "n": "TeaPost",
-    "t": "tea",
-    "c": [
-      23.2105459,
-      72.6850406
-    ]
-  },
-  {
-    "n": "Atul Bakery",
-    "t": "bakery",
-    "c": [
-      23.2106974,
-      72.6850859
-    ]
-  },
-  {
-    "n": "Just Chill Cafe",
-    "t": "fast_food",
-    "c": [
-      23.2106762,
-      72.6845373
-    ]
-  },
-  {
-    "n": "Mini Library (Hostel Area)",
-    "t": "library",
-    "c": [
-      23.2103384,
-      72.6844739
-    ]
-  },
-  {
-    "n": "Student Lounge",
-    "t": "community_centre",
-    "c": [
-      23.2104823,
-      72.6846296
-    ]
-  },
-  {
-    "n": "Guest House IITGN",
-    "t": "apartment",
-    "c": [
-      23.2111126,
-      72.6901524
-    ]
-  },
-  {
-    "n": "Hockey Field IITGN",
-    "t": "pitch",
-    "c": [
-      23.2118005,
-      72.6855185
-    ]
-  },
-  {
-    "n": "Volleyball Ground",
-    "t": "pitch",
-    "c": [
-      23.211539,
-      72.6835241
-    ]
-  },
-  {
-    "n": "Rangmanch OAT, IIT Gandhinagar",
-    "t": "theatre",
-    "c": [
-      23.2164437,
-      72.6876769
-    ]
-  },
-  {
-    "n": "Aadhya Cafe",
-    "t": "fast_food",
-    "c": [
-      23.213354,
-      72.6838841
-    ]
-  },
-  {
-    "n": "Canara Bank",
-    "t": "bank",
-    "c": [
-      23.2119407,
-      72.6865593
-    ]
-  },
-  {
-    "n": "Medical Center, IITGN",
-    "t": "pharmacy",
-    "c": [
-      23.2116906,
-      72.6865279
-    ]
-  },
-  {
-    "n": "Yoga",
-    "t": "fitness_centre",
-    "c": [
-      23.2114634,
-      72.6878162
-    ]
-  },
-  {
-    "n": "Amul Store",
-    "t": "dairy",
-    "c": [
-      23.2105751,
-      72.6854436
-    ]
-  },
-  {
-    "n": "Krupa General Store",
-    "t": "supermarket",
-    "c": [
-      23.2105461,
-      72.685479
-    ]
-  },
-  {
-    "n": "IITGN Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.2114785,
-      72.6887998
-    ]
-  },
-  {
-    "n": "IITGN Volleyball Court",
-    "t": "pitch",
-    "c": [
-      23.2117482,
-      72.6892002
-    ]
-  },
-  {
-    "n": "Renaissance Ahmedabad Hotel",
-    "t": "hotel",
-    "c": [
-      23.0752416,
-      72.5266417
-    ]
-  },
-  {
-    "n": "Dr.Maulik Patwa",
-    "t": "hospital",
-    "c": [
-      23.0173128,
-      72.5557105
-    ]
-  },
-  {
-    "n": "Sahyog Hospital",
-    "t": "hospital",
-    "c": [
-      22.9868994,
-      72.4733028
-    ]
-  },
-  {
-    "n": "Lions Karnavati Shantaben Vishnubhai Patel Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.122576,
-      72.504565
-    ]
-  },
-  {
-    "n": "Navkar Plastic Surgery Hospital",
-    "t": "hospital",
-    "c": [
-      23.0144267,
-      72.5629285
-    ]
-  },
-  {
-    "n": "Community Health Centre, Chandkheda",
-    "t": "hospital",
-    "c": [
-      23.1133122,
-      72.575807
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.2380463,
-      72.4486069
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0931378,
-      72.4166259
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.2380334,
-      72.4486623
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0930898,
-      72.4166685
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0569877,
-      72.4033348
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0581192,
-      72.4076966
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0072116,
-      72.4000586
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0107586,
-      72.4174934
-    ]
-  },
-  {
-    "n": "Praful Dairy Parlour",
-    "t": "restaurant",
-    "c": [
-      23.1065269,
-      72.5760501
-    ]
-  },
-  {
-    "n": "Shree Sai Baba Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.1073139,
-      72.5760004
-    ]
-  },
-  {
-    "n": "Kali Cultural Garden",
-    "t": "park",
-    "c": [
-      23.1073623,
-      72.5744435
-    ]
-  },
-  {
-    "n": "Aradhna Clothing",
-    "t": "mall",
-    "c": [
-      23.1085364,
-      72.5814843
-    ]
-  },
-  {
-    "n": "Devi Public Park",
-    "t": "park",
-    "c": [
-      23.1082767,
-      72.5847081
-    ]
-  },
-  {
-    "n": "Hello Stationary services",
-    "t": "stationery",
-    "c": [
-      23.108341,
-      72.5827484
-    ]
-  },
-  {
-    "n": "Kendriya Vidyalaya Sabarmati",
-    "t": "school",
-    "c": [
-      23.1009856,
-      72.5818961
-    ]
-  },
-  {
-    "n": "Childrens Park",
-    "t": "park",
-    "c": [
-      23.1003196,
-      72.5826041
-    ]
-  },
-  {
-    "n": "Concrete Volleyball Court",
-    "t": "pitch",
-    "c": [
-      23.100423,
-      72.5818407
-    ]
-  },
-  {
-    "n": "Concrete Basketball Court",
-    "t": "pitch",
-    "c": [
-      23.1002288,
-      72.5823028
-    ]
-  },
-  {
-    "n": "Football ground",
-    "t": "pitch",
-    "c": [
-      23.0999203,
-      72.5820947
-    ]
-  },
-  {
-    "n": "Assembly Area",
-    "t": "school",
-    "c": [
-      23.1012731,
-      72.5822847
-    ]
-  },
-  {
-    "n": "Cricket pitch",
-    "t": "pitch",
-    "c": [
-      23.1014709,
-      72.5820347
-    ]
-  },
-  {
-    "n": "Vivekanand Lake Park",
-    "t": "park",
-    "c": [
-      23.0516169,
-      72.5370564
-    ]
-  },
-  {
-    "n": "Chharodi Park",
-    "t": "park",
-    "c": [
-      23.122959,
-      72.5406058
-    ]
-  },
-  {
-    "n": "Ahmedabad Textile Industry's Research Association",
-    "t": "school",
-    "c": [
-      23.0319195,
-      72.5418007
-    ]
-  },
-  {
-    "n": "Nature Park",
-    "t": "park",
-    "c": [
-      23.0774135,
-      72.4953836
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0451444,
-      72.5422217
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0450793,
-      72.5421975
-    ]
-  },
-  {
-    "n": "Stadium",
-    "t": "train_station",
-    "c": [
-      23.0398414,
-      72.5616768
-    ]
-  },
-  {
-    "n": "Commerce Sixth Road",
-    "t": "train_station",
-    "c": [
-      23.0407013,
-      72.552973
-    ]
-  },
-  {
-    "n": "Gurukul Road",
-    "t": "train_station",
-    "c": [
-      23.0458829,
-      72.5348734
-    ]
-  },
-  {
-    "n": "Doordarshan Kendra",
-    "t": "train_station",
-    "c": [
-      23.0481764,
-      72.5244209
-    ]
-  },
-  {
-    "n": "Violet Line",
-    "t": "subway",
-    "c": [
-      23.1539399,
-      72.6668534
-    ]
-  },
-  {
-    "n": "Vadaj",
-    "t": "train_station",
-    "c": [
-      23.0676671,
-      72.5657588
-    ]
-  },
-  {
-    "n": "Vijay Nagar",
-    "t": "train_station",
-    "c": [
-      23.0561913,
-      72.5623389
-    ]
-  },
-  {
-    "n": "Usmanpura",
-    "t": "train_station",
-    "c": [
-      23.0458371,
-      72.564982
-    ]
-  },
-  {
-    "n": "Aman Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.009192,
-      72.5379615
-    ]
-  },
-  {
-    "n": "Chanchal Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0083946,
-      72.5389632
-    ]
-  },
-  {
-    "n": "Aakash Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.0088797,
-      72.5366508
-    ]
-  },
-  {
-    "n": "Gujarat University Station",
-    "t": "train_station",
-    "c": [
-      23.0448477,
-      72.5435296
-    ]
-  },
-  {
-    "n": "Old High Court",
-    "t": "train_station",
-    "c": [
-      23.0372892,
-      72.5672065
-    ]
-  },
-  {
-    "n": "Vastral Gam",
-    "t": "train_station",
-    "c": [
-      22.9971397,
-      72.667391
-    ]
-  },
-  {
-    "n": "Nirant Cross Roads",
-    "t": "train_station",
-    "c": [
-      22.9997169,
-      72.658889
-    ]
-  },
-  {
-    "n": "Vastral",
-    "t": "train_station",
-    "c": [
-      23.0035988,
-      72.6475942
-    ]
-  },
-  {
-    "n": "Rabari Colony",
-    "t": "train_station",
-    "c": [
-      23.0054703,
-      72.6354063
-    ]
-  },
-  {
-    "n": "Amraiwadi",
-    "t": "train_station",
-    "c": [
-      23.0076672,
-      72.6287279
-    ]
-  },
-  {
-    "n": "Apparel Park",
-    "t": "train_station",
-    "c": [
-      23.0106696,
-      72.6180098
-    ]
-  },
-  {
-    "n": "Paldi",
-    "t": "train_station",
-    "c": [
-      23.0185053,
-      72.5624076
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0501998,
-      72.5106702
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0502355,
-      72.510655
-    ]
-  },
-  {
-    "n": "Dharnidhar Derasar",
-    "t": "place_of_worship",
-    "c": [
-      23.0083986,
-      72.5486166
-    ]
-  },
-  {
-    "n": "Senior Citizen Park",
-    "t": "park",
-    "c": [
-      23.007262,
-      72.5475335
-    ]
-  },
-  {
-    "n": "Achaleshwar Mahadev",
-    "t": "place_of_worship",
-    "c": [
-      23.0800368,
-      72.5634902
-    ]
-  },
-  {
-    "n": "Vinu Mankad Municipal Gym & Swimming Pool",
-    "t": "swimming_pool",
-    "c": [
-      23.0800717,
-      72.5630522
-    ]
-  },
-  {
-    "n": "વીજળીયા હનુમાન મંદિર",
-    "t": "place_of_worship",
-    "c": [
-      23.1219854,
-      72.5414404
-    ]
-  },
-  {
-    "n": "Ahimsa Pavillion Ground",
-    "t": "playground",
-    "c": [
-      23.1261883,
-      72.6123764
-    ]
-  },
-  {
-    "n": "Bhojanshala",
-    "t": "food_court",
-    "c": [
-      23.1252226,
-      72.6132888
-    ]
-  },
-  {
-    "n": "Akhada",
-    "t": "playground",
-    "c": [
-      23.1263363,
-      72.6129944
-    ]
-  },
-  {
-    "n": "Narayana Business School",
-    "t": "college",
-    "c": [
-      22.9660135,
-      72.478017
-    ]
-  },
-  {
-    "n": "Ahmedabad Junction",
-    "t": "stop",
-    "c": [
-      23.0251057,
-      72.6017011
-    ]
-  },
-  {
-    "n": "Ahmedabad Junction",
-    "t": "stop",
-    "c": [
-      23.0251068,
-      72.6020896
-    ]
-  },
-  {
-    "n": "Ahmedabad Junction",
-    "t": "stop",
-    "c": [
-      23.0251064,
-      72.6019452
-    ]
-  },
-  {
-    "n": "CS Garden",
-    "t": "garden",
-    "c": [
-      23.0502107,
-      72.4946058
-    ]
-  },
-  {
-    "n": "Osia",
-    "t": "supermarket",
-    "c": [
-      23.0504963,
-      72.496018
-    ]
-  },
-  {
-    "n": "Camilo Coffee",
-    "t": "cafe",
-    "c": [
-      23.0454565,
-      72.4917071
-    ]
-  },
-  {
-    "n": "STAG AMC Thaltej",
-    "t": "sports_centre",
-    "c": [
-      23.0490027,
-      72.4957866
-    ]
-  },
-  {
-    "n": "Memnagar Park",
-    "t": "park",
-    "c": [
-      23.049461,
-      72.5424825
-    ]
-  },
-  {
-    "n": "Sarathi Public Park",
-    "t": "park",
-    "c": [
-      23.0512708,
-      72.5418616
-    ]
-  },
-  {
-    "n": "Riverfront Sports Park",
-    "t": "sports_centre",
-    "c": [
-      23.0428341,
-      72.5759538
-    ]
-  },
-  {
-    "n": "Amul Dairy",
-    "t": "dairy",
-    "c": [
-      23.0391385,
-      72.5202768
-    ]
-  },
-  {
-    "n": "Khokho/Kabaddi",
-    "t": "pitch",
-    "c": [
-      23.0087498,
-      72.5713679
-    ]
-  },
-  {
-    "n": "Pickleball",
-    "t": "pitch",
-    "c": [
-      23.0084384,
-      72.571274
-    ]
-  },
-  {
-    "n": "Riverfront Sports Park",
-    "t": "sports_centre",
-    "c": [
-      23.0073336,
-      72.5707577
-    ]
-  },
-  {
-    "n": "Swaminarayan Museum",
-    "t": "museum",
-    "c": [
-      23.0553799,
-      72.550718
-    ]
-  },
-  {
-    "n": "Vastral Bus Depot",
-    "t": "place",
-    "c": [
-      23.0102295,
-      72.6617803
-    ]
-  },
-  {
-    "n": "Hindustan Petroleum",
-    "t": "fuel",
-    "c": [
-      23.1768017,
-      72.5737935
-    ]
-  },
-  {
-    "n": "Fuel Sertha Road",
-    "t": "fuel",
-    "c": [
-      23.211777,
-      72.5280508
-    ]
-  },
-  {
-    "n": "029",
-    "t": "bank",
-    "c": [
-      22.927361,
-      72.4466514
-    ]
-  },
-  {
-    "n": "Amphitheatre",
-    "t": "theatre",
-    "c": [
-      23.0266924,
-      72.5207003
-    ]
-  },
-  {
-    "n": "Adventure Park",
-    "t": "playground",
-    "c": [
-      23.0263034,
-      72.5208898
-    ]
-  },
-  {
-    "n": "Ticket Window",
-    "t": "ticket",
-    "c": [
-      23.0273712,
-      72.5214539
-    ]
-  },
-  {
-    "n": "Choudri College",
-    "t": "school",
-    "c": [
-      23.2122934,
-      72.643273
-    ]
-  },
-  {
-    "n": "Bike Auto Care products",
-    "t": "doityourself",
-    "c": [
-      23.1959555,
-      72.6346938
-    ]
-  },
-  {
-    "n": "Civil Hospital",
-    "t": "hospital",
-    "c": [
-      23.2196609,
-      72.641845
-    ]
-  },
-  {
-    "n": "Curry Tree",
-    "t": "fast_food",
-    "c": [
-      23.0757115,
-      72.6237907
-    ]
-  },
-  {
-    "n": "Sundial",
-    "t": "artwork",
-    "c": [
-      23.0586252,
-      72.5843483
-    ]
-  },
-  {
-    "n": "Jodhpur Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.0149583,
-      72.5099123
-    ]
-  },
-  {
-    "n": "Jodhpur swimming",
-    "t": "swimming_pool",
-    "c": [
-      23.0148094,
-      72.509999
-    ]
-  },
-  {
-    "n": "Greenmosphere Park",
-    "t": "park",
-    "c": [
-      23.0991275,
-      72.5267185
-    ]
-  },
-  {
-    "n": "AMC Public Swimming Pool",
-    "t": "sports_centre",
-    "c": [
-      23.0402086,
-      72.5641739
-    ]
-  },
-  {
-    "n": "Oxygen Park, Sindhu Bhavan Road",
-    "t": "park",
-    "c": [
-      23.041368,
-      72.4868461
-    ]
-  },
-  {
-    "n": "Mahavir",
-    "t": "fast_food",
-    "c": [
-      23.210546,
-      72.6850034
-    ]
-  },
-  {
-    "n": "Shantinath Mahadev",
-    "t": "place_of_worship",
-    "c": [
-      23.1388161,
-      72.5499425
-    ]
-  },
-  {
-    "n": "Khoraj Lake Garden",
-    "t": "park",
-    "c": [
-      23.1371906,
-      72.5511475
-    ]
-  },
-  {
-    "n": "Hiqom Hostel",
-    "t": "hostel",
-    "c": [
-      23.2097589,
-      72.6836625
-    ]
-  },
-  {
-    "n": "Griwiksh Hostel (Hostel G)",
-    "t": "hostel",
-    "c": [
-      23.2103062,
-      72.683597
-    ]
-  },
-  {
-    "n": "Central Library",
-    "t": "library",
-    "c": [
-      23.2135411,
-      72.6865527
-    ]
-  },
-  {
-    "n": "AUDA Sports Complex",
-    "t": "sports_centre",
-    "c": [
-      23.0189935,
-      72.4358386
-    ]
-  },
-  {
-    "n": "AUDA auditorium, Shela",
-    "t": "events_venue",
-    "c": [
-      23.0131371,
-      72.4535676
-    ]
-  },
-  {
-    "n": "Sabarmati Swimming Pool BRTS Stand",
-    "t": "transportation",
-    "c": [
-      23.0815189,
-      72.5933647
-    ]
-  },
-  {
-    "n": "Ahmedabad Municipal Udhyan",
-    "t": "park",
-    "c": [
-      23.0000265,
-      72.5047459
-    ]
-  },
-  {
-    "n": "Usmanpura Gam Garden",
-    "t": "park",
-    "c": [
-      23.0472065,
-      72.5721913
-    ]
-  },
-  {
-    "n": "Radhe Upavan Resort",
-    "t": "resort",
-    "c": [
-      22.9348487,
-      72.6784363
-    ]
-  },
-  {
-    "n": "Jadeshwar Van",
-    "t": "park",
-    "c": [
-      23.0122712,
-      72.6623592
-    ]
-  },
-  {
-    "n": "Vastral Lake Park",
-    "t": "park",
-    "c": [
-      22.9995503,
-      72.6680589
-    ]
-  },
-  {
-    "n": "AMC Udhyan",
-    "t": "park",
-    "c": [
-      23.0239374,
-      72.5016191
-    ]
-  },
-  {
-    "n": "Kahaani Sports Academy",
-    "t": "pitch",
-    "c": [
-      22.9937326,
-      72.48948
-    ]
-  },
-  {
-    "n": "Suramya Cricket Academy",
-    "t": "pitch",
-    "c": [
-      23.0066189,
-      72.4859462
-    ]
-  },
-  {
-    "n": "Reliance Smart",
-    "t": "general",
-    "c": [
-      23.0300111,
-      72.5548199
-    ]
-  },
-  {
-    "n": "Gibpura",
-    "t": "place",
-    "c": [
-      22.983496,
-      72.4125689
-    ]
-  },
-  {
-    "n": "Umiya Maa Temple, Ranchrada",
-    "t": "place_of_worship",
-    "c": [
-      23.0708101,
-      72.4374208
-    ]
-  },
-  {
-    "n": "Ahmedabad Dental College & Hospital",
-    "t": "college",
-    "c": [
-      23.0966487,
-      72.4529146
-    ]
-  },
-  {
-    "n": "Hare Krishna Mandir, Bhadaj",
-    "t": "place_of_worship",
-    "c": [
-      23.0984305,
-      72.4573247
-    ]
-  },
-  {
-    "n": "Kochrab Ashram",
-    "t": "museum",
-    "c": [
-      23.0157701,
-      72.5667237
-    ]
-  },
-  {
-    "n": "Ashram Building",
-    "t": "museum",
-    "c": [
-      23.0160701,
-      72.5668828
-    ]
-  },
-  {
-    "n": "Cafe Souq",
-    "t": "restaurant",
-    "c": [
-      23.0410467,
-      72.5485619
-    ]
-  },
-  {
-    "n": "Chocolate Room",
-    "t": "cafe",
-    "c": [
-      23.0407234,
-      72.5485324
-    ]
-  },
-  {
-    "n": "Barrista, Vijay 4 Roads",
-    "t": "cafe",
-    "c": [
-      23.0427079,
-      72.5494685
-    ]
-  },
-  {
-    "n": "Cafe Coffee Day",
-    "t": "cafe",
-    "c": [
-      23.0312796,
-      72.5493907
-    ]
-  },
-  {
-    "n": "Upper Crust Cafe",
-    "t": "restaurant",
-    "c": [
-      23.0412121,
-      72.5485673
-    ]
-  },
-  {
-    "n": "Vastral Sports Complex",
-    "t": "sports_centre",
-    "c": [
-      22.9878548,
-      72.6606493
-    ]
-  },
-  {
-    "n": "Line 3: GIFT City-GNLU: 5.416 km",
-    "t": "subway",
-    "c": [
-      23.1551494,
-      72.6865064
-    ]
-  },
-  {
-    "n": "Line 3: GNLU–GIFT City: 5.416 km",
-    "t": "subway",
-    "c": [
-      23.1551615,
-      72.6864478
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.1243478,
-      72.6215472
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.1243674,
-      72.6215081
-    ]
-  },
-  {
-    "n": "Line-2: Motera Stadium – Mahatma Mandir (22.838 km)",
-    "t": "subway",
-    "c": [
-      23.2275446,
-      72.6494778
-    ]
-  },
-  {
-    "n": "Line-2: Mahatma Mandir -Motera Stadium (22.838 km)",
-    "t": "subway",
-    "c": [
-      23.227559,
-      72.6494801
-    ]
-  },
-  {
-    "n": "Koba Gam",
-    "t": "train_station",
-    "c": [
-      23.1476098,
-      72.6439055
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.1532016,
-      72.6469274
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.1532123,
-      72.6469005
-    ]
-  },
-  {
-    "n": "Dr. Parth Amin (ENT Surgeon) Shaleen Hospital",
-    "t": "hospital",
-    "c": [
-      23.0755396,
-      72.5176381
-    ]
-  },
-  {
-    "n": "Sector 21 Park",
-    "t": "park",
-    "c": [
-      23.2349703,
-      72.6646358
-    ]
-  },
-  {
-    "n": "Maharashtra Bhavan",
-    "t": "community_centre",
-    "c": [
-      23.2354159,
-      72.6661742
-    ]
-  },
-  {
-    "n": "Sri Siddi Vinayak Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2352757,
-      72.6659908
-    ]
-  },
-  {
-    "n": "Sector 30 Park",
-    "t": "park",
-    "c": [
-      23.2380558,
-      72.6719486
-    ]
-  },
-  {
-    "n": "Jumma Masjid",
-    "t": "place_of_worship",
-    "c": [
-      23.2278305,
-      72.6641495
-    ]
-  },
-  {
-    "n": "Kalpataru Filling Station",
-    "t": "fuel",
-    "c": [
-      23.2331144,
-      72.6694367
-    ]
-  },
-  {
-    "n": "Sector 21 Market",
-    "t": "marketplace",
-    "c": [
-      23.231204,
-      72.6668453
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.1553236,
-      72.6477872
-    ]
-  },
-  {
-    "n": "Red Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.1552546,
-      72.6478017
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0500388,
-      72.5041407
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0500834,
-      72.5041323
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      22.9964295,
-      72.6691493
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      22.9963659,
-      72.669126
-    ]
-  },
-  {
-    "n": "International Guest House",
-    "t": "guest_house",
-    "c": [
-      23.2091202,
-      72.6638448
-    ]
-  },
-  {
-    "n": "NFSU Boys Hostel",
-    "t": "student_accommodation",
-    "c": [
-      23.2091006,
-      72.6616211
-    ]
-  },
-  {
-    "n": "NFSU Girls Hostel",
-    "t": "student_accommodation",
-    "c": [
-      23.2083527,
-      72.662559
-    ]
-  },
-  {
-    "n": "NFSU Guest House",
-    "t": "guest_house",
-    "c": [
-      23.2086761,
-      72.6620791
-    ]
-  },
-  {
-    "n": "National Forensic Sciences University",
-    "t": "university",
-    "c": [
-      23.2095896,
-      72.6624089
-    ]
-  },
-  {
-    "n": "Cafeteria",
-    "t": "fast_food",
-    "c": [
-      23.1887134,
-      72.6268235
-    ]
-  },
-  {
-    "n": "Ganpati Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0583055,
-      72.6166833
-    ]
-  },
-  {
-    "n": "Khodiyar Maa Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0515217,
-      72.6031937
-    ]
-  },
-  {
-    "n": "Shanti Sadan",
-    "t": "arts_centre",
-    "c": [
-      23.0285383,
-      72.582275
-    ]
-  },
-  {
-    "n": "Sankat Mochan Hanuman Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0545578,
-      72.590425
-    ]
-  },
-  {
-    "n": "Neelkanth Mahadeva Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0451103,
-      72.6052141
-    ]
-  },
-  {
-    "n": "Health Center",
-    "t": "hospital",
-    "c": [
-      23.1039413,
-      72.5679365
-    ]
-  },
-  {
-    "n": "Kali Road",
-    "t": "station",
-    "c": [
-      23.0980898,
-      72.5780885
-    ]
-  },
-  {
-    "n": "D-cabin",
-    "t": "bus_station",
-    "c": [
-      23.1023628,
-      72.5702646
-    ]
-  },
-  {
-    "n": "Vallabhpark",
-    "t": "bus_station",
-    "c": [
-      23.101524,
-      72.576519
-    ]
-  },
-  {
-    "n": "Riverfront Biodiversity Park",
-    "t": "park",
-    "c": [
-      22.9960893,
-      72.5611722
-    ]
-  },
-  {
-    "n": "Ratanpura garden",
-    "t": "park",
-    "c": [
-      22.9934654,
-      72.6574266
-    ]
-  },
-  {
-    "n": "Pride Heritage Villas",
-    "t": "place",
-    "c": [
-      23.1427775,
-      72.539237
-    ]
-  },
-  {
-    "n": "Mamta Farm & Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.1426247,
-      72.5397331
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0084215,
-      72.4150597
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      22.9238538,
-      72.4325724
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      23.0084278,
-      72.4141921
-    ]
-  },
-  {
-    "n": "Western Dedicated Freight Corridor",
-    "t": "construction",
-    "c": [
-      22.9238104,
-      72.4325347
-    ]
-  },
-  {
-    "n": "Swarrnim International School",
-    "t": "school",
-    "c": [
-      23.1778422,
-      72.5840034
-    ]
-  },
-  {
-    "n": "jai bajrang bali nursery",
-    "t": "garden",
-    "c": [
-      23.0560708,
-      72.5370727
-    ]
-  },
-  {
-    "n": "yoga nursery",
-    "t": "garden",
-    "c": [
-      23.0170048,
-      72.5355326
-    ]
-  },
-  {
-    "n": "Shree Govardhan Nathji Ni Haveli",
-    "t": "place_of_worship",
-    "c": [
-      23.2329959,
-      72.6621252
-    ]
-  },
-  {
-    "n": "Mukti Dham",
-    "t": "crematorium",
-    "c": [
-      23.2468767,
-      72.6794654
-    ]
-  },
-  {
-    "n": "લલિતા ગોવિંદ ઉદ્યાન",
-    "t": "park",
-    "c": [
-      23.1290165,
-      72.5534816
-    ]
-  },
-  {
-    "n": "Bili Van",
-    "t": "garden",
-    "c": [
-      23.2173869,
-      72.666646
-    ]
-  },
-  {
-    "n": "Bharat Kirana Stores",
-    "t": "convenience",
-    "c": [
-      23.0380231,
-      72.5889014
-    ]
-  },
-  {
-    "n": "Under the Neem Trees",
-    "t": "restaurant",
-    "c": [
-      23.0322626,
-      72.5049551
-    ]
-  },
-  {
-    "n": "Ambe Mata Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2315569,
-      72.6641856
-    ]
-  },
-  {
-    "n": "Kabaddi ground",
-    "t": "pitch",
-    "c": [
-      23.1541131,
-      72.6692464
-    ]
-  },
-  {
-    "n": "Highrise mess",
-    "t": "restaurant",
-    "c": [
-      23.1569085,
-      72.6689096
-    ]
-  },
-  {
-    "n": "PDEU Highrise Hostel",
-    "t": "hostel",
-    "c": [
-      23.157854,
-      72.6699139
-    ]
-  },
-  {
-    "n": "Prasang Farm Party Plot",
-    "t": "events_venue",
-    "c": [
-      23.1842426,
-      72.6237823
-    ]
-  },
-  {
-    "n": "AUDA park, Kathwada",
-    "t": "park",
-    "c": [
-      23.0639522,
-      72.6925126
-    ]
-  },
-  {
-    "n": "Shree Vaijnath Malaneshwar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2362278,
-      72.6631935
-    ]
-  },
-  {
-    "n": "House of Residence Women",
-    "t": "student_accommodation",
-    "c": [
-      23.1903764,
-      72.6281459
-    ]
-  },
-  {
-    "n": "site",
-    "t": "cafe",
-    "c": [
-      23.0362244,
-      72.4940097
-    ]
-  },
-  {
-    "n": "Indian Oil",
-    "t": "fuel",
-    "c": [
-      23.047449,
-      72.5551023
-    ]
-  },
-  {
-    "n": "Line-2: Mahatma Mandir -Motera Stadium (22.838 km)",
-    "t": "subway",
-    "c": [
-      23.2114806,
-      72.6519222
-    ]
-  },
-  {
-    "n": "Line-2: Motera Stadium – Mahatma Mandir (22.838 km)",
-    "t": "subway",
-    "c": [
-      23.2114916,
-      72.6518913
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0504386,
-      72.5090323
-    ]
-  },
-  {
-    "n": "Blue Line, Ahmedabad Metro",
-    "t": "subway",
-    "c": [
-      23.0499661,
-      72.5046699
-    ]
-  },
-  {
-    "n": "National Institute of Occupational Health",
-    "t": "research_institute",
-    "c": [
-      23.0546697,
-      72.6102684
-    ]
-  },
-  {
-    "n": "Forensic Science Laboratory",
-    "t": "research_institute",
-    "c": [
-      23.0524389,
-      72.6097549
-    ]
-  },
-  {
-    "n": "Sardar Vallabhbhai Patel International Airport Fire Station",
-    "t": "fire_station",
-    "c": [
-      23.0778321,
-      72.6305471
-    ]
-  },
-  {
-    "n": "LT Parking",
-    "t": "parking",
-    "c": [
-      23.1859518,
-      72.6287933
-    ]
-  },
-  {
-    "n": "Tulip Garden",
-    "t": "garden",
-    "c": [
-      23.1861738,
-      72.6264906
-    ]
-  },
-  {
-    "n": "LD Engineering College",
-    "t": "platform",
-    "c": [
-      23.0349572,
-      72.5488773
-    ]
-  },
-  {
-    "n": "Chai Gate!!!",
-    "t": "cafe",
-    "c": [
-      23.0120603,
-      72.5691606
-    ]
-  },
-  {
-    "n": "Exhibition & Spatial Design",
-    "t": "school",
-    "c": [
-      23.0113752,
-      72.5699733
-    ]
-  },
-  {
-    "n": "Ahmedabad Historic Gujari Bazaar (Sunday Market)",
-    "t": "marketplace",
-    "c": [
-      23.0244067,
-      72.5768457
-    ]
-  },
-  {
-    "n": "White Screen Cinemas",
-    "t": "cinema",
-    "c": [
-      23.2022196,
-      72.6573058
-    ]
-  },
-  {
-    "n": "Laxmi Bakery",
-    "t": "bakery",
-    "c": [
-      23.1883954,
-      72.6267041
-    ]
-  },
-  {
-    "n": "NesCafe",
-    "t": "cafe",
-    "c": [
-      23.1885664,
-      72.6272818
-    ]
-  },
-  {
-    "n": "Kaka's Shop",
-    "t": "general",
-    "c": [
-      23.1885191,
-      72.6270339
-    ]
-  },
-  {
-    "n": "K ++",
-    "t": "cafe",
-    "c": [
-      23.1886074,
-      72.6269134
-    ]
-  },
-  {
-    "n": "Amul Store",
-    "t": "ice_cream",
-    "c": [
-      23.1885812,
-      72.6269487
-    ]
-  },
-  {
-    "n": "SBG room",
-    "t": "university",
-    "c": [
-      23.1885442,
-      72.6270018
-    ]
-  },
-  {
-    "n": "Juice Centre",
-    "t": "fast_food",
-    "c": [
-      23.188488,
-      72.6270739
-    ]
-  },
-  {
-    "n": "DAU General Clinic",
-    "t": "clinic",
-    "c": [
-      23.1883659,
-      72.6269437
-    ]
-  },
-  {
-    "n": "Five 11 Gandhinagar",
-    "t": "amusement_arcade",
-    "c": [
-      23.2020553,
-      72.6572867
-    ]
-  },
-  {
-    "n": "Credai Garden",
-    "t": "park",
-    "c": [
-      23.048994,
-      72.4836906
-    ]
-  },
-  {
-    "n": "Swagat Cricket Ground",
-    "t": "pitch",
-    "c": [
-      23.1254622,
-      72.7028446
-    ]
-  },
-  {
-    "n": "NFSU Parking",
-    "t": "parking",
-    "c": [
-      23.2109456,
-      72.6608102
-    ]
-  },
-  {
-    "n": "ડૉ. વનીકર ઉદ્યાન",
-    "t": "park",
-    "c": [
-      23.0301617,
-      72.5669691
-    ]
-  },
-  {
-    "n": "Shaligram Oxygen Park",
-    "t": "park",
-    "c": [
-      23.016515,
-      72.4657143
-    ]
-  },
-  {
-    "n": "સધી માં મંદિર",
-    "t": "place_of_worship",
-    "c": [
-      23.129449,
-      72.553933
-    ]
-  },
-  {
-    "n": "વહાણવટી સિકોતર માતાજી મંદિર",
-    "t": "place_of_worship",
-    "c": [
-      23.1421206,
-      72.4179392
-    ]
-  },
-  {
-    "n": "AMC Electrotherm Park",
-    "t": "park",
-    "c": [
-      23.0159884,
-      72.4629987
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0682763,
-      72.5591795
-    ]
-  },
-  {
-    "n": "Western Railway Line",
-    "t": "rail",
-    "c": [
-      23.0642075,
-      72.5601953
-    ]
-  },
-  {
-    "n": "Line-2: Mahatma Mandir -Motera Stadium (22.838 km)",
-    "t": "subway",
-    "c": [
-      23.2335071,
-      72.6335885
-    ]
-  },
-  {
-    "n": "Line-2: Motera Stadium – Mahatma Mandir (22.838 km)",
-    "t": "subway",
-    "c": [
-      23.2334944,
-      72.6336137
-    ]
-  },
-  {
-    "n": "Vaishnodevi Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.1376745,
-      72.5437785
-    ]
-  },
-  {
-    "n": "Purple Line Extension",
-    "t": "proposed",
-    "c": [
-      23.1695462,
-      72.6805461
-    ]
-  },
-  {
-    "n": "NFSU Fountain",
-    "t": "fountain",
-    "c": [
-      23.2097832,
-      72.6630576
-    ]
-  },
-  {
-    "n": "NFSU Cafeteria",
-    "t": "fast_food",
-    "c": [
-      23.2096588,
-      72.6627817
-    ]
-  },
-  {
-    "n": "Kankaria Municipal Swimming Pool",
-    "t": "swimming_pool",
-    "c": [
-      23.0028577,
-      72.6003888
-    ]
-  },
-  {
-    "n": "Sarkhej",
-    "t": "station",
-    "c": [
-      22.9821021,
-      72.4975186
-    ]
-  },
-  {
-    "n": "Sarkhej",
-    "t": "place",
-    "c": [
-      22.983483,
-      72.5007203
-    ]
-  },
-  {
-    "n": "Paldi",
-    "t": "place",
-    "c": [
-      23.0145531,
-      72.5635432
-    ]
-  },
-  {
-    "n": "Kankaria",
-    "t": "place",
-    "c": [
-      23.0017632,
-      72.5940885
-    ]
-  },
-  {
-    "n": "Amul",
-    "t": "fast_food",
-    "c": [
-      23.0116852,
-      72.568823
-    ]
-  },
-  {
-    "n": "Design Gallery",
-    "t": "arts_centre",
-    "c": [
-      23.011756,
-      72.5690409
-    ]
-  },
-  {
-    "n": "Logo Wall",
-    "t": "attraction",
-    "c": [
-      23.0108913,
-      72.5692167
-    ]
-  },
-  {
-    "n": "Gujraj International Finance tea center",
-    "t": "garden_centre",
-    "c": [
-      23.1505901,
-      72.691482
-    ]
-  },
-  {
-    "n": "HP Fuel Station",
-    "t": "fuel",
-    "c": [
-      23.0331106,
-      72.5139509
-    ]
-  },
-  {
-    "n": "Indian Bank",
-    "t": "bank",
-    "c": [
-      23.0323231,
-      72.511317
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "atm",
-    "c": [
-      23.0263264,
-      72.5077538
-    ]
-  },
-  {
-    "n": "The Grand Bhagwati",
-    "t": "hotel",
-    "c": [
-      23.042462,
-      72.5144059
-    ]
-  },
-  {
-    "n": "Kendriya Vidyalaya SAC",
-    "t": "school",
-    "c": [
-      23.0370691,
-      72.5337334
-    ]
-  },
-  {
-    "n": "Dinner Bell",
-    "t": "restaurant",
-    "c": [
-      23.0457522,
-      72.5524611
-    ]
-  },
-  {
-    "n": "Apollo Pharmacy",
-    "t": "pharmacy",
-    "c": [
-      23.0456657,
-      72.5522734
-    ]
-  },
-  {
-    "n": "State Bank of India, St. Xavier's School Road Branch",
-    "t": "bank",
-    "c": [
-      23.0458191,
-      72.5523558
-    ]
-  },
-  {
-    "n": "Sahajanand College",
-    "t": "school",
-    "c": [
-      23.0258294,
-      72.5430971
-    ]
-  },
-  {
-    "n": "Prabhudas Thakkar College",
-    "t": "school",
-    "c": [
-      23.0033486,
-      72.5669236
-    ]
-  },
-  {
-    "n": "Ahmedabad Institute Of Medical Services (Aims)",
-    "t": "hospital",
-    "c": [
-      23.0033217,
-      72.5639517
-    ]
-  },
-  {
-    "n": "Indian Bank",
-    "t": "bank",
-    "c": [
-      23.0047261,
-      72.5645714
-    ]
-  },
-  {
-    "n": "Ansh Petrol Pump",
-    "t": "fuel",
-    "c": [
-      23.0045263,
-      72.5644882
-    ]
-  },
-  {
-    "n": "Shushtrut Hospital",
-    "t": "hospital",
-    "c": [
-      23.0090048,
-      72.56227
-    ]
-  },
-  {
-    "n": "Central Bank of India",
-    "t": "bank",
-    "c": [
-      23.0471515,
-      72.5527534
-    ]
-  },
-  {
-    "n": "Kalupur Commercial Co-operative Bank",
-    "t": "bank",
-    "c": [
-      23.0453324,
-      72.5517832
-    ]
-  },
-  {
-    "n": "Telav",
-    "t": "place",
-    "c": [
-      22.9830383,
-      72.4352211
-    ]
-  },
-  {
-    "n": "Navrangpura",
-    "t": "place",
-    "c": [
-      23.0359998,
-      72.5643429
-    ]
-  },
-  {
-    "n": "Akhbarnagar petrol pump",
-    "t": "fuel",
-    "c": [
-      23.0684998,
-      72.5619985
-    ]
-  },
-  {
-    "n": "Havmor Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0376713,
-      72.565775
-    ]
-  },
-  {
-    "n": "Natural Ice Cream",
-    "t": "fast_food",
-    "c": [
-      23.0328812,
-      72.5655478
-    ]
-  },
-  {
-    "n": "Crossword Book Store",
-    "t": "books",
-    "c": [
-      23.0327479,
-      72.5653869
-    ]
-  },
-  {
-    "n": "Agashiye Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0270378,
-      72.5816167
-    ]
-  },
-  {
-    "n": "Kaka Bhajipav",
-    "t": "hotel",
-    "c": [
-      23.0037105,
-      72.6379538
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      23.0058514,
-      72.5910422
-    ]
-  },
-  {
-    "n": "The Ummed Ahmedabad",
-    "t": "hotel",
-    "c": [
-      23.0823961,
-      72.6165176
-    ]
-  },
-  {
-    "n": "Ambe Mata Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2451973,
-      72.6476554
-    ]
-  },
-  {
-    "n": "Food Temple",
-    "t": "restaurant",
-    "c": [
-      23.0847638,
-      72.5647629
-    ]
-  },
-  {
-    "n": "Shree Aaiji Super Market",
-    "t": "supermarket",
-    "c": [
-      23.0856343,
-      72.5646439
-    ]
-  },
-  {
-    "n": "Kesharbhavani Medical Store",
-    "t": "pharmacy",
-    "c": [
-      23.0855329,
-      72.5643816
-    ]
-  },
-  {
-    "n": "Samruddhi Jwellers",
-    "t": "jewelry",
-    "c": [
-      23.0849901,
-      72.5646659
-    ]
-  },
-  {
-    "n": "IIM",
-    "t": "bus_stop",
-    "c": [
-      23.0346324,
-      72.5360081
-    ]
-  },
-  {
-    "n": "Jawahar Chowk",
-    "t": "bus_stop",
-    "c": [
-      22.9951368,
-      72.6050988
-    ]
-  },
-  {
-    "n": "Kankaria Lake",
-    "t": "bus_stop",
-    "c": [
-      23.0031799,
-      72.5990158
-    ]
-  },
-  {
-    "n": "Bhagwat Nagar",
-    "t": "place",
-    "c": [
-      23.0649034,
-      72.5268918
-    ]
-  },
-  {
-    "n": "Ambli Road",
-    "t": "station",
-    "c": [
-      23.0535306,
-      72.4934085
-    ]
-  },
-  {
-    "n": "Black Salt",
-    "t": "restaurant",
-    "c": [
-      23.0523024,
-      72.4998803
-    ]
-  },
-  {
-    "n": "Al-Aman Hotel",
-    "t": "guest_house",
-    "c": [
-      23.0171175,
-      72.589927
-    ]
-  },
-  {
-    "n": "Cadillac Guest House",
-    "t": "guest_house",
-    "c": [
-      23.0259742,
-      72.5814073
-    ]
-  },
-  {
-    "n": "Good Night",
-    "t": "hotel",
-    "c": [
-      23.0268808,
-      72.5816588
-    ]
-  },
-  {
-    "n": "Green House Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0272633,
-      72.5816108
-    ]
-  },
-  {
-    "n": "Hotel Embassy",
-    "t": "guest_house",
-    "c": [
-      23.023332,
-      72.5784759
-    ]
-  },
-  {
-    "n": "New Esquire",
-    "t": "guest_house",
-    "c": [
-      23.0268288,
-      72.5816543
-    ]
-  },
-  {
-    "n": "Paris Hotel",
-    "t": "guest_house",
-    "c": [
-      23.0280485,
-      72.5981085
-    ]
-  },
-  {
-    "n": "Rajdhani Guest House",
-    "t": "guest_house",
-    "c": [
-      23.0252513,
-      72.5815886
-    ]
-  },
-  {
-    "n": "Sahil Guest House",
-    "t": "guest_house",
-    "c": [
-      23.0257592,
-      72.5815592
-    ]
-  },
-  {
-    "n": "Soheb Guest House",
-    "t": "guest_house",
-    "c": [
-      23.0253553,
-      72.5815908
-    ]
-  },
-  {
-    "n": "Venus Guest House",
-    "t": "guest_house",
-    "c": [
-      23.0258639,
-      72.5815558
-    ]
-  },
-  {
-    "n": "Gopnath Mahadev Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0688147,
-      72.5648948
-    ]
-  },
-  {
-    "n": "Vrundavan Restaurant;AKHBAR NAGAR CIRCLE",
-    "t": "restaurant",
-    "c": [
-      23.0674245,
-      72.5645716
-    ]
-  },
-  {
-    "n": "Verai Mataji temple",
-    "t": "place_of_worship",
-    "c": [
-      23.3440706,
-      72.3553324
-    ]
-  },
-  {
-    "n": "Pipaleshwar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.3439008,
-      72.3538086
-    ]
-  },
-  {
-    "n": "Sarsav",
-    "t": "place",
-    "c": [
-      23.3448578,
-      72.3536759
-    ]
-  },
-  {
-    "n": "Untva",
-    "t": "place",
-    "c": [
-      23.3245196,
-      72.3641182
-    ]
-  },
-  {
-    "n": "Chandarda",
-    "t": "place",
-    "c": [
-      23.348595,
-      72.4221091
-    ]
-  },
-  {
-    "n": "Rajpura",
-    "t": "place",
-    "c": [
-      23.3289958,
-      72.4103684
-    ]
-  },
-  {
-    "n": "Gandhinagar Capital",
-    "t": "station",
-    "c": [
-      23.2348402,
-      72.6303291
-    ]
-  },
-  {
-    "n": "Punit Ashram",
-    "t": "place_of_worship",
-    "c": [
-      23.0024214,
-      72.605685
-    ]
-  },
-  {
-    "n": "AMC MET Medical College",
-    "t": "college",
-    "c": [
-      22.9986434,
-      72.6046567
-    ]
-  },
-  {
-    "n": "Rehoboth Christian Assembly",
-    "t": "place_of_worship",
-    "c": [
-      23.0010208,
-      72.5368761
-    ]
-  },
-  {
-    "n": "Jivkorbhai Lallubhai High School",
-    "t": "school",
-    "c": [
-      22.9987803,
-      72.6026493
-    ]
-  },
-  {
-    "n": "Govind Cycles",
-    "t": "bicycle",
-    "c": [
-      22.9990897,
-      72.6016251
-    ]
-  },
-  {
-    "n": "KK Shah Jarodwala Science College",
-    "t": "college",
-    "c": [
-      22.998722,
-      72.6030289
-    ]
-  },
-  {
-    "n": "Rambaug Post Office",
-    "t": "post_office",
-    "c": [
-      22.9983828,
-      72.5960246
-    ]
-  },
-  {
-    "n": "Guruma Samadhi Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.125173,
-      72.6123146
-    ]
-  },
-  {
-    "n": "Gyan Bhandar",
-    "t": "library",
-    "c": [
-      23.1252035,
-      72.6132379
-    ]
-  },
-  {
-    "n": "Sarvas",
-    "t": "place",
-    "c": [
-      23.3348658,
-      72.3610222
-    ]
-  },
-  {
-    "n": "Shree Ramwadi",
-    "t": "place",
-    "c": [
-      23.3411216,
-      72.3643598
-    ]
-  },
-  {
-    "n": "Shree Swaminarayan Temple Gadi Sansthan",
-    "t": "place_of_worship",
-    "c": [
-      22.9955398,
-      72.6107331
-    ]
-  },
-  {
-    "n": "Ambaji Mata Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9912494,
-      72.6083788
-    ]
-  },
-  {
-    "n": "Uttamnagar Garden (Public Park)",
-    "t": "garden",
-    "c": [
-      22.9921976,
-      72.606752
-    ]
-  },
-  {
-    "n": "Baba Ramdev Pir Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.992009,
-      72.605944
-    ]
-  },
-  {
-    "n": "Maneklal Jethalal Public Library",
-    "t": "library",
-    "c": [
-      22.9915868,
-      72.6073361
-    ]
-  },
-  {
-    "n": "Ram Krishna Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9916559,
-      72.6062149
-    ]
-  },
-  {
-    "n": "Shiv Mandir (Temple of Lord Shiva)",
-    "t": "place_of_worship",
-    "c": [
-      22.9915288,
-      72.6063779
-    ]
-  },
-  {
-    "n": "Mother Dairy",
-    "t": "dairy",
-    "c": [
-      23.0355267,
-      72.5154344
-    ]
-  },
-  {
-    "n": "Navchetan School",
-    "t": "school",
-    "c": [
-      23.0152445,
-      72.5630784
-    ]
-  },
-  {
-    "n": "Ahmedabad Junction",
-    "t": "station",
-    "c": [
-      23.0263312,
-      72.601
-    ]
-  },
-  {
-    "n": "Ken's Koffee Plus Plus",
-    "t": "cafe",
-    "c": [
-      23.1964319,
-      72.6328106
-    ]
-  },
-  {
-    "n": "Rajhans Cinemas",
-    "t": "cinema",
-    "c": [
-      23.0664215,
-      72.5316963
-    ]
-  },
-  {
-    "n": "Karmachari Shiksan Tirth",
-    "t": "school",
-    "c": [
-      23.064931,
-      72.5415796
-    ]
-  },
-  {
-    "n": "Panchdev Mahadev Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0654461,
-      72.5424404
-    ]
-  },
-  {
-    "n": "M B Patel Gyanjyot High School",
-    "t": "school",
-    "c": [
-      23.0702999,
-      72.5460531
-    ]
-  },
-  {
-    "n": "Gyanda Girls High School",
-    "t": "school",
-    "c": [
-      23.072279,
-      72.5479789
-    ]
-  },
-  {
-    "n": "Nutan Vidya Vihar",
-    "t": "school",
-    "c": [
-      23.0681554,
-      72.5428774
-    ]
-  },
-  {
-    "n": "Real Paprika",
-    "t": "restaurant",
-    "c": [
-      23.0212619,
-      72.543503
-    ]
-  },
-  {
-    "n": "Khodiyar Temple, New Ranip",
-    "t": "place_of_worship",
-    "c": [
-      23.0925942,
-      72.5664534
-    ]
-  },
-  {
-    "n": "Chenpur",
-    "t": "place",
-    "c": [
-      23.1026292,
-      72.5609377
-    ]
-  },
-  {
-    "n": "Godrej Garden City",
-    "t": "place",
-    "c": [
-      23.1109557,
-      72.5539974
-    ]
-  },
-  {
-    "n": "R World",
-    "t": "cinema",
-    "c": [
-      23.1801006,
-      72.565489
-    ]
-  },
-  {
-    "n": "Dadabhagwan Trimandir - Adalaj",
-    "t": "place_of_worship",
-    "c": [
-      23.1784824,
-      72.5721279
-    ]
-  },
-  {
-    "n": "Tagore Hall",
-    "t": "townhall",
-    "c": [
-      23.012914,
-      72.5710792
-    ]
-  },
-  {
-    "n": "Navrangpura",
-    "t": "bus_station",
-    "c": [
-      23.0355882,
-      72.5641854
-    ]
-  },
-  {
-    "n": "All India Radio ( Ahmedabad Center )",
-    "t": "studio",
-    "c": [
-      23.039799,
-      72.5687134
-    ]
-  },
-  {
-    "n": "Dada Harir Vav",
-    "t": "attraction",
-    "c": [
-      23.0406958,
-      72.6054713
-    ]
-  },
-  {
-    "n": "Dai Halima tomb",
-    "t": "attraction",
-    "c": [
-      23.0409874,
-      72.6049887
-    ]
-  },
-  {
-    "n": "Ahmedabad District Cooperative Bank",
-    "t": "bank",
-    "c": [
-      23.0406536,
-      72.5713107
-    ]
-  },
-  {
-    "n": "Khamasa Parsi Agiyari",
-    "t": "place_of_worship",
-    "c": [
-      23.0212928,
-      72.5847376
-    ]
-  },
-  {
-    "n": "Gol Limbda Bhajiya and Nashta House",
-    "t": "fast_food",
-    "c": [
-      23.0200882,
-      72.5860331
-    ]
-  },
-  {
-    "n": "The State Bank of India, Ahmedabad Office",
-    "t": "bank",
-    "c": [
-      23.0245389,
-      72.579428
-    ]
-  },
-  {
-    "n": "Ellisbridge Police Station",
-    "t": "police",
-    "c": [
-      23.022886,
-      72.5716416
-    ]
-  },
-  {
-    "n": "British Library, Ahmedabad",
-    "t": "library",
-    "c": [
-      23.0241291,
-      72.55992
-    ]
-  },
-  {
-    "n": "CEPT University Parking Space",
-    "t": "parking",
-    "c": [
-      23.0385409,
-      72.5505639
-    ]
-  },
-  {
-    "n": "Ahmedabad ni Gufa",
-    "t": "arts_centre",
-    "c": [
-      23.0362323,
-      72.5496859
-    ]
-  },
-  {
-    "n": "Zen Cafe",
-    "t": "cafe",
-    "c": [
-      23.0362229,
-      72.5494261
-    ]
-  },
-  {
-    "n": "Barbeque Nation",
-    "t": "restaurant",
-    "c": [
-      23.0480405,
-      72.526862
-    ]
-  },
-  {
-    "n": "Cafe Coffee Day",
-    "t": "cafe",
-    "c": [
-      23.0329764,
-      72.5600005
-    ]
-  },
-  {
-    "n": "Citibank",
-    "t": "bank",
-    "c": [
-      23.0337365,
-      72.5608865
-    ]
-  },
-  {
-    "n": "Induben Khakhrawala",
-    "t": "convenience",
-    "c": [
-      23.0325848,
-      72.5613239
-    ]
-  },
-  {
-    "n": "The State Bank of India, Ahmedabad Office",
-    "t": "bank",
-    "c": [
-      23.0328329,
-      72.5598654
-    ]
-  },
-  {
-    "n": "MAAC Studio",
-    "t": "studio",
-    "c": [
-      23.0336976,
-      72.5608424
-    ]
-  },
-  {
-    "n": "Jain Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0333137,
-      72.5599824
-    ]
-  },
-  {
-    "n": "Kotak Mahindra Bank",
-    "t": "bank",
-    "c": [
-      23.0331142,
-      72.5599842
-    ]
-  },
-  {
-    "n": "Romano",
-    "t": "clothes",
-    "c": [
-      23.0328013,
-      72.5603885
-    ]
-  },
-  {
-    "n": "Chanel",
-    "t": "clothes",
-    "c": [
-      23.0340092,
-      72.5601894
-    ]
-  },
-  {
-    "n": "Vikram A. Sarabhai Community Science Centre",
-    "t": "community_centre",
-    "c": [
-      23.0366663,
-      72.5492165
-    ]
-  },
-  {
-    "n": "Sai Baba Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0804158,
-      72.6203895
-    ]
-  },
-  {
-    "n": "Sardarnagar Police Station",
-    "t": "police",
-    "c": [
-      23.0804289,
-      72.620522
-    ]
-  },
-  {
-    "n": "PVR, acropolis mall",
-    "t": "cinema",
-    "c": [
-      23.0490934,
-      72.5160613
-    ]
-  },
-  {
-    "n": "kalupur Police Station",
-    "t": "police",
-    "c": [
-      23.0280667,
-      72.5938493
-    ]
-  },
-  {
-    "n": "Maninagar",
-    "t": "place",
-    "c": [
-      22.9977135,
-      72.6067174
-    ]
-  },
-  {
-    "n": "Dariyakhan Ghummaj",
-    "t": "place_of_worship",
-    "c": [
-      23.0526575,
-      72.5867794
-    ]
-  },
-  {
-    "n": "Sheikh Mohimmad atik",
-    "t": "kiosk",
-    "c": [
-      23.0243077,
-      72.5837441
-    ]
-  },
-  {
-    "n": "talsingh",
-    "t": "kiosk-nagar cholafadi",
-    "c": [
-      23.0263991,
-      72.5443504
-    ]
-  },
-  {
-    "n": "master wada paav",
-    "t": "kiosk",
-    "c": [
-      23.0260866,
-      72.5440367
-    ]
-  },
-  {
-    "n": "sureshbhai prajapati",
-    "t": "kiosk-indorni sabu dana khichdi",
-    "c": [
-      23.0230239,
-      72.5431753
-    ]
-  },
-  {
-    "n": "login",
-    "t": "tea",
-    "c": [
-      23.0425653,
-      72.5497189
-    ]
-  },
-  {
-    "n": "login",
-    "t": "tea",
-    "c": [
-      23.0425341,
-      72.5503049
-    ]
-  },
-  {
-    "n": "have a nice day",
-    "t": "tea",
-    "c": [
-      23.0422756,
-      72.5506152
-    ]
-  },
-  {
-    "n": "R.K.OMLET",
-    "t": "deli",
-    "c": [
-      23.0454711,
-      72.5517948
-    ]
-  },
-  {
-    "n": "Janta",
-    "t": "ice_cream",
-    "c": [
-      23.0479379,
-      72.5337283
-    ]
-  },
-  {
-    "n": "new rashtriya bhajiya house",
-    "t": "kiosk",
-    "c": [
-      23.0364058,
-      72.5692215
-    ]
-  },
-  {
-    "n": "krishna cold drinks",
-    "t": "beverages",
-    "c": [
-      23.0401345,
-      72.5795927
-    ]
-  },
-  {
-    "n": "janta bakery",
-    "t": "bakery",
-    "c": [
-      23.036703,
-      72.5797316
-    ]
-  },
-  {
-    "n": "rehmati bakery",
-    "t": "bakery",
-    "c": [
-      23.037044,
-      72.5690405
-    ]
-  },
-  {
-    "n": "happiness",
-    "t": "coffee",
-    "c": [
-      23.0427571,
-      72.5496027
-    ]
-  },
-  {
-    "n": "bhogilal mulchand",
-    "t": "bakery",
-    "c": [
-      23.0368824,
-      72.5694452
-    ]
-  },
-  {
-    "n": "saviour annexe hospital",
-    "t": "hospital",
-    "c": [
-      23.0368587,
-      72.5699511
-    ]
-  },
-  {
-    "n": "super tea stall",
-    "t": "tea",
-    "c": [
-      23.0376364,
-      72.569816
-    ]
-  },
-  {
-    "n": "shri shankar bhuvan nashta house",
-    "t": "kiosk",
-    "c": [
-      23.0398738,
-      72.5779042
-    ]
-  },
-  {
-    "n": "barley water shop",
-    "t": "beverages",
-    "c": [
-      23.0422114,
-      72.549159
-    ]
-  },
-  {
-    "n": "navrang restuarant",
-    "t": "deli",
-    "c": [
-      23.0426527,
-      72.5492686
-    ]
-  },
-  {
-    "n": "jalaram parontha house",
-    "t": "deli",
-    "c": [
-      23.0426291,
-      72.549319
-    ]
-  },
-  {
-    "n": "punjabi flavours",
-    "t": "deli",
-    "c": [
-      23.0426338,
-      72.5493001
-    ]
-  },
-  {
-    "n": "bherunath jain chavana house",
-    "t": "bakery",
-    "c": [
-      23.039816,
-      72.5798143
-    ]
-  },
-  {
-    "n": "manhar doodh ghar",
-    "t": "bakery",
-    "c": [
-      23.0385763,
-      72.579821
-    ]
-  },
-  {
-    "n": "dhanlakshmi fruit stall",
-    "t": "greengrocer",
-    "c": [
-      23.0345651,
-      72.5796656
-    ]
-  },
-  {
-    "n": "rehmati bakery",
-    "t": "bakery",
-    "c": [
-      23.0371194,
-      72.5691251
-    ]
-  },
-  {
-    "n": "Amul",
-    "t": "dairy",
-    "c": [
-      23.0440918,
-      72.5472223
-    ]
-  },
-  {
-    "n": "Shreeji krupa vadapav",
-    "t": "fast_food",
-    "c": [
-      23.0423379,
-      72.549193
-    ]
-  },
-  {
-    "n": "facebook restuarant",
-    "t": "deli",
-    "c": [
-      23.0426661,
-      72.5492595
-    ]
-  },
-  {
-    "n": "R K vadapav",
-    "t": "deli",
-    "c": [
-      23.0424164,
-      72.5492615
-    ]
-  },
-  {
-    "n": "rasranjan",
-    "t": "bakery",
-    "c": [
-      23.042291,
-      72.5487336
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0423816,
-      72.5486525
-    ]
-  },
-  {
-    "n": "Mukhwaas",
-    "t": "kiosk",
-    "c": [
-      23.0241153,
-      72.5871222
-    ]
-  },
-  {
-    "n": "Asharfilal Kulfi",
-    "t": "fast_food",
-    "c": [
-      23.0426757,
-      72.5492422
-    ]
-  },
-  {
-    "n": "Yoga Rhythms",
-    "t": "sports_centre",
-    "c": [
-      23.0114918,
-      72.5553629
-    ]
-  },
-  {
-    "n": "Hindustan Petroleum Station",
-    "t": "fuel",
-    "c": [
-      23.0120486,
-      72.5638517
-    ]
-  },
-  {
-    "n": "Bhadra Taxi Stand",
-    "t": "taxi",
-    "c": [
-      23.0271947,
-      72.5801019
-    ]
-  },
-  {
-    "n": "Bismillah Boarding Guesthouse",
-    "t": "guest_house",
-    "c": [
-      23.0248912,
-      72.5828443
-    ]
-  },
-  {
-    "n": "Central Bank of India",
-    "t": "bank",
-    "c": [
-      23.0274353,
-      72.5809242
-    ]
-  },
-  {
-    "n": "Comfort",
-    "t": "hotel",
-    "c": [
-      23.0264847,
-      72.5821262
-    ]
-  },
-  {
-    "n": "Ghandi Cold Drink House",
-    "t": "cafe",
-    "c": [
-      23.0246187,
-      72.5828928
-    ]
-  },
-  {
-    "n": "Gita Mandir",
-    "t": "taxi",
-    "c": [
-      23.0147506,
-      72.5911761
-    ]
-  },
-  {
-    "n": "HDFC Bank Paldi Branch",
-    "t": "bank",
-    "c": [
-      23.0137058,
-      72.559847
-    ]
-  },
-  {
-    "n": "HDFC Bank Relief Road Branch",
-    "t": "bank",
-    "c": [
-      23.026296,
-      72.5819103
-    ]
-  },
-  {
-    "n": "Karanj Police Station",
-    "t": "police",
-    "c": [
-      23.0245097,
-      72.5820394
-    ]
-  },
-  {
-    "n": "Lucky Tea Shop",
-    "t": "fast_food",
-    "c": [
-      23.027562,
-      72.5811204
-    ]
-  },
-  {
-    "n": "Mehul",
-    "t": "hotel",
-    "c": [
-      23.0267135,
-      72.581946
-    ]
-  },
-  {
-    "n": "Metropole",
-    "t": "hotel",
-    "c": [
-      23.0266885,
-      72.5819313
-    ]
-  },
-  {
-    "n": "Naeeka",
-    "t": "restaurant",
-    "c": [
-      23.0552316,
-      72.5908571
-    ]
-  },
-  {
-    "n": "Nishat",
-    "t": "restaurant",
-    "c": [
-      23.0248713,
-      72.5829376
-    ]
-  },
-  {
-    "n": "Nishat",
-    "t": "restaurant",
-    "c": [
-      23.0248607,
-      72.5830856
-    ]
-  },
-  {
-    "n": "Paramount",
-    "t": "restaurant",
-    "c": [
-      23.0245678,
-      72.5823659
-    ]
-  },
-  {
-    "n": "Indian Oil",
-    "t": "fuel",
-    "c": [
-      23.0396523,
-      72.5955759
-    ]
-  },
-  {
-    "n": "Relief Cyber Cafe",
-    "t": "cafe",
-    "c": [
-      23.0263181,
-      72.5830356
-    ]
-  },
-  {
-    "n": "Sahara",
-    "t": "hotel",
-    "c": [
-      23.0253454,
-      72.5829711
-    ]
-  },
-  {
-    "n": "Volga",
-    "t": "hotel",
-    "c": [
-      23.0268157,
-      72.582027
-    ]
-  },
-  {
-    "n": "ZK",
-    "t": "hotel",
-    "c": [
-      23.0263496,
-      72.5824954
-    ]
-  },
-  {
-    "n": "fish market",
-    "t": "marketplace",
-    "c": [
-      23.0247302,
-      72.5841473
-    ]
-  },
-  {
-    "n": "meat market",
-    "t": "marketplace",
-    "c": [
-      23.0247665,
-      72.5834189
-    ]
-  },
-  {
-    "n": "Vejalpur Crossing",
-    "t": "level_crossing",
-    "c": [
-      23.0023593,
-      72.5071793
-    ]
-  },
-  {
-    "n": "Jamalpur",
-    "t": "place",
-    "c": [
-      23.0139241,
-      72.5820624
-    ]
-  },
-  {
-    "n": "Hatkeshwar Circle",
-    "t": "place",
-    "c": [
-      22.9993349,
-      72.6245126
-    ]
-  },
-  {
-    "n": "Maninagar Bus stop",
-    "t": "bus_station",
-    "c": [
-      22.99746,
-      72.6259649
-    ]
-  },
-  {
-    "n": "Gita Mandir",
-    "t": "place",
-    "c": [
-      23.0151998,
-      72.5932216
-    ]
-  },
-  {
-    "n": "Maninagar Railway Station",
-    "t": "bus_station",
-    "c": [
-      22.9986995,
-      72.6109437
-    ]
-  },
-  {
-    "n": "Dalal Colony",
-    "t": "place",
-    "c": [
-      22.992195,
-      72.6116113
-    ]
-  },
-  {
-    "n": "Uttamnagar",
-    "t": "place",
-    "c": [
-      22.9930907,
-      72.6053857
-    ]
-  },
-  {
-    "n": "Calico Textile Museum",
-    "t": "museum",
-    "c": [
-      23.05418,
-      72.5924764
-    ]
-  },
-  {
-    "n": "Sahijpur",
-    "t": "place",
-    "c": [
-      23.0531752,
-      72.6302233
-    ]
-  },
-  {
-    "n": "Naroda",
-    "t": "place",
-    "c": [
-      23.0732586,
-      72.6508299
-    ]
-  },
-  {
-    "n": "Shahibaug",
-    "t": "place",
-    "c": [
-      23.0556364,
-      72.5965538
-    ]
-  },
-  {
-    "n": "Naroda Gam",
-    "t": "bus_station",
-    "c": [
-      23.0770964,
-      72.6558075
-    ]
-  },
-  {
-    "n": "Ahmedabad",
-    "t": "bus_station",
-    "c": [
-      23.0218734,
-      72.5984903
-    ]
-  },
-  {
-    "n": "RTO Circle",
-    "t": "place",
-    "c": [
-      23.0685268,
-      72.5817328
-    ]
-  },
-  {
-    "n": "Lal Darwaja AMTS Bus Stop",
-    "t": "bus_station",
-    "c": [
-      23.0241902,
-      72.5785562
-    ]
-  },
-  {
-    "n": "Adalaj",
-    "t": "place",
-    "c": [
-      23.1646919,
-      72.5821046
-    ]
-  },
-  {
-    "n": "Bopal Vegetable Market",
-    "t": "supermarket",
-    "c": [
-      23.0307489,
-      72.4718735
-    ]
-  },
-  {
-    "n": "Gayatri Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2002512,
-      72.6432038
-    ]
-  },
-  {
-    "n": "Loving Community",
-    "t": "community_centre",
-    "c": [
-      22.9994873,
-      72.6442136
-    ]
-  },
-  {
-    "n": "Jamalpur",
-    "t": "community_centre",
-    "c": [
-      23.0057337,
-      72.5740652
-    ]
-  },
-  {
-    "n": "Adani CNG Gas Station",
-    "t": "fuel",
-    "c": [
-      23.011445,
-      72.5864365
-    ]
-  },
-  {
-    "n": "Meghaninagar",
-    "t": "bus_stop",
-    "c": [
-      23.0594578,
-      72.6180264
-    ]
-  },
-  {
-    "n": "Memnagar",
-    "t": "place",
-    "c": [
-      23.0516973,
-      72.535169
-    ]
-  },
-  {
-    "n": "Vastrapur",
-    "t": "place",
-    "c": [
-      23.0400861,
-      72.5290418
-    ]
-  },
-  {
-    "n": "Memnagar",
-    "t": "bus_stop",
-    "c": [
-      23.0455534,
-      72.5424176
-    ]
-  },
-  {
-    "n": "Memnagar",
-    "t": "bus_stop",
-    "c": [
-      23.0455543,
-      72.5424739
-    ]
-  },
-  {
-    "n": "Jodhpur",
-    "t": "place",
-    "c": [
-      23.0169268,
-      72.5204317
-    ]
-  },
-  {
-    "n": "Jasuben Pizza",
-    "t": "fast_food",
-    "c": [
-      23.0206812,
-      72.5540845
-    ]
-  },
-  {
-    "n": "Sector 10 A",
-    "t": "place",
-    "c": [
-      23.2203886,
-      72.657701
-    ]
-  },
-  {
-    "n": "Sector 19",
-    "t": "place",
-    "c": [
-      23.2222529,
-      72.6694735
-    ]
-  },
-  {
-    "n": "Sector 20",
-    "t": "place",
-    "c": [
-      23.2282733,
-      72.6720674
-    ]
-  },
-  {
-    "n": "Sector 26",
-    "t": "place",
-    "c": [
-      23.2543384,
-      72.6406076
-    ]
-  },
-  {
-    "n": "Sector 27",
-    "t": "place",
-    "c": [
-      23.2514357,
-      72.6498194
-    ]
-  },
-  {
-    "n": "Sector 14",
-    "t": "place",
-    "c": [
-      23.2369215,
-      72.6327593
-    ]
-  },
-  {
-    "n": "Sector 18",
-    "t": "place",
-    "c": [
-      23.2167875,
-      72.6647445
-    ]
-  },
-  {
-    "n": "Sector 23",
-    "t": "place",
-    "c": [
-      23.2376855,
-      72.6509168
-    ]
-  },
-  {
-    "n": "Sector 24",
-    "t": "place",
-    "c": [
-      23.2421468,
-      72.6438666
-    ]
-  },
-  {
-    "n": "Sector 28",
-    "t": "place",
-    "c": [
-      23.2470358,
-      72.6563375
-    ]
-  },
-  {
-    "n": "Sector 30",
-    "t": "place",
-    "c": [
-      23.2402828,
-      72.6712027
-    ]
-  },
-  {
-    "n": "Sector 9",
-    "t": "place",
-    "c": [
-      23.2138483,
-      72.6631549
-    ]
-  },
-  {
-    "n": "Sector 10 B",
-    "t": "place",
-    "c": [
-      23.224331,
-      72.6614921
-    ]
-  },
-  {
-    "n": "Sector 10",
-    "t": "place",
-    "c": [
-      23.2156209,
-      72.6550405
-    ]
-  },
-  {
-    "n": "Sector 5",
-    "t": "place",
-    "c": [
-      23.2182493,
-      72.6277044
-    ]
-  },
-  {
-    "n": "Sector 7",
-    "t": "place",
-    "c": [
-      23.2109753,
-      72.6430352
-    ]
-  },
-  {
-    "n": "Sector 11",
-    "t": "place",
-    "c": [
-      23.2196246,
-      72.6478573
-    ]
-  },
-  {
-    "n": "Sector 15",
-    "t": "place",
-    "c": [
-      23.2338962,
-      72.6390446
-    ]
-  },
-  {
-    "n": "Sector 12",
-    "t": "place",
-    "c": [
-      23.2223751,
-      72.6411397
-    ]
-  },
-  {
-    "n": "Sector 16",
-    "t": "place",
-    "c": [
-      23.2304431,
-      72.6464938
-    ]
-  },
-  {
-    "n": "Sector 17",
-    "t": "place",
-    "c": [
-      23.227601,
-      72.6537436
-    ]
-  },
-  {
-    "n": "Sector 25",
-    "t": "place",
-    "c": [
-      23.247983,
-      72.637016
-    ]
-  },
-  {
-    "n": "Sector 13",
-    "t": "place",
-    "c": [
-      23.2275093,
-      72.6332581
-    ]
-  },
-  {
-    "n": "Sector 22",
-    "t": "place",
-    "c": [
-      23.2357603,
-      72.6573352
-    ]
-  },
-  {
-    "n": "Sector 29",
-    "t": "place",
-    "c": [
-      23.244133,
-      72.6629221
-    ]
-  },
-  {
-    "n": "Sector 6",
-    "t": "place",
-    "c": [
-      23.2151625,
-      72.6356192
-    ]
-  },
-  {
-    "n": "Adraj Moti",
-    "t": "station",
-    "c": [
-      23.2582064,
-      72.5651572
-    ]
-  },
-  {
-    "n": "Kolvada",
-    "t": "station",
-    "c": [
-      23.2712108,
-      72.612172
-    ]
-  },
-  {
-    "n": "Auditorium",
-    "t": "theatre",
-    "c": [
-      23.1863704,
-      72.6317549
-    ]
-  },
-  {
-    "n": "Canteen",
-    "t": "restaurant",
-    "c": [
-      23.1862186,
-      72.6329653
-    ]
-  },
-  {
-    "n": "Dharmeshawar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0784656,
-      72.5916738
-    ]
-  },
-  {
-    "n": "Jain Derasar",
-    "t": "place_of_worship",
-    "c": [
-      23.0803221,
-      72.5922625
-    ]
-  },
-  {
-    "n": "Geeta Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.0836049,
-      72.5901213
-    ]
-  },
-  {
-    "n": "Ramji Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0836988,
-      72.5895182
-    ]
-  },
-  {
-    "n": "Vaishno Devi Mataji Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0790305,
-      72.5895455
-    ]
-  },
-  {
-    "n": "Sabarmati Development Society Sanchalit Sheth Shri Pukhraj Raichand General Hospital",
-    "t": "hospital",
-    "c": [
-      23.0829627,
-      72.5906964
-    ]
-  },
-  {
-    "n": "HDFC Bank",
-    "t": "bank",
-    "c": [
-      23.0835179,
-      72.5909029
-    ]
-  },
-  {
-    "n": "MAHARAJ Food Corner",
-    "t": "fast_food",
-    "c": [
-      23.0839448,
-      72.5892158
-    ]
-  },
-  {
-    "n": "Gol Bank",
-    "t": "bank",
-    "c": [
-      23.0834501,
-      72.5888148
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      23.0825491,
-      72.5900739
-    ]
-  },
-  {
-    "n": "સાદરા",
-    "t": "place",
-    "c": [
-      23.3453591,
-      72.7286776
-    ]
-  },
-  {
-    "n": "Amba School for Excellence",
-    "t": "school",
-    "c": [
-      23.1889236,
-      72.577756
-    ]
-  },
-  {
-    "n": "GCS Medical College Hospital and Research Centre",
-    "t": "hospital",
-    "c": [
-      23.0389267,
-      72.6107232
-    ]
-  },
-  {
-    "n": "Adidas",
-    "t": "shoes",
-    "c": [
-      23.0141932,
-      72.5291592
-    ]
-  },
-  {
-    "n": "sakuntal hat",
-    "t": "fashion",
-    "c": [
-      23.0140155,
-      72.5283921
-    ]
-  },
-  {
-    "n": "saswat bank",
-    "t": "bank",
-    "c": [
-      23.0140747,
-      72.5285852
-    ]
-  },
-  {
-    "n": "CHANDLODIA MARKET",
-    "t": "marketplace",
-    "c": [
-      23.0891843,
-      72.5415308
-    ]
-  },
-  {
-    "n": "RC TECHNICAL INSTITUTE",
-    "t": "college",
-    "c": [
-      23.0830479,
-      72.5307242
-    ]
-  },
-  {
-    "n": "SOLA POLICE STATION",
-    "t": "police",
-    "c": [
-      23.0869563,
-      72.5290719
-    ]
-  },
-  {
-    "n": "waah",
-    "t": "restaurant",
-    "c": [
-      23.0342579,
-      72.5609251
-    ]
-  },
-  {
-    "n": "havmor",
-    "t": "restaurant",
-    "c": [
-      23.0342641,
-      72.5608446
-    ]
-  },
-  {
-    "n": "choice",
-    "t": "restaurant",
-    "c": [
-      23.0344517,
-      72.5612536
-    ]
-  },
-  {
-    "n": "chocolate room",
-    "t": "cafe",
-    "c": [
-      23.0358422,
-      72.5617312
-    ]
-  },
-  {
-    "n": "purohit",
-    "t": "restaurant",
-    "c": [
-      23.0342345,
-      72.5610096
-    ]
-  },
-  {
-    "n": "manegbaug",
-    "t": "park",
-    "c": [
-      23.0114634,
-      72.550513
-    ]
-  },
-  {
-    "n": "HDFC Bank",
-    "t": "bank",
-    "c": [
-      23.0098902,
-      72.5465809
-    ]
-  },
-  {
-    "n": "TDW Furniture Private Limited",
-    "t": "furniture",
-    "c": [
-      23.0270936,
-      72.5217681
-    ]
-  },
-  {
-    "n": "IOC",
-    "t": "fuel",
-    "c": [
-      23.1614522,
-      72.6973521
-    ]
-  },
-  {
-    "n": "RA.B.GI.U Muncipal Library",
-    "t": "library",
-    "c": [
-      23.028543,
-      72.5963088
-    ]
-  },
-  {
-    "n": "B.N.Library",
-    "t": "library",
-    "c": [
-      23.021184,
-      72.594867
-    ]
-  },
-  {
-    "n": "Chandrakant Baxi Muncipal Library",
-    "t": "library",
-    "c": [
-      23.06356,
-      72.566632
-    ]
-  },
-  {
-    "n": "Dr.Shyama Prashad Mukharji Muncipal Library",
-    "t": "library",
-    "c": [
-      23.0111095,
-      72.5316614
-    ]
-  },
-  {
-    "n": "Gorvardhan AM Tripathi Muncipal Library",
-    "t": "library",
-    "c": [
-      22.998323,
-      72.602814
-    ]
-  },
-  {
-    "n": "Jayotindra Dave Muncipal Library",
-    "t": "library",
-    "c": [
-      23.043314,
-      72.580155
-    ]
-  },
-  {
-    "n": "Kavi Ramanlal Vasantlal Desai Muncipal Library",
-    "t": "library",
-    "c": [
-      23.0256941,
-      72.644105
-    ]
-  },
-  {
-    "n": "Patel.K.K.Muni Library",
-    "t": "library",
-    "c": [
-      23.074475,
-      72.656816
-    ]
-  },
-  {
-    "n": "Swa.Lalbhai Kundivala Muncipal Library",
-    "t": "library",
-    "c": [
-      23.018496,
-      72.586658
-    ]
-  },
-  {
-    "n": "V.N.Shah Library",
-    "t": "library",
-    "c": [
-      23.021774,
-      72.623712
-    ]
-  },
-  {
-    "n": "Ghumasan",
-    "t": "place",
-    "c": [
-      23.3486121,
-      72.4427349
-    ]
-  },
-  {
-    "n": "Shree Bhagwati Angashi Foi Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.3407781,
-      72.4457502
-    ]
-  },
-  {
-    "n": "The Khodiyar Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.3476978,
-      72.4447012
-    ]
-  },
-  {
-    "n": "Shri Hanumanji Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.2327276,
-      72.494053
-    ]
-  },
-  {
-    "n": "canera bank",
-    "t": "bank",
-    "c": [
-      23.0526603,
-      72.5568708
-    ]
-  },
-  {
-    "n": "hi petrol pump",
-    "t": "fuel",
-    "c": [
-      23.2165167,
-      72.6393779
-    ]
-  },
-  {
-    "n": "Cafe Coffee Day",
-    "t": "cafe",
-    "c": [
-      23.0245018,
-      72.5073318
-    ]
-  },
-  {
-    "n": "Honest",
-    "t": "restaurant",
-    "c": [
-      23.0385865,
-      72.5126614
-    ]
-  },
-  {
-    "n": "Subway",
-    "t": "fast_food",
-    "c": [
-      23.0385075,
-      72.512884
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0244178,
-      72.507327
-    ]
-  },
-  {
-    "n": "Havmor",
-    "t": "restaurant",
-    "c": [
-      23.0381817,
-      72.5122645
-    ]
-  },
-  {
-    "n": "Star Bazaar",
-    "t": "supermarket",
-    "c": [
-      23.0269648,
-      72.5242142
-    ]
-  },
-  {
-    "n": "Gymkhana",
-    "t": "sports_centre",
-    "c": [
-      23.2182391,
-      72.6703097
-    ]
-  },
-  {
-    "n": "Pay-and-Use Toilet",
-    "t": "toilets",
-    "c": [
-      23.1966648,
-      72.6308258
-    ]
-  },
-  {
-    "n": "Neelkanth Auto",
-    "t": "car_wash",
-    "c": [
-      23.1806904,
-      72.6386269
-    ]
-  },
-  {
-    "n": "Shell",
-    "t": "fuel",
-    "c": [
-      23.0121167,
-      72.5124778
-    ]
-  },
-  {
-    "n": "Yes Bank",
-    "t": "bank",
-    "c": [
-      23.0119649,
-      72.5130175
-    ]
-  },
-  {
-    "n": "Chamak",
-    "t": "place_of_worship",
-    "c": [
-      23.2992814,
-      72.4385846
-    ]
-  },
-  {
-    "n": "Shangrila Bunglows",
-    "t": "community_centre",
-    "c": [
-      23.0568853,
-      72.5089574
-    ]
-  },
-  {
-    "n": "axis bank",
-    "t": "atm",
-    "c": [
-      23.2828249,
-      72.4404011
-    ]
-  },
-  {
-    "n": "Bank of baroda",
-    "t": "atm",
-    "c": [
-      23.2839015,
-      72.44017
-    ]
-  },
-  {
-    "n": "Hotel Repose",
-    "t": "hotel",
-    "c": [
-      23.2981597,
-      72.437423
-    ]
-  },
-  {
-    "n": "Chamakpaint",
-    "t": "hardware",
-    "c": [
-      23.2990485,
-      72.4382916
-    ]
-  },
-  {
-    "n": "Artico water tank jacket",
-    "t": "drinking_water",
-    "c": [
-      23.2989866,
-      72.4381831
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      23.2839423,
-      72.4400942
-    ]
-  },
-  {
-    "n": "Hotel SAHYOG",
-    "t": "hotel",
-    "c": [
-      23.2813249,
-      72.4416567
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.2809758,
-      72.4416856
-    ]
-  },
-  {
-    "n": "Rajpur",
-    "t": "place",
-    "c": [
-      23.3169767,
-      72.4313561
-    ]
-  },
-  {
-    "n": "Umiya complex",
-    "t": "supermarket",
-    "c": [
-      23.2976478,
-      72.4375516
-    ]
-  },
-  {
-    "n": "Hindustan Petroleum",
-    "t": "fuel",
-    "c": [
-      23.2826715,
-      72.4403794
-    ]
-  },
-  {
-    "n": "Adhar super market",
-    "t": "supermarket",
-    "c": [
-      23.2312666,
-      72.5055108
-    ]
-  },
-  {
-    "n": "Bharat petroleum CNG",
-    "t": "fuel",
-    "c": [
-      23.2796375,
-      72.4407812
-    ]
-  },
-  {
-    "n": "Hotel prestige",
-    "t": "hotel",
-    "c": [
-      23.3068165,
-      72.4359525
-    ]
-  },
-  {
-    "n": "JANTA ice cream",
-    "t": "fast_food",
-    "c": [
-      23.2184113,
-      72.5151861
-    ]
-  },
-  {
-    "n": "Kalol police station",
-    "t": "police",
-    "c": [
-      23.2321535,
-      72.5039766
-    ]
-  },
-  {
-    "n": "MD masala",
-    "t": "fast_food",
-    "c": [
-      23.241203,
-      72.4875858
-    ]
-  },
-  {
-    "n": "Amrit hotel chhatral",
-    "t": "hotel",
-    "c": [
-      23.265271,
-      72.4638403
-    ]
-  },
-  {
-    "n": "ONGC kalol",
-    "t": "attraction",
-    "c": [
-      23.2159445,
-      72.5199133
-    ]
-  },
-  {
-    "n": "petrol pump",
-    "t": "fuel",
-    "c": [
-      23.2560241,
-      72.4798036
-    ]
-  },
-  {
-    "n": "indian oil petrol",
-    "t": "fuel",
-    "c": [
-      23.2573335,
-      72.4780641
-    ]
-  },
-  {
-    "n": "kasturi nagar Iffco",
-    "t": "attraction",
-    "c": [
-      23.1885217,
-      72.5563382
-    ]
-  },
-  {
-    "n": "Gruh laxmi spices",
-    "t": "fast_food",
-    "c": [
-      23.2070953,
-      72.5343354
-    ]
-  },
-  {
-    "n": "Bharat petroleum",
-    "t": "fuel",
-    "c": [
-      23.2289983,
-      72.5054582
-    ]
-  },
-  {
-    "n": "Hotel silver inn",
-    "t": "hotel",
-    "c": [
-      23.252596,
-      72.4840781
-    ]
-  },
-  {
-    "n": "hotel sangrila",
-    "t": "hotel",
-    "c": [
-      22.9138916,
-      72.401875
-    ]
-  },
-  {
-    "n": "Gururaj navkar jain mandir white",
-    "t": "place_of_worship",
-    "c": [
-      23.3047713,
-      72.4361293
-    ]
-  },
-  {
-    "n": "hotel purohit",
-    "t": "hotel",
-    "c": [
-      23.3481268,
-      72.4174145
-    ]
-  },
-  {
-    "n": "Jeet Tours & Travel",
-    "t": "travel_agency",
-    "c": [
-      23.0264342,
-      72.6001635
-    ]
-  },
-  {
-    "n": "Mahalaxmi store datto",
-    "t": "department_store",
-    "c": [
-      23.2986822,
-      72.4383351
-    ]
-  },
-  {
-    "n": "Gaytri dairy",
-    "t": "beverages",
-    "c": [
-      23.3096308,
-      72.4316153
-    ]
-  },
-  {
-    "n": "Hotel kalapi",
-    "t": "hotel",
-    "c": [
-      23.3290684,
-      72.4259505
-    ]
-  },
-  {
-    "n": "Kagaz printers",
-    "t": "copyshop",
-    "c": [
-      23.2835785,
-      72.4401446
-    ]
-  },
-  {
-    "n": "Hero sakti",
-    "t": "motorcycle",
-    "c": [
-      23.284185,
-      72.4399339
-    ]
-  },
-  {
-    "n": "dk complex",
-    "t": "department_store",
-    "c": [
-      23.283421,
-      72.4400031
-    ]
-  },
-  {
-    "n": "imran  cng car repairs",
-    "t": "car_repair",
-    "c": [
-      23.3271521,
-      72.4275109
-    ]
-  },
-  {
-    "n": "suzuki",
-    "t": "artwork",
-    "c": [
-      23.3177507,
-      72.4316146
-    ]
-  },
-  {
-    "n": "Torrent pharma new plant",
-    "t": "pharmacy",
-    "c": [
-      23.3159369,
-      72.4341948
-    ]
-  },
-  {
-    "n": "Hotel gokul",
-    "t": "hotel",
-    "c": [
-      23.3272391,
-      72.427916
-    ]
-  },
-  {
-    "n": "lucky tea center",
-    "t": "fast_food",
-    "c": [
-      23.2456191,
-      72.4978359
-    ]
-  },
-  {
-    "n": "Honda bike servises",
-    "t": "car_repair",
-    "c": [
-      23.2523281,
-      72.4869897
-    ]
-  },
-  {
-    "n": "Bharat patrolium CNG",
-    "t": "fuel",
-    "c": [
-      23.2763234,
-      72.443245
-    ]
-  },
-  {
-    "n": "V-Trans",
-    "t": "yes",
-    "c": [
-      23.2760637,
-      72.4436001
-    ]
-  },
-  {
-    "n": "City mall 1",
-    "t": "supermarket",
-    "c": [
-      23.2406722,
-      72.5018389
-    ]
-  },
-  {
-    "n": "Dhanjay shoes",
-    "t": "shoes",
-    "c": [
-      23.2417068,
-      72.4997214
-    ]
-  },
-  {
-    "n": "Bombay spectacles",
-    "t": "optician",
-    "c": [
-      23.2417678,
-      72.4996581
-    ]
-  },
-  {
-    "n": "Tower  kalol",
-    "t": "attraction",
-    "c": [
-      23.2452932,
-      72.4978074
-    ]
-  },
-  {
-    "n": "shree satay narayan mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2445089,
-      72.4981096
-    ]
-  },
-  {
-    "n": "Blue budha",
-    "t": "clothes",
-    "c": [
-      23.2414564,
-      72.5013603
-    ]
-  },
-  {
-    "n": "Happy petshop",
-    "t": "pet",
-    "c": [
-      23.2412417,
-      72.5015488
-    ]
-  },
-  {
-    "n": "Hotel ashirvad",
-    "t": "hotel",
-    "c": [
-      23.2785852,
-      72.4410709
-    ]
-  },
-  {
-    "n": "Samsung care",
-    "t": "electronics",
-    "c": [
-      23.240375,
-      72.5008283
-    ]
-  },
-  {
-    "n": "Hotel sindbad",
-    "t": "hotel",
-    "c": [
-      23.2522793,
-      72.4854844
-    ]
-  },
-  {
-    "n": "nure mohmad General hospital",
-    "t": "hospital",
-    "c": [
-      23.2511516,
-      72.4905066
-    ]
-  },
-  {
-    "n": "yas enterprise",
-    "t": "mobile_phone",
-    "c": [
-      23.2408488,
-      72.501428
-    ]
-  },
-  {
-    "n": "New ambica cycles",
-    "t": "bicycle",
-    "c": [
-      23.2405434,
-      72.5008311
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      23.2845008,
-      72.439765
-    ]
-  },
-  {
-    "n": "Karnavati fastfood",
-    "t": "fast_food",
-    "c": [
-      23.2848545,
-      72.4400144
-    ]
-  },
-  {
-    "n": "OM road lines",
-    "t": "car_rental",
-    "c": [
-      23.2848425,
-      72.4398979
-    ]
-  },
-  {
-    "n": "Sattadhar bhojnalay",
-    "t": "restaurant",
-    "c": [
-      23.2484269,
-      72.4848601
-    ]
-  },
-  {
-    "n": "Hotel Sahyog",
-    "t": "hotel",
-    "c": [
-      23.2788865,
-      72.4417611
-    ]
-  },
-  {
-    "n": "Hotel Musafir",
-    "t": "restaurant",
-    "c": [
-      23.2527008,
-      72.4840286
-    ]
-  },
-  {
-    "n": "Sattadhar Benquet",
-    "t": "hotel",
-    "c": [
-      23.2487984,
-      72.4847949
-    ]
-  },
-  {
-    "n": "Hotel Satkar",
-    "t": "hotel",
-    "c": [
-      23.2798133,
-      72.4416517
-    ]
-  },
-  {
-    "n": "Mahindra pickup showroom",
-    "t": "car",
-    "c": [
-      23.2523659,
-      72.4844031
-    ]
-  },
-  {
-    "n": "Samarpan Flats A-J",
-    "t": "place",
-    "c": [
-      23.2524609,
-      72.4843063
-    ]
-  },
-  {
-    "n": "Hotel Amiras",
-    "t": "hotel",
-    "c": [
-      23.2796399,
-      72.4410772
-    ]
-  },
-  {
-    "n": "Shukan Avenue",
-    "t": "supermarket",
-    "c": [
-      23.2525119,
-      72.4837832
-    ]
-  },
-  {
-    "n": "Jay bhavani vadapav",
-    "t": "fast_food",
-    "c": [
-      23.2529063,
-      72.483675
-    ]
-  },
-  {
-    "n": "Honda show room",
-    "t": "motorcycle",
-    "c": [
-      23.2494971,
-      72.485897
-    ]
-  },
-  {
-    "n": "Hotel royal hill",
-    "t": "hotel",
-    "c": [
-      23.2522871,
-      72.4840233
-    ]
-  },
-  {
-    "n": "Rush arcade",
-    "t": "supermarket",
-    "c": [
-      23.2389166,
-      72.4910845
-    ]
-  },
-  {
-    "n": "Jogni mataji mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.2503838,
-      72.4857532
-    ]
-  },
-  {
-    "n": "Hotel Neptune\n",
-    "t": "hotel",
-    "c": [
-      23.2391067,
-      72.4916641
-    ]
-  },
-  {
-    "n": "Umiya nagar\nSociety",
-    "t": "place",
-    "c": [
-      23.2420572,
-      72.4880711
-    ]
-  },
-  {
-    "n": "Dena Bank",
-    "t": "bank",
-    "c": [
-      23.2394909,
-      72.4910905
-    ]
-  },
-  {
-    "n": "Silver plazza",
-    "t": "supermarket",
-    "c": [
-      23.2413205,
-      72.501346
-    ]
-  },
-  {
-    "n": "Jamyatpura",
-    "t": "place",
-    "c": [
-      23.1760426,
-      72.5571586
-    ]
-  },
-  {
-    "n": "Pooja fastfood",
-    "t": "fast_food",
-    "c": [
-      23.2408637,
-      72.5010327
-    ]
-  },
-  {
-    "n": "Khodiyar Junction",
-    "t": "station",
-    "c": [
-      23.1559206,
-      72.5483
-    ]
-  },
-  {
-    "n": "Isand",
-    "t": "halt",
-    "c": [
-      23.2888494,
-      72.4868465
-    ]
-  },
-  {
-    "n": "Pansar",
-    "t": "halt",
-    "c": [
-      23.3078818,
-      72.4802635
-    ]
-  },
-  {
-    "n": "Hotel Nayan palace",
-    "t": "hotel",
-    "c": [
-      23.2833368,
-      72.4403287
-    ]
-  },
-  {
-    "n": "Umiya villa",
-    "t": "place",
-    "c": [
-      23.2478221,
-      72.4852775
-    ]
-  },
-  {
-    "n": "Bharat vijay mill",
-    "t": "clothes",
-    "c": [
-      23.2408168,
-      72.5079933
-    ]
-  },
-  {
-    "n": "Ice factory",
-    "t": "drinking_water",
-    "c": [
-      23.2401258,
-      72.5007556
-    ]
-  },
-  {
-    "n": "Gaytri sakti pith -kalol",
-    "t": "place_of_worship",
-    "c": [
-      23.2473283,
-      72.4856455
-    ]
-  },
-  {
-    "n": "White House",
-    "t": "place",
-    "c": [
-      23.2467926,
-      72.4855418
-    ]
-  },
-  {
-    "n": "Kurch Ratnam Roadways",
-    "t": "car_rental",
-    "c": [
-      23.2847808,
-      72.4408193
-    ]
-  },
-  {
-    "n": "Memco Circle",
-    "t": "place",
-    "c": [
-      23.0648065,
-      72.6429797
-    ]
-  },
-  {
-    "n": "Nescafe",
-    "t": "cafe",
-    "c": [
-      23.0371357,
-      72.5443257
-    ]
-  },
-  {
-    "n": "Nayan nagar payal park",
-    "t": "place",
-    "c": [
-      23.0546669,
-      72.6392596
-    ]
-  },
-  {
-    "n": "hotel honey bonney",
-    "t": "hotel",
-    "c": [
-      23.0333487,
-      72.5578806
-    ]
-  },
-  {
-    "n": "Adi jati kanya chhatralay- Hostel",
-    "t": "hostel",
-    "c": [
-      23.0683684,
-      72.5767927
-    ]
-  },
-  {
-    "n": "My dentist",
-    "t": "dentist",
-    "c": [
-      23.0084916,
-      72.5611665
-    ]
-  },
-  {
-    "n": "Swaminarayan ",
-    "t": "place_of_worship",
-    "c": [
-      23.0055252,
-      72.5522649
-    ]
-  },
-  {
-    "n": "K.ka.shastri infirmation center",
-    "t": "information",
-    "c": [
-      23.0093768,
-      72.5483071
-    ]
-  },
-  {
-    "n": "TGB",
-    "t": "fast_food",
-    "c": [
-      23.005805,
-      72.5552881
-    ]
-  },
-  {
-    "n": "CNG Adani",
-    "t": "fuel",
-    "c": [
-      23.0135186,
-      72.5644029
-    ]
-  },
-  {
-    "n": "Payal park co-op society setelite",
-    "t": "place",
-    "c": [
-      23.0271267,
-      72.5226289
-    ]
-  },
-  {
-    "n": "Amba Health Centre & Hospital",
-    "t": "hospital",
-    "c": [
-      23.1764265,
-      72.5753408
-    ]
-  },
-  {
-    "n": "Shyamrang Bunglows",
-    "t": "community_centre",
-    "c": [
-      23.1972069,
-      72.6178728
-    ]
-  },
-  {
-    "n": "Shukan Villas Flats",
-    "t": "community_centre",
-    "c": [
-      23.1961447,
-      72.617051
-    ]
-  },
-  {
-    "n": "Dev Bhumi Society",
-    "t": "community_centre",
-    "c": [
-      23.1972875,
-      72.6150032
-    ]
-  },
-  {
-    "n": "Swagat Rainforest 4",
-    "t": "community_centre",
-    "c": [
-      23.1981316,
-      72.6145679
-    ]
-  },
-  {
-    "n": "Sarthak Flats",
-    "t": "community_centre",
-    "c": [
-      23.197338,
-      72.61688
-    ]
-  },
-  {
-    "n": "Maheshwari kirana and parlour",
-    "t": "supermarket",
-    "c": [
-      23.1972877,
-      72.6169583
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.0462917,
-      72.6409003
-    ]
-  },
-  {
-    "n": "shilpa medical store",
-    "t": "pharmacy",
-    "c": [
-      23.047818,
-      72.6371657
-    ]
-  },
-  {
-    "n": "Mobile shop",
-    "t": "mobile_phone",
-    "c": [
-      23.28227,
-      72.4419717
-    ]
-  },
-  {
-    "n": "Vatva police",
-    "t": "police",
-    "c": [
-      22.9718545,
-      72.6275
-    ]
-  },
-  {
-    "n": "Dena Bank",
-    "t": "bank",
-    "c": [
-      22.9713508,
-      72.6273272
-    ]
-  },
-  {
-    "n": "Manki children store",
-    "t": "clothes",
-    "c": [
-      23.0510386,
-      72.6442794
-    ]
-  },
-  {
-    "n": "Kotak Mahindra Bank",
-    "t": "bank",
-    "c": [
-      23.0384792,
-      72.5692563
-    ]
-  },
-  {
-    "n": "Domino's",
-    "t": "fast_food",
-    "c": [
-      23.051025,
-      72.64396
-    ]
-  },
-  {
-    "n": "TGB",
-    "t": "fast_food",
-    "c": [
-      23.0510167,
-      72.64456
-    ]
-  },
-  {
-    "n": "Spoons n straws",
-    "t": "fast_food",
-    "c": [
-      23.0512085,
-      72.643756
-    ]
-  },
-  {
-    "n": "Cng Petrol pump",
-    "t": "fuel",
-    "c": [
-      23.0523451,
-      72.6319464
-    ]
-  },
-  {
-    "n": "City mall 2",
-    "t": "supermarket",
-    "c": [
-      23.2417722,
-      72.503107
-    ]
-  },
-  {
-    "n": "Platinum Plaza",
-    "t": "supermarket",
-    "c": [
-      23.2408258,
-      72.5031982
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.2408849,
-      72.5029461
-    ]
-  },
-  {
-    "n": "Big Bazaar",
-    "t": "supermarket",
-    "c": [
-      23.0147236,
-      72.5975122
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "restaurant",
-    "c": [
-      23.0142097,
-      72.597377
-    ]
-  },
-  {
-    "n": "Garden Paradise",
-    "t": "guest_house",
-    "c": [
-      23.0451788,
-      72.4615643
-    ]
-  },
-  {
-    "n": "Subway",
-    "t": "restaurant",
-    "c": [
-      23.0464898,
-      72.5294517
-    ]
-  },
-  {
-    "n": "Bus stop Riverside School",
-    "t": "bus_stop",
-    "c": [
-      23.0530366,
-      72.5258779
-    ]
-  },
-  {
-    "n": "Bhojnalaya - Unodri Bhavan",
-    "t": "fast_food",
-    "c": [
-      23.1799492,
-      72.5730115
-    ]
-  },
-  {
-    "n": "Stop N Stay",
-    "t": "motel",
-    "c": [
-      23.1800454,
-      72.5741461
-    ]
-  },
-  {
-    "n": "Nirant",
-    "t": "social_facility",
-    "c": [
-      23.1801909,
-      72.5747496
-    ]
-  },
-  {
-    "n": "mihir engineering",
-    "t": "attraction",
-    "c": [
-      23.280634,
-      72.408502
-    ]
-  },
-  {
-    "n": "Nita s home",
-    "t": "place",
-    "c": [
-      23.0901711,
-      72.6504536
-    ]
-  },
-  {
-    "n": "Vatva",
-    "t": "station",
-    "c": [
-      22.9589978,
-      72.6297981
-    ]
-  },
-  {
-    "n": "my tution",
-    "t": "books",
-    "c": [
-      23.0570698,
-      72.5363549
-    ]
-  },
-  {
-    "n": "ambe mataa mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0594376,
-      72.5365252
-    ]
-  },
-  {
-    "n": "Jagdamba Sales Corporation",
-    "t": "electronics",
-    "c": [
-      23.0857612,
-      72.6301401
-    ]
-  },
-  {
-    "n": "32 PEARLS Multispeciality Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.057131,
-      72.549469
-    ]
-  },
-  {
-    "n": "Sertha",
-    "t": "place",
-    "c": [
-      23.2005836,
-      72.5451861
-    ]
-  },
-  {
-    "n": "Petrol CNG pump",
-    "t": "fuel",
-    "c": [
-      23.0219685,
-      72.6508243
-    ]
-  },
-  {
-    "n": "vizcare hospital",
-    "t": "hospital",
-    "c": [
-      23.0997272,
-      72.5363217
-    ]
-  },
-  {
-    "n": "ghanshyam o/blok",
-    "t": "guest_house",
-    "c": [
-      23.0772851,
-      72.5544064
-    ]
-  },
-  {
-    "n": "amardeep flats",
-    "t": "place",
-    "c": [
-      23.0787426,
-      72.6681866
-    ]
-  },
-  {
-    "n": "Kaka fast food",
-    "t": "fast_food",
-    "c": [
-      23.1103852,
-      72.6748785
-    ]
-  },
-  {
-    "n": "HDFC bank",
-    "t": "bank",
-    "c": [
-      22.9623509,
-      72.6326626
-    ]
-  },
-  {
-    "n": "Kaka ni bhajipav",
-    "t": "fast_food",
-    "c": [
-      23.1113356,
-      72.6718897
-    ]
-  },
-  {
-    "n": "Simor",
-    "t": "place",
-    "c": [
-      23.0970381,
-      72.6855516
-    ]
-  },
-  {
-    "n": "Kaka fastfood",
-    "t": "fast_food",
-    "c": [
-      23.1104061,
-      72.6748011
-    ]
-  },
-  {
-    "n": "Aryan's Villa💞",
-    "t": "pharmacy",
-    "c": [
-      23.0882437,
-      72.584299
-    ]
-  },
-  {
-    "n": "Jain Nagar",
-    "t": "wine",
-    "c": [
-      23.0886047,
-      72.5844263
-    ]
-  },
-  {
-    "n": "Odhav police station (new building)",
-    "t": "police",
-    "c": [
-      23.0259396,
-      72.6724978
-    ]
-  },
-  {
-    "n": "Supratech Voluntary Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0479402,
-      72.5271143
-    ]
-  },
-  {
-    "n": "Ramanand gurukul swastik hall",
-    "t": "community_centre",
-    "c": [
-      23.0479045,
-      72.5267206
-    ]
-  },
-  {
-    "n": "Reliance Smart",
-    "t": "supermarket",
-    "c": [
-      23.0475825,
-      72.5265833
-    ]
-  },
-  {
-    "n": "Atithi Dining Hall",
-    "t": "restaurant",
-    "c": [
-      23.0381074,
-      72.5138086
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "atm",
-    "c": [
-      23.0478572,
-      72.526783
-    ]
-  },
-  {
-    "n": "Amul Dairy",
-    "t": "bakery",
-    "c": [
-      23.0971579,
-      72.6288132
-    ]
-  },
-  {
-    "n": "Sunflower Womens Endo Infertility and Hospital Pvt. Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0457576,
-      72.5412888
-    ]
-  },
-  {
-    "n": "little flower",
-    "t": "hospital",
-    "c": [
-      23.0460963,
-      72.533033
-    ]
-  },
-  {
-    "n": "May Flower Womens Hospital Pvt. Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0455774,
-      72.5419051
-    ]
-  },
-  {
-    "n": "sunflower infertility clinic",
-    "t": "clinic",
-    "c": [
-      23.0455615,
-      72.541361
-    ]
-  },
-  {
-    "n": "Jaspur",
-    "t": "place",
-    "c": [
-      23.1540561,
-      72.5198463
-    ]
-  },
-  {
-    "n": "Divine child circle",
-    "t": "attraction",
-    "c": [
-      23.1221233,
-      72.5825561
-    ]
-  },
-  {
-    "n": "Jamalpur Darwaja",
-    "t": "attraction",
-    "c": [
-      23.0124252,
-      72.581461
-    ]
-  },
-  {
-    "n": "Meghaninagar Char Rasta",
-    "t": "bus_stop",
-    "c": [
-      23.0544365,
-      72.61801
-    ]
-  },
-  {
-    "n": "F D High School for Girls, Jamalpur",
-    "t": "school",
-    "c": [
-      23.0119864,
-      72.5831726
-    ]
-  },
-  {
-    "n": "CNG gas only",
-    "t": "fuel",
-    "c": [
-      23.210959,
-      72.5295505
-    ]
-  },
-  {
-    "n": "Shreeeji Milk Palace",
-    "t": "fast_food",
-    "c": [
-      23.2370307,
-      72.4938701
-    ]
-  },
-  {
-    "n": "Niral Heart and Medicare and Skin Clinic",
-    "t": "clinic",
-    "c": [
-      23.2406148,
-      72.5004199
-    ]
-  },
-  {
-    "n": "Vinayak Orthopedic",
-    "t": "hospital",
-    "c": [
-      23.2401161,
-      72.5010726
-    ]
-  },
-  {
-    "n": "Dr Rajesh SHukla Hospital",
-    "t": "hospital",
-    "c": [
-      23.2407385,
-      72.5003548
-    ]
-  },
-  {
-    "n": "Maruti Hospital Gynecologist",
-    "t": "hospital",
-    "c": [
-      23.2409219,
-      72.5000206
-    ]
-  },
-  {
-    "n": "DMart",
-    "t": "supermarket",
-    "c": [
-      23.0552881,
-      72.6711806
-    ]
-  },
-  {
-    "n": "Sabri Kathiyavadi,panjabi",
-    "t": "restaurant",
-    "c": [
-      23.0591783,
-      72.6708433
-    ]
-  },
-  {
-    "n": "Food point 51 hotels",
-    "t": "fast_food",
-    "c": [
-      23.2322383,
-      72.6490567
-    ]
-  },
-  {
-    "n": "Food point Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.2322032,
-      72.6494087
-    ]
-  },
-  {
-    "n": "D Mart",
-    "t": "department_store",
-    "c": [
-      23.0680121,
-      72.5761383
-    ]
-  },
-  {
-    "n": "Relince Digital",
-    "t": "department_store",
-    "c": [
-      23.0680414,
-      72.5758088
-    ]
-  },
-  {
-    "n": "Food Court sec.16",
-    "t": "restaurant",
-    "c": [
-      23.2324893,
-      72.6491648
-    ]
-  },
-  {
-    "n": "Arved transcube Plaza",
-    "t": "supermarket",
-    "c": [
-      23.0679571,
-      72.5760578
-    ]
-  },
-  {
-    "n": "Hanspura/Dehgam naka police station",
-    "t": "police",
-    "c": [
-      23.08872,
-      72.686768
-    ]
-  },
-  {
-    "n": "Galaxy 88 Residency",
-    "t": "place",
-    "c": [
-      23.0839289,
-      72.6785883
-    ]
-  },
-  {
-    "n": "AFC Garden Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.111054,
-      72.6050699
-    ]
-  },
-  {
-    "n": "Nava Naroda",
-    "t": "place",
-    "c": [
-      23.0687402,
-      72.6734956
-    ]
-  },
-  {
-    "n": "cng",
-    "t": "gas",
-    "c": [
-      23.039025,
-      72.580366
-    ]
-  },
-  {
-    "n": "Petrol pump Nava Naroda",
-    "t": "fuel",
-    "c": [
-      23.0797088,
-      72.6678593
-    ]
-  },
-  {
-    "n": "Under ground Parking",
-    "t": "parking_space",
-    "c": [
-      23.0681437,
-      72.5761887
-    ]
-  },
-  {
-    "n": "Hanspura",
-    "t": "place",
-    "c": [
-      23.0810804,
-      72.6819875
-    ]
-  },
-  {
-    "n": "Kabir Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0795581,
-      72.6690656
-    ]
-  },
-  {
-    "n": "Cremos",
-    "t": "fast_food",
-    "c": [
-      23.2820159,
-      72.441546
-    ]
-  },
-  {
-    "n": "Sahpur Chakla",
-    "t": "place",
-    "c": [
-      23.0393587,
-      72.5797442
-    ]
-  },
-  {
-    "n": "CNG Bharat petroleum",
-    "t": "fuel",
-    "c": [
-      23.0400891,
-      72.5781297
-    ]
-  },
-  {
-    "n": "Half Ticket",
-    "t": "clothes",
-    "c": [
-      23.0379538,
-      72.5617091
-    ]
-  },
-  {
-    "n": "Liberty Showroom",
-    "t": "shoes",
-    "c": [
-      23.0368527,
-      72.5610186
-    ]
-  },
-  {
-    "n": "Piplaj",
-    "t": "place",
-    "c": [
-      22.969877,
-      72.5606949
-    ]
-  },
-  {
-    "n": "Royal Honda",
-    "t": "motorcycle",
-    "c": [
-      23.2840623,
-      72.4400098
-    ]
-  },
-  {
-    "n": "Jivraj park",
-    "t": "place",
-    "c": [
-      23.0063315,
-      72.536517
-    ]
-  },
-  {
-    "n": "indraprasth apartment",
-    "t": "place",
-    "c": [
-      23.0111491,
-      72.5132562
-    ]
-  },
-  {
-    "n": "Heritage sky",
-    "t": "place",
-    "c": [
-      23.0095427,
-      72.5095448
-    ]
-  },
-  {
-    "n": "Ashirvad appartment",
-    "t": "place",
-    "c": [
-      23.0097167,
-      72.5076274
-    ]
-  },
-  {
-    "n": "Surdhara 3",
-    "t": "place",
-    "c": [
-      23.0095639,
-      72.5085082
-    ]
-  },
-  {
-    "n": "Anand nagar",
-    "t": "place",
-    "c": [
-      23.0110669,
-      72.5137432
-    ]
-  },
-  {
-    "n": "Bajigar society",
-    "t": "place",
-    "c": [
-      23.01031,
-      72.5130632
-    ]
-  },
-  {
-    "n": "vejalpur",
-    "t": "place",
-    "c": [
-      23.0069372,
-      72.5208415
-    ]
-  },
-  {
-    "n": "Maruti Suzuki NEXA",
-    "t": "car",
-    "c": [
-      23.0122697,
-      72.503458
-    ]
-  },
-  {
-    "n": "Makarba",
-    "t": "place",
-    "c": [
-      22.996342,
-      72.5043085
-    ]
-  },
-  {
-    "n": "Sola",
-    "t": "attraction",
-    "c": [
-      23.057541,
-      72.5435085
-    ]
-  },
-  {
-    "n": "Memnagar",
-    "t": "place",
-    "c": [
-      23.0530844,
-      72.5329308
-    ]
-  },
-  {
-    "n": "Iscon ST bus stop",
-    "t": "bus_stop",
-    "c": [
-      23.0315615,
-      72.5085005
-    ]
-  },
-  {
-    "n": "Akhbar nagar",
-    "t": "place",
-    "c": [
-      23.067119,
-      72.5630118
-    ]
-  },
-  {
-    "n": "Bodakdev",
-    "t": "place",
-    "c": [
-      23.0445921,
-      72.517344
-    ]
-  },
-  {
-    "n": "Mumatpura",
-    "t": "place",
-    "c": [
-      23.018494,
-      72.495454
-    ]
-  },
-  {
-    "n": "Half ticket",
-    "t": "clothes",
-    "c": [
-      23.0337539,
-      72.5601493
-    ]
-  },
-  {
-    "n": "Ranna Park",
-    "t": "place",
-    "c": [
-      22.9999136,
-      72.5628171
-    ]
-  },
-  {
-    "n": "Gulbai tekra",
-    "t": "place",
-    "c": [
-      23.0265739,
-      72.5489628
-    ]
-  },
-  {
-    "n": "L Colony",
-    "t": "place",
-    "c": [
-      23.0248671,
-      72.5461617
-    ]
-  },
-  {
-    "n": "Muthiya Gam",
-    "t": "place",
-    "c": [
-      23.0959421,
-      72.6795769
-    ]
-  },
-  {
-    "n": "Bhavsar Hostel",
-    "t": "hostel",
-    "c": [
-      23.06745,
-      72.568993
-    ]
-  },
-  {
-    "n": "Samarpan Paltry Plots",
-    "t": "park",
-    "c": [
-      23.0279896,
-      72.5138775
-    ]
-  },
-  {
-    "n": "Ramdev nagar",
-    "t": "place",
-    "c": [
-      23.0264444,
-      72.5120935
-    ]
-  },
-  {
-    "n": "Nirnay Nagar",
-    "t": "place",
-    "c": [
-      23.0697965,
-      72.5524459
-    ]
-  },
-  {
-    "n": "Usmanpura",
-    "t": "place",
-    "c": [
-      23.0494863,
-      72.5672615
-    ]
-  },
-  {
-    "n": "Panjrapole",
-    "t": "place",
-    "c": [
-      23.027547,
-      72.5433079
-    ]
-  },
-  {
-    "n": "Satyagrah Chhavni",
-    "t": "place",
-    "c": [
-      23.030038,
-      72.5138178
-    ]
-  },
-  {
-    "n": "Palak crystal",
-    "t": "place",
-    "c": [
-      23.0306499,
-      72.5101971
-    ]
-  },
-  {
-    "n": "Madhupura",
-    "t": "place",
-    "c": [
-      23.0433545,
-      72.5907907
-    ]
-  },
-  {
-    "n": "Pratapnagar",
-    "t": "place",
-    "c": [
-      23.018721,
-      72.616789
-    ]
-  },
-  {
-    "n": "Bhat",
-    "t": "place",
-    "c": [
-      23.1026771,
-      72.6329349
-    ]
-  },
-  {
-    "n": "Koteshwar Mahadev Temple / Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0945918,
-      72.6119846
-    ]
-  },
-  {
-    "n": "Koteshwar",
-    "t": "place",
-    "c": [
-      23.0968937,
-      72.6135747
-    ]
-  },
-  {
-    "n": "SN Collage",
-    "t": "college",
-    "c": [
-      23.0283544,
-      72.5148851
-    ]
-  },
-  {
-    "n": "SN School",
-    "t": "school",
-    "c": [
-      23.0281673,
-      72.514922
-    ]
-  },
-  {
-    "n": "Naranpura",
-    "t": "place",
-    "c": [
-      23.0567133,
-      72.5508575
-    ]
-  },
-  {
-    "n": "Nava-Vadaj",
-    "t": "place",
-    "c": [
-      23.0682238,
-      72.5640995
-    ]
-  },
-  {
-    "n": "Chanakyapuri",
-    "t": "place",
-    "c": [
-      23.086171,
-      72.534872
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "station",
-    "c": [
-      23.0712603,
-      72.5870272
-    ]
-  },
-  {
-    "n": "Ranip",
-    "t": "place",
-    "c": [
-      23.0766234,
-      72.5764197
-    ]
-  },
-  {
-    "n": "Sabarmati",
-    "t": "place",
-    "c": [
-      23.0839931,
-      72.5876185
-    ]
-  },
-  {
-    "n": "Prahladnagar",
-    "t": "place",
-    "c": [
-      23.0114464,
-      72.5092934
-    ]
-  },
-  {
-    "n": "Thaltej",
-    "t": "place",
-    "c": [
-      23.0485393,
-      72.511742
-    ]
-  },
-  {
-    "n": "Manek Chowk",
-    "t": "place",
-    "c": [
-      23.0231798,
-      72.5889516
-    ]
-  },
-  {
-    "n": "Gurukul",
-    "t": "place_of_worship",
-    "c": [
-      23.0457058,
-      72.5268056
-    ]
-  },
-  {
-    "n": "Zoolta Minara",
-    "t": "attraction",
-    "c": [
-      23.0279863,
-      72.6010094
-    ]
-  },
-  {
-    "n": "Revdi Bazar",
-    "t": "place",
-    "c": [
-      23.0268473,
-      72.5985383
-    ]
-  },
-  {
-    "n": "Vasna",
-    "t": "place",
-    "c": [
-      23.0020055,
-      72.5472413
-    ]
-  },
-  {
-    "n": "Amraiwadi",
-    "t": "place",
-    "c": [
-      23.0057574,
-      72.6269822
-    ]
-  },
-  {
-    "n": "Rajpur Gomtipur",
-    "t": "place",
-    "c": [
-      23.0136957,
-      72.620581
-    ]
-  },
-  {
-    "n": "Dudheshwar",
-    "t": "place",
-    "c": [
-      23.0559546,
-      72.5841384
-    ]
-  },
-  {
-    "n": "Chekhla Godhavi",
-    "t": "place",
-    "c": [
-      23.058825,
-      72.3686102
-    ]
-  },
-  {
-    "n": "Muni Bapu Ashram",
-    "t": "place_of_worship",
-    "c": [
-      23.0148133,
-      72.3829577
-    ]
-  },
-  {
-    "n": "Nidhraad",
-    "t": "place",
-    "c": [
-      23.0208556,
-      72.3907286
-    ]
-  },
-  {
-    "n": "Godhavi",
-    "t": "place",
-    "c": [
-      23.0233196,
-      72.4087089
-    ]
-  },
-  {
-    "n": "Ghuma",
-    "t": "place",
-    "c": [
-      23.0295113,
-      72.4506006
-    ]
-  },
-  {
-    "n": "Gujrat Vidhyapeeth",
-    "t": "university",
-    "c": [
-      23.0441852,
-      72.5692947
-    ]
-  },
-  {
-    "n": "Shastri Nagar",
-    "t": "place",
-    "c": [
-      23.0302382,
-      72.6372435
-    ]
-  },
-  {
-    "n": "Thakkarabapa Nagar",
-    "t": "place",
-    "c": [
-      23.0404388,
-      72.6429795
-    ]
-  },
-  {
-    "n": "Behrampura",
-    "t": "place",
-    "c": [
-      23.0035894,
-      72.58384
-    ]
-  },
-  {
-    "n": "Bhavna colony",
-    "t": "place",
-    "c": [
-      23.0034169,
-      72.5818122
-    ]
-  },
-  {
-    "n": "Karmachari Nagar",
-    "t": "place",
-    "c": [
-      23.0650046,
-      72.5390686
-    ]
-  },
-  {
-    "n": "Khadia",
-    "t": "place",
-    "c": [
-      23.02139,
-      72.5892915
-    ]
-  },
-  {
-    "n": "Khokhra",
-    "t": "place",
-    "c": [
-      23.0008422,
-      72.6186315
-    ]
-  },
-  {
-    "n": "Maninagar East",
-    "t": "place",
-    "c": [
-      22.9993547,
-      72.6137203
-    ]
-  },
-  {
-    "n": "Mehmdabad - Khokhra",
-    "t": "place",
-    "c": [
-      23.0001627,
-      72.6157743
-    ]
-  },
-  {
-    "n": "Isanpur",
-    "t": "place",
-    "c": [
-      22.9811295,
-      72.6012948
-    ]
-  },
-  {
-    "n": "Ramol -Jantanagar",
-    "t": "place",
-    "c": [
-      22.9867206,
-      72.6458765
-    ]
-  },
-  {
-    "n": "Jantanagar -Ramol",
-    "t": "place",
-    "c": [
-      23.0080221,
-      72.6303338
-    ]
-  },
-  {
-    "n": "Dariyapur",
-    "t": "place",
-    "c": [
-      23.0334462,
-      72.5955886
-    ]
-  },
-  {
-    "n": "Girdharnagar",
-    "t": "place",
-    "c": [
-      23.0502144,
-      72.5978915
-    ]
-  },
-  {
-    "n": "Sukhrampura",
-    "t": "place",
-    "c": [
-      23.0225452,
-      72.6146603
-    ]
-  },
-  {
-    "n": "Kalapi nagar",
-    "t": "place",
-    "c": [
-      23.0506582,
-      72.6176279
-    ]
-  },
-  {
-    "n": "Shah E Alam Roza",
-    "t": "place",
-    "c": [
-      22.9941743,
-      72.5893917
-    ]
-  },
-  {
-    "n": "Shah E Alam Roza",
-    "t": "place_of_worship",
-    "c": [
-      22.9940973,
-      72.5895788
-    ]
-  },
-  {
-    "n": "Prakashnagar",
-    "t": "place",
-    "c": [
-      22.9781201,
-      72.5998575
-    ]
-  },
-  {
-    "n": "Shilaj",
-    "t": "place",
-    "c": [
-      23.0544372,
-      72.4720756
-    ]
-  },
-  {
-    "n": "Bhadaj",
-    "t": "attraction",
-    "c": [
-      23.096244,
-      72.4657337
-    ]
-  },
-  {
-    "n": "DaniLimda",
-    "t": "place",
-    "c": [
-      22.9966938,
-      72.5833917
-    ]
-  },
-  {
-    "n": "Juhapura",
-    "t": "place",
-    "c": [
-      23.0056298,
-      72.5231013
-    ]
-  },
-  {
-    "n": "Ashapur",
-    "t": "place",
-    "c": [
-      22.933069,
-      72.515793
-    ]
-  },
-  {
-    "n": "Sahvadi",
-    "t": "place",
-    "c": [
-      22.9736578,
-      72.567188
-    ]
-  },
-  {
-    "n": "સાંતેજ",
-    "t": "place",
-    "c": [
-      23.1081992,
-      72.4741944
-    ]
-  },
-  {
-    "n": "New Ranip",
-    "t": "place",
-    "c": [
-      23.092529,
-      72.561323
-    ]
-  },
-  {
-    "n": "Dingucha",
-    "t": "place",
-    "c": [
-      23.33494,
-      72.51161
-    ]
-  },
-  {
-    "n": "Rambag",
-    "t": "place",
-    "c": [
-      22.9981997,
-      72.5996856
-    ]
-  },
-  {
-    "n": "Jama Masjid",
-    "t": "place_of_worship",
-    "c": [
-      22.9933887,
-      72.5054614
-    ]
-  },
-  {
-    "n": "science city road",
-    "t": "attraction",
-    "c": [
-      23.0809988,
-      72.4983109
-    ]
-  },
-  {
-    "n": "Lambha",
-    "t": "place",
-    "c": [
-      22.9317728,
-      72.5749418
-    ]
-  },
-  {
-    "n": "Ghatlodiya",
-    "t": "place",
-    "c": [
-      23.075569,
-      72.549728
-    ]
-  },
-  {
-    "n": "Sherkotda",
-    "t": "place",
-    "c": [
-      23.0129731,
-      72.6014624
-    ]
-  },
-  {
-    "n": "Sarangpur",
-    "t": "place",
-    "c": [
-      23.019776,
-      72.59979
-    ]
-  },
-  {
-    "n": "ઓગણજ",
-    "t": "place",
-    "c": [
-      23.1177924,
-      72.5136803
-    ]
-  },
-  {
-    "n": "Bhagvat",
-    "t": "place",
-    "c": [
-      23.0880625,
-      72.5238115
-    ]
-  },
-  {
-    "n": "Ambawadi",
-    "t": "place",
-    "c": [
-      23.0226117,
-      72.5490834
-    ]
-  },
-  {
-    "n": "Sahijpur boga",
-    "t": "place",
-    "c": [
-      23.0562936,
-      72.6299656
-    ]
-  },
-  {
-    "n": "Asarwa",
-    "t": "place",
-    "c": [
-      23.0472488,
-      72.6088046
-    ]
-  },
-  {
-    "n": "Asarwa civil post office",
-    "t": "post_office",
-    "c": [
-      23.0500117,
-      72.6072412
-    ]
-  },
-  {
-    "n": "Kidny hospital , asarwa",
-    "t": "hospital",
-    "c": [
-      23.0494133,
-      72.6074852
-    ]
-  },
-  {
-    "n": "Gujarat Institute Of Nursing Education And Research , Asarwa ,Ahemedabad",
-    "t": "hospital",
-    "c": [
-      23.0496453,
-      72.6071588
-    ]
-  },
-  {
-    "n": "Government Dental College and Hospital",
-    "t": "hospital",
-    "c": [
-      23.0499136,
-      72.604565
-    ]
-  },
-  {
-    "n": "Government Dental College ,Ahemedabad",
-    "t": "college",
-    "c": [
-      23.0497247,
-      72.6043173
-    ]
-  },
-  {
-    "n": "BJ Medical College ,Haripura -Asarwa",
-    "t": "college",
-    "c": [
-      23.0524472,
-      72.6027712
-    ]
-  },
-  {
-    "n": "Meghaninagar",
-    "t": "place",
-    "c": [
-      23.0556421,
-      72.6156446
-    ]
-  },
-  {
-    "n": "Sai baba",
-    "t": "place_of_worship",
-    "c": [
-      23.0887798,
-      72.6500054
-    ]
-  },
-  {
-    "n": "Sant nirankari Ashram",
-    "t": "place_of_worship",
-    "c": [
-      23.0868773,
-      72.6479573
-    ]
-  },
-  {
-    "n": "Picnic Party Plot",
-    "t": "park",
-    "c": [
-      23.0855359,
-      72.6489696
-    ]
-  },
-  {
-    "n": "Maya CINEMA -CLOSED",
-    "t": "cinema",
-    "c": [
-      23.0810593,
-      72.6415185
-    ]
-  },
-  {
-    "n": "Bunglow area -Kubernagar",
-    "t": "place",
-    "c": [
-      23.0716125,
-      72.6367479
-    ]
-  },
-  {
-    "n": "Mahlaxmi papad",
-    "t": "supermarket",
-    "c": [
-      23.0739761,
-      72.6416185
-    ]
-  },
-  {
-    "n": "Kubernagar Main market - sindhi market",
-    "t": "supermarket",
-    "c": [
-      23.0731757,
-      72.6414355
-    ]
-  },
-  {
-    "n": "Chandkheda",
-    "t": "place",
-    "c": [
-      23.1100643,
-      72.5811205
-    ]
-  },
-  {
-    "n": "Rancharda",
-    "t": "place",
-    "c": [
-      23.0696408,
-      72.4410503
-    ]
-  },
-  {
-    "n": "Ranchhod pura",
-    "t": "place",
-    "c": [
-      23.0874916,
-      72.45371
-    ]
-  },
-  {
-    "n": "Palodiya",
-    "t": "place",
-    "c": [
-      23.0552613,
-      72.4397646
-    ]
-  },
-  {
-    "n": "Bhadaj",
-    "t": "place",
-    "c": [
-      23.0868734,
-      72.4835036
-    ]
-  },
-  {
-    "n": "Changodar",
-    "t": "place_of_worship",
-    "c": [
-      22.9402206,
-      72.4567127
-    ]
-  },
-  {
-    "n": "Lambha Mandir",
-    "t": "place_of_worship",
-    "c": [
-      22.9413497,
-      72.5798073
-    ]
-  },
-  {
-    "n": "Gokulnath",
-    "t": "place",
-    "c": [
-      22.9991534,
-      72.5927176
-    ]
-  },
-  {
-    "n": "Tragad",
-    "t": "place",
-    "c": [
-      23.1283467,
-      72.558657
-    ]
-  },
-  {
-    "n": "Bhadra Kali Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0239807,
-      72.5814992
-    ]
-  },
-  {
-    "n": "Kochrab",
-    "t": "place",
-    "c": [
-      23.0155336,
-      72.5689204
-    ]
-  },
-  {
-    "n": "Kothawala flats",
-    "t": "place",
-    "c": [
-      23.0195399,
-      72.5678846
-    ]
-  },
-  {
-    "n": "Vishala",
-    "t": "place",
-    "c": [
-      22.9954909,
-      72.5335463
-    ]
-  },
-  {
-    "n": "Tata Mootrs",
-    "t": "car",
-    "c": [
-      22.9923265,
-      72.5366121
-    ]
-  },
-  {
-    "n": "Rabari Colony",
-    "t": "place",
-    "c": [
-      23.0031192,
-      72.6335677
-    ]
-  },
-  {
-    "n": "Vastral",
-    "t": "place",
-    "c": [
-      22.9948656,
-      72.6624431
-    ]
-  },
-  {
-    "n": "Om shanti nagar 3",
-    "t": "place",
-    "c": [
-      22.9519183,
-      72.6113595
-    ]
-  },
-  {
-    "n": "Om shanti nagar 2",
-    "t": "place",
-    "c": [
-      22.9461238,
-      72.5972209
-    ]
-  },
-  {
-    "n": "Narol gam",
-    "t": "place",
-    "c": [
-      22.9483926,
-      72.5977854
-    ]
-  },
-  {
-    "n": "Bhamaria kuva",
-    "t": "place",
-    "c": [
-      22.9429717,
-      72.5924099
-    ]
-  },
-  {
-    "n": "Ambavadi / kubernagar",
-    "t": "place",
-    "c": [
-      23.0804086,
-      72.6340502
-    ]
-  },
-  {
-    "n": "Ambawadi -Sindhi  area",
-    "t": "place",
-    "c": [
-      23.0826563,
-      72.6347507
-    ]
-  },
-  {
-    "n": "Hansol - sardarnagar",
-    "t": "place",
-    "c": [
-      23.0835832,
-      72.6248611
-    ]
-  },
-  {
-    "n": "New India colony",
-    "t": "place",
-    "c": [
-      23.0616704,
-      72.6721767
-    ]
-  },
-  {
-    "n": "Sarangpur",
-    "t": "place",
-    "c": [
-      23.0275877,
-      72.6073078
-    ]
-  },
-  {
-    "n": "Vani Hospital & IVF center",
-    "t": "hospital",
-    "c": [
-      22.99465,
-      72.6157541
-    ]
-  },
-  {
-    "n": "Pansar",
-    "t": "place",
-    "c": [
-      23.3099287,
-      72.4910037
-    ]
-  },
-  {
-    "n": "Two-wheeler , Three-wheeler  and cattle  are forbidden on the expressway NE-1",
-    "t": "information",
-    "c": [
-      22.9882569,
-      72.6291774
-    ]
-  },
-  {
-    "n": "arbi",
-    "t": "restaurant",
-    "c": [
-      23.030136,
-      72.600163
-    ]
-  },
-  {
-    "n": "Vani IVF Center",
-    "t": "hospital",
-    "c": [
-      22.994662,
-      72.615422
-    ]
-  },
-  {
-    "n": "Barejadi Nandej",
-    "t": "station",
-    "c": [
-      22.8953959,
-      72.6771064
-    ]
-  },
-  {
-    "n": "Kanij",
-    "t": "station",
-    "c": [
-      22.8659085,
-      72.7055846
-    ]
-  },
-  {
-    "n": "West Cost pharma",
-    "t": "pharmacy",
-    "c": [
-      23.087526,
-      72.536757
-    ]
-  },
-  {
-    "n": "petrol pump",
-    "t": "fuel",
-    "c": [
-      23.2564061,
-      72.4807265
-    ]
-  },
-  {
-    "n": "Geratpur",
-    "t": "station",
-    "c": [
-      22.9168572,
-      72.6551837
-    ]
-  },
-  {
-    "n": "Ahmedabad Junction",
-    "t": "stop",
-    "c": [
-      23.0251063,
-      72.6018905
-    ]
-  },
-  {
-    "n": "Raghunath Party Plot",
-    "t": "community_centre",
-    "c": [
-      23.0407768,
-      72.5065027
-    ]
-  },
-  {
-    "n": "GCS Medical college",
-    "t": "school",
-    "c": [
-      23.038409,
-      72.611136
-    ]
-  },
-  {
-    "n": "Cooking Culture",
-    "t": "restaurant",
-    "c": [
-      23.035392,
-      72.5065
-    ]
-  },
-  {
-    "n": "Prl thaltz hostel",
-    "t": "hostel",
-    "c": [
-      23.0435976,
-      72.4929192
-    ]
-  },
-  {
-    "n": "Saijpur post office",
-    "t": "post_office",
-    "c": [
-      23.0592677,
-      72.6375916
-    ]
-  },
-  {
-    "n": "Aalisha Clinic",
-    "t": "hospital",
-    "c": [
-      23.0858856,
-      72.5638235
-    ]
-  },
-  {
-    "n": "BalMukund Hospital",
-    "t": "hospital",
-    "c": [
-      23.0932069,
-      72.5592841
-    ]
-  },
-  {
-    "n": "South Bopal",
-    "t": "car_wash",
-    "c": [
-      23.021803,
-      72.4747707
-    ]
-  },
-  {
-    "n": "readymadepocket",
-    "t": "clothes",
-    "c": [
-      23.0277198,
-      72.5880275
-    ]
-  },
-  {
-    "n": "Park",
-    "t": "fountain",
-    "c": [
-      23.0979166,
-      72.4703764
-    ]
-  },
-  {
-    "n": "Chandlodiya Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0838579,
-      72.5530656
-    ]
-  },
-  {
-    "n": "Temple",
-    "t": "attraction",
-    "c": [
-      23.0969675,
-      72.4703276
-    ]
-  },
-  {
-    "n": "S G Hospital Chandlodiya",
-    "t": "hospital",
-    "c": [
-      23.0848906,
-      72.5512244
-    ]
-  },
-  {
-    "n": "Radha Madhav temple bhadaj",
-    "t": "place_of_worship",
-    "c": [
-      23.0983628,
-      72.469948
-    ]
-  },
-  {
-    "n": "HANDI HOTEL",
-    "t": "restaurant",
-    "c": [
-      23.0659846,
-      72.5827993
-    ]
-  },
-  {
-    "n": "HARSHAL PUBLICATION",
-    "t": "books",
-    "c": [
-      23.0228851,
-      72.5718995
-    ]
-  },
-  {
-    "n": "Little Italy",
-    "t": "restaurant",
-    "c": [
-      23.0324134,
-      72.5082222
-    ]
-  },
-  {
-    "n": "Jethabhai Parmar Garden Fountain",
-    "t": "fountain",
-    "c": [
-      23.0491143,
-      72.600946
-    ]
-  },
-  {
-    "n": "Satva Vikas School",
-    "t": "school",
-    "c": [
-      23.0415757,
-      72.4959141
-    ]
-  },
-  {
-    "n": "Tandoorworkz",
-    "t": "restaurant",
-    "c": [
-      23.0199957,
-      72.5580704
-    ]
-  },
-  {
-    "n": "State Bank Of India",
-    "t": "atm",
-    "c": [
-      23.0353395,
-      72.5429261
-    ]
-  },
-  {
-    "n": "Annapurna",
-    "t": "restaurant",
-    "c": [
-      22.9818481,
-      72.6317943
-    ]
-  },
-  {
-    "n": "Gayatri",
-    "t": "restaurant",
-    "c": [
-      22.9811933,
-      72.6319432
-    ]
-  },
-  {
-    "n": "Royal Pride",
-    "t": "restaurant",
-    "c": [
-      22.9815706,
-      72.6329291
-    ]
-  },
-  {
-    "n": "Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9853608,
-      72.6321146
-    ]
-  },
-  {
-    "n": "Chamunda Mata Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9861602,
-      72.6310124
-    ]
-  },
-  {
-    "n": "Saibaba Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9866323,
-      72.6300604
-    ]
-  },
-  {
-    "n": "Butterfly Park",
-    "t": "theme_park",
-    "c": [
-      23.0042377,
-      72.5985306
-    ]
-  },
-  {
-    "n": "Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9831015,
-      72.6248105
-    ]
-  },
-  {
-    "n": "Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9849403,
-      72.6295687
-    ]
-  },
-  {
-    "n": "Gujarat university police station",
-    "t": "police",
-    "c": [
-      23.0347446,
-      72.5405988
-    ]
-  },
-  {
-    "n": "Planet Women Fertility and Counseling",
-    "t": "hospital",
-    "c": [
-      23.0249306,
-      72.5434079
-    ]
-  },
-  {
-    "n": "Ashapura Industrial Estate",
-    "t": "attraction",
-    "c": [
-      22.968738,
-      72.6513756
-    ]
-  },
-  {
-    "n": "Evergreen Hotel",
-    "t": "hotel",
-    "c": [
-      22.9742764,
-      72.5865341
-    ]
-  },
-  {
-    "n": "Shree hari fiber product p ltd",
-    "t": "attraction",
-    "c": [
-      23.0288903,
-      72.6821044
-    ]
-  },
-  {
-    "n": "Mottotech industries",
-    "t": "attraction",
-    "c": [
-      22.9686617,
-      72.6513022
-    ]
-  },
-  {
-    "n": "Swastic Center",
-    "t": "attraction",
-    "c": [
-      22.9718583,
-      72.5885636
-    ]
-  },
-  {
-    "n": "Anupam estate",
-    "t": "attraction",
-    "c": [
-      23.0155534,
-      72.6351968
-    ]
-  },
-  {
-    "n": "Payload Electronics Lab, Physical Research Laboratory",
-    "t": "electronics",
-    "c": [
-      23.0442577,
-      72.4954264
-    ]
-  },
-  {
-    "n": "National Company Law Tribunal (NCLT) Ahmedabad Bench",
-    "t": "courthouse",
-    "c": [
-      23.0550088,
-      72.5167339
-    ]
-  },
-  {
-    "n": "nilam snacks",
-    "t": "fast_food",
-    "c": [
-      23.0550362,
-      72.5398877
-    ]
-  },
-  {
-    "n": "Art book center specialist in books on indian culture",
-    "t": "books",
-    "c": [
-      23.0216194,
-      72.5686718
-    ]
-  },
-  {
-    "n": "c point furniture",
-    "t": "furniture",
-    "c": [
-      23.0507889,
-      72.6634833
-    ]
-  },
-  {
-    "n": "Bus to Udaipur",
-    "t": "bus_stop",
-    "c": [
-      23.0655907,
-      72.643304
-    ]
-  },
-  {
-    "n": "Tan-man bhaji pav",
-    "t": "fast_food",
-    "c": [
-      23.0071778,
-      72.6638136
-    ]
-  },
-  {
-    "n": "VIVEKANAND VIDYALAYA",
-    "t": "school",
-    "c": [
-      23.0094986,
-      72.6362813
-    ]
-  },
-  {
-    "n": "Shree Swaminarayan Vishranti Bhuvan (Under Bhuj)",
-    "t": "place_of_worship",
-    "c": [
-      23.1096913,
-      72.6299612
-    ]
-  },
-  {
-    "n": "Havmor Ice Creams",
-    "t": "ice_cream",
-    "c": [
-      23.0174138,
-      72.4756688
-    ]
-  },
-  {
-    "n": "Upper Crest",
-    "t": "restaurant",
-    "c": [
-      23.0168753,
-      72.4703195
-    ]
-  },
-  {
-    "n": "Bata",
-    "t": "shoes",
-    "c": [
-      23.0174711,
-      72.4755677
-    ]
-  },
-  {
-    "n": "ICICI Bank",
-    "t": "atm",
-    "c": [
-      23.0176502,
-      72.4754529
-    ]
-  },
-  {
-    "n": "HDFC Bank",
-    "t": "atm",
-    "c": [
-      23.0172484,
-      72.4758126
-    ]
-  },
-  {
-    "n": "Axis Bank",
-    "t": "atm",
-    "c": [
-      23.017059,
-      72.4760216
-    ]
-  },
-  {
-    "n": "Umiya Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1563963,
-      72.7999306
-    ]
-  },
-  {
-    "n": "Green Leaf Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.1569882,
-      72.7993084
-    ]
-  },
-  {
-    "n": "Lalbhai Dalpatbhai Museum",
-    "t": "museum",
-    "c": [
-      23.0331715,
-      72.5498983
-    ]
-  },
-  {
-    "n": "NC Mehta Gallery",
-    "t": "museum",
-    "c": [
-      23.0332721,
-      72.5498679
-    ]
-  },
-  {
-    "n": "Excel Eye Care",
-    "t": "hospital",
-    "c": [
-      23.0300762,
-      72.5287891
-    ]
-  },
-  {
-    "n": "Mahasagar travels ltd",
-    "t": "travel_agency",
-    "c": [
-      23.0256216,
-      72.5252741
-    ]
-  },
-  {
-    "n": "Neeta travels",
-    "t": "travel_agency",
-    "c": [
-      23.0257415,
-      72.5253435
-    ]
-  },
-  {
-    "n": "Ramani travels",
-    "t": "travel_agency",
-    "c": [
-      23.026132,
-      72.5253774
-    ]
-  },
-  {
-    "n": "Gujarat travels",
-    "t": "travel_agency",
-    "c": [
-      23.0261084,
-      72.5256239
-    ]
-  },
-  {
-    "n": "Shivam X-ray & Sonography clinic",
-    "t": "hospital",
-    "c": [
-      23.0576222,
-      72.5700771
-    ]
-  },
-  {
-    "n": "Sarveshwar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0748674,
-      72.5784767
-    ]
-  },
-  {
-    "n": "D Mart",
-    "t": "supermarket",
-    "c": [
-      23.0681594,
-      72.5759446
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.0804261,
-      72.5744422
-    ]
-  },
-  {
-    "n": "Ranip Vegetable market",
-    "t": "greengrocer",
-    "c": [
-      23.0796845,
-      72.574545
-    ]
-  },
-  {
-    "n": "Maganpura Police Chowki",
-    "t": "police",
-    "c": [
-      23.0805194,
-      72.5785719
-    ]
-  },
-  {
-    "n": "Khodiyar Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.0765706,
-      72.5776658
-    ]
-  },
-  {
-    "n": "PVR Cinemas",
-    "t": "theatre",
-    "c": [
-      23.068497,
-      72.5760108
-    ]
-  },
-  {
-    "n": "havmor",
-    "t": "yes",
-    "c": [
-      23.0422888,
-      72.5486106
-    ]
-  },
-  {
-    "n": "Subway",
-    "t": "fast_food",
-    "c": [
-      23.0422816,
-      72.549183
-    ]
-  },
-  {
-    "n": "Fullfills Ahmedabad",
-    "t": "cafe",
-    "c": [
-      23.042429,
-      72.5486687
-    ]
-  },
-  {
-    "n": "quinches",
-    "t": "cafe",
-    "c": [
-      23.0416337,
-      72.5490709
-    ]
-  },
-  {
-    "n": "uno pizza",
-    "t": "cafe",
-    "c": [
-      23.042389,
-      72.5492178
-    ]
-  },
-  {
-    "n": "tea stall",
-    "t": "yes",
-    "c": [
-      23.042429,
-      72.5486687
-    ]
-  },
-  {
-    "n": "Amba Cash N Carry",
-    "t": "supermarket",
-    "c": [
-      23.1876995,
-      72.5737904
-    ]
-  },
-  {
-    "n": "Nishra Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.1871084,
-      72.5728883
-    ]
-  },
-  {
-    "n": "Electronics and Quality Development Centre",
-    "t": "electronics",
-    "c": [
-      23.2464835,
-      72.6299698
-    ]
-  },
-  {
-    "n": "Bharat Petroleum",
-    "t": "fuel",
-    "c": [
-      23.076537,
-      72.5234735
-    ]
-  },
-  {
-    "n": "Mini kankriya",
-    "t": "attraction",
-    "c": [
-      23.0759227,
-      72.6577557
-    ]
-  },
-  {
-    "n": "Ambapur",
-    "t": "place",
-    "c": [
-      23.150483,
-      72.6094903
-    ]
-  },
-  {
-    "n": "C.T.M  Hway ,Amraiwadi",
-    "t": "place",
-    "c": [
-      22.996287,
-      72.6301839
-    ]
-  },
-  {
-    "n": "Vasavda Community Centre",
-    "t": "community_centre",
-    "c": [
-      22.9998912,
-      72.6193457
-    ]
-  },
-  {
-    "n": "ESIS HOSPITAL",
-    "t": "hospital",
-    "c": [
-      22.9991685,
-      72.6166652
-    ]
-  },
-  {
-    "n": "Rukshmani Hospital",
-    "t": "hospital",
-    "c": [
-      22.9992751,
-      72.6193052
-    ]
-  },
-  {
-    "n": "Icici bank",
-    "t": "bank",
-    "c": [
-      23.2395685,
-      72.5018883
-    ]
-  },
-  {
-    "n": "Xerox and parlor",
-    "t": "copyshop",
-    "c": [
-      23.2413081,
-      72.5026326
-    ]
-  },
-  {
-    "n": "TGB",
-    "t": "bakery",
-    "c": [
-      23.0399675,
-      72.5549838
-    ]
-  },
-  {
-    "n": "The Cafe Baraco",
-    "t": "cafe",
-    "c": [
-      23.0444534,
-      72.5505062
-    ]
-  },
-  {
-    "n": "Talavadi Circle",
-    "t": "attraction",
-    "c": [
-      23.0815908,
-      72.6163635
-    ]
-  },
-  {
-    "n": "Om shanti",
-    "t": "place_of_worship",
-    "c": [
-      23.0873143,
-      72.6192277
-    ]
-  },
-  {
-    "n": "Dutch and Armenian Tombs",
-    "t": "grave_yard",
-    "c": [
-      23.0057035,
-      72.5975871
-    ]
-  },
-  {
-    "n": "EVENT GROUND",
-    "t": "garden",
-    "c": [
-      23.0160978,
-      72.5733412
-    ]
-  },
-  {
-    "n": "readymadepocket",
-    "t": "clothes",
-    "c": [
-      23.0277361,
-      72.5880236
-    ]
-  },
-  {
-    "n": "Iscon Ghantiya",
-    "t": "fast_food",
-    "c": [
-      23.0398379,
-      72.5276503
-    ]
-  },
-  {
-    "n": "Kalpyan Pushti Haveli",
-    "t": "place_of_worship",
-    "c": [
-      23.0384308,
-      72.5306552
-    ]
-  },
-  {
-    "n": "Vijay Sales",
-    "t": "supermarket",
-    "c": [
-      23.045838,
-      72.5299101
-    ]
-  },
-  {
-    "n": "Shades of Black Spalon",
-    "t": "hairdresser",
-    "c": [
-      23.0440516,
-      72.5297042
-    ]
-  },
-  {
-    "n": "Fortune Inn Haveli",
-    "t": "hotel",
-    "c": [
-      23.2172456,
-      72.6491326
-    ]
-  },
-  {
-    "n": "Bansari Traditional",
-    "t": "restaurant",
-    "c": [
-      23.2170442,
-      72.6496663
-    ]
-  },
-  {
-    "n": "H1 Boys hostel",
-    "t": "hostel",
-    "c": [
-      23.1266251,
-      72.5448028
-    ]
-  },
-  {
-    "n": "Management Mess",
-    "t": "food_court",
-    "c": [
-      23.1270148,
-      72.5456021
-    ]
-  },
-  {
-    "n": "Nirma University Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.1267632,
-      72.5458113
-    ]
-  },
-  {
-    "n": "F1 Pharma Canteen",
-    "t": "food_court",
-    "c": [
-      23.1283124,
-      72.5473147
-    ]
-  },
-  {
-    "n": "NIM Auditorium",
-    "t": "music_school",
-    "c": [
-      23.1287897,
-      72.5463512
-    ]
-  },
-  {
-    "n": "New Parking",
-    "t": "parking",
-    "c": [
-      23.1289599,
-      72.5442698
-    ]
-  },
-  {
-    "n": "Kalupur Cooperative Commercial BANK",
-    "t": "bank",
-    "c": [
-      23.1282051,
-      72.5439614
-    ]
-  },
-  {
-    "n": "Hotel Purohit Por",
-    "t": "restaurant",
-    "c": [
-      22.9945198,
-      72.665834
-    ]
-  },
-  {
-    "n": "Manipur Government School",
-    "t": "school",
-    "c": [
-      23.0332883,
-      72.429408
-    ]
-  },
-  {
-    "n": "ANU Fellows University Hostel",
-    "t": "hostel",
-    "c": [
-      23.0232777,
-      72.4122274
-    ]
-  },
-  {
-    "n": "Anant National University",
-    "t": "university",
-    "c": [
-      23.0308404,
-      72.4271753
-    ]
-  },
-  {
-    "n": "Leelapur Bharot Community Ground",
-    "t": "community_centre",
-    "c": [
-      23.1468201,
-      72.5132418
-    ]
-  },
-  {
-    "n": "Amrita Vidyalayam",
-    "t": "school",
-    "c": [
-      23.0675829,
-      72.5371239
-    ]
-  },
-  {
-    "n": "Anant National University Gate",
-    "t": "university",
-    "c": [
-      23.0308439,
-      72.4271652
-    ]
-  },
-  {
-    "n": "Sanskardham School Hostel",
-    "t": "hostel",
-    "c": [
-      23.0290226,
-      72.4279103
-    ]
-  },
-  {
-    "n": "TKB cake shop",
-    "t": "deli",
-    "c": [
-      23.0303355,
-      72.4740109
-    ]
-  },
-  {
-    "n": "Sanskardham Primary School",
-    "t": "school",
-    "c": [
-      23.0306687,
-      72.4274117
-    ]
-  },
-  {
-    "n": "Anant National University College Building",
-    "t": "college",
-    "c": [
-      23.027625,
-      72.4259889
-    ]
-  },
-  {
-    "n": "Sanskardham open parking",
-    "t": "parking",
-    "c": [
-      23.0307786,
-      72.427885
-    ]
-  },
-  {
-    "n": "Havmor restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0287895,
-      72.4775187
-    ]
-  },
-  {
-    "n": "Charbhuja Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0060333,
-      72.7511315
-    ]
-  },
-  {
-    "n": "SoBo Centre",
-    "t": "mall",
-    "c": [
-      23.0174425,
-      72.4751813
-    ]
-  },
-  {
-    "n": "D Mart",
-    "t": "yes",
-    "c": [
-      23.0283451,
-      72.4784116
-    ]
-  },
-  {
-    "n": "Ramada",
-    "t": "hotel",
-    "c": [
-      23.0106115,
-      72.5048495
-    ]
-  },
-  {
-    "n": "Sphere Louge",
-    "t": "bar",
-    "c": [
-      23.0108416,
-      72.5048519
-    ]
-  },
-  {
-    "n": "होटल मीरेकल",
-    "t": "hotel",
-    "c": [
-      23.0149614,
-      72.5951405
-    ]
-  },
-  {
-    "n": "IIT Gandhinagar",
-    "t": "college",
-    "c": [
-      23.2127589,
-      72.6847766
-    ]
-  },
-  {
-    "n": "Villa Shodhan",
-    "t": "attraction",
-    "c": [
-      23.0249328,
-      72.5673622
-    ]
-  },
-  {
-    "n": "Seva Cafe",
-    "t": "cafe",
-    "c": [
-      23.0346667,
-      72.5603703
-    ]
-  },
-  {
-    "n": "CNG gas station",
-    "t": "fuel",
-    "c": [
-      23.0846729,
-      72.6862592
-    ]
-  },
-  {
-    "n": "Arvind aircon ltd",
-    "t": "attraction",
-    "c": [
-      22.9642542,
-      72.6506601
-    ]
-  },
-  {
-    "n": "Lilamani flats",
-    "t": "apartment",
-    "c": [
-      23.0876752,
-      72.6229239
-    ]
-  },
-  {
-    "n": "CNG stattion",
-    "t": "fuel",
-    "c": [
-      22.9359318,
-      72.49878
-    ]
-  },
-  {
-    "n": "Giant Fish Statues",
-    "t": "artwork",
-    "c": [
-      23.0311883,
-      72.5056289
-    ]
-  },
-  {
-    "n": "Giant Mushrooms Installation",
-    "t": "artwork",
-    "c": [
-      23.0313754,
-      72.5056844
-    ]
-  },
-  {
-    "n": "Amul Parlor",
-    "t": "ice_cream",
-    "c": [
-      23.0321809,
-      72.5052786
-    ]
-  },
-  {
-    "n": "Mini Treehouse",
-    "t": "artwork",
-    "c": [
-      23.0317497,
-      72.5067751
-    ]
-  },
-  {
-    "n": "Flower Power",
-    "t": "artwork",
-    "c": [
-      23.0328525,
-      72.5056687
-    ]
-  },
-  {
-    "n": "Shivranjani",
-    "t": "bus_stop",
-    "c": [
-      23.0242849,
-      72.5313961
-    ]
-  },
-  {
-    "n": "Jalaram Parotha House",
-    "t": "hotel",
-    "c": [
-      23.0178297,
-      72.567758
-    ]
-  },
-  {
-    "n": "Unlocked",
-    "t": "cafe",
-    "c": [
-      23.033026,
-      72.5577346
-    ]
-  },
-  {
-    "n": "Kailash Raj",
-    "t": "apartment",
-    "c": [
-      23.0809556,
-      72.64732
-    ]
-  },
-  {
-    "n": "Cafe udipi richi",
-    "t": "cafe",
-    "c": [
-      23.0320819,
-      72.5600295
-    ]
-  },
-  {
-    "n": "Cng and petrol pump",
-    "t": "fuel",
-    "c": [
-      23.0289447,
-      72.6734332
-    ]
-  },
-  {
-    "n": "Hotel marigol",
-    "t": "hotel",
-    "c": [
-      23.2288072,
-      72.6484446
-    ]
-  },
-  {
-    "n": "Hotel Emerland",
-    "t": "restaurant",
-    "c": [
-      23.0742871,
-      72.6506214
-    ]
-  },
-  {
-    "n": "Bird Feeder",
-    "t": "artwork",
-    "c": [
-      23.0130387,
-      72.5064956
-    ]
-  },
-  {
-    "n": "Funny art",
-    "t": "artwork",
-    "c": [
-      23.0128431,
-      72.5065295
-    ]
-  },
-  {
-    "n": "Amul",
-    "t": "ice_cream",
-    "c": [
-      23.0128218,
-      72.5066003
-    ]
-  },
-  {
-    "n": "In-Garden Cafe",
-    "t": "cafe",
-    "c": [
-      23.0122064,
-      72.5062163
-    ]
-  },
-  {
-    "n": "Shopping ahemadabad",
-    "t": "clothes",
-    "c": [
-      23.0004179,
-      72.6002491
-    ]
-  },
-  {
-    "n": "Prerna Tirth Derasar",
-    "t": "place_of_worship",
-    "c": [
-      23.0214082,
-      72.5198974
-    ]
-  },
-  {
-    "n": "Maninagar Railway stop",
-    "t": "bus_stop",
-    "c": [
-      22.9977864,
-      72.6113064
-    ]
-  },
-  {
-    "n": "Lala LAjpat marg",
-    "t": "bus_stop",
-    "c": [
-      22.9979864,
-      72.6104161
-    ]
-  },
-  {
-    "n": "Rambaug Post office",
-    "t": "bus_stop",
-    "c": [
-      22.9989051,
-      72.6013622
-    ]
-  },
-  {
-    "n": "Sola",
-    "t": "place",
-    "c": [
-      23.069237,
-      72.5111307
-    ]
-  },
-  {
-    "n": "Sanmani Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0236978,
-      72.5995018
-    ]
-  },
-  {
-    "n": "Quresh Nagar Society",
-    "t": "place",
-    "c": [
-      22.9954947,
-      72.5165644
-    ]
-  },
-  {
-    "n": "amris",
-    "t": "hotel",
-    "c": [
-      23.2852301,
-      72.4408574
-    ]
-  },
-  {
-    "n": "Hirnya Complex",
-    "t": "apartment",
-    "c": [
-      23.0362851,
-      72.5260491
-    ]
-  },
-  {
-    "n": "Shree Sanket Vijay Variya Jain Bhawan",
-    "t": "apartment",
-    "c": [
-      23.0213326,
-      72.5201663
-    ]
-  },
-  {
-    "n": "Takshshila Food Court",
-    "t": "restaurant",
-    "c": [
-      23.0275402,
-      72.559229
-    ]
-  },
-  {
-    "n": "Jai Jalaram Parontha House",
-    "t": "restaurant",
-    "c": [
-      23.0246356,
-      72.5714777
-    ]
-  },
-  {
-    "n": "Udipi Cafe",
-    "t": "cafe",
-    "c": [
-      23.0144058,
-      72.565418
-    ]
-  },
-  {
-    "n": "ITI Astodia kalol",
-    "t": "artwork",
-    "c": [
-      23.2529862,
-      72.5185845
-    ]
-  },
-  {
-    "n": "Maninagr Railway Station",
-    "t": "bus_stop",
-    "c": [
-      22.9978087,
-      72.6113901
-    ]
-  },
-  {
-    "n": "Maninagar Cross Road",
-    "t": "bus_stop",
-    "c": [
-      22.9972438,
-      72.606434
-    ]
-  },
-  {
-    "n": "Rambaug",
-    "t": "bus_stop",
-    "c": [
-      22.9999248,
-      72.6006742
-    ]
-  },
-  {
-    "n": "Kankaria Telephone exchange",
-    "t": "bus_station",
-    "c": [
-      23.0024253,
-      72.5928352
-    ]
-  },
-  {
-    "n": "ISRO , Ahmedabad",
-    "t": "bus_stop",
-    "c": [
-      23.027686,
-      72.5177376
-    ]
-  },
-  {
-    "n": "Ramdev Nagar",
-    "t": "bus_stop",
-    "c": [
-      23.0275153,
-      72.5126258
-    ]
-  },
-  {
-    "n": "ISKCON Mandir",
-    "t": "bus_stop",
-    "c": [
-      23.0274858,
-      72.5049454
-    ]
-  },
-  {
-    "n": "Antariksh Colony",
-    "t": "bus_stop",
-    "c": [
-      23.0277628,
-      72.5009162
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.0262784,
-      72.482714
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.1872819,
-      72.5731675
-    ]
-  },
-  {
-    "n": "Samrasi - Premium Bhojnalaya",
-    "t": "restaurant",
-    "c": [
-      23.1800841,
-      72.5735839
-    ]
-  },
-  {
-    "n": "I Shree Health Club",
-    "t": "fitness_centre",
-    "c": [
-      23.0599435,
-      72.536366
-    ]
-  },
-  {
-    "n": "The Haqq Factory Store",
-    "t": "supermarket",
-    "c": [
-      22.9868059,
-      72.4820619
-    ]
-  },
-  {
-    "n": "Rabari Colony",
-    "t": "stop",
-    "c": [
-      23.005413,
-      72.6355917
-    ]
-  },
-  {
-    "n": "Apparel Park",
-    "t": "stop",
-    "c": [
-      23.0106557,
-      72.6182366
-    ]
-  },
-  {
-    "n": "Kankaria East",
-    "t": "stop",
-    "c": [
-      23.0154543,
-      72.6069352
-    ]
-  },
-  {
-    "n": "Kalupur Railway Station",
-    "t": "stop",
-    "c": [
-      23.0246945,
-      72.603093
-    ]
-  },
-  {
-    "n": "Gheekanta",
-    "t": "stop",
-    "c": [
-      23.0287794,
-      72.586749
-    ]
-  },
-  {
-    "n": "Old High Court",
-    "t": "stop",
-    "c": [
-      23.0375426,
-      72.5670608
-    ]
-  },
-  {
-    "n": "Commerce Six Roads",
-    "t": "stop",
-    "c": [
-      23.040679,
-      72.5530608
-    ]
-  },
-  {
-    "n": "Doordarshan Kendra",
-    "t": "stop",
-    "c": [
-      23.04814,
-      72.5245036
-    ]
-  },
-  {
-    "n": "Thaltej",
-    "t": "stop",
-    "c": [
-      23.0497505,
-      72.5159937
-    ]
-  },
-  {
-    "n": "Vijay Nagar",
-    "t": "stop",
-    "c": [
-      23.0564338,
-      72.5622541
-    ]
-  },
-  {
-    "n": "Sabarmati",
-    "t": "stop",
-    "c": [
-      23.0856228,
-      72.5921818
-    ]
-  },
-  {
-    "n": "Motera Stadium",
-    "t": "stop",
-    "c": [
-      23.0967876,
-      72.5966689
-    ]
-  },
-  {
-    "n": "The Mill Owner's Building of Le Corbusier",
-    "t": "attraction",
-    "c": [
-      23.0326231,
-      72.5709891
-    ]
-  },
-  {
-    "n": "Ranip Police Station",
-    "t": "police",
-    "c": [
-      23.0806075,
-      72.5779962
-    ]
-  },
-  {
-    "n": "Gita Medical Stores",
-    "t": "pharmacy",
-    "c": [
-      23.0795537,
-      72.5744221
-    ]
-  },
-  {
-    "n": "चिराग़ जवेल्लर्स",
-    "t": "jewelry",
-    "c": [
-      22.9950238,
-      72.6126258
-    ]
-  },
-  {
-    "n": "Cng station",
-    "t": "fuel",
-    "c": [
-      23.1619162,
-      72.5882763
-    ]
-  },
-  {
-    "n": "Tirth",
-    "t": "apartment",
-    "c": [
-      23.0850287,
-      72.5941932
-    ]
-  },
-  {
-    "n": "Ghuma BRTS terminal",
-    "t": "bus_station",
-    "c": [
-      23.0309359,
-      72.4483279
-    ]
-  },
-  {
-    "n": "ATM HDFC Bank",
-    "t": "atm",
-    "c": [
-      23.0317286,
-      72.4580324
-    ]
-  },
-  {
-    "n": "AMTS Ghuma Bus terminal",
-    "t": "bus_station",
-    "c": [
-      23.030556,
-      72.4501878
-    ]
-  },
-  {
-    "n": "Car Wash",
-    "t": "car_wash",
-    "c": [
-      23.0315698,
-      72.4318806
-    ]
-  },
-  {
-    "n": "Josh chemical",
-    "t": "attraction",
-    "c": [
-      23.1006552,
-      72.6827003
-    ]
-  },
-  {
-    "n": "Chandlodiya",
-    "t": "station",
-    "c": [
-      23.0751633,
-      72.5440359
-    ]
-  },
-  {
-    "n": "Gora Ghuma",
-    "t": "station",
-    "c": [
-      23.038673,
-      72.4517314
-    ]
-  },
-  {
-    "n": "Sanand",
-    "t": "station",
-    "c": [
-      23.0238876,
-      72.3851475
-    ]
-  },
-  {
-    "n": "Indian oil CNG n Petrol",
-    "t": "fuel",
-    "c": [
-      23.0292807,
-      72.4750283
-    ]
-  },
-  {
-    "n": "Jalaram Parotha house",
-    "t": "restaurant",
-    "c": [
-      23.0284866,
-      72.4766561
-    ]
-  },
-  {
-    "n": "Suvidhinath",
-    "t": "apartment",
-    "c": [
-      22.9999525,
-      72.5637176
-    ]
-  },
-  {
-    "n": "Radisson Blu",
-    "t": "hotel",
-    "c": [
-      23.0232906,
-      72.5572097
-    ]
-  },
-  {
-    "n": "Just Dial",
-    "t": "apartment",
-    "c": [
-      23.0257057,
-      72.553931
-    ]
-  },
-  {
-    "n": "Approch media",
-    "t": "apartment",
-    "c": [
-      23.0321052,
-      72.5613307
-    ]
-  },
-  {
-    "n": "Hyatt Vastrapore Lake",
-    "t": "hotel",
-    "c": [
-      23.0391529,
-      72.530495
-    ]
-  },
-  {
-    "n": "SSIT (shree Swaminarayan institute of technology)",
-    "t": "college",
-    "c": [
-      23.1149923,
-      72.6301367
-    ]
-  },
-  {
-    "n": "Vrindavan",
-    "t": "restaurant",
-    "c": [
-      23.1333506,
-      72.6334745
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.1952986,
-      72.6146307
-    ]
-  },
-  {
-    "n": "B-Mart Supermarket",
-    "t": "supermarket",
-    "c": [
-      23.1925439,
-      72.6136546
-    ]
-  },
-  {
-    "n": "Khetlaapa Tea Shop",
-    "t": "cafe",
-    "c": [
-      23.1931868,
-      72.6148754
-    ]
-  },
-  {
-    "n": "7 Colours Pan Parlor",
-    "t": "cafe",
-    "c": [
-      23.1950881,
-      72.6146833
-    ]
-  },
-  {
-    "n": "NSIC",
-    "t": "attraction",
-    "c": [
-      23.0410663,
-      72.5680038
-    ]
-  },
-  {
-    "n": "Shrinath Estate",
-    "t": "artwork",
-    "c": [
-      22.9667708,
-      72.5840823
-    ]
-  },
-  {
-    "n": "Bhoomi Textile",
-    "t": "clothes",
-    "c": [
-      22.9678866,
-      72.5834326
-    ]
-  },
-  {
-    "n": "Shree Verai Mataji Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1856304,
-      72.6165686
-    ]
-  },
-  {
-    "n": "Shree Sargesvar Mahadev Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1855819,
-      72.6158267
-    ]
-  },
-  {
-    "n": "Shree Mahakali Mataji Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1872476,
-      72.6157986
-    ]
-  },
-  {
-    "n": "Randheja",
-    "t": "place",
-    "c": [
-      23.2917067,
-      72.6380728
-    ]
-  },
-  {
-    "n": "Adraj Moti",
-    "t": "place",
-    "c": [
-      23.2608245,
-      72.5675726
-    ]
-  },
-  {
-    "n": "Hotel King Palace",
-    "t": "hotel",
-    "c": [
-      23.0639876,
-      72.5813581
-    ]
-  },
-  {
-    "n": "Chicken biryani",
-    "t": "restaurant",
-    "c": [
-      23.0169709,
-      72.5835893
-    ]
-  },
-  {
-    "n": "K.G.N. Chinese Fry Centre",
-    "t": "restaurant",
-    "c": [
-      23.0197975,
-      72.5838568
-    ]
-  },
-  {
-    "n": "Barejadi",
-    "t": "place",
-    "c": [
-      22.8959246,
-      72.6782442
-    ]
-  },
-  {
-    "n": "Indusland Bank",
-    "t": "bank",
-    "c": [
-      22.9950448,
-      72.6022845
-    ]
-  },
-  {
-    "n": "Aarna Hospital",
-    "t": "hospital",
-    "c": [
-      22.995052,
-      72.6023157
-    ]
-  },
-  {
-    "n": "Solitaire Car Studio",
-    "t": "car_wash",
-    "c": [
-      23.0347103,
-      72.5003763
-    ]
-  },
-  {
-    "n": "India Post - Simandar City",
-    "t": "post_office",
-    "c": [
-      23.1890301,
-      72.5758593
-    ]
-  },
-  {
-    "n": "Archer Art Gallery",
-    "t": "gallery",
-    "c": [
-      23.0416175,
-      72.5517858
-    ]
-  },
-  {
-    "n": "K R SONS",
-    "t": "jewelry",
-    "c": [
-      23.0260246,
-      72.5235517
-    ]
-  },
-  {
-    "n": "Jhulasan",
-    "t": "station",
-    "c": [
-      23.3257178,
-      72.4722149
-    ]
-  },
-  {
-    "n": "Saij Sertha Road",
-    "t": "station",
-    "c": [
-      23.2091806,
-      72.5206734
-    ]
-  },
-  {
-    "n": "Sabarmati 'D' cabin",
-    "t": "technical_station",
-    "c": [
-      23.1020824,
-      72.5708291
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "stop",
-    "c": [
-      23.0778134,
-      72.5885153
-    ]
-  },
-  {
-    "n": "Amraiwadi",
-    "t": "stop",
-    "c": [
-      23.0078462,
-      72.6283735
-    ]
-  },
-  {
-    "n": "Vastral",
-    "t": "stop",
-    "c": [
-      23.0034916,
-      72.6476943
-    ]
-  },
-  {
-    "n": "Nirant Cross Roads",
-    "t": "stop",
-    "c": [
-      22.9998991,
-      72.6585088
-    ]
-  },
-  {
-    "n": "Vastral Gam",
-    "t": "stop",
-    "c": [
-      22.9971313,
-      72.6674512
-    ]
-  },
-  {
-    "n": "Creamy Treats",
-    "t": "ice_cream",
-    "c": [
-      23.1063256,
-      72.5968772
-    ]
-  },
-  {
-    "n": "Sardar Vallabhbhai Patel Statue",
-    "t": "artwork",
-    "c": [
-      23.2240825,
-      72.6475653
-    ]
-  },
-  {
-    "n": "Kishan Petroleum",
-    "t": "fuel",
-    "c": [
-      23.1748208,
-      72.6271713
-    ]
-  },
-  {
-    "n": "Sahijpur",
-    "t": "halt",
-    "c": [
-      23.0652172,
-      72.6360457
-    ]
-  },
-  {
-    "n": "Medra",
-    "t": "halt",
-    "c": [
-      23.1286454,
-      72.7045196
-    ]
-  },
-  {
-    "n": "Sabarmati Bridge Cabin",
-    "t": "technical_station",
-    "c": [
-      23.066205,
-      72.5886336
-    ]
-  },
-  {
-    "n": "Sabarmati South Bridge Cabin",
-    "t": "technical_station",
-    "c": [
-      23.0602645,
-      72.5899174
-    ]
-  },
-  {
-    "n": "Sabarmati A Cabin",
-    "t": "vacancy_detection",
-    "c": [
-      23.0504527,
-      72.5924059
-    ]
-  },
-  {
-    "n": "Tintoda",
-    "t": "station",
-    "c": [
-      23.2478004,
-      72.5475066
-    ]
-  },
-  {
-    "n": "Randheja",
-    "t": "station",
-    "c": [
-      23.2971205,
-      72.6338138
-    ]
-  },
-  {
-    "n": "Sonipur Rupal",
-    "t": "halt",
-    "c": [
-      23.2799126,
-      72.6039211
-    ]
-  },
-  {
-    "n": "Unava Vasan",
-    "t": "station",
-    "c": [
-      23.3299972,
-      72.6588512
-    ]
-  },
-  {
-    "n": "Kameshwar School",
-    "t": "school",
-    "c": [
-      23.0282166,
-      72.5271318
-    ]
-  },
-  {
-    "n": "Chhatral",
-    "t": "station",
-    "c": [
-      23.2671459,
-      72.449761
-    ]
-  },
-  {
-    "n": "Anakhol",
-    "t": "station",
-    "c": [
-      23.2764584,
-      72.4100828
-    ]
-  },
-  {
-    "n": "Karan Nagar",
-    "t": "station",
-    "c": [
-      23.2813808,
-      72.3865152
-    ]
-  },
-  {
-    "n": "cabana lounge",
-    "t": "cafe",
-    "c": [
-      23.0355672,
-      72.5061396
-    ]
-  },
-  {
-    "n": "Vaishali bopp tape",
-    "t": "artwork",
-    "c": [
-      22.8938783,
-      72.4540453
-    ]
-  },
-  {
-    "n": "Super packers bopp tape trades",
-    "t": "artwork",
-    "c": [
-      23.0123457,
-      72.6220271
-    ]
-  },
-  {
-    "n": "Carmel Cluster",
-    "t": "apartment",
-    "c": [
-      23.113657,
-      72.551666
-    ]
-  },
-  {
-    "n": "AMUL store",
-    "t": "yes",
-    "c": [
-      23.1262799,
-      72.5392037
-    ]
-  },
-  {
-    "n": "Kankariya",
-    "t": "yard",
-    "c": [
-      23.0095626,
-      72.6068884
-    ]
-  },
-  {
-    "n": "Sabarmati 'F' Cabin",
-    "t": "technical_station",
-    "c": [
-      23.086253,
-      72.5715343
-    ]
-  },
-  {
-    "n": "Chandlodiya 'B'",
-    "t": "station",
-    "c": [
-      23.0807984,
-      72.5408184
-    ]
-  },
-  {
-    "n": "Sanathal",
-    "t": "station",
-    "c": [
-      22.9645191,
-      72.4704112
-    ]
-  },
-  {
-    "n": "Moraiya",
-    "t": "station",
-    "c": [
-      22.9306513,
-      72.4407996
-    ]
-  },
-  {
-    "n": "Matoda",
-    "t": "station",
-    "c": [
-      22.8838171,
-      72.3995579
-    ]
-  },
-  {
-    "n": "SBI",
-    "t": "bank",
-    "c": [
-      23.0132724,
-      72.5298603
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      23.013352,
-      72.5298603
-    ]
-  },
-  {
-    "n": "Murlidhar",
-    "t": "beverages",
-    "c": [
-      23.013976,
-      72.5296525
-    ]
-  },
-  {
-    "n": "cafe13",
-    "t": "beverages",
-    "c": [
-      23.0133426,
-      72.529945
-    ]
-  },
-  {
-    "n": "Himalaya Bakery",
-    "t": "fast_food",
-    "c": [
-      22.9798046,
-      72.5737246
-    ]
-  },
-  {
-    "n": "Noor Mobile Shop",
-    "t": "yes",
-    "c": [
-      22.9789749,
-      72.5719973
-    ]
-  },
-  {
-    "n": "Ahad mobile repair",
-    "t": "yes",
-    "c": [
-      22.9787675,
-      72.5716124
-    ]
-  },
-  {
-    "n": "Pakiza Pan Parlour",
-    "t": "yes",
-    "c": [
-      22.9785959,
-      72.570559
-    ]
-  },
-  {
-    "n": "Chand bakery",
-    "t": "bakery",
-    "c": [
-      22.9795173,
-      72.5734667
-    ]
-  },
-  {
-    "n": "The Gujarat Cancer & Research Institute Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0509351,
-      72.6072747
-    ]
-  },
-  {
-    "n": "Institute of Kidney Disease and Research Centre's Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0499936,
-      72.6017466
-    ]
-  },
-  {
-    "n": "Civil Hospital Blood Bank, Ahmedabad",
-    "t": "blood_bank",
-    "c": [
-      23.0521851,
-      72.6039473
-    ]
-  },
-  {
-    "n": "Cross World Voluntary Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0472552,
-      72.5622377
-    ]
-  },
-  {
-    "n": "Gujarat Blood Bank, Naranpura",
-    "t": "blood_bank",
-    "c": [
-      23.0553948,
-      72.5601871
-    ]
-  },
-  {
-    "n": "Sterling Hospital's Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0488693,
-      72.5313574
-    ]
-  },
-  {
-    "n": "Prathama Blood Centre",
-    "t": "blood_bank",
-    "c": [
-      23.0062053,
-      72.5417885
-    ]
-  },
-  {
-    "n": "Dr. Jivraj Mehta Smarak Health Foundation Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0086532,
-      72.5432986
-    ]
-  },
-  {
-    "n": "V. S. Hospital Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0193231,
-      72.570869
-    ]
-  },
-  {
-    "n": "Gujarat Blood Bank, Paldi",
-    "t": "blood_bank",
-    "c": [
-      23.0165347,
-      72.5663817
-    ]
-  },
-  {
-    "n": "Indian Red Cross Society Blood Bank, Ahmedabad",
-    "t": "blood_bank",
-    "c": [
-      23.012315,
-      72.5579515
-    ]
-  },
-  {
-    "n": "Shraddhadeep Pathology Lab and Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.2269598,
-      72.6465181
-    ]
-  },
-  {
-    "n": "General Hospital Blood Bank, Sola",
-    "t": "blood_bank",
-    "c": [
-      23.0829395,
-      72.5247699
-    ]
-  },
-  {
-    "n": "Maha Gujarat Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      22.9975368,
-      72.6024306
-    ]
-  },
-  {
-    "n": "L. G. Hospital Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      22.9995614,
-      72.6050511
-    ]
-  },
-  {
-    "n": "Help Voluntary Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0001213,
-      72.6047862
-    ]
-  },
-  {
-    "n": "GUJARAT CANCER MEDICAL COLLEGE's Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0391891,
-      72.6105738
-    ]
-  },
-  {
-    "n": "Smt. Shardaben Hospital Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0330048,
-      72.6107548
-    ]
-  },
-  {
-    "n": "Adarsh Pathology Laboratory and Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.0377242,
-      72.6301351
-    ]
-  },
-  {
-    "n": "White Cross Blood Bank, Naroda",
-    "t": "blood_bank",
-    "c": [
-      23.065027,
-      72.6426664
-    ]
-  },
-  {
-    "n": "Apollo Hospital International Limited Blood Bank",
-    "t": "blood_bank",
-    "c": [
-      23.1095362,
-      72.6260528
-    ]
-  },
-  {
-    "n": "General Hospital Blood Bank, Ahmedabad",
-    "t": "blood_bank",
-    "c": [
-      23.0280519,
-      72.6237971
-    ]
-  },
-  {
-    "n": "Visa Hanuman",
-    "t": "place_of_worship",
-    "c": [
-      23.0228973,
-      72.5937955
-    ]
-  },
-  {
-    "n": "Military Hospital Blood Bank, Ahmedabad",
-    "t": "blood_bank",
-    "c": [
-      23.0571162,
-      72.6120248
-    ]
-  },
-  {
-    "n": "Moinuddin Chisti Mosque",
-    "t": "place_of_worship",
-    "c": [
-      23.0601961,
-      72.5883445
-    ]
-  },
-  {
-    "n": "Samarpan General Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.1053006,
-      72.5254109
-    ]
-  },
-  {
-    "n": "Shree Bharti Vallabh Hospital",
-    "t": "hospital",
-    "c": [
-      23.0495869,
-      72.5928806
-    ]
-  },
-  {
-    "n": "Kunal Medical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9982535,
-      72.6250631
-    ]
-  },
-  {
-    "n": "Ortho Kids Clinic",
-    "t": "clinic",
-    "c": [
-      23.018609,
-      72.5297897
-    ]
-  },
-  {
-    "n": "Nandan Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.052184,
-      72.5339005
-    ]
-  },
-  {
-    "n": "Kalrav Children Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0501988,
-      72.5374953
-    ]
-  },
-  {
-    "n": "Cornea Foundation Hospital",
-    "t": "hospital",
-    "c": [
-      23.0461279,
-      72.5364487
-    ]
-  },
-  {
-    "n": "Prathna Surgical And Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.056598,
-      72.6411603
-    ]
-  },
-  {
-    "n": "Arihant Fracture and Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0133094,
-      72.545561
-    ]
-  },
-  {
-    "n": "Chandrabhan Hospital and Gynac Institute",
-    "t": "hospital",
-    "c": [
-      23.0499504,
-      72.5338505
-    ]
-  },
-  {
-    "n": "Jeevandeep Hospital, Sardanagar",
-    "t": "hospital",
-    "c": [
-      23.0856728,
-      72.6335469
-    ]
-  },
-  {
-    "n": "Jagmohan Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0383141,
-      72.567755
-    ]
-  },
-  {
-    "n": "Vasudha Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0834466,
-      72.5895064
-    ]
-  },
-  {
-    "n": "Dhwani General Hospital, Nursing Home and Materity Home",
-    "t": "hospital",
-    "c": [
-      23.0146498,
-      72.6448899
-    ]
-  },
-  {
-    "n": "Kakadiya Hospital",
-    "t": "hospital",
-    "c": [
-      23.0401061,
-      72.6302853
-    ]
-  },
-  {
-    "n": "Samarpan Maternity And Urosurgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0506982,
-      72.5157067
-    ]
-  },
-  {
-    "n": "Sankalp Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0052925,
-      72.5372402
-    ]
-  },
-  {
-    "n": "Suvan Eye Care",
-    "t": "hospital",
-    "c": [
-      23.0577024,
-      72.6369452
-    ]
-  },
-  {
-    "n": "Matrupooja Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.9745791,
-      72.6024091
-    ]
-  },
-  {
-    "n": "Shaishav Children Hospital And Neonatal Care Unit",
-    "t": "hospital",
-    "c": [
-      23.0034352,
-      72.5187524
-    ]
-  },
-  {
-    "n": "Mehta Hospital, Siddhachal",
-    "t": "hospital",
-    "c": [
-      23.047633,
-      72.5258862
-    ]
-  },
-  {
-    "n": "Lifecare Emergency Centre",
-    "t": "hospital",
-    "c": [
-      23.0333194,
-      72.5789867
-    ]
-  },
-  {
-    "n": "Bavishi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0133482,
-      72.5641099
-    ]
-  },
-  {
-    "n": "Poojan Children Hospital And Neonatal Care Centre",
-    "t": "hospital",
-    "c": [
-      23.072936,
-      72.5591491
-    ]
-  },
-  {
-    "n": "Shanti Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0241738,
-      72.5295308
-    ]
-  },
-  {
-    "n": "Vinayak Orthopaedic Hospital, Pathika S.T. Stand",
-    "t": "hospital",
-    "c": [
-      23.2150357,
-      72.6428381
-    ]
-  },
-  {
-    "n": "Cutis Cosmetic Plastic Surgery Centre",
-    "t": "hospital",
-    "c": [
-      23.0589018,
-      72.537851
-    ]
-  },
-  {
-    "n": "Rathi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0228001,
-      72.5261003
-    ]
-  },
-  {
-    "n": "Minal Infertility Clinic and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0519495,
-      72.5608003
-    ]
-  },
-  {
-    "n": "Raj Nursing Home, Ahmedabad",
-    "t": "clinic",
-    "c": [
-      23.0524295,
-      72.6002191
-    ]
-  },
-  {
-    "n": "Navkar Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0486991,
-      72.5665131
-    ]
-  },
-  {
-    "n": "Navjyot Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0575049,
-      72.5703567
-    ]
-  },
-  {
-    "n": "Mamta Children Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2448913,
-      72.6493518
-    ]
-  },
-  {
-    "n": "Aarna Super Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.014477,
-      72.5597177
-    ]
-  },
-  {
-    "n": "Shalin Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0130378,
-      72.5456992
-    ]
-  },
-  {
-    "n": "Talsania Clinic",
-    "t": "clinic",
-    "c": [
-      23.0178468,
-      72.5582948
-    ]
-  },
-  {
-    "n": "Samata Hospital Pvt.Ltd",
-    "t": "hospital",
-    "c": [
-      23.0827039,
-      72.5469075
-    ]
-  },
-  {
-    "n": "Goenka Hospital- Piplaj,Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.326277,
-      72.6835687
-    ]
-  },
-  {
-    "n": "Community Health Centre, Singarva",
-    "t": "clinic",
-    "c": [
-      23.0252575,
-      72.6897398
-    ]
-  },
-  {
-    "n": "Amijeet Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.0731324,
-      72.5595813
-    ]
-  },
-  {
-    "n": "Shreeji Orthopaedic And Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0471787,
-      72.5333127
-    ]
-  },
-  {
-    "n": "Anand Hospital and Multispeciality",
-    "t": "hospital",
-    "c": [
-      23.0459742,
-      72.6406024
-    ]
-  },
-  {
-    "n": "Shivam Orthopaedic and Gynec Hospital",
-    "t": "hospital",
-    "c": [
-      23.0363111,
-      72.5325295
-    ]
-  },
-  {
-    "n": "Satyam Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.1148697,
-      72.5838657
-    ]
-  },
-  {
-    "n": "Kadam Maternity Home and Sonography Clinic",
-    "t": "clinic",
-    "c": [
-      23.0061658,
-      72.5959302
-    ]
-  },
-  {
-    "n": "Aakshardeep Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0324778,
-      72.5245567
-    ]
-  },
-  {
-    "n": "Maruti Orthopedic Hospital, Nava Vadaj",
-    "t": "hospital",
-    "c": [
-      23.0674244,
-      72.5611098
-    ]
-  },
-  {
-    "n": "Chetna Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.0467529,
-      72.5695668
-    ]
-  },
-  {
-    "n": "Akshardeep Orthopaedic Hospital, Shahibaug",
-    "t": "hospital",
-    "c": [
-      23.0539474,
-      72.5955185
-    ]
-  },
-  {
-    "n": "Tapan Hospital Pvt Ltd",
-    "t": "hospital",
-    "c": [
-      23.0360347,
-      72.6297381
-    ]
-  },
-  {
-    "n": "Udit Hospital Multi Speciality",
-    "t": "hospital",
-    "c": [
-      23.0502539,
-      72.5209209
-    ]
-  },
-  {
-    "n": "Saumya Children Hospital and Neonatal Care Center",
-    "t": "hospital",
-    "c": [
-      23.0217867,
-      72.5420675
-    ]
-  },
-  {
-    "n": "Life Care Institute Of Medical Sciences Research Hospital",
-    "t": "hospital",
-    "c": [
-      23.0474527,
-      72.5616422
-    ]
-  },
-  {
-    "n": "Vanza Hospital",
-    "t": "hospital",
-    "c": [
-      23.0307499,
-      72.4740118
-    ]
-  },
-  {
-    "n": "Niyati Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0201192,
-      72.5615162
-    ]
-  },
-  {
-    "n": "Metalia Hospital and ICCU, Diamond Market",
-    "t": "hospital",
-    "c": [
-      23.0361821,
-      72.6297938
-    ]
-  },
-  {
-    "n": "Chitrakut Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0352325,
-      72.6254641
-    ]
-  },
-  {
-    "n": "Jivansudha Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0487003,
-      72.6059912
-    ]
-  },
-  {
-    "n": "Marengo CIMS Hospital",
-    "t": "hospital",
-    "c": [
-      23.0700266,
-      72.5173965
-    ]
-  },
-  {
-    "n": "Sneh Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0024291,
-      72.5542313
-    ]
-  },
-  {
-    "n": "Dr Sanjay Gandhi Hospital",
-    "t": "hospital",
-    "c": [
-      23.02741,
-      72.5411409
-    ]
-  },
-  {
-    "n": "Om Pediatric and Neonatal Criticare Hospital",
-    "t": "hospital",
-    "c": [
-      23.0997283,
-      72.5914751
-    ]
-  },
-  {
-    "n": "Priyal Hospital",
-    "t": "hospital",
-    "c": [
-      23.0605503,
-      72.6644231
-    ]
-  },
-  {
-    "n": "Anand Multi Speciality Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0551196,
-      72.5975604
-    ]
-  },
-  {
-    "n": "Dr Rupesh Shah Killol Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0396088,
-      72.5659485
-    ]
-  },
-  {
-    "n": "Kalyani Nursing Home and Sonography Clinic",
-    "t": "clinic",
-    "c": [
-      23.1022078,
-      72.571388
-    ]
-  },
-  {
-    "n": "Jeevandeep Hospital, Shashibaug",
-    "t": "hospital",
-    "c": [
-      23.0494136,
-      72.5906771
-    ]
-  },
-  {
-    "n": "Naresh Hospital",
-    "t": "hospital",
-    "c": [
-      23.0034167,
-      72.518633
-    ]
-  },
-  {
-    "n": "Shraddha Surgical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0482276,
-      72.5333825
-    ]
-  },
-  {
-    "n": "Baps Yogiji Maharaj Hospital",
-    "t": "hospital",
-    "c": [
-      23.0462013,
-      72.5887862
-    ]
-  },
-  {
-    "n": "Gynaecare Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0134377,
-      72.5265187
-    ]
-  },
-  {
-    "n": "Rhythm Cardio Pulmonory Care Centre and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0521189,
-      72.5608045
-    ]
-  },
-  {
-    "n": "Aarti Surgical Nursing Home",
-    "t": "hospital",
-    "c": [
-      22.9960097,
-      72.6121724
-    ]
-  },
-  {
-    "n": "Navkar Ear Nose Throat Hospital",
-    "t": "hospital",
-    "c": [
-      23.0083964,
-      72.561315
-    ]
-  },
-  {
-    "n": "Gitanjali Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0738176,
-      72.6595862
-    ]
-  },
-  {
-    "n": "Shilp E.N.T Clinic and Hospital",
-    "t": "hospital",
-    "c": [
-      23.1089581,
-      72.5930405
-    ]
-  },
-  {
-    "n": "Shreeji Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0294544,
-      72.4747232
-    ]
-  },
-  {
-    "n": "Shivam Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0730267,
-      72.6528769
-    ]
-  },
-  {
-    "n": "Parimal Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0172667,
-      72.5577027
-    ]
-  },
-  {
-    "n": "Hemant Hospital and Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.2397411,
-      72.5008647
-    ]
-  },
-  {
-    "n": "Netra Jyoti Eye and Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.1093376,
-      72.588505
-    ]
-  },
-  {
-    "n": "Shrey Hospital",
-    "t": "hospital",
-    "c": [
-      23.0376566,
-      72.5647707
-    ]
-  },
-  {
-    "n": "Apex Heart Institute",
-    "t": "hospital",
-    "c": [
-      23.0457442,
-      72.5139306
-    ]
-  },
-  {
-    "n": "Het Eye Care",
-    "t": "hospital",
-    "c": [
-      23.0085551,
-      72.5625072
-    ]
-  },
-  {
-    "n": "Utkarsh Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.1078991,
-      72.5783663
-    ]
-  },
-  {
-    "n": "Hemato-Oncology Clinic",
-    "t": "clinic",
-    "c": [
-      23.0402628,
-      72.5598451
-    ]
-  },
-  {
-    "n": "Tilak Hospital (Multispeciality), Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0334255,
-      72.6222763
-    ]
-  },
-  {
-    "n": "Hi Tech Hospital",
-    "t": "hospital",
-    "c": [
-      23.2054057,
-      72.6336991
-    ]
-  },
-  {
-    "n": "Sagar Orthopaedic Hospital, Bapunagar",
-    "t": "hospital",
-    "c": [
-      23.0362408,
-      72.630339
-    ]
-  },
-  {
-    "n": "Kalrav Nenotal And Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0389968,
-      72.6365779
-    ]
-  },
-  {
-    "n": "Savalia Hospital, (Dr. Anjana J Savalia)",
-    "t": "doctors",
-    "c": [
-      23.0333438,
-      72.6377883
-    ]
-  },
-  {
-    "n": "Hina Maternity Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.056809,
-      72.5450407
-    ]
-  },
-  {
-    "n": "Panchshil Hospital",
-    "t": "hospital",
-    "c": [
-      23.0843348,
-      72.5919754
-    ]
-  },
-  {
-    "n": "Smruti Eye Hospital",
-    "t": "clinic",
-    "c": [
-      23.0395468,
-      72.6302717
-    ]
-  },
-  {
-    "n": "Welcare Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0453225,
-      72.5623058
-    ]
-  },
-  {
-    "n": "Shivam Eye Hospital",
-    "t": "clinic",
-    "c": [
-      22.9994009,
-      72.6359743
-    ]
-  },
-  {
-    "n": "Arpan Newborncare Centre",
-    "t": "hospital",
-    "c": [
-      23.0411016,
-      72.5474321
-    ]
-  },
-  {
-    "n": "Sheth Hospital and Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.0023106,
-      72.554928
-    ]
-  },
-  {
-    "n": "Shubham Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0217991,
-      72.645708
-    ]
-  },
-  {
-    "n": "Chhaya Maternity Nursing Home",
-    "t": "clinic",
-    "c": [
-      22.9798599,
-      72.599806
-    ]
-  },
-  {
-    "n": "Mangeet Medical Nursing Home and Heart Care",
-    "t": "clinic",
-    "c": [
-      23.0187491,
-      72.5542206
-    ]
-  },
-  {
-    "n": "Vasundhara Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0348264,
-      72.6252736
-    ]
-  },
-  {
-    "n": "Shridhaj Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0057708,
-      72.5330586
-    ]
-  },
-  {
-    "n": "Clear Vision Eye Hospital (Unit 2)",
-    "t": "hospital",
-    "c": [
-      23.026235,
-      72.5252219
-    ]
-  },
-  {
-    "n": "Jatan Children Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0664632,
-      72.5628076
-    ]
-  },
-  {
-    "n": "Pulse Iccu and Hospital",
-    "t": "hospital",
-    "c": [
-      23.0604581,
-      72.566667
-    ]
-  },
-  {
-    "n": "Dr. Kaushik Vaidhya Medical Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0567189,
-      72.5449233
-    ]
-  },
-  {
-    "n": "Shree Raj Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0461853,
-      72.5326094
-    ]
-  },
-  {
-    "n": "Lekhadia Hospital",
-    "t": "hospital",
-    "c": [
-      23.0042154,
-      72.5557615
-    ]
-  },
-  {
-    "n": "Odhav Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0123687,
-      72.6450308
-    ]
-  },
-  {
-    "n": "Royal Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0306956,
-      72.4726787
-    ]
-  },
-  {
-    "n": "Ami-Sagar Hospital",
-    "t": "hospital",
-    "c": [
-      23.0686632,
-      72.5667344
-    ]
-  },
-  {
-    "n": "Amijyot Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0074188,
-      72.5589721
-    ]
-  },
-  {
-    "n": "Khara Fracture and Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0826952,
-      72.5887057
-    ]
-  },
-  {
-    "n": "Dr. Dilip Modi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0285678,
-      72.5714216
-    ]
-  },
-  {
-    "n": "Ratnam Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0082903,
-      72.5595085
-    ]
-  },
-  {
-    "n": "Navjivan Orthopaedic and Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.0536919,
-      72.6427073
-    ]
-  },
-  {
-    "n": "Akshar Surgical Hospital, Maninagar",
-    "t": "hospital",
-    "c": [
-      22.9950715,
-      72.6075442
-    ]
-  },
-  {
-    "n": "Synergy Neonatal and Pediatric Centre",
-    "t": "hospital",
-    "c": [
-      22.9957344,
-      72.6082537
-    ]
-  },
-  {
-    "n": "Anand Surgical Hospital Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0549888,
-      72.630925
-    ]
-  },
-  {
-    "n": "Navneet Memorial Hospital",
-    "t": "hospital",
-    "c": [
-      23.0309628,
-      72.561022
-    ]
-  },
-  {
-    "n": "Chandandwar Hospital",
-    "t": "hospital",
-    "c": [
-      23.0475378,
-      72.5265107
-    ]
-  },
-  {
-    "n": "Jhanvi Fracture and Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      22.988069,
-      72.6053086
-    ]
-  },
-  {
-    "n": "Chandramani Hospital",
-    "t": "hospital",
-    "c": [
-      23.0488268,
-      72.5948212
-    ]
-  },
-  {
-    "n": "Chaturbhai Mavawala Kidney Hospital and Laparoscopic",
-    "t": "hospital",
-    "c": [
-      23.0366258,
-      72.5699088
-    ]
-  },
-  {
-    "n": "Abhishek Hospital and Heart Centre",
-    "t": "hospital",
-    "c": [
-      22.9995355,
-      72.6079452
-    ]
-  },
-  {
-    "n": "Dr.Atul Shah Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.061092,
-      72.535484
-    ]
-  },
-  {
-    "n": "Gandhi Uro Care",
-    "t": "hospital",
-    "c": [
-      23.0165285,
-      72.5663348
-    ]
-  },
-  {
-    "n": "Dhwani Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0222866,
-      72.5941667
-    ]
-  },
-  {
-    "n": "Umiya Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.059151,
-      72.5507015
-    ]
-  },
-  {
-    "n": "Sannidhya Hospital",
-    "t": "hospital",
-    "c": [
-      23.0183023,
-      72.5626011
-    ]
-  },
-  {
-    "n": "Jankalyan Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0013354,
-      72.5905041
-    ]
-  },
-  {
-    "n": "Dhruv Health Care",
-    "t": "clinic",
-    "c": [
-      22.9925296,
-      72.6318021
-    ]
-  },
-  {
-    "n": "Livewell Pain & Spine Hospital",
-    "t": "hospital",
-    "c": [
-      23.0456264,
-      72.5420791
-    ]
-  },
-  {
-    "n": "Tulip Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.020171,
-      72.5189468
-    ]
-  },
-  {
-    "n": "Matulya ENT Clinic",
-    "t": "clinic",
-    "c": [
-      23.0200451,
-      72.5298192
-    ]
-  },
-  {
-    "n": "Parimal Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9997731,
-      72.6090623
-    ]
-  },
-  {
-    "n": "Jyoti Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.0221879,
-      72.5385243
-    ]
-  },
-  {
-    "n": "Centre For Sight, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0328801,
-      72.5554597
-    ]
-  },
-  {
-    "n": "Jyoti Eye Hospital- Phaco Laser Centre",
-    "t": "hospital",
-    "c": [
-      23.0121836,
-      72.5589976
-    ]
-  },
-  {
-    "n": "Dr Ajay Praful Munshi Surgical Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0012243,
-      72.5601871
-    ]
-  },
-  {
-    "n": "Ratan Hospital",
-    "t": "hospital",
-    "c": [
-      23.000933,
-      72.595249
-    ]
-  },
-  {
-    "n": "Pooja Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0562136,
-      72.6207709
-    ]
-  },
-  {
-    "n": "Shilp Orthopaedics And Trauma Centre",
-    "t": "hospital",
-    "c": [
-      22.9830966,
-      72.6028711
-    ]
-  },
-  {
-    "n": "Shashvat Child Care",
-    "t": "clinic",
-    "c": [
-      22.9910938,
-      72.6174791
-    ]
-  },
-  {
-    "n": "Sardar Hosital",
-    "t": "hospital",
-    "c": [
-      22.9990899,
-      72.6009165
-    ]
-  },
-  {
-    "n": "Clear Vision Eye Hospital (Unit 3)",
-    "t": "hospital",
-    "c": [
-      23.0001972,
-      72.6048513
-    ]
-  },
-  {
-    "n": "Riddhi Medical Nursing Home",
-    "t": "clinic",
-    "c": [
-      22.993832,
-      72.6037985
-    ]
-  },
-  {
-    "n": "Kothari Onco Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      22.9961937,
-      72.6038629
-    ]
-  },
-  {
-    "n": "Nilkanth Hospital",
-    "t": "hospital",
-    "c": [
-      22.9914752,
-      72.611707
-    ]
-  },
-  {
-    "n": "Ansuya General Hospital",
-    "t": "hospital",
-    "c": [
-      22.9906258,
-      72.6125311
-    ]
-  },
-  {
-    "n": "Aastha Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9979479,
-      72.6109077
-    ]
-  },
-  {
-    "n": "Ahmedabad Medical Centre",
-    "t": "hospital",
-    "c": [
-      22.9957122,
-      72.6118974
-    ]
-  },
-  {
-    "n": "Dr Sunil Shah's Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.9968677,
-      72.6037475
-    ]
-  },
-  {
-    "n": "Kamal Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9947147,
-      72.6119833
-    ]
-  },
-  {
-    "n": "Manoramya Children Hospital and Neonatal Centre",
-    "t": "hospital",
-    "c": [
-      22.9956326,
-      72.6039098
-    ]
-  },
-  {
-    "n": "Lavingia Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      22.9922814,
-      72.6059188
-    ]
-  },
-  {
-    "n": "Nidhi Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.061941,
-      72.5518066
-    ]
-  },
-  {
-    "n": "Modi Eye Care",
-    "t": "clinic",
-    "c": [
-      23.0578438,
-      72.5497999
-    ]
-  },
-  {
-    "n": "Panchal Urology Centre, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0437233,
-      72.5501624
-    ]
-  },
-  {
-    "n": "Hari Urosurgical Hospital and Andrology Centre",
-    "t": "hospital",
-    "c": [
-      23.0381253,
-      72.5591853
-    ]
-  },
-  {
-    "n": "Usha - Deep Hospital and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0522086,
-      72.5598143
-    ]
-  },
-  {
-    "n": "Bhavasar Eye Hospital and Maternity Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0086507,
-      72.5485202
-    ]
-  },
-  {
-    "n": "Devi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0559588,
-      72.5397232
-    ]
-  },
-  {
-    "n": "Shruti Maternity and Surgical Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0566239,
-      72.5448717
-    ]
-  },
-  {
-    "n": "Kaizen Hospital",
-    "t": "hospital",
-    "c": [
-      23.0469757,
-      72.5436849
-    ]
-  },
-  {
-    "n": "Milan Orthopaedic and Fracture Hospital",
-    "t": "hospital",
-    "c": [
-      23.0462186,
-      72.5338653
-    ]
-  },
-  {
-    "n": "Aroma Womens Hospital",
-    "t": "hospital",
-    "c": [
-      23.0544607,
-      72.53364
-    ]
-  },
-  {
-    "n": "Jain Hospital And Icu, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0470491,
-      72.533298
-    ]
-  },
-  {
-    "n": "Shreekrishna Hospital and Health Care Centre",
-    "t": "hospital",
-    "c": [
-      23.0583588,
-      72.533251
-    ]
-  },
-  {
-    "n": "Raghudeep Eye Clinic",
-    "t": "clinic",
-    "c": [
-      23.0469763,
-      72.5276975
-    ]
-  },
-  {
-    "n": "P.N.Desai Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0497418,
-      72.531753
-    ]
-  },
-  {
-    "n": "Jaydeep Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0474249,
-      72.5505593
-    ]
-  },
-  {
-    "n": "Sharda Eye Hospital Phaco And Laser Centre - Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0500997,
-      72.5338753
-    ]
-  },
-  {
-    "n": "Shantnam Eye Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.0456349,
-      72.5419961
-    ]
-  },
-  {
-    "n": "Smruti Fracture Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0463111,
-      72.5345345
-    ]
-  },
-  {
-    "n": "Rajvee Ortho Spine and Child Neuro Hospital",
-    "t": "hospital",
-    "c": [
-      23.0455787,
-      72.5418225
-    ]
-  },
-  {
-    "n": "Kidney And Urology Hospital",
-    "t": "hospital",
-    "c": [
-      23.0492285,
-      72.5334294
-    ]
-  },
-  {
-    "n": "Neil Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0529941,
-      72.5305755
-    ]
-  },
-  {
-    "n": "Surveen Children Hospital And Vaccination Centre",
-    "t": "hospital",
-    "c": [
-      23.0553553,
-      72.5209102
-    ]
-  },
-  {
-    "n": "Avataran Eye Hospital and Oculoplasty Clinic",
-    "t": "hospital",
-    "c": [
-      23.0371812,
-      72.522199
-    ]
-  },
-  {
-    "n": "Akshay Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0311411,
-      72.5271638
-    ]
-  },
-  {
-    "n": "Samdev Urology and Surgery Clinic",
-    "t": "clinic",
-    "c": [
-      23.0402999,
-      72.5583807
-    ]
-  },
-  {
-    "n": "Nova Pulse Ivf Clinic Ahmedabad Pvt.Ltd.",
-    "t": "clinic",
-    "c": [
-      23.0385165,
-      72.5585751
-    ]
-  },
-  {
-    "n": "Aalok Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0481314,
-      72.5716656
-    ]
-  },
-  {
-    "n": "Dr. Manish Ravals Hospital",
-    "t": "hospital",
-    "c": [
-      23.0542867,
-      72.5720197
-    ]
-  },
-  {
-    "n": "Harsh Neurosurgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0541596,
-      72.5720304
-    ]
-  },
-  {
-    "n": "Bodycare Orthopaedic and Trauma Hospital",
-    "t": "hospital",
-    "c": [
-      23.0542275,
-      72.5720505
-    ]
-  },
-  {
-    "n": "Shalin Eyecare Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0472984,
-      72.5622028
-    ]
-  },
-  {
-    "n": "Devasya Kidney and Multi speciality Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0575728,
-      72.5703634
-    ]
-  },
-  {
-    "n": "Manshi Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0670629,
-      72.5621612
-    ]
-  },
-  {
-    "n": "Vardan Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0728484,
-      72.5590418
-    ]
-  },
-  {
-    "n": "Kumud Heart Hospital and Medical Nursing Home, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0606194,
-      72.5578952
-    ]
-  },
-  {
-    "n": "Matruchhaya Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0584236,
-      72.5594985
-    ]
-  },
-  {
-    "n": "Neo Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0643212,
-      72.5500202
-    ]
-  },
-  {
-    "n": "Aastha Orthopaedic Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0296366,
-      72.4742572
-    ]
-  },
-  {
-    "n": "Aarambh Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0591455,
-      72.5558715
-    ]
-  },
-  {
-    "n": "Sanghvi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0584884,
-      72.5554725
-    ]
-  },
-  {
-    "n": "Riddhi Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.0584551,
-      72.5555255
-    ]
-  },
-  {
-    "n": "Pruthvi Medical Nursing Home and Heart Centre",
-    "t": "clinic",
-    "c": [
-      23.0477513,
-      72.5626641
-    ]
-  },
-  {
-    "n": "Lady Care Womens Hospital Child Care",
-    "t": "hospital",
-    "c": [
-      23.0538437,
-      72.5476894
-    ]
-  },
-  {
-    "n": "Ankur Superspeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0585304,
-      72.5562523
-    ]
-  },
-  {
-    "n": "Kirenben Maternity And Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.02251,
-      72.5117853
-    ]
-  },
-  {
-    "n": "Parth Maternity and Medical Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0542201,
-      72.6429051
-    ]
-  },
-  {
-    "n": "Jeel Children Hospital And Neonatal and Vaccination Center",
-    "t": "hospital",
-    "c": [
-      23.0549308,
-      72.6008186
-    ]
-  },
-  {
-    "n": "Sanjivani Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2324833,
-      72.6686785
-    ]
-  },
-  {
-    "n": "Krishana Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2219327,
-      72.7287599
-    ]
-  },
-  {
-    "n": "Divya Jeevan Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0127168,
-      72.6389033
-    ]
-  },
-  {
-    "n": "Kalpana Maternity and Nursing Home, Ahmedabad",
-    "t": "clinic",
-    "c": [
-      23.0636536,
-      72.5310852
-    ]
-  },
-  {
-    "n": "Sanket Children Hospial",
-    "t": "hospital",
-    "c": [
-      23.0073805,
-      72.5589064
-    ]
-  },
-  {
-    "n": "Sivmm Kidney Hospital",
-    "t": "hospital",
-    "c": [
-      23.0834799,
-      72.5912216
-    ]
-  },
-  {
-    "n": "U. N.Mehta Institute Of Cardiology and Research Centre",
-    "t": "hospital",
-    "c": [
-      23.0527257,
-      72.6013067
-    ]
-  },
-  {
-    "n": "Shreeji Neonatal and Child Care",
-    "t": "hospital",
-    "c": [
-      23.0544261,
-      72.5959396
-    ]
-  },
-  {
-    "n": "Sharda Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0870576,
-      72.5920974
-    ]
-  },
-  {
-    "n": "Urva Children Hospital and Neonatal Care",
-    "t": "hospital",
-    "c": [
-      23.0133822,
-      72.5264731
-    ]
-  },
-  {
-    "n": "Arthro Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.0405047,
-      72.5211865
-    ]
-  },
-  {
-    "n": "Kheteswar Medical Educational and Research Centre Hospital",
-    "t": "hospital",
-    "c": [
-      23.0471775,
-      72.5654282
-    ]
-  },
-  {
-    "n": "Shail Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0521364,
-      72.5609992
-    ]
-  },
-  {
-    "n": "Shah Hospital - Vadaj",
-    "t": "hospital",
-    "c": [
-      23.052411,
-      72.5697197
-    ]
-  },
-  {
-    "n": "Sarthak Orthopaedic Hospital, Parimal Crosssing",
-    "t": "hospital",
-    "c": [
-      23.0194415,
-      72.5586167
-    ]
-  },
-  {
-    "n": "Dhruvi ENT Hospital",
-    "t": "hospital",
-    "c": [
-      23.0872193,
-      72.5922891
-    ]
-  },
-  {
-    "n": "Sanand Janta Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.9872616,
-      72.3812664
-    ]
-  },
-  {
-    "n": "Sarvamangal Women Hospital",
-    "t": "hospital",
-    "c": [
-      23.0134142,
-      72.5304092
-    ]
-  },
-  {
-    "n": "Stavya Spine Hospital and Research Institute",
-    "t": "hospital",
-    "c": [
-      23.0259277,
-      72.5660652
-    ]
-  },
-  {
-    "n": "Vatsalya Maternity Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0344821,
-      72.5212294
-    ]
-  },
-  {
-    "n": "Kothari Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0855562,
-      72.6305442
-    ]
-  },
-  {
-    "n": "Gurukrupa Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0604405,
-      72.5352037
-    ]
-  },
-  {
-    "n": "Laxmi Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0283086,
-      72.4775523
-    ]
-  },
-  {
-    "n": "Navkar Children Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0162743,
-      72.5298151
-    ]
-  },
-  {
-    "n": "Dr Chirag M Desai Eye Care",
-    "t": "hospital",
-    "c": [
-      23.0088754,
-      72.5623262
-    ]
-  },
-  {
-    "n": "Mukund Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.2157197,
-      72.6491037
-    ]
-  },
-  {
-    "n": "Bopal Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0315422,
-      72.4717694
-    ]
-  },
-  {
-    "n": "Mother's Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0526874,
-      72.549178
-    ]
-  },
-  {
-    "n": "Nanavati Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.0034068,
-      72.518924
-    ]
-  },
-  {
-    "n": "Yashdeep Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.2327889,
-      72.6585478
-    ]
-  },
-  {
-    "n": "Vaishali Hospital",
-    "t": "hospital",
-    "c": [
-      23.0283536,
-      72.4773833
-    ]
-  },
-  {
-    "n": "Vatsalya Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.2423264,
-      72.4965122
-    ]
-  },
-  {
-    "n": "Mahalaxmi General and Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.239823,
-      72.4990569
-    ]
-  },
-  {
-    "n": "Gujarat Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0045749,
-      72.6386267
-    ]
-  },
-  {
-    "n": "Aadya Eye and Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0619138,
-      72.6398085
-    ]
-  },
-  {
-    "n": "Karnavati Hospital Pvt. Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0217016,
-      72.5725166
-    ]
-  },
-  {
-    "n": "Narayani ENT Clinic",
-    "t": "clinic",
-    "c": [
-      23.2147921,
-      72.642971
-    ]
-  },
-  {
-    "n": "Navjeevan Doctor House",
-    "t": "hospital",
-    "c": [
-      22.9867393,
-      72.3808788
-    ]
-  },
-  {
-    "n": "Gayathri Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.1018186,
-      72.6659513
-    ]
-  },
-  {
-    "n": "Dev Hospital, Vasna",
-    "t": "hospital",
-    "c": [
-      23.0060128,
-      72.5447845
-    ]
-  },
-  {
-    "n": "Dr Praful Munishi's Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0197773,
-      72.5653967
-    ]
-  },
-  {
-    "n": "Rukshmani Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0518255,
-      72.6416056
-    ]
-  },
-  {
-    "n": "Sparsh Orthopedic Oncology Clinic",
-    "t": "clinic",
-    "c": [
-      23.0231938,
-      72.5699329
-    ]
-  },
-  {
-    "n": "Ila Maternity Hospital - Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2318942,
-      72.6500317
-    ]
-  },
-  {
-    "n": "Ratan Deep Surgical And Endoscopy Clinic",
-    "t": "clinic",
-    "c": [
-      22.9990078,
-      72.6082449
-    ]
-  },
-  {
-    "n": "Sanket Children's Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0379081,
-      72.6442704
-    ]
-  },
-  {
-    "n": "Hariom Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.999875,
-      72.6575299
-    ]
-  },
-  {
-    "n": "Neelkamal Hospital Pvt Ltd (Pooja Hospital)",
-    "t": "hospital",
-    "c": [
-      23.0838969,
-      72.5912485
-    ]
-  },
-  {
-    "n": "Trupti Hospital, Saijpur",
-    "t": "hospital",
-    "c": [
-      23.0638912,
-      72.6422949
-    ]
-  },
-  {
-    "n": "Kalrav Children Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2321814,
-      72.6539639
-    ]
-  },
-  {
-    "n": "Deep Urosurgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0454856,
-      72.5623074
-    ]
-  },
-  {
-    "n": "Sannidhya Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0060905,
-      72.5557816
-    ]
-  },
-  {
-    "n": "Karnavati Super Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0604664,
-      72.6398112
-    ]
-  },
-  {
-    "n": "Shyamal Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0133562,
-      72.5263832
-    ]
-  },
-  {
-    "n": "Sanskar Heart Care And Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0981234,
-      72.5891134
-    ]
-  },
-  {
-    "n": "Vadaj Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0576184,
-      72.5692952
-    ]
-  },
-  {
-    "n": "Sahjanand Eye Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.0403424,
-      72.5532469
-    ]
-  },
-  {
-    "n": "Maniar Hospital",
-    "t": "hospital",
-    "c": [
-      23.0328949,
-      72.5553042
-    ]
-  },
-  {
-    "n": "Manish Eye Hospital - Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0021131,
-      72.5505567
-    ]
-  },
-  {
-    "n": "Parvati Jadav Hospital",
-    "t": "hospital",
-    "c": [
-      23.0763407,
-      72.6544695
-    ]
-  },
-  {
-    "n": "Matru Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0302148,
-      72.622926
-    ]
-  },
-  {
-    "n": "Matoshree Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0006799,
-      72.546536
-    ]
-  },
-  {
-    "n": "Aashwi E.N.T.Hospital",
-    "t": "hospital",
-    "c": [
-      23.0371183,
-      72.5290078
-    ]
-  },
-  {
-    "n": "Pushpa Children Hospital and Neonatal Care",
-    "t": "hospital",
-    "c": [
-      23.1067781,
-      72.5980747
-    ]
-  },
-  {
-    "n": "Aarogyam Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0469542,
-      72.5556147
-    ]
-  },
-  {
-    "n": "Trisha Trauma Centre and Icu",
-    "t": "hospital",
-    "c": [
-      23.0713999,
-      72.5591303
-    ]
-  },
-  {
-    "n": "Shreejee Hospital",
-    "t": "hospital",
-    "c": [
-      22.979135,
-      72.6195304
-    ]
-  },
-  {
-    "n": "Sanjivani Maternity",
-    "t": "hospital",
-    "c": [
-      23.0130681,
-      72.5245995
-    ]
-  },
-  {
-    "n": "Dr. Devendra Kanaiyalal Hospital and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0162681,
-      72.5681533
-    ]
-  },
-  {
-    "n": "Harsiddh Hospital",
-    "t": "hospital",
-    "c": [
-      23.079662,
-      72.5740326
-    ]
-  },
-  {
-    "n": "Gheewala Hospital",
-    "t": "hospital",
-    "c": [
-      23.0152127,
-      72.5638162
-    ]
-  },
-  {
-    "n": "Rushabh Uro Hospital",
-    "t": "hospital",
-    "c": [
-      23.046184,
-      72.533758
-    ]
-  },
-  {
-    "n": "Geeta Nursing Home, Ahmedabad",
-    "t": "clinic",
-    "c": [
-      23.0026356,
-      72.5971751
-    ]
-  },
-  {
-    "n": "Vallabh Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0594844,
-      72.5360284
-    ]
-  },
-  {
-    "n": "Dr. Shurti Ent Hospital",
-    "t": "hospital",
-    "c": [
-      22.9980056,
-      72.6097913
-    ]
-  },
-  {
-    "n": "Babycare Children Hospital and Neonatal Centre",
-    "t": "hospital",
-    "c": [
-      22.9933987,
-      72.6291548
-    ]
-  },
-  {
-    "n": "Venkaria Ortho Hospital",
-    "t": "hospital",
-    "c": [
-      23.0388744,
-      72.6309961
-    ]
-  },
-  {
-    "n": "Dr.Santosh C.Raibagkar",
-    "t": "doctors",
-    "c": [
-      23.0199612,
-      72.5604567
-    ]
-  },
-  {
-    "n": "Sanand Hospital and Trauma Centre",
-    "t": "hospital",
-    "c": [
-      22.9881727,
-      72.3812717
-    ]
-  },
-  {
-    "n": "Kuldeep Maternity and Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.2439523,
-      72.5045098
-    ]
-  },
-  {
-    "n": "Diva Eye Institute Hospital",
-    "t": "hospital",
-    "c": [
-      23.0182599,
-      72.5568886
-    ]
-  },
-  {
-    "n": "Stavan Eye Clinic",
-    "t": "clinic",
-    "c": [
-      23.011259,
-      72.5645041
-    ]
-  },
-  {
-    "n": "Poojan Maternity and Infertility Clinic",
-    "t": "clinic",
-    "c": [
-      23.0730915,
-      72.6528548
-    ]
-  },
-  {
-    "n": "Khush Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0186294,
-      72.5584531
-    ]
-  },
-  {
-    "n": "Uma Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0662385,
-      72.6627067
-    ]
-  },
-  {
-    "n": "Sangini Hospital",
-    "t": "hospital",
-    "c": [
-      23.0250378,
-      72.5233135
-    ]
-  },
-  {
-    "n": "Dr. Umesh D. Buch",
-    "t": "doctors",
-    "c": [
-      23.0016724,
-      72.5479241
-    ]
-  },
-  {
-    "n": "Aneri Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0694294,
-      72.5431028
-    ]
-  },
-  {
-    "n": "Divya Jyot Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0838463,
-      72.5911814
-    ]
-  },
-  {
-    "n": "Eye Care Hospital Pvt. Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0241454,
-      72.5498479
-    ]
-  },
-  {
-    "n": "Raj Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0519939,
-      72.5640978
-    ]
-  },
-  {
-    "n": "Valu Hospital",
-    "t": "hospital",
-    "c": [
-      23.0461976,
-      72.5616597
-    ]
-  },
-  {
-    "n": "Satyamev Hospital",
-    "t": "hospital",
-    "c": [
-      23.1204422,
-      72.5815442
-    ]
-  },
-  {
-    "n": "Polio Foundation",
-    "t": "hospital",
-    "c": [
-      23.0047117,
-      72.5374903
-    ]
-  },
-  {
-    "n": "Archit Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0070978,
-      72.5567982
-    ]
-  },
-  {
-    "n": "Saraswati Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.063798,
-      72.6422057
-    ]
-  },
-  {
-    "n": "Bavishi Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0218028,
-      72.5413272
-    ]
-  },
-  {
-    "n": "Pankit Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0397778,
-      72.5661081
-    ]
-  },
-  {
-    "n": "Shreedhar Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.000075,
-      72.6591285
-    ]
-  },
-  {
-    "n": "Dr. Rajendra C. Patel Orthopaedic Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0315465,
-      72.5653041
-    ]
-  },
-  {
-    "n": "Sarjan Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0023131,
-      72.5483291
-    ]
-  },
-  {
-    "n": "Aash Arthoscopy Centre",
-    "t": "hospital",
-    "c": [
-      23.0176604,
-      72.560572
-    ]
-  },
-  {
-    "n": "Ashirwad Surgical Hospital, C.T.M",
-    "t": "hospital",
-    "c": [
-      22.9997985,
-      72.6359045
-    ]
-  },
-  {
-    "n": "Sushri Jasumatiben Shantilal Surti Charitable General Hospital",
-    "t": "hospital",
-    "c": [
-      23.0256722,
-      72.5319609
-    ]
-  },
-  {
-    "n": "Dr. Shailesh Shah Surgical Hospital and End. Clinic",
-    "t": "hospital",
-    "c": [
-      23.0095864,
-      72.5988331
-    ]
-  },
-  {
-    "n": "Vrundavan Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0471713,
-      72.5582439
-    ]
-  },
-  {
-    "n": "Arihant Heart And Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0538573,
-      72.5956231
-    ]
-  },
-  {
-    "n": "Shaurya Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0109689,
-      72.5626293
-    ]
-  },
-  {
-    "n": "Sparsh Netralaya",
-    "t": "hospital",
-    "c": [
-      23.0539511,
-      72.595426
-    ]
-  },
-  {
-    "n": "Parth Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0048092,
-      72.5901327
-    ]
-  },
-  {
-    "n": "Swastik Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0395285,
-      72.67597
-    ]
-  },
-  {
-    "n": "Jawahar Children Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2403073,
-      72.5004651
-    ]
-  },
-  {
-    "n": "Navkar Hospital",
-    "t": "hospital",
-    "c": [
-      23.0129094,
-      72.5457716
-    ]
-  },
-  {
-    "n": "Pushpam Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.1029936,
-      72.5697277
-    ]
-  },
-  {
-    "n": "Swari Ent Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0668688,
-      72.583823
-    ]
-  },
-  {
-    "n": "Krishna Shalby Hospital",
-    "t": "hospital",
-    "c": [
-      23.0239294,
-      72.4414712
-    ]
-  },
-  {
-    "n": "Sagar Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0063905,
-      72.5335769
-    ]
-  },
-  {
-    "n": "Chhabra Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0259215,
-      72.5268432
-    ]
-  },
-  {
-    "n": "Prabhu Nursing Home, Ahmedabad",
-    "t": "clinic",
-    "c": [
-      22.9993553,
-      72.6357423
-    ]
-  },
-  {
-    "n": "Vatsalya Children Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0482795,
-      72.5337875
-    ]
-  },
-  {
-    "n": "Om Surgical Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0179184,
-      72.5582573
-    ]
-  },
-  {
-    "n": "Aastha Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0255723,
-      72.5275755
-    ]
-  },
-  {
-    "n": "Gmers Medical College Hospital",
-    "t": "hospital",
-    "c": [
-      23.0827619,
-      72.524609
-    ]
-  },
-  {
-    "n": "Super Surgical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0354102,
-      72.5594562
-    ]
-  },
-  {
-    "n": "Krishna Hospital and ICCU",
-    "t": "hospital",
-    "c": [
-      23.0672085,
-      72.5631899
-    ]
-  },
-  {
-    "n": "Satellite Orthopaedic Hospital And Research Centre Pvt Ltd",
-    "t": "hospital",
-    "c": [
-      23.0137315,
-      72.5253627
-    ]
-  },
-  {
-    "n": "Shree M B Patel Sarwajanik Hospital",
-    "t": "hospital",
-    "c": [
-      23.2214705,
-      72.7744809
-    ]
-  },
-  {
-    "n": "Chirayu Orthopaedic and Spine Hospital",
-    "t": "hospital",
-    "c": [
-      23.0070435,
-      72.5658171
-    ]
-  },
-  {
-    "n": "Adwait Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0400753,
-      72.5777945
-    ]
-  },
-  {
-    "n": "Long Life Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.013039,
-      72.5637853
-    ]
-  },
-  {
-    "n": "Mamta Children Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0239912,
-      72.5313695
-    ]
-  },
-  {
-    "n": "Jay Prasuti Gruh and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0282894,
-      72.4778487
-    ]
-  },
-  {
-    "n": "Shantilal Parikh Hospital and Check Up Clinic",
-    "t": "hospital",
-    "c": [
-      23.0373342,
-      72.57069
-    ]
-  },
-  {
-    "n": "Dr.Anil V.Patel Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0671493,
-      72.566613
-    ]
-  },
-  {
-    "n": "Sharda Clinic and Hospital",
-    "t": "hospital",
-    "c": [
-      23.0442336,
-      72.6049981
-    ]
-  },
-  {
-    "n": "Dr.Haroonbhai Jusabbhai Memon",
-    "t": "doctors",
-    "c": [
-      23.0273162,
-      72.5860812
-    ]
-  },
-  {
-    "n": "Dr.Joshi Maternity And Gynec Hospital",
-    "t": "hospital",
-    "c": [
-      23.0188639,
-      72.5606538
-    ]
-  },
-  {
-    "n": "Dr.Nagoris Institute Hospital",
-    "t": "hospital",
-    "c": [
-      23.0263782,
-      72.5260802
-    ]
-  },
-  {
-    "n": "Dr.Soneji Hospital",
-    "t": "hospital",
-    "c": [
-      23.0017415,
-      72.5917406
-    ]
-  },
-  {
-    "n": "Eye Research Centre And Retina Foundation",
-    "t": "hospital",
-    "c": [
-      23.0557144,
-      72.5907777
-    ]
-  },
-  {
-    "n": "Dr. Manoj Tank E.N.T. Hospital",
-    "t": "hospital",
-    "c": [
-      23.0232494,
-      72.5719513
-    ]
-  },
-  {
-    "n": "Prasad Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0496493,
-      72.6573488
-    ]
-  },
-  {
-    "n": "Dr Dipak L Mehta Clinic",
-    "t": "clinic",
-    "c": [
-      23.21179,
-      72.6466826
-    ]
-  },
-  {
-    "n": "Rangam Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0099185,
-      72.6450951
-    ]
-  },
-  {
-    "n": "Yash Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2393412,
-      72.4962124
-    ]
-  },
-  {
-    "n": "Astha Orthopedic and Spine Hospital",
-    "t": "hospital",
-    "c": [
-      23.0662892,
-      72.5629491
-    ]
-  },
-  {
-    "n": "Aashu Dental Multispeciality Polyclinic",
-    "t": "dentist",
-    "c": [
-      23.0345759,
-      72.5635694
-    ]
-  },
-  {
-    "n": "Amrut Arogyadham Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.1105464,
-      72.5849734
-    ]
-  },
-  {
-    "n": "Rushabh Medi-Surge Hospital Pvt Ltd",
-    "t": "hospital",
-    "c": [
-      23.0125983,
-      72.5178203
-    ]
-  },
-  {
-    "n": "Jay Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0520957,
-      72.6002379
-    ]
-  },
-  {
-    "n": "Pramukh Neurosurgical Hosptial",
-    "t": "hospital",
-    "c": [
-      23.0411786,
-      72.5621706
-    ]
-  },
-  {
-    "n": "Trupti Heart and Medical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0042895,
-      72.5905082
-    ]
-  },
-  {
-    "n": "Aash Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0472453,
-      72.5624844
-    ]
-  },
-  {
-    "n": "Kanchi Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.010948,
-      72.5465682
-    ]
-  },
-  {
-    "n": "Shashvat Hospital",
-    "t": "hospital",
-    "c": [
-      23.2045854,
-      72.633166
-    ]
-  },
-  {
-    "n": "Kanoria Hospital And Research Centre, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.0993792,
-      72.6285593
-    ]
-  },
-  {
-    "n": "Shree Mahavir Mutlispeciality Hospital and Icu",
-    "t": "hospital",
-    "c": [
-      23.0603035,
-      72.5355001
-    ]
-  },
-  {
-    "n": "Jainee Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0803277,
-      72.5666606
-    ]
-  },
-  {
-    "n": "Shri Rang Hospitaland Research Centre",
-    "t": "hospital",
-    "c": [
-      23.0767892,
-      72.5390634
-    ]
-  },
-  {
-    "n": "Brain and Spine Hospital",
-    "t": "hospital",
-    "c": [
-      23.0402678,
-      72.5659271
-    ]
-  },
-  {
-    "n": "Bodyline Hospitals",
-    "t": "hospital",
-    "c": [
-      23.0099407,
-      72.5545666
-    ]
-  },
-  {
-    "n": "Siddhi Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0672116,
-      72.6429212
-    ]
-  },
-  {
-    "n": "Om Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0620742,
-      72.5306962
-    ]
-  },
-  {
-    "n": "Samkit Hospital Icu and Iccu",
-    "t": "hospital",
-    "c": [
-      23.0057153,
-      72.532901
-    ]
-  },
-  {
-    "n": "Vrundavan Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0169692,
-      72.5667264
-    ]
-  },
-  {
-    "n": "Netra Raksha Hospital, Thakkarbapa Nagar",
-    "t": "hospital",
-    "c": [
-      23.0392262,
-      72.6383065
-    ]
-  },
-  {
-    "n": "Shivam Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0567152,
-      72.634133
-    ]
-  },
-  {
-    "n": "Bhakti Maternity and Sonography Clinic",
-    "t": "clinic",
-    "c": [
-      23.0014002,
-      72.6355927
-    ]
-  },
-  {
-    "n": "Shashwat Hospital and Research Center, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0583008,
-      72.5332966
-    ]
-  },
-  {
-    "n": "Aditya Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0043253,
-      72.5520748
-    ]
-  },
-  {
-    "n": "Krupanidhi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0152967,
-      72.5638765
-    ]
-  },
-  {
-    "n": "Aditya Eye Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0499602,
-      72.5348282
-    ]
-  },
-  {
-    "n": "Urvi Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.2329639,
-      72.6591412
-    ]
-  },
-  {
-    "n": "Joitiba General Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.978619,
-      72.611884
-    ]
-  },
-  {
-    "n": "Anoop Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.9926876,
-      72.6321253
-    ]
-  },
-  {
-    "n": "Aayush Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0462322,
-      72.5337466
-    ]
-  },
-  {
-    "n": "J J Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0731297,
-      72.5368439
-    ]
-  },
-  {
-    "n": "Dr. Rajiv Thakores Hospital",
-    "t": "hospital",
-    "c": [
-      23.0176617,
-      72.5539094
-    ]
-  },
-  {
-    "n": "Chikhalkar Hospital and Iccu",
-    "t": "hospital",
-    "c": [
-      23.0561654,
-      72.5493899
-    ]
-  },
-  {
-    "n": "The Holistic Medical Centre Ayulink Ayurveda Hospital",
-    "t": "hospital",
-    "c": [
-      23.0379772,
-      72.5595984
-    ]
-  },
-  {
-    "n": "Aniket Ent Hospital",
-    "t": "hospital",
-    "c": [
-      22.9926333,
-      72.632124
-    ]
-  },
-  {
-    "n": "Amruta Hospital and Heart Centre",
-    "t": "hospital",
-    "c": [
-      23.082678,
-      72.5896941
-    ]
-  },
-  {
-    "n": "Hari Krishna Uro Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0381006,
-      72.6439887
-    ]
-  },
-  {
-    "n": "Aditya Multi-Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0632822,
-      72.5315224
-    ]
-  },
-  {
-    "n": "Vatsalya Neonatal and Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0208659,
-      72.6388442
-    ]
-  },
-  {
-    "n": "Motherhood Womens and Child Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.0745277,
-      72.5125068
-    ]
-  },
-  {
-    "n": "Kanan Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      22.9977455,
-      72.6091146
-    ]
-  },
-  {
-    "n": "Arpan Orthopedic and Trauma Hospital",
-    "t": "hospital",
-    "c": [
-      23.0024575,
-      72.595257
-    ]
-  },
-  {
-    "n": "Jarmarwala Hospital",
-    "t": "hospital",
-    "c": [
-      23.0199254,
-      72.5458769
-    ]
-  },
-  {
-    "n": "Pearl Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0098432,
-      72.5806028
-    ]
-  },
-  {
-    "n": "Shushilaben Neonatal And Child Care Centre",
-    "t": "hospital",
-    "c": [
-      23.0310362,
-      72.6149404
-    ]
-  },
-  {
-    "n": "Shree Aman Hospital",
-    "t": "hospital",
-    "c": [
-      23.0844866,
-      72.5914161
-    ]
-  },
-  {
-    "n": "Abhyankar Nursing Home",
-    "t": "social_facility",
-    "c": [
-      23.0259468,
-      72.566328
-    ]
-  },
-  {
-    "n": "Rainbow Super Speciality Children's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0460902,
-      72.5286249
-    ]
-  },
-  {
-    "n": "Parth Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0837834,
-      72.5889122
-    ]
-  },
-  {
-    "n": "Gayatri Heart And Medical Hospital, Bhimjipura",
-    "t": "hospital",
-    "c": [
-      23.0602795,
-      72.5647576
-    ]
-  },
-  {
-    "n": "Sanghavi Hospital Pvt. Ltd.",
-    "t": "hospital",
-    "c": [
-      23.0066966,
-      72.5563677
-    ]
-  },
-  {
-    "n": "Pallav J M Desai Memorial Hospital (Better Health Pvt.Ltd.)",
-    "t": "hospital",
-    "c": [
-      22.9947616,
-      72.6141009
-    ]
-  },
-  {
-    "n": "Parth Surgical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0029958,
-      72.5544217
-    ]
-  },
-  {
-    "n": "Shiv Sharddha Nursing Home and Super Speciality Clinics",
-    "t": "clinic",
-    "c": [
-      23.0545162,
-      72.5971869
-    ]
-  },
-  {
-    "n": "Sanjivani Heart And Medical Hospital - Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.1924861,
-      72.6132895
-    ]
-  },
-  {
-    "n": "Jalaram Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0277853,
-      72.5218208
-    ]
-  },
-  {
-    "n": "Kruti Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0464247,
-      72.5709508
-    ]
-  },
-  {
-    "n": "Banker`S Retina Clinic and Laser Centre",
-    "t": "clinic",
-    "c": [
-      23.0416302,
-      72.5542541
-    ]
-  },
-  {
-    "n": "Jariwala Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0547211,
-      72.5964291
-    ]
-  },
-  {
-    "n": "Rukshmani Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0031785,
-      72.6334758
-    ]
-  },
-  {
-    "n": "CGHS Dispensary No.3",
-    "t": "clinic",
-    "c": [
-      23.0355015,
-      72.5694904
-    ]
-  },
-  {
-    "n": "HCG Cancer Centre",
-    "t": "hospital",
-    "c": [
-      23.0705004,
-      72.5227287
-    ]
-  },
-  {
-    "n": "Zeal Maternity And Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0544878,
-      72.6029496
-    ]
-  },
-  {
-    "n": "Sanidhaya Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0143203,
-      72.5301518
-    ]
-  },
-  {
-    "n": "Vraj Hospital and Heart Care Center",
-    "t": "hospital",
-    "c": [
-      22.980618,
-      72.6021999
-    ]
-  },
-  {
-    "n": "Sahjanand Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0126292,
-      72.51789
-    ]
-  },
-  {
-    "n": "Jaju Plastic Surgery Center",
-    "t": "hospital",
-    "c": [
-      23.0421276,
-      72.5592698
-    ]
-  },
-  {
-    "n": "Raghuvir Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.9947925,
-      72.6074664
-    ]
-  },
-  {
-    "n": "Shachi Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.066349,
-      72.5838341
-    ]
-  },
-  {
-    "n": "Palak Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9989479,
-      72.6251891
-    ]
-  },
-  {
-    "n": "Anand Children Hospital Neonatal Intensive Care",
-    "t": "hospital",
-    "c": [
-      23.0487768,
-      72.6059926
-    ]
-  },
-  {
-    "n": "Ami Eye Clinic",
-    "t": "clinic",
-    "c": [
-      23.0633976,
-      72.5809816
-    ]
-  },
-  {
-    "n": "Patel E.N.T Hospital",
-    "t": "hospital",
-    "c": [
-      23.0477933,
-      72.5712056
-    ]
-  },
-  {
-    "n": "Rosemaarry Womens Hospital",
-    "t": "hospital",
-    "c": [
-      23.0318187,
-      72.5260091
-    ]
-  },
-  {
-    "n": "Sehat Hospital Clinic",
-    "t": "clinic",
-    "c": [
-      22.9932036,
-      72.5258213
-    ]
-  },
-  {
-    "n": "Sanjivan Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0837698,
-      72.5903244
-    ]
-  },
-  {
-    "n": "Sainath Orhtopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0592152,
-      72.5360379
-    ]
-  },
-  {
-    "n": "Sardar Hospital",
-    "t": "hospital",
-    "c": [
-      23.0380179,
-      72.6445547
-    ]
-  },
-  {
-    "n": "Shree Harikrupa Hospital",
-    "t": "hospital",
-    "c": [
-      23.0200612,
-      72.5615551
-    ]
-  },
-  {
-    "n": "Amardeep Multispeciality Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0202065,
-      72.5642668
-    ]
-  },
-  {
-    "n": "HCG Multi Specialty Hospital",
-    "t": "hospital",
-    "c": [
-      23.0288615,
-      72.5642949
-    ]
-  },
-  {
-    "n": "Palak Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.9949308,
-      72.6068804
-    ]
-  },
-  {
-    "n": "Rukshmani Government Hospital",
-    "t": "hospital",
-    "c": [
-      22.9994812,
-      72.6197255
-    ]
-  },
-  {
-    "n": "Rugved Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0504316,
-      72.6468533
-    ]
-  },
-  {
-    "n": "Ashirwad Children and Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.9978986,
-      72.6079211
-    ]
-  },
-  {
-    "n": "Ayushman Medical Hospital and Dignosis Center",
-    "t": "hospital",
-    "c": [
-      23.0237122,
-      72.6391487
-    ]
-  },
-  {
-    "n": "R. Tolat Eye Clinic",
-    "t": "clinic",
-    "c": [
-      23.0137364,
-      72.560387
-    ]
-  },
-  {
-    "n": "Ravi Surgical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9980843,
-      72.6098563
-    ]
-  },
-  {
-    "n": "College of Dental Sciences and Research Hospital",
-    "t": "hospital",
-    "c": [
-      23.0347264,
-      72.435679
-    ]
-  },
-  {
-    "n": "Shrreeji Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      22.9981609,
-      72.625165
-    ]
-  },
-  {
-    "n": "Aalap Clinic and Surgical Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.045074,
-      72.5710642
-    ]
-  },
-  {
-    "n": "Shreyas Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.002323,
-      72.5175279
-    ]
-  },
-  {
-    "n": "Mahi Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.2241535,
-      72.7299522
-    ]
-  },
-  {
-    "n": "Rugveda Practur and Orthopaedic Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0021551,
-      72.5467211
-    ]
-  },
-  {
-    "n": "Kalptaru Hospital",
-    "t": "hospital",
-    "c": [
-      23.049363,
-      72.594506
-    ]
-  },
-  {
-    "n": "Sukhmani Hospital / Saviour Annexe Hospital",
-    "t": "hospital",
-    "c": [
-      23.0364864,
-      72.5696392
-    ]
-  },
-  {
-    "n": "Setu Surgical Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0540923,
-      72.6429145
-    ]
-  },
-  {
-    "n": "Auro Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0578122,
-      72.5701462
-    ]
-  },
-  {
-    "n": "Swastik Surgical Hospital And Dental Clinic, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0034741,
-      72.5189053
-    ]
-  },
-  {
-    "n": "Sanjivani Eye Hospital and Phaco Centre, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0459888,
-      72.5615689
-    ]
-  },
-  {
-    "n": "Sanjeevani Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0595717,
-      72.5356453
-    ]
-  },
-  {
-    "n": "Hcg Medi-Surge Hospitals Private Limited",
-    "t": "hospital",
-    "c": [
-      23.0288813,
-      72.5643083
-    ]
-  },
-  {
-    "n": "The Vitreoretina Clinic and Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0389016,
-      72.5161432
-    ]
-  },
-  {
-    "n": "Soni Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0726584,
-      72.6604924
-    ]
-  },
-  {
-    "n": "Mahin Lifecare Services Pvt.Ltd",
-    "t": "hospital",
-    "c": [
-      22.9931604,
-      72.5256523
-    ]
-  },
-  {
-    "n": "Jay Umiya Hospital",
-    "t": "hospital",
-    "c": [
-      23.0728893,
-      72.5590798
-    ]
-  },
-  {
-    "n": "Aarna Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0395124,
-      72.6388644
-    ]
-  },
-  {
-    "n": "Akshar Krupa Hospital",
-    "t": "hospital",
-    "c": [
-      23.0544298,
-      72.5958726
-    ]
-  },
-  {
-    "n": "Siddhi Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0729002,
-      72.5591692
-    ]
-  },
-  {
-    "n": "Ashish Orthopaedic Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0369328,
-      72.5273097
-    ]
-  },
-  {
-    "n": "Ashray Clinic",
-    "t": "clinic",
-    "c": [
-      23.0072793,
-      72.5573789
-    ]
-  },
-  {
-    "n": "Sanjivani Heart and Medical Hospital (Ahmedabad)",
-    "t": "hospital",
-    "c": [
-      23.0578196,
-      72.5701541
-    ]
-  },
-  {
-    "n": "Raksha Hospital Pvt Ltd",
-    "t": "hospital",
-    "c": [
-      23.036039,
-      72.5174716
-    ]
-  },
-  {
-    "n": "B.J. Medical College Hospital",
-    "t": "hospital",
-    "c": [
-      23.0526578,
-      72.6028262
-    ]
-  },
-  {
-    "n": "Government Spine Institute Hospital",
-    "t": "hospital",
-    "c": [
-      23.0500108,
-      72.6080297
-    ]
-  },
-  {
-    "n": "Parth Eye Hospital, Isanpur",
-    "t": "hospital",
-    "c": [
-      22.9798932,
-      72.5997604
-    ]
-  },
-  {
-    "n": "Austmangal Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0545187,
-      72.595823
-    ]
-  },
-  {
-    "n": "Rudraksh Hospital",
-    "t": "hospital",
-    "c": [
-      23.0626344,
-      72.643695
-    ]
-  },
-  {
-    "n": "Babul E.N.T. Hospital",
-    "t": "hospital",
-    "c": [
-      23.0246015,
-      72.5449569
-    ]
-  },
-  {
-    "n": "Dr Dipak C Shah E N T Hospital",
-    "t": "hospital",
-    "c": [
-      22.9956523,
-      72.6121093
-    ]
-  },
-  {
-    "n": "Adarsh Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0476847,
-      72.5663294
-    ]
-  },
-  {
-    "n": "Swapn Healthcare Hospital Pvt. Ltd",
-    "t": "hospital",
-    "c": [
-      22.9834237,
-      72.5971761
-    ]
-  },
-  {
-    "n": "RIVERLEAF",
-    "t": "clothes",
-    "c": [
-      23.0520663,
-      72.6705656
-    ]
-  },
-  {
-    "n": "Navjivan Maternity and Orthopaedic Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0543583,
-      72.6428729
-    ]
-  },
-  {
-    "n": "Dr. Suresh K. Bhanshali",
-    "t": "doctors",
-    "c": [
-      23.0376687,
-      72.5652552
-    ]
-  },
-  {
-    "n": "Nadkarni's 21St Century Hospitals Pvt Ltd",
-    "t": "hospital",
-    "c": [
-      22.9979961,
-      72.6355197
-    ]
-  },
-  {
-    "n": "Cardio Vascular Clinic - Ahmedabad",
-    "t": "clinic",
-    "c": [
-      23.0128822,
-      72.5216398
-    ]
-  },
-  {
-    "n": "J.Chirag Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0463124,
-      72.5624067
-    ]
-  },
-  {
-    "n": "Urvashi Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0342994,
-      72.5802205
-    ]
-  },
-  {
-    "n": "Shri Yogeshwar General Hospital",
-    "t": "hospital",
-    "c": [
-      23.0812863,
-      72.5380576
-    ]
-  },
-  {
-    "n": "Navkalp Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0059807,
-      72.5599363
-    ]
-  },
-  {
-    "n": "Memon Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0272274,
-      72.5861375
-    ]
-  },
-  {
-    "n": "Mahalaxmi Maternity Nursing Home and Sonography Center",
-    "t": "clinic",
-    "c": [
-      23.0804227,
-      72.5355068
-    ]
-  },
-  {
-    "n": "Shaishav Children Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0592497,
-      72.5372905
-    ]
-  },
-  {
-    "n": "Shreeji Clinic and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0835144,
-      72.5911599
-    ]
-  },
-  {
-    "n": "Shiv Jyoti Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0388164,
-      72.6331285
-    ]
-  },
-  {
-    "n": "Dr. Atul H Kansara `S (E.N.T) Hospital",
-    "t": "hospital",
-    "c": [
-      23.010174,
-      72.5621974
-    ]
-  },
-  {
-    "n": "Aneri Surgical and Neuro Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0016415,
-      72.5481668
-    ]
-  },
-  {
-    "n": "Bopal Eye Care Centre",
-    "t": "hospital",
-    "c": [
-      23.0288344,
-      72.4779037
-    ]
-  },
-  {
-    "n": "Shree Hari Clinic",
-    "t": "clinic",
-    "c": [
-      23.0159755,
-      72.5136414
-    ]
-  },
-  {
-    "n": "Devam Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0590239,
-      72.5378671
-    ]
-  },
-  {
-    "n": "Reshambhai Fertility Hospital",
-    "t": "hospital",
-    "c": [
-      23.0539073,
-      72.5964371
-    ]
-  },
-  {
-    "n": "Gayatri Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2127432,
-      72.6299769
-    ]
-  },
-  {
-    "n": "Dr, Nayan V Shah Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      22.9809304,
-      72.5987479
-    ]
-  },
-  {
-    "n": "Samved Orthopaedic Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0405319,
-      72.5581983
-    ]
-  },
-  {
-    "n": "Shlok Medical and Heart Hospital",
-    "t": "hospital",
-    "c": [
-      22.9872011,
-      72.603419
-    ]
-  },
-  {
-    "n": "Dr. Devendra Patel Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0377477,
-      72.5625488
-    ]
-  },
-  {
-    "n": "Cheers Interventional Pain Management Hospital",
-    "t": "hospital",
-    "c": [
-      23.0403048,
-      72.5543117
-    ]
-  },
-  {
-    "n": "Narang Eye Hospital, Munohwa By Pass Chowk",
-    "t": "hospital",
-    "c": [
-      23.0482079,
-      72.6016447
-    ]
-  },
-  {
-    "n": "Vishwa Medical And Heart Hospital",
-    "t": "hospital",
-    "c": [
-      23.0029007,
-      72.595717
-    ]
-  },
-  {
-    "n": "Cure Sight Laser Centre",
-    "t": "doctors",
-    "c": [
-      23.0201772,
-      72.557914
-    ]
-  },
-  {
-    "n": "Vivek Children Hospital, Khokhara",
-    "t": "hospital",
-    "c": [
-      23.0017465,
-      72.6183012
-    ]
-  },
-  {
-    "n": "Prabhujyot Inst. Of G.I. Endoscopy and Laproscop",
-    "t": "hospital",
-    "c": [
-      23.0100246,
-      72.5465441
-    ]
-  },
-  {
-    "n": "Dr Yashvant Chhatbar",
-    "t": "doctors",
-    "c": [
-      23.1111304,
-      72.571964
-    ]
-  },
-  {
-    "n": "Vatsalya Gynec Hospital",
-    "t": "hospital",
-    "c": [
-      23.0066954,
-      72.5325832
-    ]
-  },
-  {
-    "n": "Vikas Medical and Heart Hospital",
-    "t": "hospital",
-    "c": [
-      23.0730767,
-      72.6527891
-    ]
-  },
-  {
-    "n": "Dr. Suresh Balani",
-    "t": "doctors",
-    "c": [
-      23.0652293,
-      72.6425953
-    ]
-  },
-  {
-    "n": "Government hospital Adalaj",
-    "t": "hospital",
-    "c": [
-      23.167703,
-      72.5857745
-    ]
-  },
-  {
-    "n": "Dhawal General Hospital",
-    "t": "hospital",
-    "c": [
-      22.89509,
-      72.6752123
-    ]
-  },
-  {
-    "n": "Tirtham Surgical and Laparoscopic Centre",
-    "t": "hospital",
-    "c": [
-      23.0638572,
-      72.5304455
-    ]
-  },
-  {
-    "n": "Peshant House Hospital",
-    "t": "hospital",
-    "c": [
-      23.0127576,
-      72.5670958
-    ]
-  },
-  {
-    "n": "Jagdish Orthopadic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0209844,
-      72.5436446
-    ]
-  },
-  {
-    "n": "Vedanta Institute Of Medical Sciences Hospital",
-    "t": "hospital",
-    "c": [
-      23.0402147,
-      72.5598545
-    ]
-  },
-  {
-    "n": "Harshil Medical Nursing Home, Isanpur",
-    "t": "clinic",
-    "c": [
-      22.9813563,
-      72.5988619
-    ]
-  },
-  {
-    "n": "CGHS Dispensary No.2",
-    "t": "clinic",
-    "c": [
-      22.9998947,
-      72.5906262
-    ]
-  },
-  {
-    "n": "Lions Karnavati Shantaben Vishnubhai Patel Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.1224896,
-      72.5045286
-    ]
-  },
-  {
-    "n": "Shree Sai Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.1146062,
-      72.5838912
-    ]
-  },
-  {
-    "n": "Devasya Superspeciality Kidney Institute and Research Centre",
-    "t": "hospital",
-    "c": [
-      23.0269892,
-      72.4773597
-    ]
-  },
-  {
-    "n": "Ashirwad Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      22.9873418,
-      72.611577
-    ]
-  },
-  {
-    "n": "Dr Pratap Desai Eye Clinic",
-    "t": "clinic",
-    "c": [
-      23.045286,
-      72.5617717
-    ]
-  },
-  {
-    "n": "Shivam Medical Hospital, Sardar Nagar",
-    "t": "hospital",
-    "c": [
-      23.0809819,
-      72.6213037
-    ]
-  },
-  {
-    "n": "Yogiji Medical Hospital",
-    "t": "hospital",
-    "c": [
-      22.9985353,
-      72.6247528
-    ]
-  },
-  {
-    "n": "Aagman Maternity and Gynec Hospital",
-    "t": "hospital",
-    "c": [
-      23.0436594,
-      72.6502608
-    ]
-  },
-  {
-    "n": "Netram Care Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.062087,
-      72.5305813
-    ]
-  },
-  {
-    "n": "Mahadev Eye Care",
-    "t": "clinic",
-    "c": [
-      23.065196,
-      72.6426128
-    ]
-  },
-  {
-    "n": "Jaliyan Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0226864,
-      72.5697332
-    ]
-  },
-  {
-    "n": "Sheth N.N Saravajanik Hospital",
-    "t": "hospital",
-    "c": [
-      23.2905947,
-      72.635417
-    ]
-  },
-  {
-    "n": "Tejal Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0790988,
-      72.5753262
-    ]
-  },
-  {
-    "n": "Ano Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.0377884,
-      72.6440035
-    ]
-  },
-  {
-    "n": "Dr.Saurabh Shah Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0663546,
-      72.5629216
-    ]
-  },
-  {
-    "n": "Ashadeep Polyclinic and Nursing Home",
-    "t": "clinic",
-    "c": [
-      22.9291372,
-      72.6619636
-    ]
-  },
-  {
-    "n": "Adinath Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.054805,
-      72.5964358
-    ]
-  },
-  {
-    "n": "Geeta Maternity and Polyclinic Nursing Home",
-    "t": "clinic",
-    "c": [
-      22.9817137,
-      72.5982222
-    ]
-  },
-  {
-    "n": "Shreyas Orthopedic Hospital, Vasna",
-    "t": "hospital",
-    "c": [
-      23.0022835,
-      72.5482339
-    ]
-  },
-  {
-    "n": "Maa Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.2407571,
-      72.4936362
-    ]
-  },
-  {
-    "n": "Chintan Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0072423,
-      72.5362967
-    ]
-  },
-  {
-    "n": "Akshar Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0650523,
-      72.6426671
-    ]
-  },
-  {
-    "n": "Jigisha Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0657698,
-      72.5669832
-    ]
-  },
-  {
-    "n": "Dr. Trivedis Arthroscopy Clinic And Hospital",
-    "t": "hospital",
-    "c": [
-      23.0249533,
-      72.5472508
-    ]
-  },
-  {
-    "n": "Spandan Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0034513,
-      72.5189187
-    ]
-  },
-  {
-    "n": "Kuvar Ba General Hospital",
-    "t": "hospital",
-    "c": [
-      23.0114874,
-      72.6491044
-    ]
-  },
-  {
-    "n": "Vinayak Children Hospital-Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0804356,
-      72.5679736
-    ]
-  },
-  {
-    "n": "Sharada Medical Nursing Home and Eye Care Pvt. Ltd.",
-    "t": "clinic",
-    "c": [
-      23.2152027,
-      72.6408583
-    ]
-  },
-  {
-    "n": "Shree Maternity and Nursing Home, Ahmedabad",
-    "t": "clinic",
-    "c": [
-      23.0163409,
-      72.5298487
-    ]
-  },
-  {
-    "n": "Ashish Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.2404989,
-      72.4941049
-    ]
-  },
-  {
-    "n": "Shraddha Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2423011,
-      72.4987971
-    ]
-  },
-  {
-    "n": "Rachana Hospital",
-    "t": "hospital",
-    "c": [
-      23.0489292,
-      72.6016849
-    ]
-  },
-  {
-    "n": "Kalrav Maternity Hospital and Sonography Centre",
-    "t": "hospital",
-    "c": [
-      23.0405269,
-      72.6583895
-    ]
-  },
-  {
-    "n": "Aashirwad Surgical Hospital and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0839074,
-      72.5911881
-    ]
-  },
-  {
-    "n": "Dr. Ashish B. Dave",
-    "t": "doctors",
-    "c": [
-      22.9973331,
-      72.6092997
-    ]
-  },
-  {
-    "n": "Dr. Sejal Desai Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0016292,
-      72.5479455
-    ]
-  },
-  {
-    "n": "Vishwa Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0220336,
-      72.5253251
-    ]
-  },
-  {
-    "n": "Navkar Plastic Surgery Hospital",
-    "t": "hospital",
-    "c": [
-      23.014419,
-      72.5629203
-    ]
-  },
-  {
-    "n": "Shukan Maternity Home",
-    "t": "hospital",
-    "c": [
-      22.996806,
-      72.6562531
-    ]
-  },
-  {
-    "n": "Rajni Women's Hospital and Research Centre",
-    "t": "hospital",
-    "c": [
-      22.9914333,
-      72.6338285
-    ]
-  },
-  {
-    "n": "Gujrat Child Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.0136587,
-      72.5303878
-    ]
-  },
-  {
-    "n": "Krishna Maternity Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0286529,
-      72.4780579
-    ]
-  },
-  {
-    "n": "Jain Hospital and Icu, Jivraj Park",
-    "t": "hospital",
-    "c": [
-      23.0058276,
-      72.5329319
-    ]
-  },
-  {
-    "n": "Sarkari Ayurved Hospital",
-    "t": "hospital",
-    "c": [
-      23.2363356,
-      72.6541825
-    ]
-  },
-  {
-    "n": "Saraiya Plastic Surgery And Burns Hospital",
-    "t": "hospital",
-    "c": [
-      23.0152707,
-      72.5638269
-    ]
-  },
-  {
-    "n": "Sushrut Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0090414,
-      72.5622276
-    ]
-  },
-  {
-    "n": "Rushil Cancer And Endocrine Care",
-    "t": "hospital",
-    "c": [
-      23.0213053,
-      72.5435185
-    ]
-  },
-  {
-    "n": "Netr-The Eye Care Clinic, Ahmedabad",
-    "t": "clinic",
-    "c": [
-      23.0280247,
-      72.5263859
-    ]
-  },
-  {
-    "n": "Shyam Urological Hospital",
-    "t": "hospital",
-    "c": [
-      23.0193453,
-      72.5572944
-    ]
-  },
-  {
-    "n": "Smt Shobhadevi Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.064969,
-      72.6426845
-    ]
-  },
-  {
-    "n": "Gujarat Institute Of Psnchological Sciences Hospit",
-    "t": "hospital",
-    "c": [
-      23.0185504,
-      72.5362779
-    ]
-  },
-  {
-    "n": "Abhisek Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.0157929,
-      72.5243381
-    ]
-  },
-  {
-    "n": "Nishant E N T Hospital",
-    "t": "hospital",
-    "c": [
-      23.0168791,
-      72.5667813
-    ]
-  },
-  {
-    "n": "Siddhivinayak Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0175456,
-      72.5576954
-    ]
-  },
-  {
-    "n": "Sitababa Hospital",
-    "t": "hospital",
-    "c": [
-      23.0626813,
-      72.5377853
-    ]
-  },
-  {
-    "n": "Smruti Hospital",
-    "t": "hospital",
-    "c": [
-      23.0054634,
-      72.5904116
-    ]
-  },
-  {
-    "n": "Raj Maternity Home",
-    "t": "hospital",
-    "c": [
-      22.979024,
-      72.6105885
-    ]
-  },
-  {
-    "n": "The Gujarat Research and Medical Institute ( Rajasthan Hospital)",
-    "t": "hospital",
-    "c": [
-      23.0552899,
-      72.5969093
-    ]
-  },
-  {
-    "n": "Clear Vision Eye Hospital( Unit 1)",
-    "t": "hospital",
-    "c": [
-      23.0030081,
-      72.5551459
-    ]
-  },
-  {
-    "n": "Rangshree Clinic",
-    "t": "clinic",
-    "c": [
-      23.0429384,
-      72.5579488
-    ]
-  },
-  {
-    "n": "Shreeji Maternity and Surgical Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.0132205,
-      72.5186283
-    ]
-  },
-  {
-    "n": "Apollo Pharmacy",
-    "t": "pharmacy",
-    "c": [
-      23.0168114,
-      72.4702312
-    ]
-  },
-  {
-    "n": "Sannidhya Hospital",
-    "t": "hospital",
-    "c": [
-      23.0166336,
-      72.469625
-    ]
-  },
-  {
-    "n": "Navkaar Hospital",
-    "t": "clinic",
-    "c": [
-      23.0166114,
-      72.4695579
-    ]
-  },
-  {
-    "n": "Apple Tree",
-    "t": "department_store",
-    "c": [
-      23.0168879,
-      72.4705235
-    ]
-  },
-  {
-    "n": "Brillar",
-    "t": "beauty",
-    "c": [
-      23.0168978,
-      72.4705691
-    ]
-  },
-  {
-    "n": "Dr J J Vora Memorial General Hospital",
-    "t": "hospital",
-    "c": [
-      23.040701,
-      72.5689566
-    ]
-  },
-  {
-    "n": "Avon Thai Spa",
-    "t": "massage",
-    "c": [
-      23.0176285,
-      72.4753327
-    ]
-  },
-  {
-    "n": "Siddhi Vinayak Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.0041352,
-      72.6064526
-    ]
-  },
-  {
-    "n": "Navjivan Hospital, Gandhinagar",
-    "t": "hospital",
-    "c": [
-      23.2149386,
-      72.6406256
-    ]
-  },
-  {
-    "n": "Aastha Eye Care Centre",
-    "t": "hospital",
-    "c": [
-      23.0696614,
-      72.5428694
-    ]
-  },
-  {
-    "n": "Raghukul Ortho Hospital",
-    "t": "hospital",
-    "c": [
-      23.0395927,
-      72.635415
-    ]
-  },
-  {
-    "n": "Rajput Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.0129625,
-      72.6388724
-    ]
-  },
-  {
-    "n": "Het Childcare Hospital",
-    "t": "hospital",
-    "c": [
-      23.0028217,
-      72.6183441
-    ]
-  },
-  {
-    "n": "Madhuram Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0328727,
-      72.6284051
-    ]
-  },
-  {
-    "n": "Dhwani General Hospital Nursing Home and Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.0147326,
-      72.6449161
-    ]
-  },
-  {
-    "n": "Shreyas Orthopedic Hospital, Ahmedabad",
-    "t": "hospital",
-    "c": [
-      23.1154284,
-      72.5822818
-    ]
-  },
-  {
-    "n": "Sanjeevani Fracture andAccident Hospital",
-    "t": "hospital",
-    "c": [
-      23.0487456,
-      72.6062142
-    ]
-  },
-  {
-    "n": "Gujarat Research And Medical Institute Hospital",
-    "t": "hospital",
-    "c": [
-      23.0869528,
-      72.628334
-    ]
-  },
-  {
-    "n": "Chirayu Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0633896,
-      72.6412113
-    ]
-  },
-  {
-    "n": "Netralaya-The Eye Associates",
-    "t": "hospital",
-    "c": [
-      23.0193008,
-      72.5572461
-    ]
-  },
-  {
-    "n": "Suvidha Orthopedic And Acccident Hospital",
-    "t": "hospital",
-    "c": [
-      23.0005774,
-      72.3822266
-    ]
-  },
-  {
-    "n": "Gayatri Childrens Hospital",
-    "t": "hospital",
-    "c": [
-      23.0671591,
-      72.5629981
-    ]
-  },
-  {
-    "n": "Chokshi Maternity Nursing Home and Sonography Clinic",
-    "t": "clinic",
-    "c": [
-      23.067744,
-      72.5442159
-    ]
-  },
-  {
-    "n": "Neha Children Hospitals and Neonatal Centre",
-    "t": "hospital",
-    "c": [
-      23.0031649,
-      72.5952208
-    ]
-  },
-  {
-    "n": "Kavit Urosurgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0396353,
-      72.5659411
-    ]
-  },
-  {
-    "n": "Auroma Ent Hospital",
-    "t": "hospital",
-    "c": [
-      23.0598028,
-      72.5357951
-    ]
-  },
-  {
-    "n": "Sahyog General Hospital and Nursing Home",
-    "t": "hospital",
-    "c": [
-      22.9870335,
-      72.4732058
-    ]
-  },
-  {
-    "n": "Jayshri Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0048808,
-      72.6367199
-    ]
-  },
-  {
-    "n": "Radha Krishna Hospital",
-    "t": "hospital",
-    "c": [
-      23.0489175,
-      72.6041847
-    ]
-  },
-  {
-    "n": "Union Bank of India",
-    "t": "bank",
-    "c": [
-      23.016933,
-      72.4729214
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.0168635,
-      72.4725529
-    ]
-  },
-  {
-    "n": "Bhadra Clinic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0473058,
-      72.5586636
-    ]
-  },
-  {
-    "n": "V and M Orthopaedic Centre",
-    "t": "hospital",
-    "c": [
-      22.9970288,
-      72.6068388
-    ]
-  },
-  {
-    "n": "Family Care Nursing Home",
-    "t": "clinic",
-    "c": [
-      22.9834589,
-      72.601811
-    ]
-  },
-  {
-    "n": "Mahavir Clinic & Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.1059184,
-      72.5696943
-    ]
-  },
-  {
-    "n": "Anand Eye Hospital,(Dr. Rohit Desai)",
-    "t": "hospital",
-    "c": [
-      23.0519251,
-      72.560481
-    ]
-  },
-  {
-    "n": "Smt.NHL Municipal Medical College Hospital",
-    "t": "hospital",
-    "c": [
-      23.0187158,
-      72.5714269
-    ]
-  },
-  {
-    "n": "Killol Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0520284,
-      72.5641722
-    ]
-  },
-  {
-    "n": "Gujrat Diagnostic Center and Pathology Laboratory",
-    "t": "hospital",
-    "c": [
-      23.016489,
-      72.5665225
-    ]
-  },
-  {
-    "n": "Giriraj Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0094926,
-      72.5988793
-    ]
-  },
-  {
-    "n": "BSNL Exchange",
-    "t": "hospital",
-    "c": [
-      22.9998935,
-      72.5468244
-    ]
-  },
-  {
-    "n": "Amdawad Eye Laser Hospitals Pvt Ltd",
-    "t": "hospital",
-    "c": [
-      23.027216,
-      72.5454128
-    ]
-  },
-  {
-    "n": "Shreyas Dental Hospital",
-    "t": "dentist",
-    "c": [
-      23.0482474,
-      72.5617795
-    ]
-  },
-  {
-    "n": "Hatkeshwar mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0233183,
-      72.5938375
-    ]
-  },
-  {
-    "n": "Akha Bhagat Chowk",
-    "t": "park",
-    "c": [
-      23.0224593,
-      72.5937037
-    ]
-  },
-  {
-    "n": "Dwarkadhish mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0207788,
-      72.5947645
-    ]
-  },
-  {
-    "n": "Rameshwar mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0208959,
-      72.5919461
-    ]
-  },
-  {
-    "n": "Hansol Garden",
-    "t": "garden",
-    "c": [
-      23.083742,
-      72.622746
-    ]
-  },
-  {
-    "n": "Riverfront Children's Park",
-    "t": "garden",
-    "c": [
-      23.0652856,
-      72.5960835
-    ]
-  },
-  {
-    "n": "The Cafe Date",
-    "t": "cafe",
-    "c": [
-      23.034043,
-      72.5018226
-    ]
-  },
-  {
-    "n": "Government Polytechnic",
-    "t": "college",
-    "c": [
-      23.0265769,
-      72.5475056
-    ]
-  },
-  {
-    "n": "Shrinand Nagar",
-    "t": "place",
-    "c": [
-      23.0011144,
-      72.5168855
-    ]
-  },
-  {
-    "n": "Masjid e Khatimul Ambiya",
-    "t": "place_of_worship",
-    "c": [
-      22.9795627,
-      72.5759353
-    ]
-  },
-  {
-    "n": "Shahi Masjid",
-    "t": "place_of_worship",
-    "c": [
-      22.9976863,
-      72.5886917
-    ]
-  },
-  {
-    "n": "Shahi Masjid - Shah e Alam Dargah",
-    "t": "place_of_worship",
-    "c": [
-      22.9944381,
-      72.5889358
-    ]
-  },
-  {
-    "n": "Amena Khatun General Hospital",
-    "t": "hospital",
-    "c": [
-      22.9928112,
-      72.5191879
-    ]
-  },
-  {
-    "n": "Shahi Masjid - Dargah Hazrat Ali Sher Bangali",
-    "t": "place_of_worship",
-    "c": [
-      23.0104389,
-      72.5651855
-    ]
-  },
-  {
-    "n": "Hazrat Makhdum Shah Masjid",
-    "t": "place_of_worship",
-    "c": [
-      23.013937,
-      72.584312
-    ]
-  },
-  {
-    "n": "Jambudi Masjid",
-    "t": "place_of_worship",
-    "c": [
-      23.012687,
-      72.584438
-    ]
-  },
-  {
-    "n": "Masjid e Bahare Shariat",
-    "t": "place_of_worship",
-    "c": [
-      22.992313,
-      72.5765629
-    ]
-  },
-  {
-    "n": "Government Hospital Sector 22",
-    "t": "hospital",
-    "c": [
-      23.2344371,
-      72.6585925
-    ]
-  },
-  {
-    "n": "Government Hospital Sector-3A",
-    "t": "hospital",
-    "c": [
-      23.201649,
-      72.627894
-    ]
-  },
-  {
-    "n": "Government Hospital Sadara",
-    "t": "hospital",
-    "c": [
-      23.3476909,
-      72.7353243
-    ]
-  },
-  {
-    "n": "Civil Hospital, Kalol",
-    "t": "hospital",
-    "c": [
-      23.2428353,
-      72.4975721
-    ]
-  },
-  {
-    "n": "Vibrant Silver I",
-    "t": "apartment",
-    "c": [
-      23.0345886,
-      72.4610318
-    ]
-  },
-  {
-    "n": "Maruti Electric",
-    "t": "electrical",
-    "c": [
-      23.0318964,
-      72.4696501
-    ]
-  },
-  {
-    "n": "Kirti Executive Lounge",
-    "t": "hotel",
-    "c": [
-      23.0270204,
-      72.6011501
-    ]
-  },
-  {
-    "n": "karanj bhag",
-    "t": "park",
-    "c": [
-      23.0242357,
-      72.5822747
-    ]
-  },
-  {
-    "n": "Iscon Emporio",
-    "t": "mall",
-    "c": [
-      23.0265633,
-      72.5244892
-    ]
-  },
-  {
-    "n": "Hind Store",
-    "t": "supermarket",
-    "c": [
-      23.1135557,
-      72.5555815
-    ]
-  },
-  {
-    "n": "Chandkheda Road",
-    "t": "station",
-    "c": [
-      23.1103339,
-      72.5637712
-    ]
-  },
-  {
-    "n": "Mahakali",
-    "t": "supermarket",
-    "c": [
-      23.0167363,
-      72.4699729
-    ]
-  },
-  {
-    "n": "Skyblue",
-    "t": "stationery",
-    "c": [
-      23.0164623,
-      72.4690582
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "stop",
-    "c": [
-      23.0777093,
-      72.5882396
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "stop",
-    "c": [
-      23.0777671,
-      72.5883938
-    ]
-  },
-  {
-    "n": "Ahmedabad Junction",
-    "t": "stop",
-    "c": [
-      23.025107,
-      72.6021398
-    ]
-  },
-  {
-    "n": "Shri Sai Dental Clinic",
-    "t": "dentist",
-    "c": [
-      22.9658962,
-      72.5869502
-    ]
-  },
-  {
-    "n": "Shree Umiya Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.019646,
-      72.593685
-    ]
-  },
-  {
-    "n": "Vahedi Hospital",
-    "t": "hospital",
-    "c": [
-      22.999361,
-      72.585958
-    ]
-  },
-  {
-    "n": "Herbal Unani Clinic",
-    "t": "clinic",
-    "c": [
-      23.014903,
-      72.582281
-    ]
-  },
-  {
-    "n": "Jankalyan Janaseva Hospital",
-    "t": "hospital",
-    "c": [
-      22.9634073,
-      72.5912646
-    ]
-  },
-  {
-    "n": "Shruti ENT Hospital",
-    "t": "hospital",
-    "c": [
-      22.997277,
-      72.609198
-    ]
-  },
-  {
-    "n": "Apollo Clinic",
-    "t": "clinic",
-    "c": [
-      22.999263,
-      72.608319
-    ]
-  },
-  {
-    "n": "Child Care Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      22.997459,
-      72.610435
-    ]
-  },
-  {
-    "n": "Mamta Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.0234972,
-      72.5946245
-    ]
-  },
-  {
-    "n": "LM Referral Hospital",
-    "t": "hospital",
-    "c": [
-      23.018949,
-      72.597401
-    ]
-  },
-  {
-    "n": "Mysorewala Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0210847,
-      72.5900772
-    ]
-  },
-  {
-    "n": "Avishkar Multi Speciality, ICU and Trauma Centre",
-    "t": "hospital",
-    "c": [
-      22.988104,
-      72.611857
-    ]
-  },
-  {
-    "n": "Shree Jee Eye and Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.028639,
-      72.596633
-    ]
-  },
-  {
-    "n": "Chanchalba Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      22.9995851,
-      72.6003159
-    ]
-  },
-  {
-    "n": "Dr. Ramanlal Hospital",
-    "t": "hospital",
-    "c": [
-      22.998028,
-      72.600585
-    ]
-  },
-  {
-    "n": "Dr. Mubassir Saiyad",
-    "t": "doctors",
-    "c": [
-      23.001855,
-      72.589145
-    ]
-  },
-  {
-    "n": "Kilu ENT Hospital",
-    "t": "hospital",
-    "c": [
-      22.9970061,
-      72.6063718
-    ]
-  },
-  {
-    "n": "Aksharamrut Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.018885,
-      72.59432
-    ]
-  },
-  {
-    "n": "Tiwaris Dental Clinic",
-    "t": "dentist",
-    "c": [
-      22.998825,
-      72.607965
-    ]
-  },
-  {
-    "n": "Bhanu Jit Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.005749,
-      72.595118
-    ]
-  },
-  {
-    "n": "Atharva Ayurveda Clinic and Panchakarma Centre",
-    "t": "clinic",
-    "c": [
-      22.997505,
-      72.604633
-    ]
-  },
-  {
-    "n": "Shreeji Dental Clinic and Implant Centre",
-    "t": "dentist",
-    "c": [
-      22.999845,
-      72.606431
-    ]
-  },
-  {
-    "n": "Madhavbaug Clinic",
-    "t": "clinic",
-    "c": [
-      23.000113,
-      72.603228
-    ]
-  },
-  {
-    "n": "Maninagar Dental Hospital and Implant Centre",
-    "t": "dentist",
-    "c": [
-      22.9974318,
-      72.6050866
-    ]
-  },
-  {
-    "n": "Chhapan Hospital",
-    "t": "hospital",
-    "c": [
-      23.02645,
-      72.591737
-    ]
-  },
-  {
-    "n": "Shree Shakti General Hospital",
-    "t": "hospital",
-    "c": [
-      22.9666916,
-      72.5893488
-    ]
-  },
-  {
-    "n": "Sneh Clinic",
-    "t": "clinic",
-    "c": [
-      22.998786,
-      72.608215
-    ]
-  },
-  {
-    "n": "Artificial Eye Surgery",
-    "t": "hospital",
-    "c": [
-      23.002052,
-      72.607654
-    ]
-  },
-  {
-    "n": "Rupam Women's Clinic",
-    "t": "clinic",
-    "c": [
-      22.9982724,
-      72.5943965
-    ]
-  },
-  {
-    "n": "Pinakin Dalal Hospital",
-    "t": "hospital",
-    "c": [
-      23.029419,
-      72.5933157
-    ]
-  },
-  {
-    "n": "Maryam Hospital",
-    "t": "hospital",
-    "c": [
-      22.981501,
-      72.588856
-    ]
-  },
-  {
-    "n": "Gurunanak Hospital",
-    "t": "hospital",
-    "c": [
-      22.984428,
-      72.616878
-    ]
-  },
-  {
-    "n": "Hazrat Amina BIbi Hospital",
-    "t": "hospital",
-    "c": [
-      22.9947749,
-      72.5884667
-    ]
-  },
-  {
-    "n": "Dr. Nimesh Trivedi",
-    "t": "doctors",
-    "c": [
-      23.0202363,
-      72.5893216
-    ]
-  },
-  {
-    "n": "Sambhav General Hospital",
-    "t": "hospital",
-    "c": [
-      23.006527,
-      72.583296
-    ]
-  },
-  {
-    "n": "Niruj Rheumotogy Clinic",
-    "t": "clinic",
-    "c": [
-      22.9981001,
-      72.6021433
-    ]
-  },
-  {
-    "n": "Kushi Women Hospital",
-    "t": "hospital",
-    "c": [
-      23.000266,
-      72.608195
-    ]
-  },
-  {
-    "n": "Mithakhali Stavya Hospital",
-    "t": "hospital",
-    "c": [
-      22.9969506,
-      72.601663
-    ]
-  },
-  {
-    "n": "Premal Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.0029601,
-      72.6075452
-    ]
-  },
-  {
-    "n": "Narol ICU and Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.9646691,
-      72.5903719
-    ]
-  },
-  {
-    "n": "Dr. Kirit C. Shah",
-    "t": "doctors",
-    "c": [
-      23.000123,
-      72.604134
-    ]
-  },
-  {
-    "n": "Dr. Dave Eye Care",
-    "t": "clinic",
-    "c": [
-      22.999176,
-      72.607469
-    ]
-  },
-  {
-    "n": "Jatan Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.019026,
-      72.593349
-    ]
-  },
-  {
-    "n": "Little Flower Neonatal and Pediatric Super Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.993645,
-      72.607322
-    ]
-  },
-  {
-    "n": "Parikh Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      22.996403,
-      72.608657
-    ]
-  },
-  {
-    "n": "Divya Children's Hospital",
-    "t": "hospital",
-    "c": [
-      23.023421,
-      72.597732
-    ]
-  },
-  {
-    "n": "Chinubhai Baronet Hospital",
-    "t": "hospital",
-    "c": [
-      23.024842,
-      72.598982
-    ]
-  },
-  {
-    "n": "Navdeep Hospital",
-    "t": "hospital",
-    "c": [
-      23.003436,
-      72.596416
-    ]
-  },
-  {
-    "n": "Hindu Muslim Ekta Trust Hospital",
-    "t": "hospital",
-    "c": [
-      23.012988,
-      72.587951
-    ]
-  },
-  {
-    "n": "Dr. Tanumati Shah Hospital",
-    "t": "hospital",
-    "c": [
-      23.029011,
-      72.592461
-    ]
-  },
-  {
-    "n": "Munsipal Hospital",
-    "t": "hospital",
-    "c": [
-      23.009168,
-      72.585876
-    ]
-  },
-  {
-    "n": "Mediclaim Hospital",
-    "t": "hospital",
-    "c": [
-      22.9646606,
-      72.5934357
-    ]
-  },
-  {
-    "n": "Maya Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      22.9949326,
-      72.6075168
-    ]
-  },
-  {
-    "n": "Chhipa Welfare Trust Hospital",
-    "t": "hospital",
-    "c": [
-      23.015985,
-      72.587351
-    ]
-  },
-  {
-    "n": "TB Hospital",
-    "t": "hospital",
-    "c": [
-      23.0151021,
-      72.5908296
-    ]
-  },
-  {
-    "n": "Jay Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.02691,
-      72.587214
-    ]
-  },
-  {
-    "n": "Lavanya Clinic",
-    "t": "clinic",
-    "c": [
-      22.9928912,
-      72.6031299
-    ]
-  },
-  {
-    "n": "Diya Clinic",
-    "t": "clinic",
-    "c": [
-      22.96343,
-      72.589033
-    ]
-  },
-  {
-    "n": "Gandhi Charitable Homeopathy Clinic",
-    "t": "clinic",
-    "c": [
-      22.9964298,
-      72.6098995
-    ]
-  },
-  {
-    "n": "Sharda Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      22.997027,
-      72.609335
-    ]
-  },
-  {
-    "n": "Sheth Jamnabhai Bhagubhai Trust",
-    "t": "hospital",
-    "c": [
-      23.0259793,
-      72.5919014
-    ]
-  },
-  {
-    "n": "Shivam Children Hospital and Pediatric Critical Care Centre",
-    "t": "hospital",
-    "c": [
-      23.0003225,
-      72.6037424
-    ]
-  },
-  {
-    "n": "Parijat Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0293947,
-      72.5905625
-    ]
-  },
-  {
-    "n": "Aaditya Spine Hospital",
-    "t": "hospital",
-    "c": [
-      23.0058864,
-      72.5917151
-    ]
-  },
-  {
-    "n": "Dr. Nilofar Shaikh",
-    "t": "doctors",
-    "c": [
-      23.0290414,
-      72.5946976
-    ]
-  },
-  {
-    "n": "Dr. Tapan A Shah",
-    "t": "doctors",
-    "c": [
-      23.000179,
-      72.6043884
-    ]
-  },
-  {
-    "n": "Unique Speciality Clinic",
-    "t": "clinic",
-    "c": [
-      22.9821082,
-      72.5859446
-    ]
-  },
-  {
-    "n": "Safal Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0012666,
-      72.5877721
-    ]
-  },
-  {
-    "n": "Janani Women and Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.9644685,
-      72.590532
-    ]
-  },
-  {
-    "n": "Devam Hospital",
-    "t": "hospital",
-    "c": [
-      23.000081,
-      72.608487
-    ]
-  },
-  {
-    "n": "Matru Chhaya Hospital",
-    "t": "hospital",
-    "c": [
-      22.954141,
-      72.612253
-    ]
-  },
-  {
-    "n": "Remedy Hospital",
-    "t": "hospital",
-    "c": [
-      22.983088,
-      72.600519
-    ]
-  },
-  {
-    "n": "Sparsh Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.966305,
-      72.624931
-    ]
-  },
-  {
-    "n": "Dirgayu Orthopedic Hospital",
-    "t": "hospital",
-    "c": [
-      22.9768837,
-      72.6010063
-    ]
-  },
-  {
-    "n": "Suman Hospital",
-    "t": "hospital",
-    "c": [
-      22.981475,
-      72.611161
-    ]
-  },
-  {
-    "n": "Kashiba General Hospital",
-    "t": "hospital",
-    "c": [
-      22.953285,
-      72.615888
-    ]
-  },
-  {
-    "n": "Dr. Bakulesh Madhu",
-    "t": "doctors",
-    "c": [
-      22.981225,
-      72.598839
-    ]
-  },
-  {
-    "n": "Vimala Hospital",
-    "t": "hospital",
-    "c": [
-      22.967894,
-      72.617867
-    ]
-  },
-  {
-    "n": "Doctor Bhatt's Hospital",
-    "t": "hospital",
-    "c": [
-      22.971831,
-      72.604727
-    ]
-  },
-  {
-    "n": "Medicure Hospital",
-    "t": "hospital",
-    "c": [
-      22.9704828,
-      72.5931204
-    ]
-  },
-  {
-    "n": "Ratan Hospital",
-    "t": "hospital",
-    "c": [
-      22.977063,
-      72.592925
-    ]
-  },
-  {
-    "n": "Dhanwantari Clinic",
-    "t": "clinic",
-    "c": [
-      22.9490816,
-      72.5969718
-    ]
-  },
-  {
-    "n": "Smruti Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.974308,
-      72.611594
-    ]
-  },
-  {
-    "n": "Dr. Jayshree Vadher",
-    "t": "doctors",
-    "c": [
-      22.9780991,
-      72.5993672
-    ]
-  },
-  {
-    "n": "Abhinav Clinic",
-    "t": "clinic",
-    "c": [
-      22.9457646,
-      72.6212151
-    ]
-  },
-  {
-    "n": "Harsh Hospital",
-    "t": "hospital",
-    "c": [
-      22.9515073,
-      72.6244409
-    ]
-  },
-  {
-    "n": "Shakur Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.979498,
-      72.5983418
-    ]
-  },
-  {
-    "n": "Abhinav Hospital",
-    "t": "hospital",
-    "c": [
-      22.9664477,
-      72.6159949
-    ]
-  },
-  {
-    "n": "Lambha Skin Hospital",
-    "t": "hospital",
-    "c": [
-      22.9339127,
-      72.5760578
-    ]
-  },
-  {
-    "n": "Dr. Dharmendra Thakkar",
-    "t": "doctors",
-    "c": [
-      22.9531942,
-      72.615095
-    ]
-  },
-  {
-    "n": "Chiranjeevi Hospital",
-    "t": "hospital",
-    "c": [
-      22.975087,
-      72.601692
-    ]
-  },
-  {
-    "n": "Ashirvad Hospital",
-    "t": "hospital",
-    "c": [
-      22.979475,
-      72.601175
-    ]
-  },
-  {
-    "n": "Roshan General Hospital",
-    "t": "hospital",
-    "c": [
-      22.963029,
-      72.61044
-    ]
-  },
-  {
-    "n": "Jyoti Eye Care Hospital",
-    "t": "hospital",
-    "c": [
-      22.9831626,
-      72.6028164
-    ]
-  },
-  {
-    "n": "Dr. Pandya's Maternity Nursing Home",
-    "t": "hospital",
-    "c": [
-      22.9857798,
-      72.6024947
-    ]
-  },
-  {
-    "n": "Shyam Clinic",
-    "t": "clinic",
-    "c": [
-      22.9504545,
-      72.6221998
-    ]
-  },
-  {
-    "n": "Life Care Clinic",
-    "t": "clinic",
-    "c": [
-      22.9493294,
-      72.6238761
-    ]
-  },
-  {
-    "n": "Eye Sight Vision Care Hospital",
-    "t": "hospital",
-    "c": [
-      22.978896,
-      72.610165
-    ]
-  },
-  {
-    "n": "New Shraddha Hospital",
-    "t": "hospital",
-    "c": [
-      22.9797902,
-      72.5969418
-    ]
-  },
-  {
-    "n": "Vedanth Medical Hospital",
-    "t": "hospital",
-    "c": [
-      22.981784,
-      72.606863
-    ]
-  },
-  {
-    "n": "Dr. Binitha Desai",
-    "t": "doctors",
-    "c": [
-      22.977918,
-      72.595312
-    ]
-  },
-  {
-    "n": "Shree Gurukrupa Clinic",
-    "t": "clinic",
-    "c": [
-      22.952831,
-      72.616696
-    ]
-  },
-  {
-    "n": "Krishna General Hospital",
-    "t": "hospital",
-    "c": [
-      22.93826,
-      72.614834
-    ]
-  },
-  {
-    "n": "Balaji Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.978245,
-      72.611169
-    ]
-  },
-  {
-    "n": "Noble Clinic",
-    "t": "clinic",
-    "c": [
-      22.977722,
-      72.600505
-    ]
-  },
-  {
-    "n": "Pramukh Hospital and Research Centre",
-    "t": "hospital",
-    "c": [
-      22.9382867,
-      72.6149817
-    ]
-  },
-  {
-    "n": "Indira Women's Care and Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.948094,
-      72.598012
-    ]
-  },
-  {
-    "n": "Seva Clinic",
-    "t": "clinic",
-    "c": [
-      22.9629705,
-      72.6092014
-    ]
-  },
-  {
-    "n": "Dirdhau Hospital",
-    "t": "hospital",
-    "c": [
-      22.9820852,
-      72.6032425
-    ]
-  },
-  {
-    "n": "U.N. Mehta Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.958951,
-      72.618997
-    ]
-  },
-  {
-    "n": "Sarsij Dental Clinic",
-    "t": "dentist",
-    "c": [
-      22.9807648,
-      72.6027041
-    ]
-  },
-  {
-    "n": "Dr. K.B. Bhagatariya Hospital",
-    "t": "hospital",
-    "c": [
-      22.972368,
-      72.5872561
-    ]
-  },
-  {
-    "n": "Aman Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.9605,
-      72.608201
-    ]
-  },
-  {
-    "n": "Apoorva Women's Hospital",
-    "t": "hospital",
-    "c": [
-      22.9787938,
-      72.6097705
-    ]
-  },
-  {
-    "n": "Shraddha Hospital",
-    "t": "hospital",
-    "c": [
-      22.98027,
-      72.595008
-    ]
-  },
-  {
-    "n": "Clear Vision Eye Hospital",
-    "t": "hospital",
-    "c": [
-      22.978672,
-      72.608642
-    ]
-  },
-  {
-    "n": "Akshar Hospital",
-    "t": "hospital",
-    "c": [
-      22.98106,
-      72.610699
-    ]
-  },
-  {
-    "n": "Shree Nathe Hospital",
-    "t": "hospital",
-    "c": [
-      22.9811997,
-      72.6023636
-    ]
-  },
-  {
-    "n": "Prerana Gynec and Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      22.974803,
-      72.602266
-    ]
-  },
-  {
-    "n": "Dr. Shah's Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      22.9840852,
-      72.6026036
-    ]
-  },
-  {
-    "n": "Chirag Clinic",
-    "t": "clinic",
-    "c": [
-      22.954932,
-      72.603897
-    ]
-  },
-  {
-    "n": "Shreeji Children's Hospital",
-    "t": "hospital",
-    "c": [
-      22.981784,
-      72.6029
-    ]
-  },
-  {
-    "n": "Khana Clinic",
-    "t": "clinic",
-    "c": [
-      22.9525929,
-      72.6023803
-    ]
-  },
-  {
-    "n": "Shraddha Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      22.9810392,
-      72.598519
-    ]
-  },
-  {
-    "n": "Safal Hospital",
-    "t": "hospital",
-    "c": [
-      22.957118,
-      72.611815
-    ]
-  },
-  {
-    "n": "Shraddha Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.9757579,
-      72.6022206
-    ]
-  },
-  {
-    "n": "Aatman Hospital",
-    "t": "hospital",
-    "c": [
-      22.983673,
-      72.6001796
-    ]
-  },
-  {
-    "n": "Swami Sadanand Hospital",
-    "t": "hospital",
-    "c": [
-      22.9598509,
-      72.6117361
-    ]
-  },
-  {
-    "n": "Chiranjeev Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.955252,
-      72.612341
-    ]
-  },
-  {
-    "n": "Epic Clinic",
-    "t": "clinic",
-    "c": [
-      22.963486,
-      72.610208
-    ]
-  },
-  {
-    "n": "Anand Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.9769658,
-      72.6009535
-    ]
-  },
-  {
-    "n": "Shri Ji Kripa Prasuti Griha Hospital",
-    "t": "hospital",
-    "c": [
-      22.953387,
-      72.612777
-    ]
-  },
-  {
-    "n": "Rameshwar Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.0582776,
-      72.6222017
-    ]
-  },
-  {
-    "n": "Sevak Maternity & Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.096892,
-      72.596062
-    ]
-  },
-  {
-    "n": "Navjivan Hospital",
-    "t": "hospital",
-    "c": [
-      23.114943,
-      72.581545
-    ]
-  },
-  {
-    "n": "Gayatri X Ray Clinic and Health Care",
-    "t": "clinic",
-    "c": [
-      23.059159,
-      72.62133
-    ]
-  },
-  {
-    "n": "Munciapl Prasuti Hospital",
-    "t": "hospital",
-    "c": [
-      23.0376047,
-      72.5798849
-    ]
-  },
-  {
-    "n": "Pushp Hospital and Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.114332,
-      72.578769
-    ]
-  },
-  {
-    "n": "Devarshi Super Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.122105,
-      72.582052
-    ]
-  },
-  {
-    "n": "Adhvait Psychiatry Hospital",
-    "t": "hospital",
-    "c": [
-      23.038118,
-      72.576487
-    ]
-  },
-  {
-    "n": "Faiz Hospital",
-    "t": "hospital",
-    "c": [
-      22.996289,
-      72.5794455
-    ]
-  },
-  {
-    "n": "Shahpur Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0360108,
-      72.5781671
-    ]
-  },
-  {
-    "n": "Dr. Yasin",
-    "t": "doctors",
-    "c": [
-      23.0360714,
-      72.5810933
-    ]
-  },
-  {
-    "n": "Krishna Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.045083,
-      72.5815979
-    ]
-  },
-  {
-    "n": "Rajdip Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.08992,
-      72.590307
-    ]
-  },
-  {
-    "n": "Dr. Atul Vaidhya",
-    "t": "doctors",
-    "c": [
-      23.048502,
-      72.601561
-    ]
-  },
-  {
-    "n": "Navodaya Hospital for Neonates and Children",
-    "t": "hospital",
-    "c": [
-      23.1112092,
-      72.5847083
-    ]
-  },
-  {
-    "n": "ESIC Hospital",
-    "t": "hospital",
-    "c": [
-      23.053458,
-      72.589815
-    ]
-  },
-  {
-    "n": "Chandkheda Orthopedic & Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.113705,
-      72.583096
-    ]
-  },
-  {
-    "n": "Parimal Hospital",
-    "t": "hospital",
-    "c": [
-      23.0958571,
-      72.5958301
-    ]
-  },
-  {
-    "n": "Shivam Surgical and Dental Hospital",
-    "t": "hospital",
-    "c": [
-      23.114583,
-      72.582827
-    ]
-  },
-  {
-    "n": "Maheshwari Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0403546,
-      72.5795035
-    ]
-  },
-  {
-    "n": "Life Care Clinic",
-    "t": "clinic",
-    "c": [
-      22.9877498,
-      72.5673496
-    ]
-  },
-  {
-    "n": "Sagar Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.048956,
-      72.581574
-    ]
-  },
-  {
-    "n": "Kamal Hospital",
-    "t": "hospital",
-    "c": [
-      23.059688,
-      72.61811
-    ]
-  },
-  {
-    "n": "Mumtaz Hospital",
-    "t": "hospital",
-    "c": [
-      22.9966232,
-      72.5785891
-    ]
-  },
-  {
-    "n": "Gcs Hospital",
-    "t": "hospital",
-    "c": [
-      23.0465734,
-      72.6082995
-    ]
-  },
-  {
-    "n": "Shreeja Krupa Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.032378,
-      72.5774069
-    ]
-  },
-  {
-    "n": "Shraddha Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.032023,
-      72.577351
-    ]
-  },
-  {
-    "n": "Neuron Neuro Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.037853,
-      72.576397
-    ]
-  },
-  {
-    "n": "Military Hospital",
-    "t": "hospital",
-    "c": [
-      23.058909,
-      72.601892
-    ]
-  },
-  {
-    "n": "Krishna Hospital",
-    "t": "hospital",
-    "c": [
-      23.0402323,
-      72.5777147
-    ]
-  },
-  {
-    "n": "Ansh Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.114667,
-      72.580661
-    ]
-  },
-  {
-    "n": "Sonal Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.0547951,
-      72.6208766
-    ]
-  },
-  {
-    "n": "Sentara Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.1125242,
-      72.5834513
-    ]
-  },
-  {
-    "n": "Lokhandwala General Hospital",
-    "t": "hospital",
-    "c": [
-      23.0347002,
-      72.5951832
-    ]
-  },
-  {
-    "n": "Bachardas Lashkari Hospital",
-    "t": "hospital",
-    "c": [
-      23.035637,
-      72.588423
-    ]
-  },
-  {
-    "n": "Rhythm Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.113388,
-      72.583182
-    ]
-  },
-  {
-    "n": "J K Dental Hospital",
-    "t": "dentist",
-    "c": [
-      23.1008525,
-      72.5925013
-    ]
-  },
-  {
-    "n": "Lotus Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.1044464,
-      72.6025578
-    ]
-  },
-  {
-    "n": "Namrata Heart and Medical Clinic",
-    "t": "clinic",
-    "c": [
-      23.048981,
-      72.601662
-    ]
-  },
-  {
-    "n": "Gujarat State Police Welfare Hospital",
-    "t": "hospital",
-    "c": [
-      23.055335,
-      72.590092
-    ]
-  },
-  {
-    "n": "Ashirwad Maternity and Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.056258,
-      72.620709
-    ]
-  },
-  {
-    "n": "New Life Hospital",
-    "t": "hospital",
-    "c": [
-      22.995486,
-      72.579059
-    ]
-  },
-  {
-    "n": "Puneet Maternity Nursing Home",
-    "t": "hospital",
-    "c": [
-      23.051416,
-      72.596142
-    ]
-  },
-  {
-    "n": "Indus Hospital",
-    "t": "hospital",
-    "c": [
-      23.092043,
-      72.591111
-    ]
-  },
-  {
-    "n": "Chepirog Hospital",
-    "t": "hospital",
-    "c": [
-      23.001026,
-      72.576899
-    ]
-  },
-  {
-    "n": "Jain Hospital",
-    "t": "hospital",
-    "c": [
-      23.0521027,
-      72.5953342
-    ]
-  },
-  {
-    "n": "Clear Vision Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.045993,
-      72.589386
-    ]
-  },
-  {
-    "n": "Param Multispeciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.1047391,
-      72.5976157
-    ]
-  },
-  {
-    "n": "Shivam Hospital",
-    "t": "hospital",
-    "c": [
-      23.0399922,
-      72.5778602
-    ]
-  },
-  {
-    "n": "Hridaan Hospital & Pharmacy",
-    "t": "hospital",
-    "c": [
-      23.0943467,
-      72.5469031
-    ]
-  },
-  {
-    "n": "Massom Children Hospital",
-    "t": "hospital",
-    "c": [
-      22.99021,
-      72.380033
-    ]
-  },
-  {
-    "n": "Sai Krupa Hospital",
-    "t": "hospital",
-    "c": [
-      23.0188276,
-      72.5134997
-    ]
-  },
-  {
-    "n": "Shreeji ENT and Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.0464267,
-      72.5343808
-    ]
-  },
-  {
-    "n": "Dr. Shailesh Jain",
-    "t": "doctors",
-    "c": [
-      23.031238,
-      72.527118
-    ]
-  },
-  {
-    "n": "Vraj Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.097472,
-      72.537055
-    ]
-  },
-  {
-    "n": "Life Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.032409,
-      72.459589
-    ]
-  },
-  {
-    "n": "Vishwa Vatsalya General Hospital",
-    "t": "hospital",
-    "c": [
-      22.990399,
-      72.379787
-    ]
-  },
-  {
-    "n": "Sanjivani Hospital",
-    "t": "hospital",
-    "c": [
-      22.99546,
-      72.3820779
-    ]
-  },
-  {
-    "n": "Tender Touch Children's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0323612,
-      72.5247419
-    ]
-  },
-  {
-    "n": "Shivam Hospital",
-    "t": "hospital",
-    "c": [
-      23.0333202,
-      72.4658969
-    ]
-  },
-  {
-    "n": "Anjana Clinic",
-    "t": "clinic",
-    "c": [
-      23.348994,
-      72.442167
-    ]
-  },
-  {
-    "n": "Shreeji Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      22.992421,
-      72.378535
-    ]
-  },
-  {
-    "n": "Devi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0310152,
-      72.5257914
-    ]
-  },
-  {
-    "n": "Dr. Manish Goyal",
-    "t": "doctors",
-    "c": [
-      23.04711,
-      72.527537
-    ]
-  },
-  {
-    "n": "Ashirvad Hospital and Clinic",
-    "t": "hospital",
-    "c": [
-      22.992924,
-      72.380448
-    ]
-  },
-  {
-    "n": "Vismay Child Care Hospital",
-    "t": "hospital",
-    "c": [
-      23.019857,
-      72.512076
-    ]
-  },
-  {
-    "n": "Adarsh Hospital",
-    "t": "hospital",
-    "c": [
-      23.0341111,
-      72.4653431
-    ]
-  },
-  {
-    "n": "Prime Dental Care",
-    "t": "dentist",
-    "c": [
-      23.121547,
-      72.547202
-    ]
-  },
-  {
-    "n": "Chauhan Hospital",
-    "t": "hospital",
-    "c": [
-      22.991419,
-      72.377844
-    ]
-  },
-  {
-    "n": "Pearl Dental Care",
-    "t": "dentist",
-    "c": [
-      23.093492,
-      72.5455396
-    ]
-  },
-  {
-    "n": "Satyam Hospital",
-    "t": "hospital",
-    "c": [
-      23.0940118,
-      72.546777
-    ]
-  },
-  {
-    "n": "Brinda Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0405865,
-      72.5264512
-    ]
-  },
-  {
-    "n": "Government Hospital",
-    "t": "hospital",
-    "c": [
-      23.331091,
-      72.40527
-    ]
-  },
-  {
-    "n": "Navkar Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.095124,
-      72.546189
-    ]
-  },
-  {
-    "n": "Shri Gordhandas Charitable Hospital",
-    "t": "hospital",
-    "c": [
-      23.040905,
-      72.526418
-    ]
-  },
-  {
-    "n": "GUJARAT State Cooperative Tribunal",
-    "t": "courthouse",
-    "c": [
-      23.0257342,
-      72.5795332
-    ]
-  },
-  {
-    "n": "Swasthya Multi Speciality Hospital",
-    "t": "hospital",
-    "c": [
-      23.241667,
-      72.49144
-    ]
-  },
-  {
-    "n": "Ashok Clinic",
-    "t": "clinic",
-    "c": [
-      23.2383163,
-      72.5015174
-    ]
-  },
-  {
-    "n": "Riddhi Clinic",
-    "t": "clinic",
-    "c": [
-      23.227846,
-      72.494743
-    ]
-  },
-  {
-    "n": "Anand Hospital",
-    "t": "hospital",
-    "c": [
-      23.239235,
-      72.494818
-    ]
-  },
-  {
-    "n": "My Life Hospital",
-    "t": "hospital",
-    "c": [
-      23.2408269,
-      72.4994876
-    ]
-  },
-  {
-    "n": "Dr. kamal Gupta Krishna Skin Clinic",
-    "t": "clinic",
-    "c": [
-      23.2464945,
-      72.4933326
-    ]
-  },
-  {
-    "n": "Vardayini Medicare & Skin Clinic",
-    "t": "clinic",
-    "c": [
-      23.3121862,
-      72.5948399
-    ]
-  },
-  {
-    "n": "Aashirvad Hospital",
-    "t": "hospital",
-    "c": [
-      23.2410842,
-      72.4969658
-    ]
-  },
-  {
-    "n": "Dr. Mahendra's Clinic",
-    "t": "clinic",
-    "c": [
-      23.2525385,
-      72.5028176
-    ]
-  },
-  {
-    "n": "Shruti Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.240666,
-      72.49332
-    ]
-  },
-  {
-    "n": "Krishna Skin Clinic kalol",
-    "t": "clinic",
-    "c": [
-      23.2411199,
-      72.5025964
-    ]
-  },
-  {
-    "n": "Suraj Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.2400084,
-      72.4970437
-    ]
-  },
-  {
-    "n": "Aadarsh Hospital",
-    "t": "hospital",
-    "c": [
-      23.254125,
-      72.4773
-    ]
-  },
-  {
-    "n": "Umiya Hospital",
-    "t": "hospital",
-    "c": [
-      23.2405112,
-      72.4952308
-    ]
-  },
-  {
-    "n": "Choice's Clinic",
-    "t": "clinic",
-    "c": [
-      23.243222,
-      72.495422
-    ]
-  },
-  {
-    "n": "Ishan Gynec Hospital",
-    "t": "hospital",
-    "c": [
-      23.2369014,
-      72.493656
-    ]
-  },
-  {
-    "n": "Dr. P A Patel",
-    "t": "doctors",
-    "c": [
-      23.23384,
-      72.48877
-    ]
-  },
-  {
-    "n": "Adarsh Hospital",
-    "t": "hospital",
-    "c": [
-      23.2401344,
-      72.4942831
-    ]
-  },
-  {
-    "n": "Vatsalya Dental Care",
-    "t": "dentist",
-    "c": [
-      23.2410536,
-      72.5026108
-    ]
-  },
-  {
-    "n": "Dr. Pathan Clinic",
-    "t": "clinic",
-    "c": [
-      23.2498357,
-      72.4948812
-    ]
-  },
-  {
-    "n": "Shriram Hospital",
-    "t": "hospital",
-    "c": [
-      23.2406493,
-      72.4958918
-    ]
-  },
-  {
-    "n": "Sapana Clinic",
-    "t": "clinic",
-    "c": [
-      23.246433,
-      72.5086122
-    ]
-  },
-  {
-    "n": "Vedam Hospital",
-    "t": "hospital",
-    "c": [
-      23.242125,
-      72.494934
-    ]
-  },
-  {
-    "n": "Mahalaxmi Physiocare",
-    "t": "clinic",
-    "c": [
-      23.2403871,
-      72.4944304
-    ]
-  },
-  {
-    "n": "Dr. C C Vakhariya",
-    "t": "doctors",
-    "c": [
-      23.2461471,
-      72.4945642
-    ]
-  },
-  {
-    "n": "Patel ENT Hospital",
-    "t": "hospital",
-    "c": [
-      23.2400076,
-      72.5011793
-    ]
-  },
-  {
-    "n": "Vidhya Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.234974,
-      72.505868
-    ]
-  },
-  {
-    "n": "Gayatri Clinic",
-    "t": "clinic",
-    "c": [
-      23.2318697,
-      72.4862953
-    ]
-  },
-  {
-    "n": "Krishna Hospital",
-    "t": "hospital",
-    "c": [
-      23.240822,
-      72.494341
-    ]
-  },
-  {
-    "n": "Ankur Orthopaedic Hospital",
-    "t": "hospital",
-    "c": [
-      23.239836,
-      72.494113
-    ]
-  },
-  {
-    "n": "Harshini Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.237867,
-      72.4905206
-    ]
-  },
-  {
-    "n": "Bhagvati Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.2416645,
-      72.4912899
-    ]
-  },
-  {
-    "n": "Arpan Hospital & Infertility Clinic",
-    "t": "doctors",
-    "c": [
-      23.2396554,
-      72.4972011
-    ]
-  },
-  {
-    "n": "Psm Hospital",
-    "t": "hospital",
-    "c": [
-      23.2223753,
-      72.5071455
-    ]
-  },
-  {
-    "n": "Revabai General Hospital",
-    "t": "hospital",
-    "c": [
-      23.3007032,
-      72.5676192
-    ]
-  },
-  {
-    "n": "Ivory Dental Care",
-    "t": "dentist",
-    "c": [
-      23.2407523,
-      72.5001613
-    ]
-  },
-  {
-    "n": "ESIC Hospital",
-    "t": "hospital",
-    "c": [
-      23.2453598,
-      72.4873552
-    ]
-  },
-  {
-    "n": "Smile India Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.2414544,
-      72.5030444
-    ]
-  },
-  {
-    "n": "Arvind Clinic",
-    "t": "clinic",
-    "c": [
-      23.137604,
-      72.44412
-    ]
-  },
-  {
-    "n": "Pratham Hospital",
-    "t": "hospital",
-    "c": [
-      23.2404454,
-      72.494048
-    ]
-  },
-  {
-    "n": "Chiro Life",
-    "t": "clinic",
-    "c": [
-      23.2424869,
-      72.4956214
-    ]
-  },
-  {
-    "n": "Vatsalya Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.2424503,
-      72.4964959
-    ]
-  },
-  {
-    "n": "Sparsh Pain and Physiotherapy Clinic",
-    "t": "clinic",
-    "c": [
-      23.2318186,
-      72.486332
-    ]
-  },
-  {
-    "n": "R K Shah Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.2328095,
-      72.5003125
-    ]
-  },
-  {
-    "n": "Riddhi Siddhi Hospital",
-    "t": "hospital",
-    "c": [
-      23.240989,
-      72.503137
-    ]
-  },
-  {
-    "n": "Poojan Women Hospital",
-    "t": "hospital",
-    "c": [
-      23.2404099,
-      72.4942212
-    ]
-  },
-  {
-    "n": "Om Dental Hospital",
-    "t": "hospital",
-    "c": [
-      23.242093,
-      72.494609
-    ]
-  },
-  {
-    "n": "Parma Spine & Pain Hospital",
-    "t": "hospital",
-    "c": [
-      23.2426265,
-      72.5027125
-    ]
-  },
-  {
-    "n": "Ruta Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.2411182,
-      72.4969554
-    ]
-  },
-  {
-    "n": "Dr. Bhavin Patel Clinic",
-    "t": "clinic",
-    "c": [
-      23.3126051,
-      72.5953233
-    ]
-  },
-  {
-    "n": "Lifeline Hospital",
-    "t": "hospital",
-    "c": [
-      23.246432,
-      72.497147
-    ]
-  },
-  {
-    "n": "Somani Polyclinic",
-    "t": "clinic",
-    "c": [
-      23.2351913,
-      72.504865
-    ]
-  },
-  {
-    "n": "Shreeji Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.2397946,
-      72.4943458
-    ]
-  },
-  {
-    "n": "Shreem Multispeciality Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.1779864,
-      72.6292954
-    ]
-  },
-  {
-    "n": "Tejas Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.215334,
-      72.642215
-    ]
-  },
-  {
-    "n": "Yashdeep Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.208695,
-      72.636619
-    ]
-  },
-  {
-    "n": "Urmi Hospital",
-    "t": "hospital",
-    "c": [
-      23.2435941,
-      72.6517603
-    ]
-  },
-  {
-    "n": "Dr. Vijay B. Oza's Clinic",
-    "t": "clinic",
-    "c": [
-      23.2090721,
-      72.6380643
-    ]
-  },
-  {
-    "n": "Anand Hospital",
-    "t": "hospital",
-    "c": [
-      23.208854,
-      72.636785
-    ]
-  },
-  {
-    "n": "Air Force Hospital",
-    "t": "hospital",
-    "c": [
-      23.2423717,
-      72.6955764
-    ]
-  },
-  {
-    "n": "Shrey Maternity and Nursing Home",
-    "t": "clinic",
-    "c": [
-      23.227907,
-      72.6531711
-    ]
-  },
-  {
-    "n": "Sanjivani Babycare Hospital",
-    "t": "hospital",
-    "c": [
-      23.179368,
-      72.633425
-    ]
-  },
-  {
-    "n": "Government Hospital",
-    "t": "hospital",
-    "c": [
-      23.2303964,
-      72.6538077
-    ]
-  },
-  {
-    "n": "Radhe Clinic",
-    "t": "clinic",
-    "c": [
-      23.2072732,
-      72.6361499
-    ]
-  },
-  {
-    "n": "Harjivan Hospital",
-    "t": "hospital",
-    "c": [
-      23.256938,
-      72.633633
-    ]
-  },
-  {
-    "n": "Radhe Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.206201,
-      72.6341167
-    ]
-  },
-  {
-    "n": "Anshul Homoeopathy Clinic",
-    "t": "clinic",
-    "c": [
-      23.178993,
-      72.629041
-    ]
-  },
-  {
-    "n": "Nitaben Shekhat Hospital",
-    "t": "hospital",
-    "c": [
-      23.2152171,
-      72.6423782
-    ]
-  },
-  {
-    "n": "Pagarav Multi Speciality Hospital & ICU",
-    "t": "hospital",
-    "c": [
-      23.2439097,
-      72.6512288
-    ]
-  },
-  {
-    "n": "Jalaram Hospital",
-    "t": "hospital",
-    "c": [
-      23.2112394,
-      72.6365927
-    ]
-  },
-  {
-    "n": "Pankti Clinic",
-    "t": "clinic",
-    "c": [
-      23.2346906,
-      72.6580999
-    ]
-  },
-  {
-    "n": "Shivam Clinic",
-    "t": "clinic",
-    "c": [
-      23.181673,
-      72.637304
-    ]
-  },
-  {
-    "n": "ESIC Hospital",
-    "t": "hospital",
-    "c": [
-      23.230505,
-      72.652228
-    ]
-  },
-  {
-    "n": "Supreme Smile Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.2239713,
-      72.6155961
-    ]
-  },
-  {
-    "n": "Aashka Multispeciality Hospitals",
-    "t": "hospital",
-    "c": [
-      23.1857862,
-      72.6217901
-    ]
-  },
-  {
-    "n": "Life Apollo Hospitals",
-    "t": "hospital",
-    "c": [
-      23.1926044,
-      72.6385544
-    ]
-  },
-  {
-    "n": "Urmi Homeopathic Clinic",
-    "t": "clinic",
-    "c": [
-      23.2344,
-      72.652791
-    ]
-  },
-  {
-    "n": "Dr. Bharatbhai Patel's Multispeciality Dental Hospital and Implant Clinic",
-    "t": "dentist",
-    "c": [
-      23.2328459,
-      72.6585579
-    ]
-  },
-  {
-    "n": "Akshar Clinic",
-    "t": "clinic",
-    "c": [
-      23.2239143,
-      72.6154503
-    ]
-  },
-  {
-    "n": "Dr. Charulata Harshe Clinic",
-    "t": "clinic",
-    "c": [
-      23.1989368,
-      72.6387319
-    ]
-  },
-  {
-    "n": "Sanjivani Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.2085838,
-      72.6366046
-    ]
-  },
-  {
-    "n": "Raj Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.2048436,
-      72.6412383
-    ]
-  },
-  {
-    "n": "Skin and Cosmetology Clinic",
-    "t": "clinic",
-    "c": [
-      23.1898721,
-      72.6083933
-    ]
-  },
-  {
-    "n": "Shree Ratanraj General Hospital",
-    "t": "hospital",
-    "c": [
-      23.2453065,
-      72.647255
-    ]
-  },
-  {
-    "n": "Aatrey Ayurvedic Clinic",
-    "t": "clinic",
-    "c": [
-      23.229615,
-      72.668298
-    ]
-  },
-  {
-    "n": "Dr. Ami Sanjay Shah",
-    "t": "doctors",
-    "c": [
-      23.206341,
-      72.646314
-    ]
-  },
-  {
-    "n": "Vishwas Kamdhenu Panchgavya Aarogya Hospital",
-    "t": "hospital",
-    "c": [
-      23.1691147,
-      72.6129583
-    ]
-  },
-  {
-    "n": "Health Focus Physiotherapy Clinic",
-    "t": "clinic",
-    "c": [
-      23.1761355,
-      72.6367501
-    ]
-  },
-  {
-    "n": "Niramay Clinic",
-    "t": "clinic",
-    "c": [
-      23.239073,
-      72.6704365
-    ]
-  },
-  {
-    "n": "Keshavam Eye Clinic",
-    "t": "clinic",
-    "c": [
-      23.2329268,
-      72.659152
-    ]
-  },
-  {
-    "n": "Shubham Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.20793,
-      72.646697
-    ]
-  },
-  {
-    "n": "Vachhani Hospital",
-    "t": "hospital",
-    "c": [
-      23.179407,
-      72.634087
-    ]
-  },
-  {
-    "n": "Shraddha Bhakti Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.207234,
-      72.635791
-    ]
-  },
-  {
-    "n": "Dr. P S Patel Clinic",
-    "t": "clinic",
-    "c": [
-      23.2059926,
-      72.6419467
-    ]
-  },
-  {
-    "n": "Dhara Dental Clinic",
-    "t": "dentist",
-    "c": [
-      23.2149855,
-      72.6412505
-    ]
-  },
-  {
-    "n": "NeuroPanch Ayurved Hospital",
-    "t": "hospital",
-    "c": [
-      23.2298197,
-      72.6668181
-    ]
-  },
-  {
-    "n": "GEB Hospital",
-    "t": "hospital",
-    "c": [
-      23.25575,
-      72.670634
-    ]
-  },
-  {
-    "n": "Dr. Bhavesh Kumar Dentist",
-    "t": "dentist",
-    "c": [
-      23.2552924,
-      72.6390443
-    ]
-  },
-  {
-    "n": "Yashdeep Eye & Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.208897,
-      72.636715
-    ]
-  },
-  {
-    "n": "Kroma Multispeciality Dental Clinic and Implant Centre",
-    "t": "dentist",
-    "c": [
-      23.1794518,
-      72.6341251
-    ]
-  },
-  {
-    "n": "Mann Hospital",
-    "t": "hospital",
-    "c": [
-      23.2151883,
-      72.641134
-    ]
-  },
-  {
-    "n": "Tej Eye Centre Superspeciality Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.2107329,
-      72.636462
-    ]
-  },
-  {
-    "n": "Jeevan Hospital",
-    "t": "hospital",
-    "c": [
-      23.2088303,
-      72.6436861
-    ]
-  },
-  {
-    "n": "Foram Clinic for Children",
-    "t": "clinic",
-    "c": [
-      23.2163869,
-      72.6397689
-    ]
-  },
-  {
-    "n": "Ashirwad Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.2291554,
-      72.6534342
-    ]
-  },
-  {
-    "n": "Niky Hospital",
-    "t": "hospital",
-    "c": [
-      23.2464106,
-      72.6606658
-    ]
-  },
-  {
-    "n": "Shree Rajratan General & Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.211897,
-      72.639305
-    ]
-  },
-  {
-    "n": "Om Prasuti Gruha Hospital",
-    "t": "hospital",
-    "c": [
-      23.1616888,
-      72.5871116
-    ]
-  },
-  {
-    "n": "Kalp Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.215199,
-      72.6421536
-    ]
-  },
-  {
-    "n": "Dr. Kartik Mehta and Shrey Nurshing Home",
-    "t": "clinic",
-    "c": [
-      23.2281393,
-      72.6531515
-    ]
-  },
-  {
-    "n": "Ukti Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.2355099,
-      72.6599674
-    ]
-  },
-  {
-    "n": "Shyam Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.2468343,
-      72.6470661
-    ]
-  },
-  {
-    "n": "Prathna Maternity Home",
-    "t": "hospital",
-    "c": [
-      23.208987,
-      72.636796
-    ]
-  },
-  {
-    "n": "Dr. Mansi's Dental Clinic and Implant Centre",
-    "t": "dentist",
-    "c": [
-      23.1946681,
-      72.6116722
-    ]
-  },
-  {
-    "n": "Navkar Clinic & Health Care",
-    "t": "clinic",
-    "c": [
-      23.178224,
-      72.636617
-    ]
-  },
-  {
-    "n": "Dr. Somani",
-    "t": "doctors",
-    "c": [
-      23.2153945,
-      72.6418151
-    ]
-  },
-  {
-    "n": "Sarthak Clinic",
-    "t": "clinic",
-    "c": [
-      23.211776,
-      72.630058
-    ]
-  },
-  {
-    "n": "Sanidhya Multi Speciality Hospital & Trauma Centre",
-    "t": "hospital",
-    "c": [
-      23.266121,
-      72.668528
-    ]
-  },
-  {
-    "n": "Atharva Clinic",
-    "t": "clinic",
-    "c": [
-      23.2447781,
-      72.6474108
-    ]
-  },
-  {
-    "n": "Aarohi General Hospital",
-    "t": "hospital",
-    "c": [
-      23.1777,
-      72.746797
-    ]
-  },
-  {
-    "n": "Mahi Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.219372,
-      72.726203
-    ]
-  },
-  {
-    "n": "Joitiba Hospital",
-    "t": "hospital",
-    "c": [
-      22.8537022,
-      72.7542771
-    ]
-  },
-  {
-    "n": "Asirvachan Clinic",
-    "t": "clinic",
-    "c": [
-      22.8627111,
-      72.7971677
-    ]
-  },
-  {
-    "n": "Starling Hospital",
-    "t": "hospital",
-    "c": [
-      23.181426,
-      72.700156
-    ]
-  },
-  {
-    "n": "Sahyog Hospital",
-    "t": "hospital",
-    "c": [
-      22.9874749,
-      72.4788535
-    ]
-  },
-  {
-    "n": "Navjivan hospital",
-    "t": "hospital",
-    "c": [
-      22.9859705,
-      72.5008661
-    ]
-  },
-  {
-    "n": "Hope Hospital",
-    "t": "hospital",
-    "c": [
-      22.985509,
-      72.493561
-    ]
-  },
-  {
-    "n": "Mamata Hospital",
-    "t": "hospital",
-    "c": [
-      22.9845108,
-      72.4989295
-    ]
-  },
-  {
-    "n": "SHREY HOSPITAL",
-    "t": "hospital",
-    "c": [
-      22.9835997,
-      72.4984705
-    ]
-  },
-  {
-    "n": "Mamta Hospital",
-    "t": "hospital",
-    "c": [
-      22.9809825,
-      72.501192
-    ]
-  },
-  {
-    "n": "Kalupur Railway Station",
-    "t": "station",
-    "c": [
-      23.0246913,
-      72.6031447
-    ]
-  },
-  {
-    "n": "Kankaria East",
-    "t": "station",
-    "c": [
-      23.0154573,
-      72.6070016
-    ]
-  },
-  {
-    "n": "Shahpur Station",
-    "t": "station",
-    "c": [
-      23.0392105,
-      72.5810327
-    ]
-  },
-  {
-    "n": "Sabarmati Railway Station",
-    "t": "construction",
-    "c": [
-      23.0696747,
-      72.5864485
-    ]
-  },
-  {
-    "n": "Gheekanta",
-    "t": "station",
-    "c": [
-      23.028794,
-      72.5867752
-    ]
-  },
-  {
-    "n": "Premabhai Hall",
-    "t": "public_hall",
-    "c": [
-      23.0238178,
-      72.5820013
-    ]
-  },
-  {
-    "n": "વડસર",
-    "t": "place",
-    "c": [
-      23.1542901,
-      72.4710238
-    ]
-  },
-  {
-    "n": "Coffee Stand-CG Road",
-    "t": "cafe",
-    "c": [
-      23.0360509,
-      72.5611735
-    ]
-  },
-  {
-    "n": "7Violettes",
-    "t": "bakery",
-    "c": [
-      23.040378,
-      72.5449441
-    ]
-  },
-  {
-    "n": "Monte Carlo Exclusive Showroom",
-    "t": "clothes",
-    "c": [
-      23.0200403,
-      72.5578748
-    ]
-  },
-  {
-    "n": "Monte Carlo Showroom",
-    "t": "clothes",
-    "c": [
-      23.0117186,
-      72.5084185
-    ]
-  },
-  {
-    "n": "4D Square mall.",
-    "t": "mall",
-    "c": [
-      23.1029944,
-      72.5957915
-    ]
-  },
-  {
-    "n": "Monte Carlo Exclusive Showroom",
-    "t": "clothes",
-    "c": [
-      23.1028203,
-      72.5951743
-    ]
-  },
-  {
-    "n": "Monte Carlo Warehouse",
-    "t": "wholesale",
-    "c": [
-      23.0351743,
-      72.5540638
-    ]
-  },
-  {
-    "n": "SkinYoga",
-    "t": "supermarket",
-    "c": [
-      23.0210027,
-      72.5546839
-    ]
-  },
-  {
-    "n": "Vasan",
-    "t": "place",
-    "c": [
-      23.3194223,
-      72.6315594
-    ]
-  },
-  {
-    "n": "Alpha College of Engineering",
-    "t": "college",
-    "c": [
-      23.1437636,
-      72.4406666
-    ]
-  },
-  {
-    "n": "Central University of Gujarat",
-    "t": "university",
-    "c": [
-      23.2451809,
-      72.6619837
-    ]
-  },
-  {
-    "n": "fiftyeight sixtyeight - 5868",
-    "t": "restaurant",
-    "c": [
-      23.1875373,
-      72.5739984
-    ]
-  },
-  {
-    "n": "Amba Suites Hotel & Conventions",
-    "t": "hotel",
-    "c": [
-      23.1872784,
-      72.5740038
-    ]
-  },
-  {
-    "n": "Bopal gam",
-    "t": "bus_station",
-    "c": [
-      23.0340108,
-      72.4641074
-    ]
-  },
-  {
-    "n": "Sterling City",
-    "t": "bus_station",
-    "c": [
-      23.0323222,
-      72.4691519
-    ]
-  },
-  {
-    "n": "Nalanda School",
-    "t": "school",
-    "c": [
-      23.0718114,
-      72.539258
-    ]
-  },
-  {
-    "n": "Ahmedabad Trunk, House of Mg",
-    "t": "clothes",
-    "c": [
-      23.0271285,
-      72.5815218
-    ]
-  },
-  {
-    "n": "Shree Muktajivan Swami Bapa Smruti Mandir",
-    "t": "place_of_worship",
-    "c": [
-      22.9732159,
-      72.6114964
-    ]
-  },
-  {
-    "n": "Sikandar Bakht Nagar",
-    "t": "place",
-    "c": [
-      22.99898,
-      72.5724864
-    ]
-  },
-  {
-    "n": "Max Fashion",
-    "t": "clothes",
-    "c": [
-      23.0139658,
-      72.5599716
-    ]
-  },
-  {
-    "n": "Max Fashion",
-    "t": "clothes",
-    "c": [
-      23.0268655,
-      72.5101534
-    ]
-  },
-  {
-    "n": "Greenobazaar",
-    "t": "supermarket",
-    "c": [
-      23.0253822,
-      72.5542516
-    ]
-  },
-  {
-    "n": "Jyoti fiber glass work",
-    "t": "car_parts",
-    "c": [
-      22.9963686,
-      72.6378204
-    ]
-  },
-  {
-    "n": "AFTR84",
-    "t": "clothes",
-    "c": [
-      22.9873068,
-      72.3894473
-    ]
-  },
-  {
-    "n": "Exalt Fitness Club Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.0897522,
-      72.5644031
-    ]
-  },
-  {
-    "n": "Jyoti fibre glass",
-    "t": "artwork",
-    "c": [
-      22.9961942,
-      72.6377194
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0221413,
-      72.5567513
-    ]
-  },
-  {
-    "n": "quickshef",
-    "t": "fast_food",
-    "c": [
-      23.2642324,
-      72.6661194
-    ]
-  },
-  {
-    "n": "GNLU",
-    "t": "stop",
-    "c": [
-      23.1544774,
-      72.6474537
-    ]
-  },
-  {
-    "n": "Wyndham Ahmedabad",
-    "t": "hotel",
-    "c": [
-      23.0062125,
-      72.4542309
-    ]
-  },
-  {
-    "n": "Hocco Eatery",
-    "t": "restaurant",
-    "c": [
-      23.0175789,
-      72.4750517
-    ]
-  },
-  {
-    "n": "Swati Snacks",
-    "t": "restaurant",
-    "c": [
-      23.0244466,
-      72.5589826
-    ]
-  },
-  {
-    "n": "Axis Bank, Memnagar Branch",
-    "t": "bank",
-    "c": [
-      23.0457257,
-      72.5523509
-    ]
-  },
-  {
-    "n": "India Post, Darpan",
-    "t": "post_office",
-    "c": [
-      23.0465505,
-      72.552791
-    ]
-  },
-  {
-    "n": "Police Station, Hatkesh",
-    "t": "police",
-    "c": [
-      23.0467062,
-      72.5530175
-    ]
-  },
-  {
-    "n": "Jawed Habib Hair Studio",
-    "t": "hairdresser",
-    "c": [
-      23.0398457,
-      72.507652
-    ]
-  },
-  {
-    "n": "Jawed Habib Hair Studio",
-    "t": "hairdresser",
-    "c": [
-      23.0465691,
-      72.5311643
-    ]
-  },
-  {
-    "n": "Rajeshwari Society",
-    "t": "place",
-    "c": [
-      23.1131798,
-      72.5664917
-    ]
-  },
-  {
-    "n": "Amrut Mody institute of Management",
-    "t": "college",
-    "c": [
-      23.0346573,
-      72.5371832
-    ]
-  },
-  {
-    "n": "LD College of Arts",
-    "t": "college",
-    "c": [
-      23.0346697,
-      72.5380428
-    ]
-  },
-  {
-    "n": "Sompura Moorti Art",
-    "t": "interior_decoration",
-    "c": [
-      23.0339711,
-      72.5105743
-    ]
-  },
-  {
-    "n": "Kabadi market",
-    "t": "marketplace",
-    "c": [
-      22.9830095,
-      72.5836927
-    ]
-  },
-  {
-    "n": "Gujarat Handicrafts",
-    "t": "furniture",
-    "c": [
-      22.9790857,
-      72.5848755
-    ]
-  },
-  {
-    "n": "Deshi Chulha Non-veg",
-    "t": "cafe",
-    "c": [
-      23.0158336,
-      72.5508007
-    ]
-  },
-  {
-    "n": "Bean Box Cafe",
-    "t": "cafe",
-    "c": [
-      23.0451215,
-      72.4854863
-    ]
-  },
-  {
-    "n": "Umiya Mata Nu Mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.0543121,
-      72.4770925
-    ]
-  },
-  {
-    "n": "Vatva",
-    "t": "stop",
-    "c": [
-      22.9590328,
-      72.6295542
-    ]
-  },
-  {
-    "n": "Vatva",
-    "t": "stop",
-    "c": [
-      22.9589775,
-      72.6293801
-    ]
-  },
-  {
-    "n": "Vatva",
-    "t": "stop",
-    "c": [
-      22.9589613,
-      72.6293371
-    ]
-  },
-  {
-    "n": "Vatva",
-    "t": "stop",
-    "c": [
-      22.9589093,
-      72.6292144
-    ]
-  },
-  {
-    "n": "Babadeepsingh Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0875162,
-      72.683768
-    ]
-  },
-  {
-    "n": "JANKI POLY PLAST",
-    "t": "place_of_worship",
-    "c": [
-      22.9738305,
-      72.5986127
-    ]
-  },
-  {
-    "n": "Diwan Bhel Pakodi Center",
-    "t": "fast_food",
-    "c": [
-      23.0163696,
-      72.5248026
-    ]
-  },
-  {
-    "n": "Jagdish Chaat Pakodi Center",
-    "t": "fast_food",
-    "c": [
-      23.0163966,
-      72.5243683
-    ]
-  },
-  {
-    "n": "Sambar Cafe",
-    "t": "restaurant",
-    "c": [
-      23.0333924,
-      72.4354163
-    ]
-  },
-  {
-    "n": "Y junction jn",
-    "t": "attraction",
-    "c": [
-      23.2631596,
-      72.3829772
-    ]
-  },
-  {
-    "n": "Domino's",
-    "t": "fast_food",
-    "c": [
-      23.0172744,
-      72.5299212
-    ]
-  },
-  {
-    "n": "Gambol",
-    "t": "sports",
-    "c": [
-      23.0758568,
-      72.5095604
-    ]
-  },
-  {
-    "n": "La Milano Pizzeria Prahladnagar",
-    "t": "restaurant",
-    "c": [
-      23.0116205,
-      72.5052184
-    ]
-  },
-  {
-    "n": "Decathlon",
-    "t": "sports",
-    "c": [
-      23.0247142,
-      72.5563764
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0258612,
-      72.4762382
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0123743,
-      72.511119
-    ]
-  },
-  {
-    "n": "Crush Culture Cafe Bar",
-    "t": "cafe",
-    "c": [
-      23.0875987,
-      72.6839578
-    ]
-  },
-  {
-    "n": "Bhagvati sound",
-    "t": "music",
-    "c": [
-      23.2516313,
-      72.5098023
-    ]
-  },
-  {
-    "n": "Lion's Nagar Primary School",
-    "t": "prep_school",
-    "c": [
-      23.2506307,
-      72.510623
-    ]
-  },
-  {
-    "n": "Dadu Cafe",
-    "t": "cafe",
-    "c": [
-      23.0496098,
-      72.6705415
-    ]
-  },
-  {
-    "n": "Mukta A2 Cinemas",
-    "t": "cinema",
-    "c": [
-      23.0263829,
-      72.5097931
-    ]
-  },
-  {
-    "n": "Armstrong The Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.0268553,
-      72.5098713
-    ]
-  },
-  {
-    "n": "Gordhan Thal",
-    "t": "restaurant",
-    "c": [
-      23.0359596,
-      72.5111196
-    ]
-  },
-  {
-    "n": "Deva's Coffee Bar",
-    "t": "fast_food",
-    "c": [
-      23.0361967,
-      72.5110489
-    ]
-  },
-  {
-    "n": "MIthai & More",
-    "t": "confectionery",
-    "c": [
-      23.0158605,
-      72.4684515
-    ]
-  },
-  {
-    "n": "Radhe Hospital",
-    "t": "hospital",
-    "c": [
-      23.1817847,
-      72.6280818
-    ]
-  },
-  {
-    "n": "My My",
-    "t": "clothes",
-    "c": [
-      23.037796,
-      72.562492
-    ]
-  },
-  {
-    "n": "Miniso",
-    "t": "variety_store",
-    "c": [
-      23.0325101,
-      72.5597384
-    ]
-  },
-  {
-    "n": "Shreeji Krupa Bombay Vadapav",
-    "t": "fast_food",
-    "c": [
-      23.0371443,
-      72.5290405
-    ]
-  },
-  {
-    "n": "Manmandir",
-    "t": "clothes",
-    "c": [
-      23.0269177,
-      72.5573436
-    ]
-  },
-  {
-    "n": "Starbucks",
-    "t": "cafe",
-    "c": [
-      23.0319557,
-      72.5107614
-    ]
-  },
-  {
-    "n": "mocha",
-    "t": "cafe",
-    "c": [
-      23.0318311,
-      72.511298
-    ]
-  },
-  {
-    "n": "Gajanand Pauva House",
-    "t": "fast_food",
-    "c": [
-      23.0371776,
-      72.5291086
-    ]
-  },
-  {
-    "n": "Jay Mataji Fast Food",
-    "t": "fast_food",
-    "c": [
-      23.0371316,
-      72.5290981
-    ]
-  },
-  {
-    "n": "Varsha Fashion Private Limited",
-    "t": "clothes",
-    "c": [
-      22.9175047,
-      72.5289085
-    ]
-  },
-  {
-    "n": "Purohit Chavana and Sweet Mart",
-    "t": "fast_food",
-    "c": [
-      23.0182853,
-      72.4716006
-    ]
-  },
-  {
-    "n": "Holiday Inn Express",
-    "t": "hotel",
-    "c": [
-      23.011444,
-      72.5106175
-    ]
-  },
-  {
-    "n": "Adani Selection",
-    "t": "clothes",
-    "c": [
-      23.0313547,
-      72.5596837
-    ]
-  },
-  {
-    "n": "Puffiza",
-    "t": "fast_food",
-    "c": [
-      23.0276271,
-      72.5588748
-    ]
-  },
-  {
-    "n": "Patidar",
-    "t": "clothes",
-    "c": [
-      23.0284321,
-      72.5550503
-    ]
-  },
-  {
-    "n": "Tape Me Ft",
-    "t": "clothes",
-    "c": [
-      23.0276806,
-      72.5577834
-    ]
-  },
-  {
-    "n": "Telarica",
-    "t": "clothes",
-    "c": [
-      23.0278177,
-      72.5578597
-    ]
-  },
-  {
-    "n": "White House-The Kitchen Store",
-    "t": "yes",
-    "c": [
-      23.178689,
-      72.6368721
-    ]
-  },
-  {
-    "n": "Skyz Restaurant and Banquet",
-    "t": "restaurant",
-    "c": [
-      23.0116726,
-      72.5081733
-    ]
-  },
-  {
-    "n": "The Waffling Station",
-    "t": "restaurant",
-    "c": [
-      23.0322805,
-      72.5551823
-    ]
-  },
-  {
-    "n": "The Arvind Store",
-    "t": "clothes",
-    "c": [
-      22.9930426,
-      72.6041333
-    ]
-  },
-  {
-    "n": "Asopalav",
-    "t": "clothes",
-    "c": [
-      23.0260527,
-      72.5714659
-    ]
-  },
-  {
-    "n": "Jay Watches & Co.",
-    "t": "watches",
-    "c": [
-      22.9971356,
-      72.6081809
-    ]
-  },
-  {
-    "n": "गुर्जर ढाबा एंड ट्रक पार्किंग",
-    "t": "hotel",
-    "c": [
-      23.1730717,
-      72.3749067
-    ]
-  },
-  {
-    "n": "Gurjar Dhaba truck parking ka suvidha",
-    "t": "hotel",
-    "c": [
-      23.1751073,
-      72.3751066
-    ]
-  },
-  {
-    "n": "Narsinh Mehta Statue",
-    "t": "artwork",
-    "c": [
-      23.0389979,
-      72.5288522
-    ]
-  },
-  {
-    "n": "Ranip",
-    "t": "stop",
-    "c": [
-      23.0677222,
-      72.5741509
-    ]
-  },
-  {
-    "n": "Kaneti",
-    "t": "place",
-    "c": [
-      23.0021625,
-      72.4016377
-    ]
-  },
-  {
-    "n": "Kudasan",
-    "t": "place",
-    "c": [
-      23.1704419,
-      72.6234269
-    ]
-  },
-  {
-    "n": "Tarapur",
-    "t": "place",
-    "c": [
-      23.1857984,
-      72.5981069
-    ]
-  },
-  {
-    "n": "Shree Bahuchar Studio",
-    "t": "photo_studio",
-    "c": [
-      23.0175068,
-      72.475034
-    ]
-  },
-  {
-    "n": "Elite32 Dental Clinic",
-    "t": "dentist",
-    "c": [
-      22.9989942,
-      72.5016229
-    ]
-  },
-  {
-    "n": "કુજાડ",
-    "t": "place",
-    "c": [
-      23.0066732,
-      72.7329147
-    ]
-  },
-  {
-    "n": "કણભા",
-    "t": "place",
-    "c": [
-      23.0105443,
-      72.7309191
-    ]
-  },
-  {
-    "n": "કુહા",
-    "t": "place",
-    "c": [
-      23.0002244,
-      72.7975237
-    ]
-  },
-  {
-    "n": "Ami Akhand Anand Society",
-    "t": "place",
-    "c": [
-      22.9969634,
-      72.633455
-    ]
-  },
-  {
-    "n": "Ramtudi Fashion",
-    "t": "clothes",
-    "c": [
-      22.9945345,
-      72.6548463
-    ]
-  },
-  {
-    "n": "Vimla Hospital",
-    "t": "hospital",
-    "c": [
-      22.9767385,
-      72.6231298
-    ]
-  },
-  {
-    "n": "Apparel Park",
-    "t": "stop",
-    "c": [
-      23.0107028,
-      72.6182378
-    ]
-  },
-  {
-    "n": "Amraiwadi",
-    "t": "stop",
-    "c": [
-      23.0078943,
-      72.6284005
-    ]
-  },
-  {
-    "n": "Rabari Colony",
-    "t": "stop",
-    "c": [
-      23.0054549,
-      72.635628
-    ]
-  },
-  {
-    "n": "Vastral",
-    "t": "stop",
-    "c": [
-      23.0035358,
-      72.6477227
-    ]
-  },
-  {
-    "n": "Nirant Cross Roads",
-    "t": "stop",
-    "c": [
-      22.9999759,
-      72.6585492
-    ]
-  },
-  {
-    "n": "Vastral Gam",
-    "t": "stop",
-    "c": [
-      22.9972131,
-      72.6674915
-    ]
-  },
-  {
-    "n": "Plumeria Cafe",
-    "t": "cafe",
-    "c": [
-      22.961352,
-      72.4239095
-    ]
-  },
-  {
-    "n": "શિહોલી",
-    "t": "place",
-    "c": [
-      23.2435938,
-      72.729224
-    ]
-  },
-  {
-    "n": "One Tree Hill Garden",
-    "t": "garden",
-    "c": [
-      23.0048635,
-      72.598021
-    ]
-  },
-  {
-    "n": "Shree Trivedi International Courier & Cargo service",
-    "t": "post_depot",
-    "c": [
-      23.0214223,
-      72.5534015
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.1925108,
-      72.6164238
-    ]
-  },
-  {
-    "n": "Shiva's Cafe",
-    "t": "cafe",
-    "c": [
-      23.1923234,
-      72.6165249
-    ]
-  },
-  {
-    "n": "Upper Deck",
-    "t": "restaurant",
-    "c": [
-      23.1918606,
-      72.616653
-    ]
-  },
-  {
-    "n": "The Grill Street",
-    "t": "restaurant",
-    "c": [
-      23.0267886,
-      72.5079662
-    ]
-  },
-  {
-    "n": "Shivalik Shilp",
-    "t": "supermarket",
-    "c": [
-      23.0269943,
-      72.5066805
-    ]
-  },
-  {
-    "n": "Dr. Maulik Patwa",
-    "t": "clinic",
-    "c": [
-      23.0172912,
-      72.55578
-    ]
-  },
-  {
-    "n": "The House of Khaman",
-    "t": "restaurant",
-    "c": [
-      23.0396084,
-      72.5644073
-    ]
-  },
-  {
-    "n": "Bhookh Lagi Hai?",
-    "t": "fast_food",
-    "c": [
-      23.0218092,
-      72.5062361
-    ]
-  },
-  {
-    "n": "Mercedes Benz Service Center",
-    "t": "car_repair",
-    "c": [
-      23.0261686,
-      72.4795472
-    ]
-  },
-  {
-    "n": "DENTA CARE",
-    "t": "dentist",
-    "c": [
-      23.0797583,
-      72.5338506
-    ]
-  },
-  {
-    "n": "The House of Makeba (Bhat)",
-    "t": "restaurant",
-    "c": [
-      23.1170709,
-      72.6283409
-    ]
-  },
-  {
-    "n": "Leo Packers and Movers Ahmedabad",
-    "t": "yes",
-    "c": [
-      23.0042556,
-      72.5338759
-    ]
-  },
-  {
-    "n": "INDU MEDICARE",
-    "t": "hospital",
-    "c": [
-      23.0451918,
-      72.4675268
-    ]
-  },
-  {
-    "n": "Kankaria East",
-    "t": "stop",
-    "c": [
-      23.0154585,
-      72.6070566
-    ]
-  },
-  {
-    "n": "Kalupur Railway Station",
-    "t": "stop",
-    "c": [
-      23.0246998,
-      72.603211
-    ]
-  },
-  {
-    "n": "Gheekanta",
-    "t": "stop",
-    "c": [
-      23.0287972,
-      72.5868045
-    ]
-  },
-  {
-    "n": "Shahpur Station",
-    "t": "stop",
-    "c": [
-      23.0392509,
-      72.5810332
-    ]
-  },
-  {
-    "n": "Shahpur Station",
-    "t": "stop",
-    "c": [
-      23.0391575,
-      72.5810285
-    ]
-  },
-  {
-    "n": "Old High Court",
-    "t": "stop",
-    "c": [
-      23.0375956,
-      72.5670605
-    ]
-  },
-  {
-    "n": "Stadium",
-    "t": "stop",
-    "c": [
-      23.0398916,
-      72.5616387
-    ]
-  },
-  {
-    "n": "Stadium",
-    "t": "stop",
-    "c": [
-      23.0398351,
-      72.5616387
-    ]
-  },
-  {
-    "n": "Commerce Six Roads",
-    "t": "stop",
-    "c": [
-      23.0407242,
-      72.5530873
-    ]
-  },
-  {
-    "n": "Gujarat University Station",
-    "t": "stop",
-    "c": [
-      23.0448371,
-      72.5435125
-    ]
-  },
-  {
-    "n": "Gujarat University Station",
-    "t": "stop",
-    "c": [
-      23.0448892,
-      72.5435282
-    ]
-  },
-  {
-    "n": "Gurukul Road",
-    "t": "stop",
-    "c": [
-      23.045928,
-      72.5348776
-    ]
-  },
-  {
-    "n": "Gurukul Road",
-    "t": "stop",
-    "c": [
-      23.0458688,
-      72.5348755
-    ]
-  },
-  {
-    "n": "Doordarshan Kendra",
-    "t": "stop",
-    "c": [
-      23.0481838,
-      72.5245109
-    ]
-  },
-  {
-    "n": "Thaltej",
-    "t": "stop",
-    "c": [
-      23.049782,
-      72.5160136
-    ]
-  },
-  {
-    "n": "APMC",
-    "t": "stop",
-    "c": [
-      22.9978151,
-      72.5371344
-    ]
-  },
-  {
-    "n": "APMC",
-    "t": "stop",
-    "c": [
-      22.9978001,
-      72.5370953
-    ]
-  },
-  {
-    "n": "Gandhigram",
-    "t": "stop",
-    "c": [
-      23.0271728,
-      72.5688973
-    ]
-  },
-  {
-    "n": "Gandhigram",
-    "t": "stop",
-    "c": [
-      23.0271754,
-      72.5688202
-    ]
-  },
-  {
-    "n": "Vadaj",
-    "t": "stop",
-    "c": [
-      23.067695,
-      72.5658899
-    ]
-  },
-  {
-    "n": "Vadaj",
-    "t": "stop",
-    "c": [
-      23.0676478,
-      72.565892
-    ]
-  },
-  {
-    "n": "Vijay Nagar",
-    "t": "stop",
-    "c": [
-      23.0564531,
-      72.5623294
-    ]
-  },
-  {
-    "n": "Usmanpura",
-    "t": "stop",
-    "c": [
-      23.0459092,
-      72.564927
-    ]
-  },
-  {
-    "n": "Usmanpura",
-    "t": "stop",
-    "c": [
-      23.045936,
-      72.5649953
-    ]
-  },
-  {
-    "n": "Old High Court",
-    "t": "stop",
-    "c": [
-      23.0374805,
-      72.5670541
-    ]
-  },
-  {
-    "n": "Old High Court",
-    "t": "stop",
-    "c": [
-      23.0374696,
-      72.5668751
-    ]
-  },
-  {
-    "n": "Motera Stadium",
-    "t": "stop",
-    "c": [
-      23.0967601,
-      72.5967207
-    ]
-  },
-  {
-    "n": "Sabarmati",
-    "t": "stop",
-    "c": [
-      23.0856327,
-      72.5922247
-    ]
-  },
-  {
-    "n": "AEC",
-    "t": "stop",
-    "c": [
-      23.0751227,
-      72.5932705
-    ]
-  },
-  {
-    "n": "AEC",
-    "t": "stop",
-    "c": [
-      23.0750932,
-      72.5933161
-    ]
-  },
-  {
-    "n": "Ranip",
-    "t": "stop",
-    "c": [
-      23.0676615,
-      72.5741529
-    ]
-  },
-  {
-    "n": "Paldi",
-    "t": "stop",
-    "c": [
-      23.0185472,
-      72.5623281
-    ]
-  },
-  {
-    "n": "Paldi",
-    "t": "stop",
-    "c": [
-      23.0184541,
-      72.5623806
-    ]
-  },
-  {
-    "n": "Shreyas",
-    "t": "stop",
-    "c": [
-      23.0136478,
-      72.5492445
-    ]
-  },
-  {
-    "n": "Shreyas",
-    "t": "stop",
-    "c": [
-      23.0136045,
-      72.5492643
-    ]
-  },
-  {
-    "n": "Rajiv Nagar",
-    "t": "stop",
-    "c": [
-      23.0097711,
-      72.5367573
-    ]
-  },
-  {
-    "n": "Rajiv Nagar",
-    "t": "stop",
-    "c": [
-      23.009732,
-      72.5367627
-    ]
-  },
-  {
-    "n": "Jivraj Park",
-    "t": "stop",
-    "c": [
-      23.0055338,
-      72.5334739
-    ]
-  },
-  {
-    "n": "Jivraj Park",
-    "t": "stop",
-    "c": [
-      23.0055517,
-      72.5335036
-    ]
-  },
-  {
-    "n": "RituRaj The Wedding Studio",
-    "t": "clothes",
-    "c": [
-      23.0464077,
-      72.6639799
-    ]
-  },
-  {
-    "n": "inHungr",
-    "t": "food_court",
-    "c": [
-      23.0630354,
-      72.6588726
-    ]
-  },
-  {
-    "n": "Gota",
-    "t": "place",
-    "c": [
-      23.1010002,
-      72.5408363
-    ]
-  },
-  {
-    "n": "Khodiyar Nagar",
-    "t": "place",
-    "c": [
-      23.06384,
-      72.5430733
-    ]
-  },
-  {
-    "n": "Parijat Children Hospital",
-    "t": "hospital",
-    "c": [
-      23.0294026,
-      72.5905818
-    ]
-  },
-  {
-    "n": "Pinakin Dala Hospital",
-    "t": "hospital",
-    "c": [
-      23.0294443,
-      72.5933151
-    ]
-  },
-  {
-    "n": "muncipal parsuti Hospital",
-    "t": "hospital",
-    "c": [
-      23.0376253,
-      72.5798827
-    ]
-  },
-  {
-    "n": "Shahur Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0360259,
-      72.5781781
-    ]
-  },
-  {
-    "n": "Paras Hospital",
-    "t": "hospital",
-    "c": [
-      23.0342097,
-      72.5804374
-    ]
-  },
-  {
-    "n": "Shraddha Multispecialist Hospital",
-    "t": "hospital",
-    "c": [
-      23.0320391,
-      72.577354
-    ]
-  },
-  {
-    "n": "Sukhmani hospital",
-    "t": "hospital",
-    "c": [
-      23.036498,
-      72.5696194
-    ]
-  },
-  {
-    "n": "Sanjivani Eye Hospital",
-    "t": "hospital",
-    "c": [
-      23.046029,
-      72.5615306
-    ]
-  },
-  {
-    "n": "Shreyas Dental Hospital",
-    "t": "hospital",
-    "c": [
-      23.0482467,
-      72.5617682
-    ]
-  },
-  {
-    "n": "GuruKrupa Hospital",
-    "t": "hospital",
-    "c": [
-      23.0604678,
-      72.5352149
-    ]
-  },
-  {
-    "n": "Aneri CHildren Hospital",
-    "t": "hospital",
-    "c": [
-      23.0694667,
-      72.5431127
-    ]
-  },
-  {
-    "n": "Rosemary Womens Hospital",
-    "t": "hospital",
-    "c": [
-      23.0318655,
-      72.5259992
-    ]
-  },
-  {
-    "n": "Akshay Heart and Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0311855,
-      72.5271428
-    ]
-  },
-  {
-    "n": "Sangini Hospital",
-    "t": "hospital",
-    "c": [
-      23.0251067,
-      72.5233013
-    ]
-  },
-  {
-    "n": "Rathi Hospital",
-    "t": "hospital",
-    "c": [
-      23.0228555,
-      72.5261005
-    ]
-  },
-  {
-    "n": "Jyoti Maternity Hospital",
-    "t": "hospital",
-    "c": [
-      23.02222,
-      72.538511
-    ]
-  },
-  {
-    "n": "Vatsalya Gynec Hospital",
-    "t": "hospital",
-    "c": [
-      23.0067417,
-      72.5325801
-    ]
-  },
-  {
-    "n": "Jivraj Mehta Hospital",
-    "t": "hospital",
-    "c": [
-      23.0086307,
-      72.5432561
-    ]
-  },
-  {
-    "n": "Shree Harikrupa Hospital",
-    "t": "hospital",
-    "c": [
-      23.0201123,
-      72.5615615
-    ]
-  },
-  {
-    "n": "Kalptaru Hospital",
-    "t": "hospital",
-    "c": [
-      23.0493049,
-      72.5944694
-    ]
-  },
-  {
-    "n": "Kidney Hospital",
-    "t": "hospital",
-    "c": [
-      23.04949,
-      72.6074913
-    ]
-  },
-  {
-    "n": "Civil Hospital",
-    "t": "hospital",
-    "c": [
-      23.0522972,
-      72.6043839
-    ]
-  },
-  {
-    "n": "Military Hospital",
-    "t": "hospital",
-    "c": [
-      23.0590415,
-      72.601975
-    ]
-  },
-  {
-    "n": "GCS Hospital",
-    "t": "hospital",
-    "c": [
-      23.0465729,
-      72.6082954
-    ]
-  },
-  {
-    "n": "Ayushman Medical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0237298,
-      72.6391848
-    ]
-  },
-  {
-    "n": "Shivam Surgical Hospital",
-    "t": "hospital",
-    "c": [
-      23.0729799,
-      72.6528746
-    ]
-  },
-  {
-    "n": "Aneri CHildren Hospital",
-    "t": "hospital",
-    "c": [
-      23.0694304,
-      72.5431262
-    ]
-  },
-  {
-    "n": "Cornea Foundation Hospital",
-    "t": "hospital",
-    "c": [
-      23.0461549,
-      72.536403
-    ]
-  },
-  {
-    "n": "Shell",
-    "t": "fuel",
-    "c": [
-      22.9871408,
-      72.6269447
-    ]
-  },
-  {
-    "n": "Gwalia Sweets",
-    "t": "fast_food",
-    "c": [
-      23.017434,
-      72.4756286
-    ]
-  },
-  {
-    "n": "Maruti Hardware & Plywood",
-    "t": "hardware",
-    "c": [
-      23.0069095,
-      72.4563448
-    ]
-  },
-  {
-    "n": "Capital Security System",
-    "t": "electronics",
-    "c": [
-      23.0863499,
-      72.6831131
-    ]
-  },
-  {
-    "n": "Authentic cafe",
-    "t": "cafe",
-    "c": [
-      23.0319107,
-      72.5883477
-    ]
-  },
-  {
-    "n": "Hotel Kamran Palace",
-    "t": "hotel",
-    "c": [
-      23.0269056,
-      72.5829956
-    ]
-  },
-  {
-    "n": "Gopal Dairy",
-    "t": "dairy",
-    "c": [
-      22.9903525,
-      72.6368855
-    ]
-  },
-  {
-    "n": "Sindhwai Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9900693,
-      72.6355521
-    ]
-  },
-  {
-    "n": "Suresh Rathod House",
-    "t": "park",
-    "c": [
-      22.9818173,
-      72.6123046
-    ]
-  },
-  {
-    "n": "Micro Machine Tools",
-    "t": "supermarket",
-    "c": [
-      23.0206424,
-      72.6725641
-    ]
-  },
-  {
-    "n": "Jassi De Parathe",
-    "t": "restaurant",
-    "c": [
-      23.0123617,
-      72.5110318
-    ]
-  },
-  {
-    "n": "JAY WELLNESS CENTRE",
-    "t": "fitness_centre",
-    "c": [
-      22.9683253,
-      72.6070669
-    ]
-  },
-  {
-    "n": "Mission Fit India",
-    "t": "fitness_centre",
-    "c": [
-      22.9688355,
-      72.6067645
-    ]
-  },
-  {
-    "n": "Partheswar Temple",
-    "t": "place_of_worship",
-    "c": [
-      22.9675705,
-      72.6074593
-    ]
-  },
-  {
-    "n": "Reliance mart",
-    "t": "mall",
-    "c": [
-      23.0446678,
-      72.5880349
-    ]
-  },
-  {
-    "n": "bahumali bhavan",
-    "t": "guest_house",
-    "c": [
-      23.0254619,
-      72.5794892
-    ]
-  },
-  {
-    "n": "The Parterre",
-    "t": "hotel",
-    "c": [
-      23.0509007,
-      72.5037209
-    ]
-  },
-  {
-    "n": "Choco drama",
-    "t": "cafe",
-    "c": [
-      23.0410761,
-      72.5269272
-    ]
-  },
-  {
-    "n": "market",
-    "t": "supermarket",
-    "c": [
-      23.040802,
-      72.5256771
-    ]
-  },
-  {
-    "n": "park",
-    "t": "park",
-    "c": [
-      23.040704,
-      72.528048
-    ]
-  },
-  {
-    "n": "leela sandwich",
-    "t": "fast_food",
-    "c": [
-      23.0407863,
-      72.5275081
-    ]
-  },
-  {
-    "n": "Bharat Dugdhalay",
-    "t": "dairy",
-    "c": [
-      22.9949799,
-      72.6228417
-    ]
-  },
-  {
-    "n": "JK MEDIRISE Disposable Medical Devices",
-    "t": "supermarket",
-    "c": [
-      23.0338871,
-      72.5107957
-    ]
-  },
-  {
-    "n": "Divan Ballubhai School",
-    "t": "school",
-    "c": [
-      23.0122755,
-      72.5686984
-    ]
-  },
-  {
-    "n": "KD Blossom",
-    "t": "hospital",
-    "c": [
-      23.1354749,
-      72.5415625
-    ]
-  },
-  {
-    "n": "Diva Women's Hospital",
-    "t": "hospital",
-    "c": [
-      23.0492471,
-      72.5219853
-    ]
-  },
-  {
-    "n": "Star Door To Door (M)",
-    "t": "post_depot",
-    "c": [
-      23.0332098,
-      72.5649625
-    ]
-  },
-  {
-    "n": "The OLD LITTLE FLOWER SCHOOL",
-    "t": "school",
-    "c": [
-      23.1026901,
-      72.5775928
-    ]
-  },
-  {
-    "n": "Shiv mandir",
-    "t": "place_of_worship",
-    "c": [
-      23.1062878,
-      72.5780403
-    ]
-  },
-  {
-    "n": "Kendriya Vidyala Sabarmati",
-    "t": "school",
-    "c": [
-      23.1006535,
-      72.5815065
-    ]
-  },
-  {
-    "n": "The NEW LITTLE FLOWER SCHOOL",
-    "t": "school",
-    "c": [
-      23.1043189,
-      72.5781828
-    ]
-  },
-  {
-    "n": "Bharat Bakery",
-    "t": "bakery",
-    "c": [
-      23.1082895,
-      72.5823813
-    ]
-  },
-  {
-    "n": "Devi Public park",
-    "t": "park",
-    "c": [
-      23.1082123,
-      72.5846963
-    ]
-  },
-  {
-    "n": "Sakar English School",
-    "t": "school",
-    "c": [
-      23.1088888,
-      72.5918371
-    ]
-  },
-  {
-    "n": "Hello Stationary services",
-    "t": "stationery",
-    "c": [
-      23.108341,
-      72.5827474
-    ]
-  },
-  {
-    "n": "Ramdev Farsan",
-    "t": "restaurant",
-    "c": [
-      23.1084228,
-      72.5824778
-    ]
-  },
-  {
-    "n": "Hira Misthan",
-    "t": "confectionery",
-    "c": [
-      23.1078617,
-      72.5846468
-    ]
-  },
-  {
-    "n": "Monginis Cake shop",
-    "t": "restaurant",
-    "c": [
-      23.1089422,
-      72.5912774
-    ]
-  },
-  {
-    "n": "Podar International School",
-    "t": "school",
-    "c": [
-      23.1097883,
-      72.590667
-    ]
-  },
-  {
-    "n": "Subway.",
-    "t": "restaurant",
-    "c": [
-      23.1035224,
-      72.5960745
-    ]
-  },
-  {
-    "n": "Malaviya Cricket Ground",
-    "t": "pitch",
-    "c": [
-      23.1030418,
-      72.5887892
-    ]
-  },
-  {
-    "n": "Magson Fresh and Frozen",
-    "t": "confectionery",
-    "c": [
-      23.1094665,
-      72.5914101
-    ]
-  },
-  {
-    "n": "The Belgian Waffle",
-    "t": "restaurant",
-    "c": [
-      23.1096267,
-      72.5938416
-    ]
-  },
-  {
-    "n": "My Stationaries",
-    "t": "stationery",
-    "c": [
-      23.1095409,
-      72.5938955
-    ]
-  },
-  {
-    "n": "Tandoor & Tadka",
-    "t": "restaurant",
-    "c": [
-      23.1096095,
-      72.5942231
-    ]
-  },
-  {
-    "n": "Jalandhar Sports",
-    "t": "yes",
-    "c": [
-      23.1088755,
-      72.5953445
-    ]
-  },
-  {
-    "n": "United Colors Of Benetton",
-    "t": "clothes",
-    "c": [
-      23.1028912,
-      72.5954156
-    ]
-  },
-  {
-    "n": "La Pino's Pizza.",
-    "t": "restaurant",
-    "c": [
-      23.1034803,
-      72.5961933
-    ]
-  },
-  {
-    "n": "Titan World",
-    "t": "watches",
-    "c": [
-      23.1032208,
-      72.5956392
-    ]
-  },
-  {
-    "n": "Dangee Dums",
-    "t": "restaurant",
-    "c": [
-      23.1056688,
-      72.5957957
-    ]
-  },
-  {
-    "n": "La Milano Pizzeria.",
-    "t": "restaurant",
-    "c": [
-      23.103377,
-      72.5958266
-    ]
-  },
-  {
-    "n": "Gwalia Sweets Private Limited",
-    "t": "restaurant",
-    "c": [
-      23.102916,
-      72.5952916
-    ]
-  },
-  {
-    "n": "Will's Lifestyle.",
-    "t": "clothes",
-    "c": [
-      23.1030052,
-      72.5956096
-    ]
-  },
-  {
-    "n": "Zudio-North Plaza Motera",
-    "t": "yes",
-    "c": [
-      23.1020396,
-      72.5942029
-    ]
-  },
-  {
-    "n": "Go Colors Clothing",
-    "t": "yes",
-    "c": [
-      23.1023326,
-      72.5946267
-    ]
-  },
-  {
-    "n": "Puma",
-    "t": "yes",
-    "c": [
-      23.1031162,
-      72.5955664
-    ]
-  },
-  {
-    "n": "Bata Store",
-    "t": "yes",
-    "c": [
-      23.1027979,
-      72.5957005
-    ]
-  },
-  {
-    "n": "Arrow Clothing Store",
-    "t": "yes",
-    "c": [
-      23.1029015,
-      72.595789
-    ]
-  },
-  {
-    "n": "PVR Motera",
-    "t": "cinema",
-    "c": [
-      23.1030557,
-      72.5958911
-    ]
-  },
-  {
-    "n": "The Leela Gandhinagar",
-    "t": "hotel",
-    "c": [
-      23.2341338,
-      72.6288875
-    ]
-  },
-  {
-    "n": "Bopal Fire Station",
-    "t": "fire_station",
-    "c": [
-      23.0126733,
-      72.4711874
-    ]
-  },
-  {
-    "n": "Skinfluent Clinic",
-    "t": "doctors",
-    "c": [
-      23.0522056,
-      72.5921024
-    ]
-  },
-  {
-    "n": "Sidi Bashid mosque, the shaking minarets",
-    "t": "place_of_worship",
-    "c": [
-      23.0237664,
-      72.5996961
-    ]
-  },
-  {
-    "n": "Juna Sachivalaya",
-    "t": "stop",
-    "c": [
-      23.2289137,
-      72.6594081
-    ]
-  },
-  {
-    "n": "Raysan",
-    "t": "stop",
-    "c": [
-      23.1663935,
-      72.6483104
-    ]
-  },
-  {
-    "n": "Thaltej Gam",
-    "t": "stop",
-    "c": [
-      23.0501817,
-      72.5070211
-    ]
-  },
-  {
-    "n": "Thaltej Gam",
-    "t": "stop",
-    "c": [
-      23.050233,
-      72.5070056
-    ]
-  },
-  {
-    "n": "Vishwakarma College",
-    "t": "stop",
-    "c": [
-      23.1142071,
-      72.608378
-    ]
-  },
-  {
-    "n": "GIFT City",
-    "t": "stop",
-    "c": [
-      23.153345,
-      72.6855844
-    ]
-  },
-  {
-    "n": "GIFT City",
-    "t": "stop",
-    "c": [
-      23.1533672,
-      72.6855201
-    ]
-  },
-  {
-    "n": "Sector-10A",
-    "t": "stop",
-    "c": [
-      23.2114712,
-      72.650186
-    ]
-  },
-  {
-    "n": "Sector-10A",
-    "t": "stop",
-    "c": [
-      23.2114934,
-      72.650198
-    ]
-  },
-  {
-    "n": "Sector-1",
-    "t": "stop",
-    "c": [
-      23.2048991,
-      72.6431693
-    ]
-  },
-  {
-    "n": "Sector-1",
-    "t": "stop",
-    "c": [
-      23.2049065,
-      72.6431224
-    ]
-  },
-  {
-    "n": "Infocity",
-    "t": "stop",
-    "c": [
-      23.192258,
-      72.6397321
-    ]
-  },
-  {
-    "n": "Infocity",
-    "t": "stop",
-    "c": [
-      23.192258,
-      72.6396918
-    ]
-  },
-  {
-    "n": "Dholakuva Circle",
-    "t": "stop",
-    "c": [
-      23.1859326,
-      72.6433126
-    ]
-  },
-  {
-    "n": "Dholakuva Circle",
-    "t": "stop",
-    "c": [
-      23.1859759,
-      72.6433074
-    ]
-  },
-  {
-    "n": "Randesan",
-    "t": "stop",
-    "c": [
-      23.1790869,
-      72.6473227
-    ]
-  },
-  {
-    "n": "Randesan",
-    "t": "stop",
-    "c": [
-      23.1790845,
-      72.6472583
-    ]
-  },
-  {
-    "n": "Vishwakarma College",
-    "t": "stop",
-    "c": [
-      23.114189,
-      72.6083924
-    ]
-  },
-  {
-    "n": "Koba Circle",
-    "t": "stop",
-    "c": [
-      23.1322601,
-      72.6310326
-    ]
-  },
-  {
-    "n": "Koba Circle",
-    "t": "stop",
-    "c": [
-      23.1322412,
-      72.6310536
-    ]
-  },
-  {
-    "n": "Narmada Canal",
-    "t": "stop",
-    "c": [
-      23.1251343,
-      72.6221083
-    ]
-  },
-  {
-    "n": "Narmada Canal",
-    "t": "stop",
-    "c": [
-      23.1251547,
-      72.6220892
-    ]
-  },
-  {
-    "n": "Tapovan Circle",
-    "t": "stop",
-    "c": [
-      23.1201105,
-      72.6158135
-    ]
-  },
-  {
-    "n": "Tapovan Circle",
-    "t": "stop",
-    "c": [
-      23.1201413,
-      72.615784
-    ]
-  },
-  {
-    "n": "Koteshwar Road",
-    "t": "stop",
-    "c": [
-      23.1031046,
-      72.602153
-    ]
-  },
-  {
-    "n": "Koteshwar Road",
-    "t": "stop",
-    "c": [
-      23.1031194,
-      72.6021114
-    ]
-  },
-  {
-    "n": "Juna Sachivalaya",
-    "t": "stop",
-    "c": [
-      23.2289371,
-      72.6594226
-    ]
-  },
-  {
-    "n": "Raysan",
-    "t": "stop",
-    "c": [
-      23.1663946,
-      72.6483397
-    ]
-  },
-  {
-    "n": "GNLU",
-    "t": "stop",
-    "c": [
-      23.1544678,
-      72.6474811
-    ]
-  },
-  {
-    "n": "Dr Alka Makwana - Arista Skin, Hair and Laser Clinic",
-    "t": "doctors",
-    "c": [
-      23.092598,
-      72.5459217
-    ]
-  },
-  {
-    "n": "Khoraj",
-    "t": "place",
-    "c": [
-      23.1490809,
-      72.5544405
-    ]
-  },
-  {
-    "n": "Trupti Ice Cream",
-    "t": "ice_cream",
-    "c": [
-      23.2304573,
-      72.649034
-    ]
-  },
-  {
-    "n": "Patel Ice Cream",
-    "t": "ice_cream",
-    "c": [
-      23.23402,
-      72.6525329
-    ]
-  },
-  {
-    "n": "Merudham",
-    "t": "place_of_worship",
-    "c": [
-      23.1218834,
-      72.6162547
-    ]
-  },
-  {
-    "n": "Amiyapur",
-    "t": "place",
-    "c": [
-      23.1242671,
-      72.6160352
-    ]
-  },
-  {
-    "n": "Adarsh Prathamik Shala (Elementary school)",
-    "t": "university",
-    "c": [
-      23.1828788,
-      72.6619214
-    ]
-  },
-  {
-    "n": "Momai maa Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1837422,
-      72.6622321
-    ]
-  },
-  {
-    "n": "Limbaj temple",
-    "t": "place_of_worship",
-    "c": [
-      23.1841949,
-      72.6626554
-    ]
-  },
-  {
-    "n": "Hotel Surya Villas by SrUrban Hotels",
-    "t": "hotel",
-    "c": [
-      23.041029,
-      72.5520935
-    ]
-  },
-  {
-    "n": "Department of Animation, IT, IMS and Mobile Application",
-    "t": "college",
-    "c": [
-      23.0386219,
-      72.5453568
-    ]
-  },
-  {
-    "n": "Kreations Hair & Beauty Studio",
-    "t": "hairdresser",
-    "c": [
-      23.1850039,
-      72.6300012
-    ]
-  },
-  {
-    "n": "BLUEBERRY RESTAURANT & BANQUET",
-    "t": "restaurant",
-    "c": [
-      23.0416984,
-      72.6784893
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0423693,
-      72.514597
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0318963,
-      72.5766929
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.030564,
-      72.5640345
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0334082,
-      72.5763187
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0221573,
-      72.5675542
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0353514,
-      72.560205
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0106832,
-      72.5048678
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.01499,
-      72.5043286
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0393771,
-      72.5304465
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0240019,
-      72.5073271
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.027837,
-      72.5121247
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0653464,
-      72.5841727
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0459841,
-      72.5081211
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.044182,
-      72.4820573
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0477803,
-      72.570414
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.1121131,
-      72.629092
-    ]
-  },
-  {
-    "n": "Permit Shop",
-    "t": "alcohol",
-    "c": [
-      23.0826062,
-      72.6166076
-    ]
-  },
-  {
-    "n": "Dr. Arora's Orthodontic & Dental Clinic",
-    "t": "doctors",
-    "c": [
-      23.1089092,
-      72.5952869
-    ]
-  },
-  {
-    "n": "Palladium Mall",
-    "t": "mall",
-    "c": [
-      23.0581218,
-      72.5208841
-    ]
-  },
-  {
-    "n": "Dr Vijay's Dental Hub",
-    "t": "doctors",
-    "c": [
-      23.1820114,
-      72.6286722
-    ]
-  },
-  {
-    "n": "IDBI Bank",
-    "t": "bank",
-    "c": [
-      23.1966118,
-      72.6318002
-    ]
-  },
-  {
-    "n": "Scoop N Munch",
-    "t": "cafe",
-    "c": [
-      23.1361303,
-      72.5502307
-    ]
-  },
-  {
-    "n": "House Of Teeth",
-    "t": "dentist",
-    "c": [
-      23.1215655,
-      72.5723303
-    ]
-  },
-  {
-    "n": "H3 World School",
-    "t": "school",
-    "c": [
-      23.1273816,
-      72.562771
-    ]
-  },
-  {
-    "n": "Sakha Surti Locho & Rasawala Khaman",
-    "t": "fast_food",
-    "c": [
-      22.9782788,
-      72.6106967
-    ]
-  },
-  {
-    "n": "Indusind Bank ATM",
-    "t": "atm",
-    "c": [
-      23.0747717,
-      72.6235194
-    ]
-  },
-  {
-    "n": "Dena Bank ATM",
-    "t": "atm",
-    "c": [
-      23.0725319,
-      72.6206597
-    ]
-  },
-  {
-    "n": "Dosawala",
-    "t": "restaurant",
-    "c": [
-      23.0681879,
-      72.576195
-    ]
-  },
-  {
-    "n": "Stallions Cafe",
-    "t": "cafe",
-    "c": [
-      23.0843166,
-      72.4878637
-    ]
-  },
-  {
-    "n": "Kailash Tower",
-    "t": "apartment",
-    "c": [
-      23.0403035,
-      72.5607224
-    ]
-  },
-  {
-    "n": "kalrav villa",
-    "t": "park",
-    "c": [
-      23.0837381,
-      72.4449298
-    ]
-  },
-  {
-    "n": "Marshall",
-    "t": "hotel",
-    "c": [
-      23.0300339,
-      72.5992998
-    ]
-  },
-  {
-    "n": "Emprado Salon Nails Academy",
-    "t": "hairdresser",
-    "c": [
-      23.0692579,
-      72.6599116
-    ]
-  },
-  {
-    "n": "HP World",
-    "t": "computer",
-    "c": [
-      23.0253774,
-      72.5301999
-    ]
-  },
-  {
-    "n": "1944 The Hocco Kitchen",
-    "t": "restaurant",
-    "c": [
-      23.0381383,
-      72.6772579
-    ]
-  },
-  {
-    "n": "FONEBOOK RTO SUBHASHBRIDGE",
-    "t": "mobile_phone",
-    "c": [
-      23.0664532,
-      72.5838669
-    ]
-  },
-  {
-    "n": "MG Hostel and PG Accommodation",
-    "t": "hotel",
-    "c": [
-      23.2219429,
-      72.503733
-    ]
-  },
-  {
-    "n": "The Gyan Café",
-    "t": "cafe",
-    "c": [
-      23.1048411,
-      72.5379754
-    ]
-  },
-  {
-    "n": "Ishwarkrupa Emporium",
-    "t": "yes",
-    "c": [
-      23.0095524,
-      72.5156419
-    ]
-  },
-  {
-    "n": "Ahmedabad Power Tools",
-    "t": "electrical",
-    "c": [
-      22.9917085,
-      72.51399
-    ]
-  },
-  {
-    "n": "Dinchuiliu Vidhani Kitchen",
-    "t": "restaurant",
-    "c": [
-      23.0721192,
-      72.6421901
-    ]
-  },
-  {
-    "n": "Ladies & Gents Tailors",
-    "t": "yes",
-    "c": [
-      23.0353456,
-      72.5273517
-    ]
-  },
-  {
-    "n": "SAI Group Badminton Court",
-    "t": "pitch",
-    "c": [
-      23.0519597,
-      72.6410178
-    ]
-  },
-  {
-    "n": "ADORN Cosmetic Clinic",
-    "t": "hospital",
-    "c": [
-      23.0255598,
-      72.527325
-    ]
-  },
-  {
-    "n": "ADORN AESTHETIC CLINIC",
-    "t": "hospital",
-    "c": [
-      23.0226039,
-      72.5509537
-    ]
-  },
-  {
-    "n": "Riverfront Cycling Track Entrance 1",
-    "t": "track",
-    "c": [
-      23.0619102,
-      72.5899698
-    ]
-  },
-  {
-    "n": "હાથીજણ",
-    "t": "place",
-    "c": [
-      22.9411139,
-      72.6674473
-    ]
-  },
-  {
-    "n": "રાસ્કા",
-    "t": "place",
-    "c": [
-      22.893631,
-      72.715373
-    ]
-  },
-  {
-    "n": "Farm Fresh Organic",
-    "t": "grocery",
-    "c": [
-      23.1876906,
-      72.5749737
-    ]
-  },
-  {
-    "n": "HL Frankie",
-    "t": "fast_food",
-    "c": [
-      23.0162491,
-      72.4646557
-    ]
-  },
-  {
-    "n": "Zold Swimming Pool",
-    "t": "swimming_pool",
-    "c": [
-      23.1943503,
-      72.6135514
-    ]
-  },
-  {
-    "n": "TEJASYA ORTHOPAEDIC HOSPITAL - DR RAVI PATEL orthopaedic surgeon",
-    "t": "hospital",
-    "c": [
-      23.0497137,
-      72.6701157
-    ]
-  },
-  {
-    "n": "Navkar traders",
-    "t": "yes",
-    "c": [
-      23.0775587,
-      72.5548427
-    ]
-  },
-  {
-    "n": "Trisha Hospital",
-    "t": "clinic",
-    "c": [
-      23.0731673,
-      72.5594745
-    ]
-  },
-  {
-    "n": "Hotel Sarvottam",
-    "t": "restaurant",
-    "c": [
-      22.9853909,
-      72.4188332
-    ]
-  },
-  {
-    "n": "Olivewoods Club House",
-    "t": "park",
-    "c": [
-      23.0609759,
-      72.4461408
-    ]
-  },
-  {
-    "n": "લપકામણ",
-    "t": "place",
-    "c": [
-      23.1287378,
-      72.4980873
-    ]
-  },
-  {
-    "n": "Nanavatty Fountaion",
-    "t": "fountain",
-    "c": [
-      23.0216852,
-      72.5785585
-    ]
-  },
-  {
-    "n": "Lokmanya Tilak Statue",
-    "t": "artwork",
-    "c": [
-      23.0216455,
-      72.5793844
-    ]
-  },
-  {
-    "n": "Queen Victoria statue canopy",
-    "t": "artwork",
-    "c": [
-      23.0216418,
-      72.5789186
-    ]
-  },
-  {
-    "n": "Dargah",
-    "t": "place_of_worship",
-    "c": [
-      23.021186,
-      72.5798769
-    ]
-  },
-  {
-    "n": "Indian Oil",
-    "t": "fuel",
-    "c": [
-      22.8671793,
-      72.4576817
-    ]
-  },
-  {
-    "n": "Iskcon Garden",
-    "t": "park",
-    "c": [
-      23.0287739,
-      72.5062996
-    ]
-  },
-  {
-    "n": "Amul Parlour",
-    "t": "convenience",
-    "c": [
-      23.0277968,
-      72.503133
-    ]
-  },
-  {
-    "n": "PDEU",
-    "t": "stop",
-    "c": [
-      23.1549205,
-      72.6612326
-    ]
-  },
-  {
-    "n": "PDEU",
-    "t": "stop",
-    "c": [
-      23.154954,
-      72.6612483
-    ]
-  },
-  {
-    "n": "Koba Gam",
-    "t": "stop",
-    "c": [
-      23.147591,
-      72.6439246
-    ]
-  },
-  {
-    "n": "Koba Gam",
-    "t": "stop",
-    "c": [
-      23.1476221,
-      72.643885
-    ]
-  },
-  {
-    "n": "Juna Koba",
-    "t": "stop",
-    "c": [
-      23.1419589,
-      72.6386326
-    ]
-  },
-  {
-    "n": "Juna Koba",
-    "t": "stop",
-    "c": [
-      23.1420026,
-      72.6385841
-    ]
-  },
-  {
-    "n": "Juna Koba",
-    "t": "station",
-    "c": [
-      23.1419718,
-      72.6386122
-    ]
-  },
-  {
-    "n": "Koba Circle",
-    "t": "station",
-    "c": [
-      23.1322508,
-      72.631042
-    ]
-  },
-  {
-    "n": "Narmada Canal",
-    "t": "station",
-    "c": [
-      23.1251457,
-      72.6220979
-    ]
-  },
-  {
-    "n": "Tapovan Circle",
-    "t": "station",
-    "c": [
-      23.1201271,
-      72.6157987
-    ]
-  },
-  {
-    "n": "Vishwakarma College",
-    "t": "station",
-    "c": [
-      23.1141999,
-      72.6083864
-    ]
-  },
-  {
-    "n": "Koteshwar Road",
-    "t": "station",
-    "c": [
-      23.1031114,
-      72.6021329
-    ]
-  },
-  {
-    "n": "Raysan",
-    "t": "station",
-    "c": [
-      23.1663954,
-      72.6483252
-    ]
-  },
-  {
-    "n": "Randesan",
-    "t": "station",
-    "c": [
-      23.1790845,
-      72.6472905
-    ]
-  },
-  {
-    "n": "Dholakuva Circle",
-    "t": "station",
-    "c": [
-      23.1859445,
-      72.6433202
-    ]
-  },
-  {
-    "n": "Infocity",
-    "t": "station",
-    "c": [
-      23.1922574,
-      72.6397126
-    ]
-  },
-  {
-    "n": "Sector-1",
-    "t": "station",
-    "c": [
-      23.2049077,
-      72.6431519
-    ]
-  },
-  {
-    "n": "GNLU",
-    "t": "station",
-    "c": [
-      23.1544724,
-      72.6474689
-    ]
-  },
-  {
-    "n": "GIFT City",
-    "t": "station",
-    "c": [
-      23.1533555,
-      72.6855536
-    ]
-  },
-  {
-    "n": "AEC",
-    "t": "station",
-    "c": [
-      23.0751088,
-      72.593291
-    ]
-  },
-  {
-    "n": "Sabarmati",
-    "t": "station",
-    "c": [
-      23.0856303,
-      72.592206
-    ]
-  },
-  {
-    "n": "Motera Stadium",
-    "t": "station",
-    "c": [
-      23.0967726,
-      72.596692
-    ]
-  },
-  {
-    "n": "Dr. Parth Amin (ENT Specialist) Mediheal Hospital",
-    "t": "park",
-    "c": [
-      23.0797582,
-      72.5017605
-    ]
-  },
-  {
-    "n": "Kasindra",
-    "t": "place",
-    "c": [
-      22.8927975,
-      72.4910926
-    ]
-  },
-  {
-    "n": "Unava",
-    "t": "place",
-    "c": [
-      23.3345092,
-      72.6562824
-    ]
-  },
-  {
-    "n": "Brave Lions Den MMA Fitness Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.2339654,
-      72.6678324
-    ]
-  },
-  {
-    "n": "Muscle Freak Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.2296493,
-      72.6672684
-    ]
-  },
-  {
-    "n": "P Manubhai Medical and Provision Stores",
-    "t": "pharmacy",
-    "c": [
-      23.2314484,
-      72.6646058
-    ]
-  },
-  {
-    "n": "Monginis",
-    "t": "pastry",
-    "c": [
-      22.9837455,
-      72.6024617
-    ]
-  },
-  {
-    "n": "Purezr Live Cake & Bakery",
-    "t": "bakery",
-    "c": [
-      22.9838943,
-      72.6023829
-    ]
-  },
-  {
-    "n": "Cake 'N' Joy",
-    "t": "bakery",
-    "c": [
-      22.9839887,
-      72.6023132
-    ]
-  },
-  {
-    "n": "Kanishka Dental Care",
-    "t": "dentist",
-    "c": [
-      22.987244,
-      72.6030869
-    ]
-  },
-  {
-    "n": "Uma Tools and Traders",
-    "t": "hardware",
-    "c": [
-      23.2436272,
-      72.6486071
-    ]
-  },
-  {
-    "n": "Dhanlaxmi",
-    "t": "hardware",
-    "c": [
-      23.2433691,
-      72.6491094
-    ]
-  },
-  {
-    "n": "Shree Charbhuja Book Store",
-    "t": "stationery",
-    "c": [
-      23.2444675,
-      72.6491232
-    ]
-  },
-  {
-    "n": "Unlock The Salon",
-    "t": "hairdresser",
-    "c": [
-      23.1844953,
-      72.6297208
-    ]
-  },
-  {
-    "n": "Smart Point",
-    "t": "supermarket",
-    "c": [
-      23.2293754,
-      72.6671191
-    ]
-  },
-  {
-    "n": "The Raymond Shop",
-    "t": "clothes",
-    "c": [
-      23.2306684,
-      72.6675924
-    ]
-  },
-  {
-    "n": "Thaltej",
-    "t": "station",
-    "c": [
-      23.049748,
-      72.5160152
-    ]
-  },
-  {
-    "n": "Thaltej Gam",
-    "t": "station",
-    "c": [
-      23.0502062,
-      72.5070123
-    ]
-  },
-  {
-    "n": "Riverfront Promonade Entrence",
-    "t": "track",
-    "c": [
-      23.0602824,
-      72.5867674
-    ]
-  },
-  {
-    "n": "Riverfront Cycling Track Entrance",
-    "t": "track",
-    "c": [
-      23.0606252,
-      72.5874652
-    ]
-  },
-  {
-    "n": "Indian Oil",
-    "t": "fuel",
-    "c": [
-      23.0575051,
-      72.5562557
-    ]
-  },
-  {
-    "n": "The dark roast",
-    "t": "cafe",
-    "c": [
-      23.0124903,
-      72.5033515
-    ]
-  },
-  {
-    "n": "divya farm & nursery",
-    "t": "garden_centre",
-    "c": [
-      23.0606654,
-      72.5307212
-    ]
-  },
-  {
-    "n": "green gujarat nursery",
-    "t": "garden_centre",
-    "c": [
-      23.055172,
-      72.5217051
-    ]
-  },
-  {
-    "n": "sankat mochan nursery",
-    "t": "garden_centre",
-    "c": [
-      23.037706,
-      72.5147718
-    ]
-  },
-  {
-    "n": "Naidu nursery",
-    "t": "garden_centre",
-    "c": [
-      23.0273673,
-      72.504409
-    ]
-  },
-  {
-    "n": "lav kush nursery",
-    "t": "garden_centre",
-    "c": [
-      23.0258931,
-      72.4887609
-    ]
-  },
-  {
-    "n": "Plant zone Nursery & Farm",
-    "t": "garden_centre",
-    "c": [
-      23.117548,
-      72.6172259
-    ]
-  },
-  {
-    "n": "VRUNDAVAN NURSERY & PLANTATION",
-    "t": "garden_centre",
-    "c": [
-      23.0677935,
-      72.5722381
-    ]
-  },
-  {
-    "n": "ALPESH NURSERY",
-    "t": "garden_centre",
-    "c": [
-      23.0486272,
-      72.5953182
-    ]
-  },
-  {
-    "n": "Zalak Nursery",
-    "t": "garden_centre",
-    "c": [
-      23.1211873,
-      72.5122509
-    ]
-  },
-  {
-    "n": "Madhuvan Nursery",
-    "t": "garden_centre",
-    "c": [
-      23.1299058,
-      72.6828073
-    ]
-  },
-  {
-    "n": "Mother Nature",
-    "t": "garden_centre",
-    "c": [
-      23.0550602,
-      72.5546905
-    ]
-  },
-  {
-    "n": "UMAROSE NURSERY GOTA",
-    "t": "garden_centre",
-    "c": [
-      23.0951277,
-      72.5289342
-    ]
-  },
-  {
-    "n": "Dharti Horticulture Nursery & Farm",
-    "t": "garden_centre",
-    "c": [
-      23.1360644,
-      72.5318893
-    ]
-  },
-  {
-    "n": "Maurya Nursery",
-    "t": "garden_centre",
-    "c": [
-      23.113362,
-      72.5872655
-    ]
-  },
-  {
-    "n": "Gauri Plants Nursery Farm",
-    "t": "garden_centre",
-    "c": [
-      23.1336148,
-      72.5660508
-    ]
-  },
-  {
-    "n": "Shree Satyanarayan Nursery And Farm",
-    "t": "garden_centre",
-    "c": [
-      23.0100393,
-      72.4749353
-    ]
-  },
-  {
-    "n": "Sector 7",
-    "t": "place",
-    "c": [
-      23.2103509,
-      72.6419892
-    ]
-  },
-  {
-    "n": "The Grand Vinayak Hotel",
-    "t": "hotel",
-    "c": [
-      23.2353537,
-      72.6662414
-    ]
-  },
-  {
-    "n": "Umiya Xerox",
-    "t": "copyshop",
-    "c": [
-      23.2291618,
-      72.6535185
-    ]
-  },
-  {
-    "n": "PDEU",
-    "t": "station",
-    "c": [
-      23.1548645,
-      72.6612117
-    ]
-  },
-  {
-    "n": "Arihant X-Ray and Sonography",
-    "t": "doctors",
-    "c": [
-      23.2269332,
-      72.6465341
-    ]
-  },
-  {
-    "n": "Shree Gayatri Homeo Pharmacy",
-    "t": "pharmacy",
-    "c": [
-      23.2268594,
-      72.6464852
-    ]
-  },
-  {
-    "n": "IndusInd Bank",
-    "t": "bank",
-    "c": [
-      23.2159129,
-      72.6491434
-    ]
-  },
-  {
-    "n": "Vodafone Idea",
-    "t": "mobile_phone",
-    "c": [
-      23.2157026,
-      72.6489572
-    ]
-  },
-  {
-    "n": "Starbucks",
-    "t": "cafe",
-    "c": [
-      23.1849638,
-      72.6304054
-    ]
-  },
-  {
-    "n": "Urban Dosa House",
-    "t": "restaurant",
-    "c": [
-      23.1846554,
-      72.6293004
-    ]
-  },
-  {
-    "n": "Hillton",
-    "t": "hotel",
-    "c": [
-      23.1848365,
-      72.6291705
-    ]
-  },
-  {
-    "n": "Downtown",
-    "t": "hotel",
-    "c": [
-      23.1845139,
-      72.6312887
-    ]
-  },
-  {
-    "n": "General Veterinary Clinic",
-    "t": "veterinary",
-    "c": [
-      23.2337376,
-      72.6651596
-    ]
-  },
-  {
-    "n": "Rasam Thal",
-    "t": "restaurant",
-    "c": [
-      23.1849769,
-      72.6312398
-    ]
-  },
-  {
-    "n": "Banna's Tea Stall",
-    "t": "cafe",
-    "c": [
-      23.1885733,
-      72.6302431
-    ]
-  },
-  {
-    "n": "Usmanpura Imaging Centre",
-    "t": "doctors",
-    "c": [
-      23.21655,
-      72.6397539
-    ]
-  },
-  {
-    "n": "Honest Restaurant",
-    "t": "restaurant",
-    "c": [
-      23.0309116,
-      72.4650527
-    ]
-  },
-  {
-    "n": "Anand Niketan School Sarkhej",
-    "t": "school",
-    "c": [
-      22.9892365,
-      72.4823886
-    ]
-  },
-  {
-    "n": "Pizza Hut",
-    "t": "restaurant",
-    "c": [
-      23.0267125,
-      72.4769539
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "stop",
-    "c": [
-      23.0775605,
-      72.5878977
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "stop",
-    "c": [
-      23.0776675,
-      72.5881298
-    ]
-  },
-  {
-    "n": "Sabarmati Junction",
-    "t": "stop",
-    "c": [
-      23.0776023,
-      72.5880078
-    ]
-  },
-  {
-    "n": "Timtim",
-    "t": "restaurant",
-    "c": [
-      23.0362706,
-      72.5034854
-    ]
-  },
-  {
-    "n": "Sambhar Cafe",
-    "t": "cafe",
-    "c": [
-      23.0334428,
-      72.4370691
-    ]
-  },
-  {
-    "n": "Kamdhenu Ayurvedic Stores",
-    "t": "herbalist",
-    "c": [
-      23.0322943,
-      72.4694425
-    ]
-  },
-  {
-    "n": "Prakash Bhojnalaya",
-    "t": "fast_food",
-    "c": [
-      23.078011,
-      72.5901382
-    ]
-  },
-  {
-    "n": "Book Shop",
-    "t": "gift",
-    "c": [
-      23.0599407,
-      72.5803907
-    ]
-  },
-  {
-    "n": "HDFC Bank",
-    "t": "bank",
-    "c": [
-      23.0506197,
-      72.4995644
-    ]
-  },
-  {
-    "n": "Sri Udupi",
-    "t": "restaurant",
-    "c": [
-      23.0499932,
-      72.4992539
-    ]
-  },
-  {
-    "n": "Bank of Baroda",
-    "t": "bank",
-    "c": [
-      23.05057,
-      72.5000671
-    ]
-  },
-  {
-    "n": "State Bank of India",
-    "t": "bank",
-    "c": [
-      23.0502369,
-      72.4985842
-    ]
-  },
-  {
-    "n": "HDFC Bank",
-    "t": "bank",
-    "c": [
-      23.007867,
-      72.4544201
-    ]
-  },
-  {
-    "n": "Shriji Bombay Vada Pav",
-    "t": "fast_food",
-    "c": [
-      23.0298827,
-      72.4746282
-    ]
-  },
-  {
-    "n": "Sachivalaya",
-    "t": "stop",
-    "c": [
-      23.215065,
-      72.6587702
-    ]
-  },
-  {
-    "n": "Sachivalaya",
-    "t": "stop",
-    "c": [
-      23.2150735,
-      72.6587338
-    ]
-  },
-  {
-    "n": "Sachivalaya",
-    "t": "station",
-    "c": [
-      23.2150688,
-      72.6587511
-    ]
-  },
-  {
-    "n": "Sector-10A",
-    "t": "station",
-    "c": [
-      23.2114841,
-      72.6501927
-    ]
-  },
-  {
-    "n": "charvi Hospital",
-    "t": "hospital",
-    "c": [
-      22.9941963,
-      72.6715286
-    ]
-  },
-  {
-    "n": "Vardhman Group IND",
-    "t": "supermarket",
-    "c": [
-      23.0504883,
-      72.6518607
-    ]
-  },
-  {
-    "n": "Dhirubhai Ambani University Map",
-    "t": "information",
-    "c": [
-      23.1885105,
-      72.6292037
-    ]
-  },
-  {
-    "n": "Siddhi Computer and Mobile",
-    "t": "electronics",
-    "c": [
-      23.0131511,
-      72.5188982
-    ]
-  },
-  {
-    "n": "McDonald's",
-    "t": "fast_food",
-    "c": [
-      23.0218259,
-      72.55691
-    ]
-  },
-  {
-    "n": "Burger King",
-    "t": "fast_food",
-    "c": [
-      23.0217347,
-      72.5569853
-    ]
-  },
-  {
-    "n": "Taco Bell",
-    "t": "fast_food",
-    "c": [
-      23.0217891,
-      72.5569528
-    ]
-  },
-  {
-    "n": "KFC",
-    "t": "fast_food",
-    "c": [
-      23.0216444,
-      72.5570471
-    ]
-  },
-  {
-    "n": "Shri Maruti Nandan",
-    "t": "restaurant",
-    "c": [
-      23.0216852,
-      72.5570151
-    ]
-  },
-  {
-    "n": "MAHAVIR KIRANA STORE",
-    "t": "grocery",
-    "c": [
-      23.0150729,
-      72.5673346
-    ]
-  },
-  {
-    "n": "Mahapragnaji Bridge Approach",
-    "t": "bus_stop",
-    "c": [
-      23.0528796,
-      72.5952154
-    ]
-  },
-  {
-    "n": "Kerala Store",
-    "t": "general",
-    "c": [
-      23.0403711,
-      72.5272829
-    ]
-  },
-  {
-    "n": "Navi Masjid (Masjid-e-Nawab)",
-    "t": "place_of_worship",
-    "c": [
-      22.9957645,
-      72.586788
-    ]
-  },
-  {
-    "n": "White screen cinemas",
-    "t": "cinema",
-    "c": [
-      23.2020837,
-      72.657268
-    ]
-  },
-  {
-    "n": "Swagat Cricket Ground",
-    "t": "pitch",
-    "c": [
-      23.1249065,
-      72.7024167
-    ]
-  },
-  {
-    "n": "Safa Collection",
-    "t": "fabric",
-    "c": [
-      23.0688643,
-      72.5868224
-    ]
-  },
-  {
-    "n": "Home Theatre",
-    "t": "cinema",
-    "c": [
-      23.1359401,
-      72.5524785
-    ]
-  },
-  {
-    "n": "Indoor Games",
-    "t": "sports_centre",
-    "c": [
-      23.1356577,
-      72.5526662
-    ]
-  },
-  {
-    "n": "Gym",
-    "t": "fitness_centre",
-    "c": [
-      23.135675,
-      72.5524355
-    ]
-  },
-  {
-    "n": "Naroda S.T. Workshop",
-    "t": "bus_stop",
-    "c": [
-      23.0642483,
-      72.6429675
-    ]
-  },
-  {
-    "n": "Dhanush Dhari Mandir",
-    "t": "bus_stop",
-    "c": [
-      23.0598077,
-      72.6429405
-    ]
-  },
-  {
-    "n": "Nada Chiloda",
-    "t": "bus_stop",
-    "c": [
-      23.0549301,
-      72.6424602
-    ]
-  },
-  {
-    "n": "Vijay Park",
-    "t": "bus_stop",
-    "c": [
-      23.0513889,
-      72.6418538
-    ]
-  },
-  {
-    "n": "Hirawadi",
-    "t": "bus_stop",
-    "c": [
-      23.0456662,
-      72.6409989
-    ]
-  },
-  {
-    "n": "Thakkar Nagar Approach",
-    "t": "bus_stop",
-    "c": [
-      23.0412083,
-      72.640553
-    ]
-  },
-  {
-    "n": "Lilanagar",
-    "t": "bus_stop",
-    "c": [
-      23.0369762,
-      72.6400507
-    ]
-  },
-  {
-    "n": "Bapunagar Approach",
-    "t": "bus_stop",
-    "c": [
-      23.0326239,
-      72.6392784
-    ]
-  },
-  {
-    "n": "Viratnagar",
-    "t": "bus_stop",
-    "c": [
-      23.0275605,
-      72.6388022
-    ]
-  },
-  {
-    "n": "Soni ni Chali",
-    "t": "bus_stop",
-    "c": [
-      23.0205533,
-      72.6384382
-    ]
-  },
-  {
-    "n": "Geeta Gauri Cinema",
-    "t": "bus_stop",
-    "c": [
-      23.0174077,
-      72.6384534
-    ]
-  },
-  {
-    "n": "Rameshwar Park",
-    "t": "bus_stop",
-    "c": [
-      23.0136638,
-      72.6384727
-    ]
-  },
-  {
-    "n": "Ram Rajya Nagar",
-    "t": "bus_stop",
-    "c": [
-      23.0080678,
-      72.6381291
-    ]
-  },
-  {
-    "n": "Rabari Colony",
-    "t": "bus_stop",
-    "c": [
-      23.0043839,
-      72.6369046
-    ]
-  },
-  {
-    "n": "Jogeshwari Society",
-    "t": "bus_stop",
-    "c": [
-      23.0005139,
-      72.6356334
-    ]
-  },
-  {
-    "n": "Purvdeep Society",
-    "t": "bus_stop",
-    "c": [
-      22.9961731,
-      72.6342048
-    ]
-  },
-  {
-    "n": "CTM Cross Road",
-    "t": "bus_stop",
-    "c": [
-      22.9913284,
-      72.6317678
-    ]
-  },
-  {
-    "n": "Express Highway Junction",
-    "t": "bus_stop",
-    "c": [
-      22.9873084,
-      72.6276786
-    ]
-  },
-  {
-    "n": "Jashodanagar Char Rasta",
-    "t": "bus_stop",
-    "c": [
-      22.983866,
-      72.6239988
-    ]
-  },
-  {
-    "n": "Ghodasar",
-    "t": "bus_stop",
-    "c": [
-      22.9785228,
-      72.6101796
-    ]
-  },
-  {
-    "n": "Isanpur",
-    "t": "bus_stop",
-    "c": [
-      22.976216,
-      72.6023849
-    ]
-  },
-  {
-    "n": "Mukesh Industries",
-    "t": "bus_stop",
-    "c": [
-      22.9740123,
-      72.5953065
-    ]
-  },
-  {
-    "n": "Narol",
-    "t": "bus_stop",
-    "c": [
-      22.9729765,
-      72.5895984
-    ]
-  },
-  {
-    "n": "Kashiram Textiles",
-    "t": "bus_stop",
-    "c": [
-      22.9768712,
-      72.5867831
-    ]
-  },
-  {
-    "n": "Chandola Octroi Naka",
-    "t": "bus_stop",
-    "c": [
-      22.9821643,
-      72.5857084
-    ]
-  },
-  {
-    "n": "Chandola Lake",
-    "t": "bus_stop",
-    "c": [
-      22.9864945,
-      72.5826202
-    ]
-  },
-  {
-    "n": "Chhipa Society",
-    "t": "bus_stop",
-    "c": [
-      22.9915528,
-      72.5816699
-    ]
-  },
-  {
-    "n": "Danilimda Road",
-    "t": "bus_stop",
-    "c": [
-      22.9961364,
-      72.5791374
-    ]
-  },
-  {
-    "n": "ખાત્રજ",
-    "t": "place",
-    "c": [
-      23.1365123,
-      72.4442232
-    ]
-  },
-  {
-    "n": "Kettl Cafe Sarkhej-Sanand Rd.",
-    "t": "cafe",
-    "c": [
-      22.9876163,
-      72.4476696
-    ]
-  },
-  {
-    "n": "Open air food market",
-    "t": "restaurant",
-    "c": [
-      23.0233074,
-      72.588879
-    ]
-  },
-  {
-    "n": "Akshardham",
-    "t": "place",
-    "c": [
-      23.2236704,
-      72.6641938
-    ]
-  },
-  {
-    "n": "Akshardham",
-    "t": "place",
-    "c": [
-      23.2236833,
-      72.6641711
-    ]
-  },
-  {
-    "n": "Akshardham",
-    "t": "station",
-    "c": [
-      23.2236772,
-      72.6641817
-    ]
-  },
-  {
-    "n": "Juna Sachivalaya",
-    "t": "station",
-    "c": [
-      23.228926,
-      72.6594151
-    ]
-  },
-  {
-    "n": "Sector-16",
-    "t": "place",
-    "c": [
-      23.2338966,
-      72.650174
-    ]
-  },
-  {
-    "n": "Sector-16",
-    "t": "place",
-    "c": [
-      23.2338701,
-      72.65016
-    ]
-  },
-  {
-    "n": "Sector-16",
-    "t": "station",
-    "c": [
-      23.2338826,
-      72.6501659
-    ]
-  },
-  {
-    "n": "Sector-24",
-    "t": "place",
-    "c": [
-      23.2384958,
-      72.6414742
-    ]
-  },
-  {
-    "n": "Sector-24",
-    "t": "place",
-    "c": [
-      23.2385158,
-      72.6414839
-    ]
-  },
-  {
-    "n": "Sector-24",
-    "t": "station",
-    "c": [
-      23.2385075,
-      72.6414782
-    ]
-  },
-  {
-    "n": "Mahatma Mandir",
-    "t": "place",
-    "c": [
-      23.2339334,
-      72.6338858
-    ]
-  },
-  {
-    "n": "Mahatma Mandir",
-    "t": "place",
-    "c": [
-      23.2339454,
-      72.6338608
-    ]
-  },
-  {
-    "n": "Mahatma Mandir",
-    "t": "station",
-    "c": [
-      23.2339412,
-      72.6338714
-    ]
-  },
-  {
-    "n": "Domino's",
-    "t": "fast_food",
-    "c": [
-      22.9912301,
-      72.6323612
-    ]
-  },
-  {
-    "n": "Nirant 2",
-    "t": "social_facility",
-    "c": [
-      23.1882686,
-      72.5802053
-    ]
-  },
-  {
-    "n": "Sakar School Bus Stop",
-    "t": "bus_stop",
-    "c": [
-      23.1091079,
-      72.5909683
-    ]
-  },
-  {
-    "n": "Sakar School Bus Stop",
-    "t": "bus_stop",
-    "c": [
-      23.1092205,
-      72.5910153
-    ]
-  },
-  {
-    "n": "Swagat Bungalows Bus Stop",
-    "t": "bus_stop",
-    "c": [
-      23.1093569,
-      72.5927065
-    ]
-  },
-  {
-    "n": "Swagat Bungalows Bus Stop",
-    "t": "bus_stop",
-    "c": [
-      23.1091859,
-      72.5929077
-    ]
-  },
-  {
-    "n": "Calibre Jewels",
-    "t": "jewelry",
-    "c": [
-      23.0257723,
-      72.52339
-    ]
-  },
-  {
-    "n": "Tatva Enterprise",
-    "t": "electrical",
-    "c": [
-      23.0403387,
-      72.6396232
-    ]
-  },
-  {
-    "n": "Being Gymaholic",
-    "t": "fitness_centre",
-    "c": [
-      22.992044,
-      72.5365265
-    ]
-  },
-  {
-    "n": "Mahakali Mataji Temple",
-    "t": "place_of_worship",
-    "c": [
-      23.265752,
-      72.6422438
-    ]
-  },
-  {
-    "n": "JRK FASHION",
-    "t": "fashion_accessories",
-    "c": [
-      23.0564356,
-      72.5404836
-    ]
-  },
-  {
-    "n": "Mantra - The Luxurious Spa™ Gandhinagar",
-    "t": "massage",
-    "c": [
-      23.1820573,
-      72.6286828
-    ]
-  },
-  {
-    "n": "OH KIDS",
-    "t": "baby_goods",
-    "c": [
-      23.0505557,
-      72.6661964
-    ]
-  },
-  {
-    "n": "OH KIDS 2",
-    "t": "baby_goods",
-    "c": [
-      23.0531521,
-      72.6703219
-    ]
-  },
-  {
-    "n": "Simandhar Park Society",
-    "t": "apartment",
-    "c": [
-      23.0686745,
-      72.5358445
-    ]
-  },
-  {
-    "n": "Amal dairy",
-    "t": "dairy",
-    "c": [
-      23.0693093,
-      72.5359383
-    ]
-  },
-  {
-    "n": "SAL University",
-    "t": "university",
-    "c": [
-      23.0835562,
-      72.4946486
-    ]
-  },
-  {
-    "n": "The fountain hotel",
-    "t": "restaurant",
-    "c": [
-      23.1306578,
-      72.5678755
-    ]
-  },
-  {
-    "n": "KB ROYAL",
-    "t": "stationery",
-    "c": [
-      23.120525,
-      72.5717867
-    ]
-  },
-  {
-    "n": "Parmeshwar 5",
-    "t": "guest_house",
-    "c": [
-      23.1223913,
-      72.5733728
-    ]
-  },
-  {
-    "n": "OWND",
-    "t": "clothes",
-    "c": [
-      23.1197257,
-      72.5674778
-    ]
-  },
-  {
-    "n": "Naniji's home",
-    "t": "guest_house",
-    "c": [
-      23.1150163,
-      72.5672211
-    ]
-  },
-  {
-    "n": "Rich Holidays",
-    "t": "travel_agency",
-    "c": [
-      23.0749393,
-      72.6424444
-    ]
-  }
-];
+  {"n":"@Mango","t":"restaurant","c":[23.04003,72.50206]},
+  {"n":"10 (Ten) Acres Mall","t":"supermarket","c":[23.01524,72.59658]},
+  {"n":"18 Aabodana Bungalows","t":"bungalow","c":[23.02315,72.47121]},
+  {"n":"1944 The Hocco Kitchen","t":"restaurant","c":[23.03814,72.67726]},
+  {"n":"20, Mewavala Nagar Tenaments","t":"society","c":[23.05796,72.56609]},
+  {"n":"24 Carret","t":"commercial","c":[23.08383,72.59099]},
+  {"n":"24 Nidhi Appartment","t":"apartments","c":[23.0639,72.55441]},
+  {"n":"300 Auditorium, Learning Theatre, 2 Degree Cafe","t":"university","c":[23.21484,72.68504]},
+  {"n":"32 PEARLS Multispeciality Dental Clinic","t":"dentist","c":[23.05713,72.54947]},
+  {"n":"3D Services India","t":"office","c":[23.19237,72.61306]},
+  {"n":"3rd Eye","t":"commercial","c":[23.02304,72.55639]},
+  {"n":"3rd Eye One","t":"commercial","c":[23.02378,72.55637]},
+  {"n":"4D Square Mall","t":"commercial","c":[23.10291,72.59548]},
+  {"n":"4D Square mall.","t":"mall","c":[23.10299,72.59579]},
+  {"n":"5 Ordio","t":"building","c":[23.01583,72.56688]},
+  {"n":"600 Auditorium and Nyasa School (2nd Floor)","t":"university","c":[23.21462,72.68576]},
+  {"n":"7 Colours Pan Parlor","t":"cafe","c":[23.19509,72.61468]},
+  {"n":"7/7 GOG Medical Education Dept","t":"office","c":[23.22125,72.65754]},
+  {"n":"78@Gokuldham","t":"residential","c":[22.97985,72.45488]},
+  {"n":"7Violettes","t":"bakery","c":[23.04038,72.54494]},
+  {"n":"9 Aple Web","t":"office","c":[23.01486,72.55856]},
+  {"n":"A - Administration","t":"college","c":[23.10657,72.59559]},
+  {"n":"A - B","t":"residential","c":[22.99967,72.50519]},
+  {"n":"A - B","t":"building","c":[23.01588,72.51364]},
+  {"n":"A 20 New Abhishek Colony","t":"society","c":[23.03034,72.46035]},
+  {"n":"A Block, Aarohi Elysium","t":"residential","c":[23.01445,72.47077]},
+  {"n":"A One","t":"apartments","c":[22.99816,72.55957]},
+  {"n":"A Shridhar park","t":"park","c":[23.04363,72.46243]},
+  {"n":"A-1, A-2","t":"place","c":[23.00568,72.45702]},
+  {"n":"A. G. Teachers High School","t":"school","c":[23.04037,72.54848]},
+  {"n":"Aadarsh Hospital","t":"hospital","c":[23.25413,72.4773]},
+  {"n":"Aadhya Cafe","t":"fast_food","c":[23.21335,72.68388]},
+  {"n":"Aaditya Spine Hospital","t":"hospital","c":[23.00589,72.59172]},
+  {"n":"Aadya Eye and Ent Hospital","t":"hospital","c":[23.06191,72.63981]},
+  {"n":"Aagman Maternity and Gynec Hospital","t":"hospital","c":[23.04366,72.65026]},
+  {"n":"Aakash Party Plot","t":"events_venue","c":[23.00888,72.53665]},
+  {"n":"Aakruti Elegance","t":"apartments","c":[23.1183,72.55638]},
+  {"n":"Aakshardeep Eye Hospital","t":"hospital","c":[23.03248,72.52456]},
+  {"n":"Aalap Clinic and Surgical Nursing Home","t":"clinic","c":[23.04507,72.57106]},
+  {"n":"Aalisha Clinic","t":"hospital","c":[23.08589,72.56382]},
+  {"n":"Aalok Hospital, Ahmedabad","t":"hospital","c":[23.04813,72.57167]},
+  {"n":"Aaradhya Complex","t":"commercial","c":[23.02318,72.47142]},
+  {"n":"Aarambh Heart and Medical Hospital","t":"hospital","c":[23.05915,72.55587]},
+  {"n":"Aarna Hospital","t":"hospital","c":[22.99505,72.60232]},
+  {"n":"Aarna Medical Hospital","t":"hospital","c":[23.03951,72.63886]},
+  {"n":"Aarna Super Speciality Hospital","t":"hospital","c":[23.01448,72.55972]},
+  {"n":"Aarogyam Speciality Hospital","t":"hospital","c":[23.04695,72.55561]},
+  {"n":"Aarohi Apartment","t":"apartments","c":[23.0425,72.54783]},
+  {"n":"Aarohi Crest","t":"building","c":[23.01933,72.46971]},
+  {"n":"Aarohi Elysium","t":"residential","c":[23.01476,72.47109]},
+  {"n":"Aarohi Elysium Commercial","t":"commercial","c":[23.01451,72.47037]},
+  {"n":"Aarohi General Hospital","t":"hospital","c":[23.1777,72.7468]},
+  {"n":"Aarti Surgical Nursing Home","t":"hospital","c":[22.99601,72.61217]},
+  {"n":"Aaryabhumi","t":"residential","c":[23.01647,72.52279]},
+  {"n":"Aaryan Composites pooja enterprises","t":"building","c":[22.97753,72.58865]},
+  {"n":"Aaryan Gloria, South Bopal","t":"building","c":[23.0205,72.46946]},
+  {"n":"Aaryan60 Appartment","t":"residential","c":[23.09435,72.54535]},
+  {"n":"Aash Arthoscopy Centre","t":"hospital","c":[23.01766,72.56057]},
+  {"n":"Aash Surgical Hospital","t":"hospital","c":[23.04725,72.56248]},
+  {"n":"Aashirvad Hospital","t":"hospital","c":[23.24108,72.49697]},
+  {"n":"Aashirwad Surgical Hospital and Nursing Home","t":"hospital","c":[23.08391,72.59119]},
+  {"n":"Aashka Multispeciality Hospitals","t":"hospital","c":[23.18579,72.62179]},
+  {"n":"Aashu Dental Multispeciality Polyclinic","t":"dentist","c":[23.03458,72.56357]},
+  {"n":"Aashwi E.N.T.Hospital","t":"hospital","c":[23.03712,72.52901]},
+  {"n":"Aastha Eye Care Centre","t":"hospital","c":[23.06966,72.54287]},
+  {"n":"Aastha Eye Hospital","t":"hospital","c":[23.02557,72.52758]},
+  {"n":"Aastha Hospital, Ahmedabad","t":"hospital","c":[22.99795,72.61091]},
+  {"n":"Aastha Orthopaedic Hospital, Ahmedabad","t":"hospital","c":[23.02964,72.47426]},
+  {"n":"Aatman Hospital","t":"hospital","c":[22.98367,72.60018]},
+  {"n":"Aatrey Ayurvedic Clinic","t":"clinic","c":[23.22962,72.6683]},
+  {"n":"Aawaass River Front","t":"residential","c":[23.18329,72.65166]},
+  {"n":"Aayana Complex","t":"commercial","c":[23.05749,72.51094]},
+  {"n":"Aayush Surgical Hospital","t":"hospital","c":[23.04623,72.53375]},
+  {"n":"Abc","t":"place","c":[23.03301,72.56084]},
+  {"n":"ABD Diamonds Private Limited","t":"office","c":[22.97217,72.64109]},
+  {"n":"Abhijeet 1","t":"commercial","c":[23.03094,72.5633]},
+  {"n":"Abhijyot Square","t":"office","c":[22.99979,72.50008]},
+  {"n":"Abhikram","t":"apartments","c":[23.02483,72.55251]},
+  {"n":"Abhilekh Villa","t":"bungalow","c":[23.05163,72.48343]},
+  {"n":"Abhinav Clinic","t":"clinic","c":[22.94576,72.62122]},
+  {"n":"Abhinav Hospital","t":"hospital","c":[22.96645,72.61599]},
+  {"n":"Abhisek Maternity and Nursing Home","t":"hospital","c":[23.01579,72.52434]},
+  {"n":"Abhishek Hospital and Heart Centre","t":"hospital","c":[22.99954,72.60795]},
+  {"n":"Abhyankar Nursing Home","t":"social_facility","c":[23.02595,72.56633]},
+  {"n":"Abu Nagar","t":"society","c":[23.10476,72.56757]},
+  {"n":"Academic Block","t":"university","c":[23.21444,72.68556]},
+  {"n":"Academic Block 10","t":"school","c":[23.21469,72.6867]},
+  {"n":"Academic Block 11","t":"building","c":[23.21414,72.68685]},
+  {"n":"Academic Block 12","t":"building","c":[23.21385,72.68721]},
+  {"n":"Academic Block 13","t":"building","c":[23.21354,72.68706]},
+  {"n":"Academic Office","t":"building","c":[23.21435,72.68467]},
+  {"n":"Academy Buildind (BISAG)","t":"university","c":[23.19014,72.63727]},
+  {"n":"ACE Tennis Academy","t":"pitch","c":[23.05685,72.47492]},
+  {"n":"Achaleshwar Mahadev","t":"place_of_worship","c":[23.08004,72.56349]},
+  {"n":"Acher","t":"bus_stop","c":[23.09874,72.58831]},
+  {"n":"Acropolis Mall","t":"commercial","c":[23.04904,72.51606]},
+  {"n":"Activity Centre","t":"building","c":[23.01542,72.56691]},
+  {"n":"Adalaj","t":"place","c":[23.16469,72.5821]},
+  {"n":"Adalaj","t":"town","c":[23.16469,72.5821]},
+  {"n":"Adalaj Gram Panchayat","t":"office","c":[23.16609,72.58079]},
+  {"n":"Adalaj Lake","t":"place","c":[23.16883,72.58075]},
+  {"n":"Adalaj Ni Vav","t":"attraction","c":[23.16704,72.58016]},
+  {"n":"Adalaj Stepwell","t":"attraction","c":[23.16705,72.58016]},
+  {"n":"Adani Aviation Office","t":"building","c":[23.0687,72.61855]},
+  {"n":"Adani CNG Gas Station","t":"fuel","c":[23.01145,72.58644]},
+  {"n":"Adani CNG Station","t":"fuel","c":[22.99916,72.60363]},
+  {"n":"Adani Main Building","t":"commercial","c":[23.15265,72.5435]},
+  {"n":"Adani Selection","t":"clothes","c":[23.03135,72.55968]},
+  {"n":"Adani University","t":"university","c":[23.15625,72.54435]},
+  {"n":"Adarsh Hospital","t":"hospital","c":[23.03411,72.46534]},
+  {"n":"Adarsh Hospital","t":"hospital","c":[23.24013,72.49428]},
+  {"n":"Adarsh Hospital, Ahmedabad","t":"hospital","c":[23.04768,72.56633]},
+  {"n":"Adarsh Nagar","t":"society","c":[23.10509,72.56986]},
+  {"n":"Adarsh Pathology Laboratory and Blood Bank","t":"blood_bank","c":[23.03772,72.63014]},
+  {"n":"Adarsh Prathamik Shala (Elementary school)","t":"university","c":[23.18288,72.66192]},
+  {"n":"Adhar super market","t":"supermarket","c":[23.23127,72.50551]},
+  {"n":"Adhikar Society","t":"society","c":[23.10518,72.56883]},
+  {"n":"Adhvait Psychiatry Hospital","t":"hospital","c":[23.03812,72.57649]},
+  {"n":"Adi jati kanya chhatralay- Hostel","t":"hostel","c":[23.06837,72.57679]},
+  {"n":"Adidas","t":"shoes","c":[23.01419,72.52916]},
+  {"n":"Adinath Hospital, Ahmedabad","t":"hospital","c":[23.05481,72.59644]},
+  {"n":"Adinath Jain Derasar","t":"place_of_worship","c":[23.05333,72.54103]},
+  {"n":"Aditya Arcade","t":"commercial","c":[23.03546,72.56194]},
+  {"n":"Aditya Building","t":"commercial","c":[23.03106,72.56242]},
+  {"n":"Aditya Eye Hospital, Ahmedabad","t":"hospital","c":[23.04996,72.53483]},
+  {"n":"Aditya Hospital, Ahmedabad","t":"hospital","c":[23.00433,72.55207]},
+  {"n":"Aditya Multi-Speciality Hospital","t":"hospital","c":[23.06328,72.53152]},
+  {"n":"Aditya Residency","t":"apartments","c":[23.10137,72.59886]},
+  {"n":"Adlabs, BIG Cinema","t":"cinema","c":[23.04658,72.53103]},
+  {"n":"Admin","t":"office","c":[23.18908,72.62784]},
+  {"n":"Administrative Block","t":"building","c":[23.03276,72.53612]},
+  {"n":"ADORN AESTHETIC CLINIC","t":"hospital","c":[23.0226,72.55095]},
+  {"n":"ADORN Cosmetic Clinic","t":"hospital","c":[23.02556,72.52733]},
+  {"n":"Adraj Moti","t":"station","c":[23.25821,72.56516]},
+  {"n":"Adraj Moti","t":"place","c":[23.26082,72.56757]},
+  {"n":"Advait Mall","t":"mall","c":[23.04081,72.52566]},
+  {"n":"Adventure Park","t":"theme_park","c":[23.03914,72.52951]},
+  {"n":"Adventure Park","t":"playground","c":[23.0263,72.52089]},
+  {"n":"Adwait Ent Hospital","t":"hospital","c":[23.04008,72.57779]},
+  {"n":"AEC","t":"stop","c":[23.07512,72.59327]},
+  {"n":"AEC","t":"place","c":[23.07505,72.59321]},
+  {"n":"AFC Garden Restaurant","t":"restaurant","c":[23.11105,72.60507]},
+  {"n":"Agarwal Chambers","t":"office","c":[23.02185,72.57058]},
+  {"n":"Agarwal Complex","t":"commercial","c":[23.0349,72.56097]},
+  {"n":"Agashiye Restaurant","t":"restaurant","c":[23.02704,72.58162]},
+  {"n":"Ageta Tennis Academy","t":"pitch","c":[23.0492,72.5328]},
+  {"n":"Aggarwal Center","t":"commercial","c":[23.04173,72.56912]},
+  {"n":"Agile Consultancy","t":"office","c":[23.02139,72.54469]},
+  {"n":"Agile Consultant","t":"office","c":[23.02154,72.54521]},
+  {"n":"Agora Mall","t":"mall","c":[23.11853,72.62461]},
+  {"n":"Agrasen Foundation","t":"events_venue","c":[23.00712,72.4641]},
+  {"n":"Ahad mobile repair","t":"building","c":[22.97877,72.57161]},
+  {"n":"Ahimsa Pavillion","t":"place","c":[23.12598,72.61233]},
+  {"n":"Ahimsa Pavillion Ground","t":"playground","c":[23.12619,72.61238]},
+  {"n":"Ahmed Sah Mosque","t":"garden","c":[23.02269,72.57927]},
+  {"n":"Ahmed Shah Mosque","t":"place_of_worship","c":[23.02272,72.57896]},
+  {"n":"Ahmedabad","t":"place","c":[23.02154,72.58006]},
+  {"n":"Ahmedabad","t":"bus_station","c":[23.02187,72.59849]},
+  {"n":"Ahmedabad Airport Car Park","t":"parking","c":[23.07425,72.62045]},
+  {"n":"Ahmedabad Airport Cargo Terminal","t":"building","c":[23.07347,72.61875]},
+  {"n":"Ahmedabad Airport Domestic Terminal","t":"building","c":[23.07193,72.61972]},
+  {"n":"Ahmedabad Airport International Terminal","t":"building","c":[23.07468,72.62418]},
+  {"n":"Ahmedabad Aviation & Aeronautics Ltd Building","t":"building","c":[23.06797,72.61957]},
+  {"n":"Ahmedabad Bar Association Advocate Library","t":"library","c":[23.0233,72.58025]},
+  {"n":"Ahmedabad Central","t":"commercial","c":[23.02092,72.55466]},
+  {"n":"Ahmedabad City Tennis Foundation","t":"pitch","c":[23.04342,72.563]},
+  {"n":"Ahmedabad Dental College & Hospital","t":"college","c":[23.09665,72.45291]},
+  {"n":"Ahmedabad District Cooperative Bank","t":"bank","c":[23.04065,72.57131]},
+  {"n":"Ahmedabad Gymkhana Club","t":"sports_centre","c":[23.06553,72.60559]},
+  {"n":"Ahmedabad Heritage Walk","t":"place","c":[23.02677,72.58626]},
+  {"n":"Ahmedabad Historic Gujari Bazaar (Sunday Market)","t":"marketplace","c":[23.02441,72.57685]},
+  {"n":"Ahmedabad Institute Of Medical Services (Aims)","t":"hospital","c":[23.00332,72.56395]},
+  {"n":"Ahmedabad International School","t":"school","c":[23.03415,72.51287]},
+  {"n":"Ahmedabad Jilla Panchayat Bhavan","t":"building","c":[23.02451,72.58016]},
+  {"n":"Ahmedabad Jilla Panchayat Office","t":"office","c":[23.02456,72.5803]},
+  {"n":"Ahmedabad Junction","t":"stop","c":[23.02511,72.6017]},
+  {"n":"Ahmedabad Junction","t":"station","c":[23.02633,72.601]},
+  {"n":"Ahmedabad Management Association","t":"school","c":[23.02992,72.54195]},
+  {"n":"Ahmedabad Medical Centre","t":"hospital","c":[22.99571,72.6119]},
+  {"n":"Ahmedabad Municipal Corporation","t":"office","c":[23.02098,72.58566]},
+  {"n":"Ahmedabad Municipal Corporation","t":"office","c":[23.07214,72.54247]},
+  {"n":"Ahmedabad Municipal Udhyan","t":"park","c":[23.00003,72.50475]},
+  {"n":"Ahmedabad NDB","t":"place","c":[23.14129,72.69963]},
+  {"n":"Ahmedabad ni Gufa","t":"arts_centre","c":[23.03623,72.54969]},
+  {"n":"Ahmedabad One","t":"commercial","c":[23.03982,72.53146]},
+  {"n":"Ahmedabad One Mall","t":"place","c":[23.03975,72.53118]},
+  {"n":"Ahmedabad Power Tools","t":"electrical","c":[22.99171,72.51399]},
+  {"n":"Ahmedabad Racquet Academy","t":"sports_centre","c":[23.04208,72.49341]},
+  {"n":"Ahmedabad Technologies - CCTV","t":"office","c":[22.99716,72.57847]},
+  {"n":"Ahmedabad Textile Industry's Research Association","t":"school","c":[23.03192,72.5418]},
+  {"n":"Ahmedabad Town Hall","t":"townhall","c":[23.02267,72.57072]},
+  {"n":"Ahmedabad Trunk, House of Mg","t":"clothes","c":[23.02713,72.58152]},
+  {"n":"Ahmedabad University","t":"university","c":[23.03718,72.55274]},
+  {"n":"Ahmedabad University Office Building","t":"school","c":[23.03921,72.5556]},
+  {"n":"Aibaan Hostel","t":"hostel","c":[23.21085,72.68412]},
+  {"n":"AimTech IT HUB","t":"office","c":[23.24092,72.50334]},
+  {"n":"Air Force Hospital","t":"hospital","c":[23.24237,72.69558]},
+  {"n":"Air India Airport Services Hut","t":"building","c":[23.06694,72.62047]},
+  {"n":"Air India Airport Services Shed","t":"place","c":[23.06695,72.62061]},
+  {"n":"Airport Auto Stand","t":"parking","c":[23.07369,72.61984]},
+  {"n":"Airport Circle bus stop","t":"bus_stop","c":[23.08139,72.61675]},
+  {"n":"AISA Tennis Academy","t":"sports_centre","c":[23.03279,72.49827]},
+  {"n":"Ajanta Complex","t":"commercial","c":[23.22695,72.64648]},
+  {"n":"Akha Bhagat Chowk","t":"park","c":[23.02246,72.5937]},
+  {"n":"Akhada","t":"playground","c":[23.12634,72.61299]},
+  {"n":"Akhbar nagar","t":"society","c":[23.06712,72.56301]},
+  {"n":"AKHBAR NAGAR CIRCLE","t":"restaurant","c":[23.06742,72.56457]},
+  {"n":"Akhbarnagar petrol pump","t":"fuel","c":[23.0685,72.562]},
+  {"n":"Akkomplish Consulting PVT. LTD.","t":"office","c":[23.03993,72.50734]},
+  {"n":"Akshar Arcade","t":"mall","c":[23.04554,72.55205]},
+  {"n":"Akshar Clinic","t":"clinic","c":[23.22391,72.61545]},
+  {"n":"Akshar Eye Hospital","t":"hospital","c":[23.06505,72.64267]},
+  {"n":"Akshar Hospital","t":"hospital","c":[23.21526,72.64171]},
+  {"n":"Akshar Hospital","t":"hospital","c":[22.98106,72.6107]},
+  {"n":"Akshar Krupa Hospital","t":"hospital","c":[23.05443,72.59587]},
+  {"n":"Akshar Surgical Hospital, Maninagar","t":"hospital","c":[22.99507,72.60754]},
+  {"n":"Aksharamrut Dental Clinic","t":"dentist","c":[23.01889,72.59432]},
+  {"n":"Akshardeep Orthopaedic Hospital, Shahibaug","t":"hospital","c":[23.05395,72.59552]},
+  {"n":"Akshardham","t":"station","c":[23.22368,72.66418]},
+  {"n":"Akshardham","t":"place","c":[23.22368,72.66418]},
+  {"n":"Akshardham Temple Complex","t":"place_of_worship","c":[23.2308,72.67364]},
+  {"n":"Akshart Elegance","t":"apartments","c":[23.1205,72.55729]},
+  {"n":"Akshay Heart and Medical Hospital","t":"hospital","c":[23.03114,72.52716]},
+  {"n":"Al-Aman Hotel","t":"guest_house","c":[23.01712,72.58993]},
+  {"n":"Alampur","t":"village","c":[23.25178,72.71145]},
+  {"n":"Alicon Enginering","t":"place","c":[23.03166,72.68461]},
+  {"n":"Alkapury Society","t":"society","c":[23.23596,72.49281]},
+  {"n":"All India Radio ( Ahmedabad Center )","t":"studio","c":[23.0398,72.56871]},
+  {"n":"Allen Career Institute","t":"office","c":[23.10979,72.59408]},
+  {"n":"ALPESH NURSERY","t":"garden_centre","c":[23.04863,72.59532]},
+  {"n":"Alpha College of Engineering","t":"college","c":[23.14376,72.44067]},
+  {"n":"Amal dairy","t":"dairy","c":[23.06931,72.53594]},
+  {"n":"Aman Apartment","t":"apartments","c":[23.03525,72.55406]},
+  {"n":"Aman Multi Speciality Hospital","t":"hospital","c":[22.9605,72.6082]},
+  {"n":"Aman Party Plot","t":"events_venue","c":[23.00919,72.53796]},
+  {"n":"Amar appartment","t":"apartments","c":[22.9923,72.61565]},
+  {"n":"Amardeep Flats","t":"apartments","c":[23.07874,72.66819]},
+  {"n":"Amardeep High School","t":"school","c":[22.99833,72.55988]},
+  {"n":"Amardeep Multispeciality Children Hospital","t":"hospital","c":[23.02021,72.56427]},
+  {"n":"Amarkunj /Swaminarayan College","t":"bus_stop","c":[23.00139,72.58701]},
+  {"n":"Amay Apartments","t":"apartments","c":[23.03633,72.55523]},
+  {"n":"Amba Business Park","t":"office","c":[23.18739,72.5735]},
+  {"n":"Amba Cash N Carry","t":"supermarket","c":[23.1877,72.57379]},
+  {"n":"Amba Food Factory","t":"place","c":[23.18031,72.57534]},
+  {"n":"Amba Health Centre & Hospital","t":"hospital","c":[23.17643,72.57534]},
+  {"n":"Amba School for Excellence","t":"school","c":[23.18892,72.57776]},
+  {"n":"Amba Suites Hotel & Conventions","t":"hotel","c":[23.18728,72.574]},
+  {"n":"Ambaji Mata Temple","t":"place_of_worship","c":[22.99125,72.60838]},
+  {"n":"Ambaji Temple","t":"place_of_worship","c":[23.24432,72.49197]},
+  {"n":"Ambapur","t":"place","c":[23.15048,72.60949]},
+  {"n":"Ambapur","t":"village","c":[23.15048,72.60949]},
+  {"n":"Ambapur Lake","t":"place","c":[23.15022,72.60731]},
+  {"n":"Ambapur ni Vav","t":"attraction","c":[23.15204,72.611]},
+  {"n":"Ambapur Stepwell","t":"attraction","c":[23.15204,72.611]},
+  {"n":"Ambavadi / kubernagar","t":"suburb","c":[23.08041,72.63405]},
+  {"n":"Ambawadi","t":"suburb","c":[23.02261,72.54908]},
+  {"n":"Ambawadi -Sindhi area","t":"locality","c":[23.08266,72.63475]},
+  {"n":"Ambe Mata Mandir","t":"place_of_worship","c":[23.2452,72.64766]},
+  {"n":"Ambe Mata Temple","t":"place_of_worship","c":[23.23156,72.66419]},
+  {"n":"Ambe Mataa Mandir","t":"place_of_worship","c":[23.05944,72.53653]},
+  {"n":"Ambedkar running ground","t":"track","c":[23.10381,72.58282]},
+  {"n":"Ambikanagar-1","t":"residential","c":[23.23749,72.49253]},
+  {"n":"AmbikaNagar-2","t":"residential","c":[23.2368,72.49005]},
+  {"n":"Ambli Gam BRTS","t":"bus_station","c":[23.02646,72.48219]},
+  {"n":"Ambli Road","t":"station","c":[23.05353,72.49341]},
+  {"n":"AMC D.K. Patel Hall","t":"events_venue","c":[23.05041,72.55701]},
+  {"n":"AMC Electrotherm Park","t":"park","c":[23.01599,72.463]},
+  {"n":"AMC Garden Gota","t":"park","c":[23.09622,72.54623]},
+  {"n":"AMC LIG-5, Chandkheda","t":"residential","c":[23.11377,72.58541]},
+  {"n":"AMC Mahila Udyan","t":"park","c":[23.03202,72.50606]},
+  {"n":"AMC MET Medical College","t":"college","c":[22.99847,72.60442]},
+  {"n":"AMC MONSOON CONTROL ROOM","t":"building","c":[23.01295,72.56851]},
+  {"n":"AMC Public Swimming Pool","t":"sports_centre","c":[23.04021,72.56417]},
+  {"n":"AMC Symphony Forest Park","t":"garden","c":[23.04448,72.51171]},
+  {"n":"AMC Udhyan","t":"park","c":[23.02394,72.50162]},
+  {"n":"AMC- Central zone","t":"building","c":[23.02074,72.58604]},
+  {"n":"AMC- Garden","t":"park","c":[23.08092,72.56346]},
+  {"n":"AMC-Garden","t":"park","c":[23.0824,72.56233]},
+  {"n":"AMCO Bank","t":"commercial","c":[22.99544,72.60358]},
+  {"n":"Amdawad Eye Laser Hospitals Pvt Ltd","t":"hospital","c":[23.02722,72.54541]},
+  {"n":"Amena Khatun General Hospital","t":"hospital","c":[22.99281,72.51919]},
+  {"n":"Amenity","t":"building","c":[23.0784,72.49637]},
+  {"n":"Ami Akhand Anand Society","t":"society","c":[22.99696,72.63346]},
+  {"n":"Ami Eye Clinic","t":"clinic","c":[23.0634,72.58098]},
+  {"n":"Ami-Kunj Society","t":"society","c":[23.23676,72.49812]},
+  {"n":"Ami-Park Society","t":"society","c":[23.0844,72.56827]},
+  {"n":"Ami-Sagar Hospital","t":"hospital","c":[23.06866,72.56673]},
+  {"n":"Amidhara Apt","t":"apartments","c":[22.99682,72.60656]},
+  {"n":"Amijeet Maternity Hospital","t":"hospital","c":[23.07313,72.55958]},
+  {"n":"Amijyot Eye Hospital","t":"hospital","c":[23.00742,72.55897]},
+  {"n":"Amin Bunglow","t":"residential","c":[23.23668,72.49756]},
+  {"n":"Amit Enclave","t":"apartments","c":[23.03866,72.55965]},
+  {"n":"Amiyapur","t":"neighbourhood","c":[23.12427,72.61604]},
+  {"n":"Amola Chambers","t":"office","c":[23.0323,72.55961]},
+  {"n":"Amphitheatre","t":"theatre","c":[23.01118,72.57079]},
+  {"n":"Amphitheatre","t":"theatre","c":[23.02064,72.5556]},
+  {"n":"Amphitheatre","t":"theatre","c":[23.02669,72.5207]},
+  {"n":"Amraiwadi","t":"train_station","c":[23.00767,72.62873]},
+  {"n":"Amraiwadi","t":"suburb","c":[23.00576,72.62698]},
+  {"n":"Amraiwadi","t":"stop","c":[23.00785,72.62837]},
+  {"n":"Amraiwadi","t":"residential","c":[23.00835,72.62201]},
+  {"n":"Amrapali Lakeview","t":"commercial","c":[23.03978,72.52934]},
+  {"n":"Amrapali Towers","t":"commercial","c":[23.01188,72.55275]},
+  {"n":"Amrit hotel chhatral","t":"hotel","c":[23.26527,72.46384]},
+  {"n":"Amrita Vidyalayam","t":"school","c":[23.06758,72.53712]},
+  {"n":"Amrita Vidyalayam","t":"building","c":[23.06758,72.53662]},
+  {"n":"Amrut Arogyadham Medical Hospital","t":"hospital","c":[23.11055,72.58497]},
+  {"n":"Amrut Jyoti School","t":"school","c":[23.01885,72.56534]},
+  {"n":"Amrut Mody institute of Management","t":"college","c":[23.03466,72.53718]},
+  {"n":"Amrut Mody School of Management Heritage Building","t":"university","c":[23.03689,72.5536]},
+  {"n":"Amruta Hospital and Heart Centre","t":"hospital","c":[23.08268,72.58969]},
+  {"n":"AMTS Depot","t":"place","c":[23.09081,72.58977]},
+  {"n":"AMTS Ghuma Bus terminal","t":"bus_station","c":[23.03056,72.45019]},
+  {"n":"AMU Office","t":"building","c":[23.07137,72.62048]},
+  {"n":"Amul","t":"fast_food","c":[23.01169,72.56882]},
+  {"n":"Amul","t":"dairy","c":[23.04409,72.54722]},
+  {"n":"Amul","t":"ice_cream","c":[23.01282,72.5066]},
+  {"n":"Amul","t":"dairy","c":[23.21058,72.68544]},
+  {"n":"Amul dairy","t":"dairy","c":[23.06931,72.53594]},
+  {"n":"Amul Dairy","t":"dairy","c":[23.03914,72.52028]},
+  {"n":"Amul Dairy","t":"bakery","c":[23.09716,72.62881]},
+  {"n":"Amul Parlor","t":"dairy","c":[23.02779,72.50313]},
+  {"n":"Amul Parlor","t":"ice_cream","c":[23.03218,72.50528]},
+  {"n":"Amul Parlour","t":"dairy","c":[23.08075,72.49554]},
+  {"n":"Amul Parlour","t":"convenience","c":[23.0278,72.50313]},
+  {"n":"Amul Store","t":"dairy","c":[23.21058,72.68544]},
+  {"n":"Amul Store","t":"ice_cream","c":[23.18858,72.62695]},
+  {"n":"AMUL store","t":"building","c":[23.12628,72.5392]},
+  {"n":"AmulFed Dairy","t":"place","c":[23.09633,72.62178]},
+  {"n":"Amusement Park Gate","t":"place","c":[23.00253,72.60367]},
+  {"n":"Anand Children Hospital","t":"hospital","c":[22.97697,72.60095]},
+  {"n":"Anand Children Hospital Neonatal Intensive Care","t":"hospital","c":[23.04878,72.60599]},
+  {"n":"Anand Eye Hospital, (Dr. Rohit Desai)","t":"hospital","c":[23.05193,72.56048]},
+  {"n":"Anand Hospital","t":"hospital","c":[23.2269,72.64687]},
+  {"n":"Anand Hospital","t":"hospital","c":[23.23924,72.49482]},
+  {"n":"Anand Hospital","t":"hospital","c":[23.20885,72.63679]},
+  {"n":"Anand Hospital and Multispeciality","t":"hospital","c":[23.04597,72.6406]},
+  {"n":"Anand House","t":"place","c":[23.05491,72.51671]},
+  {"n":"Anand Multi Speciality Hospital, Ahmedabad","t":"hospital","c":[23.05512,72.59756]},
+  {"n":"Anand nagar","t":"society","c":[23.01107,72.51374]},
+  {"n":"Anand Niketan","t":"school","c":[23.02184,72.50727]},
+  {"n":"Anand Niketan School Sarkhej","t":"school","c":[22.98924,72.48239]},
+  {"n":"Anand Niketan School, Shilaj","t":"school","c":[23.04982,72.48318]},
+  {"n":"Anand Niketan Sughad","t":"school","c":[23.12225,72.63754]},
+  {"n":"Anand Party Plot","t":"commercial","c":[23.08572,72.56011]},
+  {"n":"Anand Surgical Hospital Ltd.","t":"hospital","c":[23.05499,72.63093]},
+  {"n":"Anant National University","t":"university","c":[23.03084,72.42718]},
+  {"n":"Anant National University College Building","t":"college","c":[23.02763,72.42599]},
+  {"n":"Anant National University Gate","t":"university","c":[23.03084,72.42717]},
+  {"n":"Andhajan Mandal","t":"social_facility","c":[23.03502,72.53524]},
+  {"n":"Aneri Children Hospital","t":"hospital","c":[23.06943,72.5431]},
+  {"n":"Aneri Surgical and Neuro Surgical Hospital","t":"hospital","c":[23.00164,72.54817]},
+  {"n":"Aniket Building","t":"commercial","c":[23.03328,72.56071]},
+  {"n":"Aniket Ent Hospital","t":"hospital","c":[22.99263,72.63212]},
+  {"n":"Animesh Sheth Building","t":"commercial","c":[23.02729,72.55696]},
+  {"n":"Anjali Cross Road","t":"bus_stop","c":[23.00372,72.55387]},
+  {"n":"Ankit Vidhyalaya","t":"school","c":[23.23548,72.49157]},
+  {"n":"Ankur","t":"square","c":[23.05891,72.55548]},
+  {"n":"Ankur Orthopaedic Hospital","t":"hospital","c":[23.23984,72.49411]},
+  {"n":"Ankur Superspeciality Hospital","t":"hospital","c":[23.05853,72.55625]},
+  {"n":"Annapurna","t":"restaurant","c":[22.98185,72.63179]},
+  {"n":"Ano Care Hospital","t":"hospital","c":[23.03779,72.644]},
+  {"n":"Anoop Children Hospital","t":"hospital","c":[22.99269,72.63213]},
+  {"n":"Ansh Multispeciality Hospital","t":"hospital","c":[23.11467,72.58066]},
+  {"n":"Ansh Petrol Pump","t":"fuel","c":[23.00453,72.56449]},
+  {"n":"Anshul Homoeopathy Clinic","t":"clinic","c":[23.17899,72.62904]},
+  {"n":"Ansuya General Hospital","t":"hospital","c":[22.99063,72.61253]},
+  {"n":"Antariksh Colony","t":"bus_stop","c":[23.02776,72.50092]},
+  {"n":"Anticlock Canteen","t":"cafe","c":[23.20241,72.58319]},
+  {"n":"Anupam Cinema","t":"cinema","c":[23.00664,72.61324]},
+  {"n":"Anupam estate","t":"attraction","c":[23.01555,72.6352]},
+  {"n":"Anurag Bungalows","t":"bungalow","c":[23.10511,72.63258]},
+  {"n":"Apex Heart Institute","t":"hospital","c":[23.04574,72.51393]},
+  {"n":"APMC","t":"train_station","c":[22.99774,72.53712]},
+  {"n":"APMC","t":"place","c":[22.99774,72.53712]},
+  {"n":"APMC Market","t":"commercial","c":[22.99723,72.536]},
+  {"n":"Apollo Clinic","t":"clinic","c":[22.99926,72.60832]},
+  {"n":"Apollo Hospital International Limited Blood Bank","t":"blood_bank","c":[23.10954,72.62605]},
+  {"n":"Apollo Hospitals International Limited","t":"hospital","c":[23.10998,72.62615]},
+  {"n":"Apollo Pharmacy","t":"pharmacy","c":[23.04567,72.55227]},
+  {"n":"Apollo Pharmacy","t":"pharmacy","c":[23.01681,72.47023]},
+  {"n":"Apoorva Women's Hospital","t":"hospital","c":[22.97879,72.60977]},
+  {"n":"Apparel Park","t":"train_station","c":[23.01067,72.61801]},
+  {"n":"Apparel Park","t":"place","c":[23.01067,72.61801]},
+  {"n":"Apparel Park Depot","t":"place","c":[23.0118,72.61348]},
+  {"n":"Appartment Park","t":"park","c":[23.07753,72.66591]},
+  {"n":"Apple Tree","t":"department_store","c":[23.01689,72.47052]},
+  {"n":"Applewoods Apartments","t":"apartments","c":[22.99342,72.47023]},
+  {"n":"Applewoods Villas","t":"bungalow","c":[22.99182,72.46194]},
+  {"n":"Approch media","t":"apartments","c":[23.03211,72.56133]},
+  {"n":"Apsara Aradhana Movie Theatre","t":"cinema","c":[23.00398,72.59738]},
+  {"n":"Aqualine SEZ","t":"residential","c":[23.1473,72.65681]},
+  {"n":"Aquatic Gallery","t":"building","c":[23.07927,72.49274]},
+  {"n":"Aradhna Clothing","t":"mall","c":[23.10854,72.58148]},
+  {"n":"Aranya Park","t":"place","c":[23.19475,72.67221]},
+  {"n":"Arasuri Society","t":"society","c":[23.06783,72.56774]},
+  {"n":"Arati Pathology Laboratory","t":"place","c":[23.23488,72.66552]},
+  {"n":"Arbi","t":"restaurant","c":[23.03014,72.60016]},
+  {"n":"Arbour","t":"place","c":[23.02033,72.55576]},
+  {"n":"Archana Fashion","t":"commercial","c":[23.06383,72.58243]},
+  {"n":"Archer Art Gallery","t":"gallery","c":[23.04162,72.55179]},
+  {"n":"Archit Orthopaedic Hospital","t":"hospital","c":[23.0071,72.5568]},
+  {"n":"ARE Infotech","t":"commercial","c":[23.03977,72.56357]},
+  {"n":"Area","t":"place","c":[23.10675,72.49179]},
+  {"n":"Arihant Agency","t":"convenience","c":[23.02359,72.59122]},
+  {"n":"Arihant Fracture and Orthopedic Hospital","t":"hospital","c":[23.01331,72.54556]},
+  {"n":"Arihant Heart And Medical Hospital","t":"hospital","c":[23.05386,72.59562]},
+  {"n":"Arihant X-Ray and Sonography","t":"doctors","c":[23.22693,72.64653]},
+  {"n":"Arise Ananta","t":"residential","c":[23.10824,72.5329]},
+  {"n":"Aristo anandam 2","t":"residential","c":[23.12156,72.55678]},
+  {"n":"ArjunNagar Part-!","t":"residential","c":[23.23897,72.48996]},
+  {"n":"Armstrong The Gym","t":"fitness_centre","c":[23.02686,72.50987]},
+  {"n":"Arni Flats","t":"apartments","c":[22.99747,72.55958]},
+  {"n":"Arnya Bhavan","t":"place","c":[23.21229,72.65036]},
+  {"n":"Arogya Van","t":"garden","c":[23.21689,72.66714]},
+  {"n":"Arohi Roayle","t":"building","c":[23.02042,72.46913]},
+  {"n":"Aroma Womens Hospital","t":"hospital","c":[23.05446,72.53364]},
+  {"n":"Arpan Hospital & Infertility Clinic","t":"doctors","c":[23.23966,72.4972]},
+  {"n":"Arpan Newborncare Centre","t":"hospital","c":[23.0411,72.54743]},
+  {"n":"Arpan Orthopedic and Trauma Hospital","t":"hospital","c":[23.00246,72.59526]},
+  {"n":"Arrow Clothing Store","t":"building","c":[23.1029,72.59579]},
+  {"n":"Arsi Complex","t":"commercial","c":[23.02331,72.56724]},
+  {"n":"Art book center specialist in books on indian culture","t":"books","c":[23.02162,72.56867]},
+  {"n":"Arthritis and Rheumatology clinic","t":"clinic","c":[23.07398,72.51365]},
+  {"n":"Arthro Care Hospital","t":"hospital","c":[23.0405,72.52119]},
+  {"n":"Artificial Eye Surgery","t":"hospital","c":[23.00205,72.60765]},
+  {"n":"Arved transcube Plaza","t":"supermarket","c":[23.06796,72.57606]},
+  {"n":"Arvind aircon ltd","t":"attraction","c":[22.96425,72.65066]},
+  {"n":"Arvind Clinic","t":"clinic","c":[23.1376,72.44412]},
+  {"n":"Arvind Park","t":"place","c":[22.99093,72.63677]},
+  {"n":"Aryan's Villa💞","t":"pharmacy","c":[23.08824,72.5843]},
+  {"n":"AryaVilla Appartment","t":"residential","c":[23.08868,72.55842]},
+  {"n":"Asarva","t":"station","c":[23.04409,72.61322]},
+  {"n":"Asarwa","t":"suburb","c":[23.04725,72.6088]},
+  {"n":"Asarwa civil post office","t":"post_office","c":[23.05001,72.60724]},
+  {"n":"Asha Society","t":"society","c":[23.23966,72.49617]},
+  {"n":"Ashadeep Polyclinic and Nursing Home","t":"clinic","c":[22.92914,72.66196]},
+  {"n":"Ashapur","t":"place","c":[22.93307,72.51579]},
+  {"n":"Ashapura Industrial Estate","t":"attraction","c":[22.96874,72.65138]},
+  {"n":"Asharfi","t":"ice_cream","c":[23.01934,72.5539]},
+  {"n":"Asharfilal Kulfi","t":"fast_food","c":[23.04268,72.54924]},
+  {"n":"Ashirvad appartment","t":"locality","c":[23.00972,72.50763]},
+  {"n":"Ashirvad Hospital","t":"hospital","c":[22.97948,72.60118]},
+  {"n":"Ashirwad Children and Eye Hospital","t":"hospital","c":[22.9979,72.60792]},
+  {"n":"Ashirwad Children Hospital","t":"hospital","c":[23.22916,72.65343]},
+  {"n":"Ashirwad Hospital, Ahmedabad","t":"hospital","c":[22.98734,72.61158]},
+  {"n":"Ashirwad Maternity and Nursing Home","t":"hospital","c":[23.05626,72.62071]},
+  {"n":"Ashirwad Paras 1","t":"commercial","c":[23.00049,72.49979]},
+  {"n":"Ashirwad Surgical Hospital, C.T.M","t":"hospital","c":[22.9998,72.6359]},
+  {"n":"Ashish Complex","t":"commercial","c":[23.07881,72.59161]},
+  {"n":"Ashish Orthopaedic Hospital","t":"hospital","c":[23.2405,72.4941]},
+  {"n":"Ashish Orthopaedic Hospital, Ahmedabad","t":"hospital","c":[23.03693,72.52731]},
+  {"n":"Ashiwad appartment","t":"residential","c":[23.23979,72.49667]},
+  {"n":"Ashok Clinic","t":"clinic","c":[23.23832,72.50152]},
+  {"n":"Ashok Vatika BRTS","t":"bus_station","c":[23.02794,72.4957]},
+  {"n":"Ashram Building","t":"museum","c":[23.01607,72.56688]},
+  {"n":"Ashram-Managers Guesthouse","t":"attraction","c":[23.06168,72.57938]},
+  {"n":"Ashray Clinic","t":"clinic","c":[23.00728,72.55738]},
+  {"n":"Ashvini Public Park","t":"park","c":[23.03974,72.51992]},
+  {"n":"Ashwatthaps","t":"office","c":[23.07109,72.5182]},
+  {"n":"Aslali","t":"place","c":[22.91535,72.59129]},
+  {"n":"Asopalav","t":"clothes","c":[23.02795,72.5321]},
+  {"n":"Asopalav","t":"clothes","c":[23.02605,72.57147]},
+  {"n":"Assembly Area","t":"school","c":[23.10127,72.58228]},
+  {"n":"Associated Petrol Pump","t":"fuel","c":[23.02578,72.55679]},
+  {"n":"Astha Orthopedic and Spine Hospital","t":"hospital","c":[23.06629,72.56295]},
+  {"n":"Astronomy & Space science gallery","t":"building","c":[23.07814,72.49305]},
+  {"n":"AT FLOWER PARK","t":"commercial","c":[23.0164,72.57368]},
+  {"n":"ATC Technical Building","t":"building","c":[23.06995,72.62147]},
+  {"n":"Atharva Ayurveda Clinic and Panchakarma Centre","t":"clinic","c":[22.99751,72.60463]},
+  {"n":"Atharva Clinic","t":"clinic","c":[23.24478,72.64741]},
+  {"n":"Athletic Track","t":"track","c":[23.21239,72.68731]},
+  {"n":"Atithi Dining Hall","t":"restaurant","c":[23.03811,72.51381]},
+  {"n":"Atithi Hostel","t":"hostel","c":[23.02003,72.55378]},
+  {"n":"Atlanta","t":"public_building","c":[23.02652,72.55352]},
+  {"n":"Atlantis One","t":"building","c":[23.07676,72.51861]},
+  {"n":"Atlas ML","t":"office","c":[22.9957,72.50028]},
+  {"n":"Atlyx","t":"office","c":[23.0263,72.50285]},
+  {"n":"ATM HDFC Bank","t":"atm","c":[23.03173,72.45803]},
+  {"n":"Atria The Business Hub","t":"office","c":[23.19323,72.61474]},
+  {"n":"Atul Bakery","t":"bakery","c":[23.2107,72.68509]},
+  {"n":"Atulyam","t":"apartments","c":[22.99934,72.50873]},
+  {"n":"AUDA","t":"commercial","c":[23.04537,72.57072]},
+  {"n":"AUDA auditorium, Shela","t":"events_venue","c":[23.01314,72.45357]},
+  {"n":"AUDA garden","t":"park","c":[23.04284,72.53183]},
+  {"n":"AUDA Garden","t":"park","c":[23.06442,72.52621]},
+  {"n":"AUDA Garden South Bopal","t":"park","c":[23.01749,72.47222]},
+  {"n":"AUDA garden, Gota","t":"park","c":[23.10072,72.53972]},
+  {"n":"Auda Gardern","t":"garden","c":[23.0346,72.51237]},
+  {"n":"AUDA park, Kathwada","t":"park","c":[23.06395,72.69251]},
+  {"n":"AUDA Sports Complex","t":"sports_centre","c":[23.01899,72.43584]},
+  {"n":"Auditorium Buillding","t":"university","c":[23.15569,72.66721]},
+  {"n":"Auro Ent Hospital","t":"hospital","c":[23.05781,72.57015]},
+  {"n":"Auroma Ent Hospital","t":"hospital","c":[23.0598,72.5358]},
+  {"n":"Aussizz Group Imigration Agent","t":"park","c":[23.04847,72.57165]},
+  {"n":"Austmangal Surgical Hospital","t":"hospital","c":[23.05452,72.59582]},
+  {"n":"Authentic cafe","t":"cafe","c":[23.03191,72.58835]},
+  {"n":"Avadh Greens","t":"society","c":[22.93994,72.59634]},
+  {"n":"Avataran Eye Hospital and Oculoplasty Clinic","t":"hospital","c":[23.03718,72.5222]},
+  {"n":"Avichal Park","t":"residential","c":[23.11918,72.57855]},
+  {"n":"Avishkar Multi Speciality, ICU and Trauma Centre","t":"hospital","c":[22.9881,72.61186]},
+  {"n":"Avon Thai Spa","t":"massage","c":[23.01763,72.47533]},
+  {"n":"Axar complex","t":"commercial","c":[23.22656,72.72954]},
+  {"n":"Axis Bank","t":"atm","c":[23.01706,72.47602]},
+  {"n":"Axis Bank","t":"bank","c":[23.10077,72.54876]},
+  {"n":"Axis Bank, Memnagar Branch","t":"bank","c":[23.04573,72.55235]},
+  {"n":"Ayushman Medical Hospital","t":"hospital","c":[23.02373,72.63918]},
+  {"n":"Ayushman Medical Hospital and Dignosis Center","t":"hospital","c":[23.02371,72.63915]},
+  {"n":"Azam and Muazzam Khan's Tomb","t":"building","c":[23.00198,72.54979]},
+  {"n":"Azista Aerospace","t":"office","c":[23.0612,72.51882]},
+  {"n":"B - IT","t":"college","c":[23.10629,72.59523]},
+  {"n":"B & B House","t":"office","c":[23.03642,72.56064]},
+  {"n":"B 1","t":"building","c":[23.02923,72.50306]},
+  {"n":"B 2","t":"building","c":[23.02923,72.50337]},
+  {"n":"B A","t":"building","c":[23.00678,72.50856]},
+  {"n":"B Block, Aarohi Elysium","t":"residential","c":[23.01456,72.4711]},
+  {"n":"B star Gym","t":"fitness_centre","c":[23.0421,72.49293]},
+  {"n":"B-Mart Supermarket","t":"supermarket","c":[23.19254,72.61365]},
+  {"n":"B. K. School of Business Management","t":"college","c":[23.03606,72.54816]},
+  {"n":"B.J. Medical College Hospital","t":"hospital","c":[23.05266,72.60283]},
+  {"n":"B.N.Library","t":"library","c":[23.02118,72.59487]},
+  {"n":"Baba Lului's Mosque","t":"place_of_worship","c":[23.00884,72.57579]},
+  {"n":"Baba Ramdev Pir Temple","t":"place_of_worship","c":[22.99201,72.60594]},
+  {"n":"Babadeepsingh Restaurant","t":"restaurant","c":[23.08752,72.68377]},
+  {"n":"Babul E.N.T. Hospital","t":"hospital","c":[23.0246,72.54496]},
+  {"n":"Babycare Children Hospital and Neonatal Centre","t":"hospital","c":[22.9934,72.62915]},
+  {"n":"Bachardas Lashkari Hospital","t":"hospital","c":[23.03564,72.58842]},
+  {"n":"Bagban Party Plot","t":"events_venue","c":[23.05096,72.49877]},
+  {"n":"Bahumali Bhavan","t":"guest_house","c":[23.02546,72.57949]},
+  {"n":"Bahumali Bhavan","t":"building","c":[23.02577,72.57955]},
+  {"n":"Bajigar society","t":"society","c":[23.01031,72.51306]},
+  {"n":"Bakeri Shaunak","t":"apartments","c":[22.99627,72.51644]},
+  {"n":"Bala","t":"place","c":[22.99878,72.55951]},
+  {"n":"Balaji","t":"residential","c":[23.05611,72.61568]},
+  {"n":"Balaji Complex","t":"commercial","c":[23.03597,72.52789]},
+  {"n":"Balaji Speciality Hospital","t":"hospital","c":[22.97825,72.61117]},
+  {"n":"Balghar","t":"school","c":[23.02523,72.57203]},
+  {"n":"BalMukund Hospital","t":"hospital","c":[23.09321,72.55928]},
+  {"n":"Balol Nagar Cross Roads","t":"society","c":[23.08013,72.56868]},
+  {"n":"Balvantray Pramodaray Thakor Hall","t":"townhall","c":[23.00321,72.59849]},
+  {"n":"Bandhan Farm & Party Plot","t":"events_venue","c":[23.01694,72.52486]},
+  {"n":"Bank of Baroda","t":"bank","c":[22.997,72.60655]},
+  {"n":"Bank of Baroda","t":"bank","c":[23.00585,72.59104]},
+  {"n":"Bank of Baroda","t":"bank","c":[23.08255,72.59007]},
+  {"n":"Bank of Baroda","t":"atm","c":[23.04786,72.52678]},
+  {"n":"Bank of Baroda","t":"bank","c":[23.01335,72.52986]},
+  {"n":"Bank of Baroda","t":"bank","c":[23.05057,72.50007]},
+  {"n":"Bank of India","t":"bank","c":[23.02316,72.57163]},
+  {"n":"Bank of India Building","t":"commercial","c":[23.02315,72.57164]},
+  {"n":"Banker`S Retina Clinic and Laser Centre","t":"clinic","c":[23.04163,72.55425]},
+  {"n":"Banna's Tea Stall","t":"cafe","c":[23.18857,72.63024]},
+  {"n":"Bansari Greencity","t":"residential","c":[23.26638,72.64375]},
+  {"n":"Bansari Greencity 1","t":"residential","c":[23.26612,72.64338]},
+  {"n":"Bansari Greencity 2","t":"residential","c":[23.26659,72.6441]},
+  {"n":"Bansari Traditional","t":"restaurant","c":[23.21704,72.64967]},
+  {"n":"Bansidhar Garden","t":"park","c":[23.00021,72.55456]},
+  {"n":"BAPS sanskardham","t":"place_of_worship","c":[23.07976,72.56049]},
+  {"n":"BAPS Swaminarayan Temple","t":"place_of_worship","c":[23.0454,72.59045]},
+  {"n":"BAPS Swaminarayan Temple Paldi","t":"place_of_worship","c":[23.00288,72.55765]},
+  {"n":"BAPS Swaminarayan Temple, Bopal","t":"place_of_worship","c":[23.03389,72.47774]},
+  {"n":"BAPS Swaminarayan Vidyamandir Raysan","t":"office","c":[23.17083,72.64496]},
+  {"n":"Baps Yogiji Maharaj Hospital","t":"hospital","c":[23.0462,72.58879]},
+  {"n":"Bapunagar Approach","t":"bus_stop","c":[23.03262,72.63928]},
+  {"n":"Bapunagar Police Station","t":"police","c":[23.03244,72.63136]},
+  {"n":"Bapunagar Water Tank","t":"place","c":[23.02888,72.62981]},
+  {"n":"Barbeque Nation","t":"restaurant","c":[23.04804,72.52686]},
+  {"n":"Barley Water Shop","t":"beverages","c":[23.04221,72.54916]},
+  {"n":"Barrista, Vijay 4 Roads","t":"cafe","c":[23.04271,72.54947]},
+  {"n":"Basant Bahar Gymkhana","t":"commercial","c":[23.03055,72.46504]},
+  {"n":"Basant House","t":"building","c":[23.03288,72.55986]},
+  {"n":"Basket Ball Court","t":"pitch","c":[23.21129,72.68467]},
+  {"n":"Basketball Ground","t":"playground","c":[23.21128,72.68362]},
+  {"n":"BasketBall Ground","t":"playground","c":[23.02972,72.50397]},
+  {"n":"Bata","t":"shoes","c":[23.01747,72.47557]},
+  {"n":"Bata Store","t":"building","c":[23.1028,72.5957]},
+  {"n":"Bavishi Eye Hospital, Ahmedabad","t":"hospital","c":[23.0218,72.54133]},
+  {"n":"Bavishi Hospital","t":"hospital","c":[23.01335,72.56411]},
+  {"n":"BBC","t":"pitch","c":[23.00869,72.57041]},
+  {"n":"Bean Box Cafe","t":"cafe","c":[23.04512,72.48549]},
+  {"n":"Beauki Hostel","t":"hostel","c":[23.21085,72.68471]},
+  {"n":"Behrampura","t":"suburb","c":[23.00359,72.58384]},
+  {"n":"Being Gymaholic","t":"fitness_centre","c":[22.99204,72.53653]},
+  {"n":"Belverde","t":"residential","c":[23.11262,72.55457]},
+  {"n":"Belverde","t":"residential","c":[23.11205,72.55453]},
+  {"n":"Belverde","t":"residential","c":[23.11172,72.55413]},
+  {"n":"Belverde","t":"residential","c":[23.11229,72.55411]},
+  {"n":"Bhadaj","t":"attraction","c":[23.09624,72.46573]},
+  {"n":"Bhadaj","t":"place","c":[23.08687,72.4835]},
+  {"n":"Bhadra Clinic Hospital","t":"hospital","c":[23.04731,72.55866]},
+  {"n":"Bhadra Fort","t":"attraction","c":[23.02397,72.5812]},
+  {"n":"Bhadra Kali Temple","t":"place_of_worship","c":[23.02398,72.5815]},
+  {"n":"Bhadra Taxi Stand","t":"taxi","c":[23.02719,72.5801]},
+  {"n":"Bhagvat","t":"suburb","c":[23.08806,72.52381]},
+  {"n":"Bhagvati Eye Hospital","t":"hospital","c":[23.24166,72.49129]},
+  {"n":"Bhagvati sound","t":"music","c":[23.25163,72.5098]},
+  {"n":"Bhagwat Nagar","t":"society","c":[23.0649,72.52689]},
+  {"n":"Bhagwati 54 Box Cricket Farm","t":"pitch","c":[23.12414,72.55719]},
+  {"n":"Bhaikaka Bhavan","t":"commercial","c":[23.0241,72.56003]},
+  {"n":"Bhairavnath","t":"bus_stop","c":[22.99546,72.59906]},
+  {"n":"Bhairavnath Party Plot","t":"events_venue","c":[23.16656,72.64912]},
+  {"n":"Bhakt Kavi Narsinh Mehta Sarovar","t":"park","c":[23.0385,72.5289]},
+  {"n":"Bhakti Infrastructure","t":"office","c":[23.05224,72.68098]},
+  {"n":"Bhakti Maternity and Sonography Clinic","t":"clinic","c":[23.0014,72.63559]},
+  {"n":"Bhamaria kuva","t":"locality","c":[22.94297,72.59241]},
+  {"n":"Bhanu Jit Maternity and Nursing Home","t":"hospital","c":[23.00575,72.59512]},
+  {"n":"Bharat Bakery","t":"bakery","c":[23.10829,72.58238]},
+  {"n":"Bharat Dugdhalay","t":"dairy","c":[22.99498,72.62284]},
+  {"n":"Bharat Kirana Stores","t":"convenience","c":[23.03802,72.5889]},
+  {"n":"Bharat patrolium CNG","t":"fuel","c":[23.27632,72.44325]},
+  {"n":"Bharat petroleum","t":"fuel","c":[23.229,72.50546]},
+  {"n":"Bharat Petroleum","t":"fuel","c":[23.02496,72.5564]},
+  {"n":"Bharat Petroleum","t":"fuel","c":[23.03835,72.51338]},
+  {"n":"Bharat Petroleum","t":"fuel","c":[23.07654,72.52347]},
+  {"n":"Bharat Petroleum Building","t":"building","c":[23.07371,72.61316]},
+  {"n":"Bharat petroleum CNG","t":"fuel","c":[23.27964,72.44078]},
+  {"n":"Bharat petroleum corporaion limited","t":"fuel","c":[23.23008,72.72392]},
+  {"n":"Bharat Petroleum Fuel Tank","t":"building","c":[23.07391,72.61253]},
+  {"n":"Bharat Sanchar Nigam Limited, Ahmedabad","t":"commercial","c":[23.03182,72.55908]},
+  {"n":"Bharat vijay mill","t":"clothes","c":[23.24082,72.50799]},
+  {"n":"Bharatkumar Panchal","t":"office","c":[22.9843,72.62502]},
+  {"n":"Bhaskaracharya Institute for Space Applications and Geoinformatics (BISAG)","t":"office","c":[23.18987,72.63687]},
+  {"n":"Bhat","t":"suburb","c":[23.10268,72.63293]},
+  {"n":"Bhat Circle","t":"garden","c":[23.11681,72.63128]},
+  {"n":"Bhat GIDC","t":"place","c":[23.09725,72.62311]},
+  {"n":"Bhavana Society","t":"society","c":[23.08429,72.56915]},
+  {"n":"Bhavasar Eye Hospital and Maternity Nursing Home","t":"hospital","c":[23.00865,72.54852]},
+  {"n":"Bhavna colony","t":"society","c":[23.00342,72.58181]},
+  {"n":"Bhavsar Hostel","t":"hostel","c":[23.06745,72.56899]},
+  {"n":"Bherunath Jain Chavana House","t":"bakery","c":[23.03982,72.57981]},
+  {"n":"Bhikhbhai Garden","t":"garden","c":[23.02417,72.57306]},
+  {"n":"Bhimnath Mahadev, Shiv Temple","t":"place_of_worship","c":[23.01196,72.54998]},
+  {"n":"Bhogilal Mistry (Lotikaka) Park","t":"park","c":[23.04265,72.57968]},
+  {"n":"Bhogilal Mulchand","t":"bakery","c":[23.03688,72.56945]},
+  {"n":"Bhojanshala","t":"food_court","c":[23.12522,72.61329]},
+  {"n":"Bhojnalaya - Unodri Bhavan","t":"fast_food","c":[23.17995,72.57301]},
+  {"n":"Bhookh Lagi Hai?","t":"fast_food","c":[23.02181,72.50624]},
+  {"n":"Bhoomi Textile","t":"clothes","c":[22.96789,72.58343]},
+  {"n":"Bhudarpura Water Tower","t":"commercial","c":[23.00877,72.55659]},
+  {"n":"Bibi Achut Kuki masjid","t":"place_of_worship","c":[23.04774,72.58135]},
+  {"n":"Big Bazaar","t":"supermarket","c":[23.01472,72.59751]},
+  {"n":"Bijal Apartment","t":"apartments","c":[23.022,72.55816]},
+  {"n":"Bike Auto Care products","t":"doityourself","c":[23.19596,72.63469]},
+  {"n":"Bileshwar Mahadev","t":"place_of_worship","c":[23.01625,72.52817]},
+  {"n":"Bili Van","t":"garden","c":[23.21739,72.66665]},
+  {"n":"Bimanagar / Jhansi Ki Rani","t":"bus_stop","c":[23.02303,72.53633]},
+  {"n":"Binori BSquare","t":"building","c":[23.04082,72.50481]},
+  {"n":"Bipin Villa","t":"bungalow","c":[23.01439,72.56169]},
+  {"n":"Bird Feeder","t":"attraction","c":[23.02362,72.59077]},
+  {"n":"Bird Feeder","t":"artwork","c":[23.01304,72.5065]},
+  {"n":"Birsa Munda Bhavan","t":"office","c":[23.20985,72.6543]},
+  {"n":"Bismillah Boarding Guesthouse","t":"guest_house","c":[23.02489,72.58284]},
+  {"n":"BJ Medical College, Haripura -Asarwa","t":"college","c":[23.05245,72.60277]},
+  {"n":"Black Salt","t":"restaurant","c":[23.0523,72.49988]},
+  {"n":"Bliss Garden","t":"park","c":[23.18535,72.57417]},
+  {"n":"Bliss Park","t":"park","c":[23.16434,72.54164]},
+  {"n":"Block C, Aarohi Elysium","t":"residential","c":[23.01469,72.47148]},
+  {"n":"Block D, Aarohi Elysium","t":"residential","c":[23.01479,72.47181]},
+  {"n":"Block E / F, Aarohi Elysium","t":"residential","c":[23.01518,72.47163]},
+  {"n":"Block G / H, Aarohi Elysium","t":"residential","c":[23.01503,72.47116]},
+  {"n":"Block I / J, Aarohi Elysium","t":"residential","c":[23.01486,72.47069]},
+  {"n":"Block L & M","t":"university","c":[23.18605,72.62808]},
+  {"n":"Block-C, D","t":"apartments","c":[23.04673,72.64942]},
+  {"n":"Block-E, F","t":"apartments","c":[23.04683,72.64985]},
+  {"n":"Block-I, J","t":"apartments","c":[23.04742,72.64979]},
+  {"n":"Blue budha","t":"clothes","c":[23.24146,72.50136]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.00445,72.64164]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.0248,72.59417]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.0412,72.55945]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.00925,72.62331]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.00663,72.63198]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.0017,72.6531]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[22.99852,72.66298]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.01057,72.615]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[22.99769,72.66604]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[22.99638,72.66895]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.01077,72.61927]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.01079,72.61698]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.00572,72.63806]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.04514,72.54222]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.0502,72.51067]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.05004,72.50414]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.05044,72.50903]},
+  {"n":"Blue Line, Ahmedabad Metro","t":"subway","c":[23.04997,72.50467]},
+  {"n":"BLUEBERRY RESTAURANT & BANQUET","t":"restaurant","c":[23.0417,72.67849]},
+  {"n":"Bodakdev","t":"suburb","c":[23.04459,72.51734]},
+  {"n":"Bodakdev Fire Station","t":"fire_station","c":[23.03981,72.51632]},
+  {"n":"Bodycare Orthopaedic and Trauma Hospital","t":"hospital","c":[23.05423,72.57205]},
+  {"n":"Bodyline Hospitals","t":"hospital","c":[23.00994,72.55457]},
+  {"n":"Bombay spectacles","t":"optician","c":[23.24177,72.49966]},
+  {"n":"Book Shop","t":"gift","c":[23.05994,72.58039]},
+  {"n":"Bopal 444","t":"residential","c":[23.01758,72.47832]},
+  {"n":"Bopal Appoach BRTS","t":"bus_station","c":[23.02585,72.47791]},
+  {"n":"Bopal Eye Care Centre","t":"hospital","c":[23.02883,72.4779]},
+  {"n":"Bopal Fire Station","t":"fire_station","c":[23.01267,72.47119]},
+  {"n":"Bopal Fire Station Residential","t":"residential","c":[23.0124,72.47109]},
+  {"n":"Bopal gam","t":"bus_station","c":[23.03401,72.46411]},
+  {"n":"Bopal Gram Panchayat","t":"office","c":[23.03603,72.46268]},
+  {"n":"Bopal Multispeciality Hospital","t":"hospital","c":[23.03154,72.47177]},
+  {"n":"Bopal Vegetable Market","t":"supermarket","c":[23.03075,72.47187]},
+  {"n":"Borij Jain Derasar","t":"place_of_worship","c":[23.2346,72.6774]},
+  {"n":"Botanical Garden","t":"park","c":[23.12952,72.54829]},
+  {"n":"Botanical Garden","t":"garden","c":[23.19338,72.64776]},
+  {"n":"Boys Hostel","t":"hostel","c":[23.15913,72.66469]},
+  {"n":"Boys Hostel","t":"university","c":[23.18673,72.63298]},
+  {"n":"Boys Hostel 1","t":"hostel","c":[23.10734,72.59327]},
+  {"n":"Boys Hostel 2","t":"hostel","c":[23.1079,72.59344]},
+  {"n":"Boys Hostel(H1)","t":"hostel","c":[23.12664,72.54485]},
+  {"n":"Brahmani tea & Parlour","t":"cafe","c":[23.16224,72.65554]},
+  {"n":"Brain and Spine Hospital","t":"hospital","c":[23.04027,72.56593]},
+  {"n":"Brainy Neurals","t":"place","c":[23.11391,72.54134]},
+  {"n":"Branch No 2/837 Life Insurance Corporation of India","t":"office","c":[23.02401,72.53435]},
+  {"n":"Brand Factory","t":"mall","c":[23.01551,72.52997]},
+  {"n":"Brave Lions Den MMA Fitness Gym","t":"fitness_centre","c":[23.23397,72.66783]},
+  {"n":"Brigade Financial Centre Office Tower","t":"commercial","c":[23.16281,72.68105]},
+  {"n":"Brighton Primary English School","t":"school","c":[22.97988,72.57272]},
+  {"n":"Brillar","t":"beauty","c":[23.0169,72.47057]},
+  {"n":"Brinda Women's Hospital","t":"hospital","c":[23.04059,72.52645]},
+  {"n":"British Deputy High Commission","t":"office","c":[23.02777,72.51194]},
+  {"n":"British Library, Ahmedabad","t":"library","c":[23.02413,72.55992]},
+  {"n":"BRTS Star Bazar","t":"stop","c":[23.02617,72.52417]},
+  {"n":"bSafal Privilon","t":"commercial","c":[23.02793,72.50525]},
+  {"n":"BSNL Customer Care","t":"commercial","c":[22.99493,72.60604]},
+  {"n":"BSNL Exchange","t":"hospital","c":[22.99989,72.54682]},
+  {"n":"BSNL Navrangpura","t":"public_building","c":[23.03179,72.55924]},
+  {"n":"BSNL Office","t":"commercial","c":[23.07992,72.59315]},
+  {"n":"Bsquare 1","t":"office","c":[23.02861,72.49872]},
+  {"n":"Bunglow area -Kubernagar","t":"locality","c":[23.07161,72.63675]},
+  {"n":"Burger King","t":"fast_food","c":[23.02173,72.55699]},
+  {"n":"Bus Depot","t":"place","c":[23.21602,72.64379]},
+  {"n":"Bus Stand","t":"place","c":[23.11541,72.58884]},
+  {"n":"Bus stop Riverside School","t":"bus_stop","c":[23.05304,72.52588]},
+  {"n":"Bus to Udaipur","t":"bus_stop","c":[23.06559,72.6433]},
+  {"n":"Butterfly Park","t":"theme_park","c":[23.00424,72.59853]},
+  {"n":"Butterfly Park","t":"building","c":[23.19397,72.67306]},
+  {"n":"BV Patel Pharmaceutical Education and Research Development","t":"college","c":[23.05959,72.52152]},
+  {"n":"C - D","t":"residential","c":[22.99928,72.50553]},
+  {"n":"C - Electrical","t":"college","c":[23.10662,72.59492]},
+  {"n":"C Point Furniture","t":"furniture","c":[23.05079,72.66348]},
+  {"n":"C.T.M Hway, Amraiwadi","t":"locality","c":[22.99629,72.63018]},
+  {"n":"C12","t":"apartments","c":[23.02873,72.50458]},
+  {"n":"Cabana Lounge","t":"cafe","c":[23.03557,72.50614]},
+  {"n":"Cactus Garden","t":"garden","c":[23.19252,72.64858]},
+  {"n":"Cadillac Guest House","t":"guest_house","c":[23.02597,72.58141]},
+  {"n":"Cafe Coffee Day","t":"cafe","c":[23.03128,72.54939]},
+  {"n":"Cafe Coffee Day","t":"cafe","c":[23.03298,72.56]},
+  {"n":"Cafe Coffee Day","t":"cafe","c":[23.0245,72.50733]},
+  {"n":"Cafe Souq","t":"restaurant","c":[23.04105,72.54856]},
+  {"n":"Cafe udipi richi","t":"cafe","c":[23.03208,72.56003]},
+  {"n":"Cafe13","t":"beverages","c":[23.01334,72.52995]},
+  {"n":"Cafeteria Building","t":"university","c":[23.18851,72.62683]},
+  {"n":"Cake 'N' Joy","t":"bakery","c":[22.98399,72.60231]},
+  {"n":"Calibre Jewels","t":"jewelry","c":[23.02577,72.52339]},
+  {"n":"Calico Textile Museum","t":"museum","c":[23.05438,72.59202]},
+  {"n":"Calico Textile Museum","t":"museum","c":[23.05423,72.59248]},
+  {"n":"Cama Hotel","t":"hotel","c":[23.03203,72.57646]},
+  {"n":"Cambay Grand","t":"hotel","c":[23.05911,72.52286]},
+  {"n":"Cambay Sapphire","t":"hotel","c":[23.24729,72.63451]},
+  {"n":"Camex","t":"commercial","c":[23.03981,72.55938]},
+  {"n":"Camilo Coffee","t":"cafe","c":[23.04546,72.49171]},
+  {"n":"Campus On Click","t":"office","c":[23.21683,72.64906]},
+  {"n":"Canara Bank","t":"bank","c":[23.21194,72.68656]},
+  {"n":"Canera Bank","t":"bank","c":[23.05266,72.55687]},
+  {"n":"Capital Security System","t":"electronics","c":[23.08635,72.68311]},
+  {"n":"Car Wash","t":"car_wash","c":[23.03157,72.43188]},
+  {"n":"CARBSE","t":"university","c":[23.03663,72.54999]},
+  {"n":"Cardio Vascular Clinic - Ahmedabad","t":"clinic","c":[23.01288,72.52164]},
+  {"n":"Carevan school","t":"school","c":[23.24475,72.49171]},
+  {"n":"Carmel Cluster","t":"apartments","c":[23.11366,72.55167]},
+  {"n":"Casa Elite","t":"residential","c":[23.12139,72.54043]},
+  {"n":"casa Sharnam 12","t":"building","c":[23.00744,72.51223]},
+  {"n":"Celebration City Center","t":"commercial","c":[23.02377,72.47187]},
+  {"n":"Celebrus Capital","t":"office","c":[23.05101,72.51881]},
+  {"n":"Center for Innovation Incubation & Entrepreneurship","t":"building","c":[23.03464,72.53265]},
+  {"n":"Center Point","t":"commercial","c":[23.16328,72.53989]},
+  {"n":"Central Arcade","t":"commercial","c":[23.21177,72.68661]},
+  {"n":"Central Bank of India","t":"bank","c":[23.04715,72.55275]},
+  {"n":"Central Bank of India","t":"bank","c":[23.02744,72.58092]},
+  {"n":"Central Bureau Of Investigation","t":"office","c":[23.21312,72.65134]},
+  {"n":"Central Excise Customs & Service Tax","t":"office","c":[23.21188,72.65169]},
+  {"n":"Central Government Touring Officers Guest House","t":"guest_house","c":[23.21768,72.63734]},
+  {"n":"Central Library","t":"library","c":[23.21354,72.68655]},
+  {"n":"Central Public Works Department","t":"office","c":[23.21294,72.65088]},
+  {"n":"Central University of Gujarat","t":"university","c":[23.24518,72.66198]},
+  {"n":"Centre for Heritage Management","t":"university","c":[23.03699,72.5544]},
+  {"n":"Centre For Sight, Ahmedabad","t":"hospital","c":[23.03288,72.55546]},
+  {"n":"Centre of Excellence in Cyber Security","t":"university","c":[23.20989,72.66202]},
+  {"n":"Centre Point","t":"building","c":[23.0225,72.55576]},
+  {"n":"Centre Point Building","t":"commercial","c":[23.02277,72.55566]},
+  {"n":"Centre Point Towers","t":"commercial","c":[23.02226,72.55519]},
+  {"n":"CEP Block","t":"university","c":[23.18839,72.62785]},
+  {"n":"CEPT University","t":"university","c":[23.03749,72.54982]},
+  {"n":"CEPT University Parking Space","t":"parking","c":[23.03854,72.55056]},
+  {"n":"CG Centre","t":"commercial","c":[23.02764,72.55712]},
+  {"n":"CG Road Society","t":"society","c":[23.02178,72.55592]},
+  {"n":"CGHS Dispensary No.2","t":"clinic","c":[22.99989,72.59063]},
+  {"n":"CGHS Dispensary No.3","t":"clinic","c":[23.0355,72.56949]},
+  {"n":"CH 0 (Indroda) Circle","t":"place","c":[23.19596,72.63966]},
+  {"n":"Ch-0 (Infocity) Garden","t":"park","c":[23.19496,72.63802]},
+  {"n":"Chai Gate","t":"bench","c":[23.01201,72.56919]},
+  {"n":"Chai Gate!!!","t":"cafe","c":[23.01206,72.56916]},
+  {"n":"ChaiG Cafe","t":"restaurant","c":[23.07604,72.52653]},
+  {"n":"ChaiG Cafe and restaurant","t":"restaurant","c":[23.07604,72.52657]},
+  {"n":"Chaitanya Building","t":"commercial","c":[23.0265,72.55636]},
+  {"n":"Chaitanyadham Digambar Jain Temple","t":"place_of_worship","c":[23.28061,72.75794]},
+  {"n":"Champ's Home","t":"place","c":[22.9948,72.64732]},
+  {"n":"Chamunda Mata Temple","t":"place_of_worship","c":[22.98616,72.63101]},
+  {"n":"Chanakyapuri","t":"suburb","c":[23.08617,72.53487]},
+  {"n":"Chanchal Party Plot","t":"events_venue","c":[23.00839,72.53896]},
+  {"n":"Chanchalba Maternity Hospital","t":"hospital","c":[22.99959,72.60032]},
+  {"n":"Chand bakery","t":"bakery","c":[22.97952,72.57347]},
+  {"n":"Chandanbala compkex","t":"building","c":[23.00699,72.55701]},
+  {"n":"Chandandwar Hospital","t":"hospital","c":[23.04754,72.52651]},
+  {"n":"Chandkheda","t":"post_box","c":[23.10712,72.58486]},
+  {"n":"Chandkheda","t":"suburb","c":[23.11006,72.58112]},
+  {"n":"Chandkheda Bus Depo","t":"bus_stop","c":[23.11511,72.58323]},
+  {"n":"Chandkheda Orthopedic & Surgical Hospital","t":"hospital","c":[23.11371,72.5831]},
+  {"n":"Chandkheda Road","t":"station","c":[23.11033,72.56377]},
+  {"n":"Chandkheda Road","t":"place","c":[23.11033,72.56377]},
+  {"n":"CHANDLODIA MARKET","t":"marketplace","c":[23.08918,72.54153]},
+  {"n":"Chandlodiya","t":"station","c":[23.07516,72.54404]},
+  {"n":"Chandlodiya 'B'","t":"station","c":[23.0808,72.54082]},
+  {"n":"Chandlodiya Garden 1","t":"park","c":[23.08425,72.55328]},
+  {"n":"Chandlodiya Garden 2","t":"park","c":[23.084,72.55366]},
+  {"n":"Chandlodiya Temple","t":"place_of_worship","c":[23.08386,72.55307]},
+  {"n":"Chandola Lake","t":"bus_stop","c":[22.98649,72.58262]},
+  {"n":"Chandola Octroi Naka","t":"bus_stop","c":[22.98216,72.58571]},
+  {"n":"Chandrabhan Hospital and Gynac Institute","t":"hospital","c":[23.04995,72.53385]},
+  {"n":"Chandrakant Baxi Muncipal Library","t":"library","c":[23.06356,72.56663]},
+  {"n":"Chandramani Hospital","t":"hospital","c":[23.04883,72.59482]},
+  {"n":"Chandranagar BRT","t":"bus_stop","c":[22.99975,72.5581]},
+  {"n":"Chandrashekhar Azad Garden","t":"park","c":[23.02921,72.53278]},
+  {"n":"Chandravilas Restaurant","t":"restaurant","c":[23.02443,72.58937]},
+  {"n":"Chanel","t":"clothes","c":[23.03401,72.56019]},
+  {"n":"Changodar","t":"place_of_worship","c":[22.94022,72.45671]},
+  {"n":"charvi Hospital","t":"hospital","c":[22.9942,72.67153]},
+  {"n":"Chaturbhai Mavawala Kidney Hospital and Laparoscopic","t":"hospital","c":[23.03663,72.56991]},
+  {"n":"Cheers Interventional Pain Management Hospital","t":"hospital","c":[23.0403,72.55431]},
+  {"n":"Chenpur","t":"place","c":[23.10263,72.56094]},
+  {"n":"Chenpur","t":"village","c":[23.10263,72.56094]},
+  {"n":"Chenpur Lake","t":"place","c":[23.10334,72.5596]},
+  {"n":"Chepirog Hospital","t":"hospital","c":[23.00103,72.5769]},
+  {"n":"Chetna Maternity Home","t":"hospital","c":[23.04675,72.56957]},
+  {"n":"Chhabra Eye Hospital","t":"hospital","c":[23.02592,72.52684]},
+  {"n":"Chhapan Hospital","t":"hospital","c":[23.02645,72.59174]},
+  {"n":"Chhara nagar","t":"society","c":[23.07077,72.64076]},
+  {"n":"Chharodi Lake","t":"place","c":[23.12302,72.54047]},
+  {"n":"Chharodi Park","t":"park","c":[23.12296,72.54061]},
+  {"n":"Chhatral","t":"place","c":[23.27794,72.44505]},
+  {"n":"Chhatral","t":"station","c":[23.26715,72.44976]},
+  {"n":"Chhaya Maternity Nursing Home","t":"clinic","c":[22.97986,72.59981]},
+  {"n":"Chhipa Society","t":"bus_stop","c":[22.99155,72.58167]},
+  {"n":"Chhipa Welfare Trust Hospital","t":"hospital","c":[23.01599,72.58735]},
+  {"n":"Chicken biryani","t":"restaurant","c":[23.01697,72.58359]},
+  {"n":"Chikhalkar Hospital and Iccu","t":"hospital","c":[23.05617,72.54939]},
+  {"n":"Child Care Surgical Hospital","t":"hospital","c":[22.99746,72.61044]},
+  {"n":"Children Activity Centre","t":"adult_gaming_centre","c":[23.08022,72.49601]},
+  {"n":"Childrens Park","t":"park","c":[23.02992,72.52427]},
+  {"n":"Childrens Park","t":"park","c":[23.10032,72.5826]},
+  {"n":"Childrens Traffic Park","t":"park","c":[23.02645,72.57915]},
+  {"n":"Chimair Hostel","t":"hostel","c":[23.21088,72.68524]},
+  {"n":"Chinmay Crystal Towers","t":"commercial","c":[23.03882,72.52692]},
+  {"n":"Chintan Orthopaedic Hospital","t":"hospital","c":[23.00724,72.5363]},
+  {"n":"Chinubhai Baronet Hospital","t":"hospital","c":[23.02484,72.59898]},
+  {"n":"Chinubhai Baronet house","t":"building","c":[23.05924,72.58858]},
+  {"n":"Chinubhai Centre","t":"commercial","c":[23.02635,72.5719]},
+  {"n":"Chirag Clinic","t":"clinic","c":[22.95493,72.6039]},
+  {"n":"CHIRAG JEWELLERS","t":"jewelry","c":[22.99502,72.61263]},
+  {"n":"Chiranjeev Children Hospital","t":"hospital","c":[22.95525,72.61234]},
+  {"n":"Chiranjeevi Hospital","t":"hospital","c":[22.97509,72.60169]},
+  {"n":"Chirayu Orthopaedic and Spine Hospital","t":"hospital","c":[23.00704,72.56582]},
+  {"n":"Chirayu Surgical Hospital","t":"hospital","c":[23.06339,72.64121]},
+  {"n":"Chiro Life","t":"clinic","c":[23.24249,72.49562]},
+  {"n":"Chitibang Law Garden","t":"amusement_arcade","c":[23.02465,72.56026]},
+  {"n":"Chitra Public Park","t":"park","c":[23.03496,72.5218]},
+  {"n":"Chitrakut Society","t":"society","c":[23.23535,72.4922]},
+  {"n":"Chitrakut Surgical Hospital","t":"hospital","c":[23.03523,72.62546]},
+  {"n":"Choco drama","t":"cafe","c":[23.04108,72.52693]},
+  {"n":"Chocolate Room","t":"restaurant","c":[23.03447,72.56119]},
+  {"n":"Chocolate Room","t":"cafe","c":[23.04072,72.54853]},
+  {"n":"Choice","t":"restaurant","c":[23.03445,72.56125]},
+  {"n":"Choice's Clinic","t":"clinic","c":[23.24322,72.49542]},
+  {"n":"Chokshi Maternity Nursing Home and Sonography Clinic","t":"clinic","c":[23.06774,72.54422]},
+  {"n":"Choudri College","t":"school","c":[23.21229,72.64327]},
+  {"n":"Christ church","t":"place_of_worship","c":[23.03393,72.58639]},
+  {"n":"Church of North India","t":"place_of_worship","c":[23.02216,72.58053]},
+  {"n":"Cinemax Shiv","t":"cinema","c":[23.03133,72.57097]},
+  {"n":"Cinepolis Kankubag","t":"cinema","c":[22.99955,72.65811]},
+  {"n":"Circle P Complex","t":"commercial","c":[23.01126,72.50298]},
+  {"n":"Circuit house","t":"building","c":[23.05917,72.59158]},
+  {"n":"Circuit House","t":"attraction","c":[23.22071,72.67435]},
+  {"n":"Circuit Systems, PCB Power","t":"place","c":[23.24587,72.6288]},
+  {"n":"Citibank","t":"bank","c":[23.03374,72.56089]},
+  {"n":"City Centre","t":"public_building","c":[23.04066,72.55674]},
+  {"n":"City Civil And Sessions Court","t":"courthouse","c":[23.02298,72.58092]},
+  {"n":"City Gold Shyamal","t":"cinema","c":[23.01565,72.53011]},
+  {"n":"City mall 1","t":"supermarket","c":[23.24067,72.50184]},
+  {"n":"City mall 2","t":"supermarket","c":[23.24177,72.50311]},
+  {"n":"City Pulse","t":"cinema","c":[23.17533,72.63921]},
+  {"n":"City Pulse Institute of Film & Television","t":"office","c":[23.1756,72.6394]},
+  {"n":"Civil Hospital","t":"hospital","c":[23.21966,72.64185]},
+  {"n":"Civil Hospital","t":"hospital","c":[23.0523,72.60438]},
+  {"n":"Civil Hospital","t":"commercial","c":[23.05155,72.60523]},
+  {"n":"Civil Hospital Blood Bank, Ahmedabad","t":"blood_bank","c":[23.05219,72.60395]},
+  {"n":"Civil Hospital, Kalol","t":"hospital","c":[23.24284,72.49757]},
+  {"n":"Cleanfoldz","t":"laundry","c":[23.03799,72.56062]},
+  {"n":"Clear Vision Eye Hospital","t":"hospital","c":[22.97867,72.60864]},
+  {"n":"Clear Vision Eye Hospital","t":"hospital","c":[23.04599,72.58939]},
+  {"n":"Clear Vision Eye Hospital (Unit 2)","t":"hospital","c":[23.02624,72.52522]},
+  {"n":"Clear Vision Eye Hospital (Unit 3)","t":"hospital","c":[23.0002,72.60485]},
+  {"n":"Clear Vision Eye Hospital( Unit 1)","t":"hospital","c":[23.00301,72.55515]},
+  {"n":"Club Babylon","t":"place","c":[23.09085,72.49962]},
+  {"n":"Club House","t":"resort","c":[22.96219,72.42201]},
+  {"n":"Club House","t":"building","c":[22.9837,72.45902]},
+  {"n":"Club House","t":"place","c":[23.0058,72.45734]},
+  {"n":"Club North","t":"community_centre","c":[23.11551,72.55598]},
+  {"n":"Club O7","t":"building","c":[23.00544,72.45302]},
+  {"n":"CM Office Gujarat","t":"office","c":[23.22128,72.65724]},
+  {"n":"Cng","t":"gas","c":[23.03903,72.58037]},
+  {"n":"CNG Adani","t":"fuel","c":[23.01352,72.5644]},
+  {"n":"Cng and petrol pump","t":"fuel","c":[23.02894,72.67343]},
+  {"n":"CNG Bharat petroleum","t":"fuel","c":[23.04009,72.57813]},
+  {"n":"CNG gas only","t":"fuel","c":[23.21096,72.52955]},
+  {"n":"CNG gas station","t":"fuel","c":[23.08467,72.68626]},
+  {"n":"Cng Petrol pump","t":"fuel","c":[23.05235,72.63195]},
+  {"n":"CNG petrol pump","t":"fuel","c":[23.0267,72.52605]},
+  {"n":"Cng Pump","t":"commercial","c":[23.04472,72.54261]},
+  {"n":"Cng station","t":"fuel","c":[23.16192,72.58828]},
+  {"n":"CNG stattion","t":"fuel","c":[22.93593,72.49878]},
+  {"n":"CNI Church Behrampura","t":"place_of_worship","c":[23.00775,72.58567]},
+  {"n":"Codoffer Infotech","t":"commercial","c":[23.18199,72.62809]},
+  {"n":"Coffee Stand-CG Road","t":"cafe","c":[23.03605,72.56117]},
+  {"n":"College","t":"commercial","c":[23.08124,72.58777]},
+  {"n":"College of Dental Sciences and Research Hospital","t":"hospital","c":[23.03473,72.43568]},
+  {"n":"Columbia Asia Hospital","t":"hospital","c":[23.05805,72.51242]},
+  {"n":"Comfort","t":"hotel","c":[23.02648,72.58213]},
+  {"n":"Comfort Inn","t":"hotel","c":[23.0811,72.61695]},
+  {"n":"Comfort Inn President","t":"hotel","c":[23.0353,72.56013]},
+  {"n":"Commerce Six Roads","t":"stop","c":[23.04068,72.55306]},
+  {"n":"Commerce Sixth Road","t":"train_station","c":[23.0407,72.55297]},
+  {"n":"Commerce Sixth Road","t":"place","c":[23.0407,72.55297]},
+  {"n":"Commercial AndMuseum SIte","t":"commercial","c":[23.01346,72.5721]},
+  {"n":"Commodity Online India Limited","t":"office","c":[23.05162,72.51905]},
+  {"n":"Common Passage","t":"place","c":[23.21543,72.68615]},
+  {"n":"Community Health Centre, Chandkheda","t":"hospital","c":[23.11331,72.57581]},
+  {"n":"Community Health Centre, Chandkheda","t":"place","c":[23.11334,72.57583]},
+  {"n":"Community Health Centre, Singarva","t":"clinic","c":[23.02526,72.68974]},
+  {"n":"Complitech Solutions Pvt. Ltd.","t":"office","c":[23.05898,72.53763]},
+  {"n":"Composting","t":"place","c":[23.18633,72.62655]},
+  {"n":"Computer Center","t":"building","c":[23.0327,72.53579]},
+  {"n":"Concrete Basketball Court","t":"pitch","c":[23.10023,72.5823]},
+  {"n":"Concrete Volleyball Court","t":"pitch","c":[23.10042,72.58184]},
+  {"n":"Contour","t":"place","c":[23.10679,72.49186]},
+  {"n":"Cooking Culture","t":"restaurant","c":[23.03539,72.5065]},
+  {"n":"Coral Bungalows","t":"bungalow","c":[23.10863,72.66206]},
+  {"n":"Cornea Foundation Hospital","t":"hospital","c":[23.04613,72.53645]},
+  {"n":"Cosmos Castle International School","t":"school","c":[23.005,72.49404]},
+  {"n":"Courtyard Ahmedabad","t":"hotel","c":[23.02788,72.51214]},
+  {"n":"Cowlagi Home","t":"place","c":[23.23419,72.66467]},
+  {"n":"Creamy Treats","t":"ice_cream","c":[23.10633,72.59688]},
+  {"n":"Creative Encode Technologies - Dev Aurum","t":"building","c":[23.01183,72.51478]},
+  {"n":"Credai Garden","t":"park","c":[23.04899,72.48369]},
+  {"n":"Cricket Field","t":"sports_centre","c":[23.16755,72.54047]},
+  {"n":"Cricket Ground","t":"pitch","c":[23.12688,72.54682]},
+  {"n":"Cricket pitch","t":"pitch","c":[23.10147,72.58203]},
+  {"n":"Cross World Voluntary Blood Bank","t":"blood_bank","c":[23.04726,72.56224]},
+  {"n":"Crossword Book Store","t":"books","c":[23.03275,72.56539]},
+  {"n":"Crown Plaza","t":"commercial","c":[23.01484,72.50399]},
+  {"n":"Crucial Software and IT Park Pvt Ltd","t":"office","c":[23.18206,72.62799]},
+  {"n":"Crush Culture Cafe Bar","t":"cafe","c":[23.0876,72.68396]},
+  {"n":"Crystal Bungalows","t":"bungalow","c":[23.11251,72.65913]},
+  {"n":"CS Garden","t":"garden","c":[23.05021,72.49461]},
+  {"n":"CTM Cross Road","t":"bus_stop","c":[22.99133,72.63177]},
+  {"n":"CTP3R-WDFCC Project Office, Larsen & Toubro Limited","t":"office","c":[22.9916,72.47258]},
+  {"n":"Cure Sight Laser Centre","t":"doctors","c":[23.02018,72.55791]},
+  {"n":"Curry Tree","t":"fast_food","c":[23.07571,72.62379]},
+  {"n":"Cutis Cosmetic Plastic Surgery Centre","t":"hospital","c":[23.0589,72.53785]},
+  {"n":"Cyber Cafe","t":"cafe","c":[23.04229,72.56996]},
+  {"n":"D - C","t":"building","c":[23.01567,72.5133]},
+  {"n":"D - Computer","t":"college","c":[23.10635,72.59457]},
+  {"n":"D C","t":"building","c":[23.00669,72.50786]},
+  {"n":"D Mart","t":"supermarket","c":[23.06816,72.57594]},
+  {"n":"D Mart","t":"building","c":[23.02835,72.47841]},
+  {"n":"D Mart","t":"supermarket","c":[23.05529,72.67118]},
+  {"n":"D-cabin","t":"suburb","c":[23.10387,72.57109]},
+  {"n":"D-cabin","t":"bus_station","c":[23.10236,72.57026]},
+  {"n":"D-mart","t":"commercial","c":[23.05542,72.67124]},
+  {"n":"D.K. Patel Library","t":"library","c":[23.05041,72.55731]},
+  {"n":"Dabhoda","t":"place","c":[23.16472,72.74358]},
+  {"n":"Dabhoda PHC","t":"place","c":[23.17483,72.74727]},
+  {"n":"Dada Harir Stepwell","t":"attraction","c":[23.0407,72.60547]},
+  {"n":"Dada Harir Vav","t":"attraction","c":[23.0407,72.60547]},
+  {"n":"Dadabhagwan Trimandir - Adalaj","t":"place_of_worship","c":[23.17848,72.57213]},
+  {"n":"Dadanagar Convention Center","t":"conference_centre","c":[23.18688,72.56847]},
+  {"n":"Dadu Cafe","t":"cafe","c":[23.04961,72.67054]},
+  {"n":"Dai Halima tomb","t":"attraction","c":[23.04099,72.60499]},
+  {"n":"DAIRY RICH ICE CREAM","t":"dairy","c":[23.09265,72.54059]},
+  {"n":"Daksh Saree Center","t":"residential","c":[23.06858,72.56595]},
+  {"n":"Dalal Colony","t":"society","c":[22.9922,72.61161]},
+  {"n":"Dandi Kutir (Salt Mount) Museum","t":"museum","c":[23.23281,72.6312]},
+  {"n":"Dangee Dums","t":"restaurant","c":[23.10567,72.5958]},
+  {"n":"Dangee Dums","t":"commercial","c":[23.03984,72.56326]},
+  {"n":"Dani Limda","t":"bus_stop","c":[22.99649,72.5774]},
+  {"n":"DaniLimda","t":"suburb","c":[22.99669,72.58339]},
+  {"n":"Danilimda A.M.C Hospital","t":"hospital","c":[22.99237,72.58397]},
+  {"n":"Danilimda Police Station","t":"police","c":[22.99902,72.58125]},
+  {"n":"Danilimda Road","t":"bus_stop","c":[22.99614,72.57914]},
+  {"n":"Dargah","t":"place_of_worship","c":[23.02119,72.57988]},
+  {"n":"Dariyakhan Ghummaj","t":"place_of_worship","c":[23.05266,72.58678]},
+  {"n":"Dariyapur","t":"suburb","c":[23.03345,72.59559]},
+  {"n":"DARSHAN DAVE & ASSOCIATES","t":"office","c":[23.07684,72.51859]},
+  {"n":"Darya Khan tomb","t":"place_of_worship","c":[23.05262,72.58669]},
+  {"n":"Daryapur Gate","t":"building","c":[23.03745,72.59297]},
+  {"n":"Dashela","t":"village","c":[23.2694,72.72971]},
+  {"n":"Dastur Kahn's Mosque","t":"place_of_worship","c":[23.01786,72.58923]},
+  {"n":"DAU General Clinic","t":"clinic","c":[23.18837,72.62694]},
+  {"n":"Daval Avenue","t":"apartments","c":[23.02547,72.55707]},
+  {"n":"DE1","t":"building","c":[23.03008,72.50359]},
+  {"n":"Decathlon","t":"sports","c":[23.02471,72.55638]},
+  {"n":"Deen Dayal Bridge","t":"rail","c":[23.08045,72.5561]},
+  {"n":"Deep Urosurgical Hospital","t":"hospital","c":[23.04005,72.56265]},
+  {"n":"Deep Urosurgical Hospital","t":"hospital","c":[23.04549,72.56231]},
+  {"n":"Deepkala House","t":"office","c":[23.03351,72.5607]},
+  {"n":"Deewanji Ni Haveli","t":"attraction","c":[23.0227,72.59124]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.06158,72.64412]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.97948,72.60806]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.02073,72.61975]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.04261,72.56825]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.02511,72.67588]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.9928,72.65559]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.08876,72.66217]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.11793,72.564]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.0574,72.50684]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.06557,72.53281]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.01872,72.51531]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.11041,72.60535]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.03554,72.63017]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.96491,72.6592]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.01518,72.52611]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.06239,72.57134]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.93609,72.49758]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.04334,72.58779]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.967,72.58778]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.00592,72.59389]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.99345,72.49957]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.09335,72.5499]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[22.99311,72.54869]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.01661,72.54951]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.04592,72.51221]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.02968,72.66244]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.03617,72.52311]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.02398,72.4613]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.03794,72.4632]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.24158,72.50145]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.25288,72.63395]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.16659,72.57847]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.18327,72.6412]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.20612,72.6185]},
+  {"n":"Delhivery Courier and Cargo","t":"office","c":[23.07472,72.52148]},
+  {"n":"Delux","t":"building","c":[22.99863,72.5599]},
+  {"n":"Dena Bank","t":"bank","c":[23.23949,72.49109]},
+  {"n":"Dena Bank","t":"bank","c":[22.97135,72.62733]},
+  {"n":"Dena Bank ATM","t":"building","c":[23.07419,72.6227]},
+  {"n":"Dena Bank ATM","t":"atm","c":[23.07253,72.62066]},
+  {"n":"DENTA CARE","t":"dentist","c":[23.07976,72.53385]},
+  {"n":"Department of Animation, IT, IMS and Mobile Application","t":"college","c":[23.03862,72.54536]},
+  {"n":"Department of Microbiology","t":"college","c":[23.0375,72.54384]},
+  {"n":"Department of Science Technology","t":"office","c":[23.22117,72.65759]},
+  {"n":"Derasar","t":"place_of_worship","c":[23.02119,72.55131]},
+  {"n":"Desai","t":"building","c":[22.99784,72.5601]},
+  {"n":"Deshi Chulha Non-veg","t":"cafe","c":[23.01583,72.5508]},
+  {"n":"Design Gallery","t":"arts_centre","c":[23.01176,72.56904]},
+  {"n":"Dev Aditya Arcade","t":"commercial","c":[23.05063,72.49983]},
+  {"n":"Dev Bhumi Society","t":"community_centre","c":[23.19729,72.615]},
+  {"n":"Dev Complex","t":"commercial","c":[23.02005,72.55774]},
+  {"n":"Dev Hospital, Vasna","t":"hospital","c":[23.00601,72.54478]},
+  {"n":"Dev Regency","t":"hotel","c":[23.01561,72.5657]},
+  {"n":"Deva's Coffee Bar","t":"fast_food","c":[23.0362,72.51105]},
+  {"n":"Deval Palace","t":"apartments","c":[23.23542,72.66566]},
+  {"n":"Devam","t":"residential","c":[23.11744,72.55222]},
+  {"n":"Devam Garden","t":"garden","c":[23.11738,72.552]},
+  {"n":"Devam Hospital","t":"hospital","c":[23.00008,72.60849]},
+  {"n":"Devam Orthopaedic Hospital","t":"hospital","c":[23.05902,72.53787]},
+  {"n":"Devarc Mall","t":"commercial","c":[23.02547,72.50778]},
+  {"n":"Devarshi Super Speciality Hospital","t":"hospital","c":[23.12211,72.58205]},
+  {"n":"DevAshish Apartments & Shopping Complex","t":"apartments","c":[23.06468,72.53132]},
+  {"n":"Devashish Business Park","t":"commercial","c":[23.03184,72.51117]},
+  {"n":"Devasya Kidney and Multi speciality Hospital, Ahmedabad","t":"hospital","c":[23.05757,72.57036]},
+  {"n":"Devasya Status","t":"apartments","c":[23.05247,72.67913]},
+  {"n":"Devasya Superspeciality Kidney Institute and Research Centre","t":"hospital","c":[23.02699,72.47736]},
+  {"n":"Devbhumi Society","t":"society","c":[23.13305,72.58452]},
+  {"n":"Devi Hospital","t":"hospital","c":[23.05596,72.53972]},
+  {"n":"Devi Hospital","t":"hospital","c":[23.03102,72.52579]},
+  {"n":"Devi Public Park","t":"park","c":[23.10828,72.58471]},
+  {"n":"Devpath Building","t":"commercial","c":[23.03045,72.55716]},
+  {"n":"DG Room","t":"university","c":[23.18587,72.62897]},
+  {"n":"Dhanap","t":"village","c":[23.26106,72.75306]},
+  {"n":"Dhaneshwar Society","t":"society","c":[23.07999,72.59283]},
+  {"n":"Dhanjay shoes","t":"shoes","c":[23.24171,72.49972]},
+  {"n":"Dhanlakshmi Fruit Stall","t":"greengrocer","c":[23.03457,72.57967]},
+  {"n":"Dhanlaxmi","t":"hardware","c":[23.24337,72.64911]},
+  {"n":"Dhanush Dhari Mandir","t":"bus_stop","c":[23.05981,72.64294]},
+  {"n":"Dhanvantari Garden","t":"park","c":[23.00362,72.55925]},
+  {"n":"Dhanwantari Clinic","t":"clinic","c":[22.94908,72.59697]},
+  {"n":"Dhara Dental Clinic","t":"dentist","c":[23.21499,72.64125]},
+  {"n":"Dharamnagar Post Office","t":"place","c":[23.07925,72.58982]},
+  {"n":"Dharamnagar Society Lane-1","t":"society","c":[23.07856,72.59067]},
+  {"n":"Dharmeshawar Mahadev Temple","t":"place_of_worship","c":[23.07847,72.59167]},
+  {"n":"Dharmnath Society","t":"society","c":[23.23737,72.49774]},
+  {"n":"Dharnidhar","t":"bus_stop","c":[23.00821,72.54928]},
+  {"n":"Dharnidhar Derasar","t":"place_of_worship","c":[23.0084,72.54862]},
+  {"n":"Dharnidhar Pride E Block","t":"building","c":[23.07906,72.50027]},
+  {"n":"Dharti Horticulture Nursery & Farm","t":"garden_centre","c":[23.13606,72.53189]},
+  {"n":"Dhirubhai Ambani Institute of Information and Communication Technology","t":"university","c":[23.18839,72.62815]},
+  {"n":"Dhirubhai Ambani University Map","t":"information","c":[23.18851,72.6292]},
+  {"n":"Dhobighat","t":"lavoir","c":[23.16622,72.58046]},
+  {"n":"Dholakuva","t":"residential","c":[23.18878,72.64486]},
+  {"n":"Dholakuva Circle","t":"stop","c":[23.18593,72.64331]},
+  {"n":"Dholakuva Circle","t":"place","c":[23.1859,72.64333]},
+  {"n":"Dhruv Health Care","t":"clinic","c":[22.99253,72.6318]},
+  {"n":"Dhruv's home","t":"place","c":[23.06984,72.64972]},
+  {"n":"Dhruvi ENT Hospital","t":"hospital","c":[23.08722,72.59229]},
+  {"n":"Dhwani Children Hospital","t":"hospital","c":[23.02229,72.59417]},
+  {"n":"Dhwani General Hospital Nursing Home and Maternity Home","t":"hospital","c":[23.01473,72.64492]},
+  {"n":"Dhwani General Hospital, Nursing Home and Materity Home","t":"hospital","c":[23.01465,72.64489]},
+  {"n":"Dilkhush Gallery","t":"building","c":[23.03005,72.55836]},
+  {"n":"Dinchuiliu Vidhani Kitchen","t":"restaurant","c":[23.07212,72.64219]},
+  {"n":"Dinner Bell","t":"restaurant","c":[23.04575,72.55246]},
+  {"n":"Dipawali Society","t":"society","c":[23.00634,72.5674]},
+  {"n":"Dirdhau Hospital","t":"hospital","c":[22.98209,72.60324]},
+  {"n":"Director's Residence","t":"apartments","c":[23.01043,72.57123]},
+  {"n":"Directorate Of Income Tax","t":"commercial","c":[23.04364,72.566]},
+  {"n":"Dirgayu Orthopedic Hospital","t":"hospital","c":[22.97688,72.60101]},
+  {"n":"Dispensary","t":"doctors","c":[23.0295,72.50203]},
+  {"n":"Dispensary","t":"hospital","c":[23.21007,72.68969]},
+  {"n":"District Collectors Office","t":"building","c":[23.06573,72.58162]},
+  {"n":"District Sports Office","t":"office","c":[23.23209,72.66261]},
+  {"n":"Diva Eye Institute Hospital","t":"hospital","c":[23.01826,72.55689]},
+  {"n":"Diva Women's Hospital","t":"hospital","c":[23.04925,72.52199]},
+  {"n":"Divan Ballubhai Madhyamik Shala","t":"school","c":[23.01128,72.6]},
+  {"n":"Divan Ballubhai School","t":"school","c":[23.01228,72.5687]},
+  {"n":"Divine child circle","t":"attraction","c":[23.12212,72.58256]},
+  {"n":"Divine International School, Nikol","t":"school","c":[23.05516,72.66637]},
+  {"n":"Divya Children's Hospital","t":"hospital","c":[23.02342,72.59773]},
+  {"n":"Divya Farm & Nursery","t":"garden_centre","c":[23.06067,72.53072]},
+  {"n":"Divya Farm Nursery","t":"garden","c":[23.05782,72.52942]},
+  {"n":"Divya Jeevan Medical Hospital","t":"hospital","c":[23.01272,72.6389]},
+  {"n":"Divya Jyot Eye Hospital","t":"hospital","c":[23.08385,72.59118]},
+  {"n":"Divyapath Science School","t":"school","c":[23.0508,72.54283]},
+  {"n":"DIVYESH PATEL","t":"building","c":[23.06595,72.5134]},
+  {"n":"Diwan Bhel Pakodi Center","t":"fast_food","c":[23.01637,72.5248]},
+  {"n":"Diya Clinic","t":"clinic","c":[22.96343,72.58903]},
+  {"n":"DjP","t":"building","c":[23.02849,72.5005]},
+  {"n":"DMart","t":"supermarket","c":[23.01955,72.52871]},
+  {"n":"DMart","t":"supermarket","c":[23.05529,72.67118]},
+  {"n":"Doctor Bhatt's Hospital","t":"hospital","c":[22.97183,72.60473]},
+  {"n":"Dodhia Haveli","t":"hotel","c":[23.02714,72.59019]},
+  {"n":"Domestic Airport Parking","t":"parking","c":[23.07263,72.6213]},
+  {"n":"Domestic Airport Parking","t":"parking","c":[23.07359,72.62074]},
+  {"n":"Domino's","t":"fast_food","c":[23.05103,72.64396]},
+  {"n":"Domino's","t":"fast_food","c":[23.01727,72.52992]},
+  {"n":"Domino's","t":"fast_food","c":[22.99123,72.63236]},
+  {"n":"Domino's","t":"fast_food","c":[23.07223,72.61968]},
+  {"n":"Doon International Public School","t":"commercial","c":[22.99417,72.60715]},
+  {"n":"Doordarshan Kendra","t":"studio","c":[23.04745,72.52436]},
+  {"n":"Doordarshan Kendra","t":"train_station","c":[23.04818,72.52442]},
+  {"n":"Doordarshan Kendra","t":"place","c":[23.04818,72.52442]},
+  {"n":"Dorm 28","t":"building","c":[23.03199,72.53202]},
+  {"n":"Dorm 29","t":"building","c":[23.03203,72.53171]},
+  {"n":"Dorm 30","t":"building","c":[23.03205,72.53143]},
+  {"n":"Dorm 31","t":"building","c":[23.03177,72.5314]},
+  {"n":"Dorm 32","t":"building","c":[23.03153,72.53137]},
+  {"n":"Dorm 33","t":"building","c":[23.03148,72.53169]},
+  {"n":"Dorm 34","t":"building","c":[23.03146,72.53195]},
+  {"n":"Dorm 35","t":"building","c":[23.03174,72.532]},
+  {"n":"Dormitory 10","t":"hostel","c":[23.0326,72.53055]},
+  {"n":"Dormitory 11","t":"hostel","c":[23.03253,72.53072]},
+  {"n":"Dormitory 12","t":"hostel","c":[23.03229,72.53066]},
+  {"n":"Dormitory 13","t":"hostel","c":[23.03204,72.5306]},
+  {"n":"Dormitory 14","t":"hostel","c":[23.03246,72.53088]},
+  {"n":"Dormitory 15","t":"hostel","c":[23.03221,72.53082]},
+  {"n":"Dormitory 16","t":"hostel","c":[23.03196,72.53076]},
+  {"n":"Dormitory 17","t":"hostel","c":[23.03238,72.53104]},
+  {"n":"Dormitory 18","t":"hostel","c":[23.03213,72.53099]},
+  {"n":"Dormitory 19","t":"hostel","c":[23.03188,72.53093]},
+  {"n":"Dormitory 20","t":"hostel","c":[23.0323,72.53121]},
+  {"n":"Dosawala","t":"restaurant","c":[23.06819,72.5762]},
+  {"n":"DoubleTree By Hilton Ahmedabad","t":"hotel","c":[23.02848,72.5016]},
+  {"n":"Downtown","t":"hotel","c":[23.18451,72.63129]},
+  {"n":"DPS - Delhi Public School, Bopal","t":"school","c":[23.04196,72.45751]},
+  {"n":"Dr Ajay Praful Munshi Surgical Nursing Home","t":"hospital","c":[23.00122,72.56019]},
+  {"n":"Dr Alka Makwana - Arista Skin, Hair and Laser Clinic","t":"doctors","c":[23.0926,72.54592]},
+  {"n":"Dr Chirag M Desai Eye Care","t":"hospital","c":[23.00888,72.56233]},
+  {"n":"Dr Dipak C Shah E N T Hospital","t":"hospital","c":[22.99565,72.61211]},
+  {"n":"Dr Dipak L Mehta Clinic","t":"clinic","c":[23.21179,72.64668]},
+  {"n":"Dr Ghanshyam Dabhi","t":"hospital","c":[23.05762,72.57008]},
+  {"n":"Dr J J Vora Memorial General Hospital","t":"hospital","c":[23.0407,72.56896]},
+  {"n":"Dr Praful Munishi's Nursing Home","t":"clinic","c":[23.01978,72.5654]},
+  {"n":"Dr Pratap Desai Eye Clinic","t":"clinic","c":[23.04529,72.56177]},
+  {"n":"Dr Rajesh SHukla Hospital","t":"hospital","c":[23.24074,72.50035]},
+  {"n":"Dr Rupesh Shah Killol Children Hospital","t":"hospital","c":[23.03961,72.56595]},
+  {"n":"Dr Sanjay Gandhi Hospital","t":"hospital","c":[23.02741,72.54114]},
+  {"n":"Dr Sunil Shah's Eye Hospital","t":"hospital","c":[22.99687,72.60375]},
+  {"n":"Dr Vijay's Dental Hub","t":"doctors","c":[23.18201,72.62867]},
+  {"n":"Dr Yashvant Chhatbar","t":"doctors","c":[23.11113,72.57196]},
+  {"n":"Dr, Nayan V Shah Surgical Hospital","t":"hospital","c":[22.98093,72.59875]},
+  {"n":"Dr. Ami Sanjay Shah","t":"doctors","c":[23.20634,72.64631]},
+  {"n":"Dr. Arora's Orthodontic & Dental Clinic","t":"doctors","c":[23.10891,72.59529]},
+  {"n":"Dr. Ashish B. Dave","t":"doctors","c":[22.99733,72.6093]},
+  {"n":"Dr. Atul H Kansara `S (E.N.T) Hospital","t":"hospital","c":[23.01017,72.5622]},
+  {"n":"Dr. Atul Vaidhya","t":"doctors","c":[23.0485,72.60156]},
+  {"n":"Dr. Bakulesh Madhu","t":"doctors","c":[22.98123,72.59884]},
+  {"n":"Dr. Bharatbhai Patel's Multispeciality Dental Hospital and Implant Clinic","t":"dentist","c":[23.23285,72.65856]},
+  {"n":"Dr. Bhavesh Kumar Dentist","t":"dentist","c":[23.25529,72.63904]},
+  {"n":"Dr. Binitha Desai","t":"doctors","c":[22.97792,72.59531]},
+  {"n":"Dr. C C Vakhariya","t":"doctors","c":[23.24615,72.49456]},
+  {"n":"Dr. Charulata Harshe Clinic","t":"clinic","c":[23.19894,72.63873]},
+  {"n":"Dr. Dave Eye Care","t":"clinic","c":[22.99918,72.60747]},
+  {"n":"Dr. Devendra Kanaiyalal Hospital and Nursing Home","t":"hospital","c":[23.01627,72.56815]},
+  {"n":"Dr. Devendra Patel Nursing Home","t":"clinic","c":[23.03775,72.56255]},
+  {"n":"Dr. Dharmendra Thakkar","t":"doctors","c":[22.95319,72.6151]},
+  {"n":"Dr. Dilip Modi Hospital","t":"hospital","c":[23.02857,72.57142]},
+  {"n":"Dr. Jayshree Vadher","t":"doctors","c":[22.9781,72.59937]},
+  {"n":"Dr. Jivraj Mehta Smarak Health Foundation Blood Bank","t":"blood_bank","c":[23.00865,72.5433]},
+  {"n":"Dr. K.B. Bhagatariya Hospital","t":"hospital","c":[22.97237,72.58726]},
+  {"n":"Dr. kamal Gupta Krishna Skin Clinic","t":"clinic","c":[23.24649,72.49333]},
+  {"n":"Dr. Kartik Mehta and Shrey Nurshing Home","t":"clinic","c":[23.22814,72.65315]},
+  {"n":"Dr. Kaushik Vaidhya Medical Nursing Home","t":"clinic","c":[23.05672,72.54492]},
+  {"n":"Dr. Kirit C. Shah","t":"doctors","c":[23.00012,72.60413]},
+  {"n":"Dr. Mahendra's Clinic","t":"clinic","c":[23.25254,72.50282]},
+  {"n":"Dr. Manish Goyal","t":"doctors","c":[23.04711,72.52754]},
+  {"n":"Dr. Manish Ravals Hospital","t":"hospital","c":[23.05429,72.57202]},
+  {"n":"Dr. Manoj Tank E.N.T. Hospital","t":"hospital","c":[23.02325,72.57195]},
+  {"n":"Dr. Mansi's Dental Clinic and Implant Centre","t":"dentist","c":[23.19467,72.61167]},
+  {"n":"Dr. Maulik Patwa","t":"clinic","c":[23.01729,72.55578]},
+  {"n":"Dr. Maulik Patwa","t":"hospital","c":[23.05878,72.51749]},
+  {"n":"Dr. Mubassir Saiyad","t":"doctors","c":[23.00186,72.58915]},
+  {"n":"Dr. Nilofar Shaikh","t":"doctors","c":[23.02904,72.5947]},
+  {"n":"Dr. Nimesh Trivedi","t":"doctors","c":[23.02024,72.58932]},
+  {"n":"Dr. P A Patel","t":"doctors","c":[23.23384,72.48877]},
+  {"n":"Dr. P S Patel Clinic","t":"clinic","c":[23.20599,72.64195]},
+  {"n":"Dr. Pandya's Maternity Nursing Home","t":"hospital","c":[22.98578,72.60249]},
+  {"n":"Dr. Parth Amin (ENT Specialist) Mediheal Hospital","t":"park","c":[23.07976,72.50176]},
+  {"n":"Dr. Parth Amin (ENT Surgeon) Shaleen Hospital","t":"hospital","c":[23.07554,72.51764]},
+  {"n":"Dr. Pathan Clinic","t":"clinic","c":[23.24984,72.49488]},
+  {"n":"Dr. Rajendra C. Patel Orthopaedic Nursing Home","t":"clinic","c":[23.03155,72.5653]},
+  {"n":"Dr. Rajiv Thakores Hospital","t":"hospital","c":[23.01766,72.55391]},
+  {"n":"Dr. Ramanlal Hospital","t":"hospital","c":[22.99803,72.60058]},
+  {"n":"Dr. Sachin Spine Centre","t":"clinic","c":[23.21498,72.64291]},
+  {"n":"Dr. Sejal Desai Eye Hospital","t":"hospital","c":[23.00163,72.54795]},
+  {"n":"Dr. Shah's Maternity and Nursing Home","t":"hospital","c":[22.98409,72.6026]},
+  {"n":"Dr. Shailesh Jain","t":"doctors","c":[23.03124,72.52712]},
+  {"n":"Dr. Shailesh Shah Surgical Hospital and End. Clinic","t":"hospital","c":[23.00959,72.59883]},
+  {"n":"Dr. Shurti Ent Hospital","t":"hospital","c":[22.99801,72.60979]},
+  {"n":"Dr. Somani","t":"doctors","c":[23.21539,72.64182]},
+  {"n":"Dr. Suresh Balani","t":"doctors","c":[23.06523,72.6426]},
+  {"n":"Dr. Suresh K. Bhanshali","t":"doctors","c":[23.03767,72.56526]},
+  {"n":"Dr. Tanumati Shah Hospital","t":"hospital","c":[23.02901,72.59246]},
+  {"n":"Dr. Tapan A Shah","t":"doctors","c":[23.00018,72.60439]},
+  {"n":"Dr. Trivedis Arthroscopy Clinic And Hospital","t":"hospital","c":[23.02495,72.54725]},
+  {"n":"Dr. Umesh D. Buch","t":"doctors","c":[23.00167,72.54792]},
+  {"n":"Dr. Vanikar Udhyan","t":"park","c":[23.03016,72.56697]},
+  {"n":"Dr. Vijay B. Oza's Clinic","t":"clinic","c":[23.20907,72.63806]},
+  {"n":"Dr. vipul prajapati","t":"hospital","c":[23.21478,72.64208]},
+  {"n":"Dr. Yasin","t":"doctors","c":[23.03607,72.58109]},
+  {"n":"Dr.Anil V.Patel Eye Hospital","t":"hospital","c":[23.06715,72.56661]},
+  {"n":"Dr.Atul Shah Eye Hospital","t":"hospital","c":[23.06109,72.53548]},
+  {"n":"Dr.Haroonbhai Jusabbhai Memon","t":"doctors","c":[23.02732,72.58608]},
+  {"n":"Dr.Joshi Maternity And Gynec Hospital","t":"hospital","c":[23.01886,72.56065]},
+  {"n":"Dr.Maulik Patwa","t":"hospital","c":[23.01731,72.55571]},
+  {"n":"Dr.Nagoris Institute Hospital","t":"hospital","c":[23.02638,72.52608]},
+  {"n":"Dr.Santosh C.Raibagkar","t":"doctors","c":[23.01996,72.56046]},
+  {"n":"Dr.Saurabh Shah Orthopaedic Hospital","t":"hospital","c":[23.06635,72.56292]},
+  {"n":"Dr.Shyama Prashad Mukharji Muncipal Library","t":"library","c":[23.01111,72.53166]},
+  {"n":"Dr.Soneji Hospital","t":"hospital","c":[23.00174,72.59174]},
+  {"n":"DRC System","t":"office","c":[23.16462,72.68095]},
+  {"n":"Dream Scriptor","t":"office","c":[23.10201,72.59481]},
+  {"n":"Dreamland","t":"building","c":[22.99766,72.55935]},
+  {"n":"Driving License Test Practice Area","t":"driving_school","c":[23.0056,72.50338]},
+  {"n":"Dudheshwar","t":"suburb","c":[23.05595,72.58414]},
+  {"n":"Dutch and Armenian Tombs","t":"grave_yard","c":[23.0057,72.59759]},
+  {"n":"DUTT Society","t":"society","c":[23.00374,72.55789]},
+  {"n":"Duven Hostel","t":"hostel","c":[23.21038,72.68546]},
+  {"n":"Dwarkadhish mandir","t":"place_of_worship","c":[23.02078,72.59476]},
+  {"n":"Dwarkapuri society","t":"society","c":[23.07748,72.54098]},
+  {"n":"E - Canteen","t":"college","c":[23.10666,72.59425]},
+  {"n":"E - F","t":"residential","c":[22.99913,72.50506]},
+  {"n":"E -F","t":"building","c":[23.01573,72.51292]},
+  {"n":"Eames Plaza","t":"commercial","c":[23.01091,72.57017]},
+  {"n":"Ecology Park","t":"park","c":[23.04612,72.45456]},
+  {"n":"Ecology Park","t":"place","c":[23.04612,72.45456]},
+  {"n":"Ecomnext Solutions Pvt Ltd","t":"commercial","c":[23.0507,72.52036]},
+  {"n":"Einfochips(An Arrow Company)","t":"office","c":[23.10281,72.50597]},
+  {"n":"EKA Arena (The Arena/TransStadia Arena)","t":"stadium","c":[23.01079,72.59922]},
+  {"n":"EKA Club","t":"building","c":[23.01011,72.59951]},
+  {"n":"Eklavya Basketball","t":"sports_centre","c":[23.05615,72.5228]},
+  {"n":"Eklavya Sports Academy","t":"sports_centre","c":[23.05703,72.52231]},
+  {"n":"Eklavya Swimming Pool","t":"swimming_pool","c":[23.05744,72.52189]},
+  {"n":"Eklavya Tennis","t":"sports_centre","c":[23.05684,72.52301]},
+  {"n":"Ekta Farm","t":"building","c":[23.02757,72.49574]},
+  {"n":"Electric Substation","t":"building","c":[23.20883,72.66134]},
+  {"n":"Electricity House","t":"building","c":[23.02628,72.58168]},
+  {"n":"Electronics and Quality Development Centre","t":"electronics","c":[23.24648,72.62997]},
+  {"n":"Elenza Greenwood","t":"apartments","c":[23.01617,72.45182]},
+  {"n":"Elevate Apartments","t":"apartments","c":[23.01627,72.5439]},
+  {"n":"Elite Ornate","t":"residential","c":[23.12015,72.55465]},
+  {"n":"Elite32 Dental Clinic","t":"dentist","c":[22.99899,72.50162]},
+  {"n":"Ellisbridge Gymkhana","t":"commercial","c":[23.02316,72.56026]},
+  {"n":"Ellisbridge Police Station","t":"police","c":[23.02289,72.57164]},
+  {"n":"Ellisbridge Shopping Center","t":"commercial","c":[23.0231,72.57197]},
+  {"n":"Elsner Visa Consultancy","t":"commercial","c":[23.02409,72.52963]},
+  {"n":"Emiet Hostel","t":"hostel","c":[23.21037,72.68481]},
+  {"n":"Employee providens fund PF office","t":"office","c":[23.04103,72.57066]},
+  {"n":"Emprado Salon Nails Academy","t":"hairdresser","c":[23.06926,72.65991]},
+  {"n":"Energy Park","t":"park","c":[23.08071,72.49446]},
+  {"n":"Enigma Tower","t":"commercial","c":[23.05846,72.52215]},
+  {"n":"Ensave cooling tower","t":"commercial","c":[22.9636,72.58857]},
+  {"n":"Ensave cooling Tower","t":"commercial","c":[22.96319,72.5888]},
+  {"n":"Entice","t":"building","c":[23.02809,72.49119]},
+  {"n":"Entrance 1","t":"place","c":[23.16889,72.53804]},
+  {"n":"Entrance 2","t":"place","c":[23.1691,72.53838]},
+  {"n":"Entrance 3","t":"place","c":[23.16946,72.53893]},
+  {"n":"Entrance Gate - Tapovan","t":"place","c":[23.12329,72.6133]},
+  {"n":"Epic Clinic","t":"clinic","c":[22.96349,72.61021]},
+  {"n":"ESI kalol","t":"office","c":[23.25107,72.48565]},
+  {"n":"ESIC - Dispensery","t":"office","c":[22.99508,72.60247]},
+  {"n":"ESIC Hospital","t":"hospital","c":[23.05346,72.58982]},
+  {"n":"ESIC Hospital","t":"hospital","c":[23.24536,72.48736]},
+  {"n":"ESIC Hospital","t":"hospital","c":[23.23051,72.65223]},
+  {"n":"ESIS HOSPITAL","t":"hospital","c":[22.99917,72.61667]},
+  {"n":"Estate Office","t":"building","c":[23.03158,72.53581]},
+  {"n":"EVENT GROUND","t":"garden","c":[23.0161,72.57334]},
+  {"n":"Evergreen Hotel","t":"hotel","c":[22.97428,72.58653]},
+  {"n":"Exalt Fitness Club Gym","t":"fitness_centre","c":[23.08975,72.5644]},
+  {"n":"Excel Eye Care","t":"hospital","c":[23.03008,72.52879]},
+  {"n":"Excellence Water Solution","t":"place","c":[23.0259,72.6448]},
+  {"n":"Exhibition & Spatial Design","t":"school","c":[23.01138,72.56997]},
+  {"n":"Exhibition Hall, Gujarat Institute of Disaster Management","t":"school","c":[23.15731,72.66809]},
+  {"n":"Exit 1","t":"place","c":[23.16902,72.53648]},
+  {"n":"Express Highway Junction","t":"bus_stop","c":[22.98731,72.62768]},
+  {"n":"Eye Care Hospital Pvt. Ltd.","t":"hospital","c":[23.02415,72.54985]},
+  {"n":"Eye Research Centre And Retina Foundation","t":"hospital","c":[23.05571,72.59078]},
+  {"n":"Eye Sight Vision Care Hospital","t":"hospital","c":[22.9789,72.61016]},
+  {"n":"F - EC","t":"college","c":[23.10695,72.59462]},
+  {"n":"F D High School for Girls, Jamalpur","t":"school","c":[23.01199,72.58317]},
+  {"n":"F G","t":"building","c":[23.00599,72.50798]},
+  {"n":"F1 Pharma Canteen","t":"food_court","c":[23.12831,72.54731]},
+  {"n":"FabLab","t":"university","c":[23.03705,72.54916]},
+  {"n":"Fabrication Shop","t":"university","c":[23.03703,72.55289]},
+  {"n":"Face Multispeciality Dental & Cosmetology Hospital Ahmedabad","t":"hospital","c":[23.01963,72.54341]},
+  {"n":"Facebook Restuarant","t":"deli","c":[23.04267,72.54926]},
+  {"n":"Faculty & Guest Quarters","t":"building","c":[23.01011,72.57083]},
+  {"n":"Faculty Block 1","t":"university","c":[23.18924,72.62877]},
+  {"n":"Faculty Block 2","t":"university","c":[23.18937,72.62848]},
+  {"n":"Faculty Block 3","t":"university","c":[23.18955,72.62812]},
+  {"n":"Faculty Block 4","t":"university","c":[23.18935,72.62782]},
+  {"n":"Faculty Hostel 1","t":"hostel","c":[23.20168,72.58331]},
+  {"n":"Faculty Hostel 2","t":"hostel","c":[23.20199,72.58344]},
+  {"n":"Faculty Hostel 3","t":"hostel","c":[23.2017,72.58353]},
+  {"n":"Faculty of Architecture, CEPT University","t":"university","c":[23.03779,72.55005]},
+  {"n":"Faculty of Design, CEPT University","t":"university","c":[23.0368,72.54966]},
+  {"n":"Faculty of Management, CEPT University","t":"university","c":[23.03484,72.55183]},
+  {"n":"Faculty of Technology, CEPT University","t":"university","c":[23.03687,72.55]},
+  {"n":"Faculty Residence 1","t":"apartments","c":[23.19012,72.62914]},
+  {"n":"Faculty Residence 2","t":"apartments","c":[23.19027,72.62915]},
+  {"n":"Faculty Residence 3","t":"apartments","c":[23.19042,72.62917]},
+  {"n":"Faculty Residence 4","t":"apartments","c":[23.19056,72.62919]},
+  {"n":"Faculty Wings","t":"building","c":[23.03213,72.53591]},
+  {"n":"Faiz Hospital","t":"hospital","c":[22.99629,72.57945]},
+  {"n":"Family Care Nursing Home","t":"clinic","c":[22.98346,72.60181]},
+  {"n":"Farchem Industry","t":"building","c":[22.97877,72.56976]},
+  {"n":"Farm Fresh Organic","t":"grocery","c":[23.18769,72.57497]},
+  {"n":"Fateh masjid","t":"place_of_worship","c":[23.03687,72.59083]},
+  {"n":"Fatehwadi Tower","t":"commercial","c":[22.9872,72.51799]},
+  {"n":"Fiftyeight Sixtyeight - 5868","t":"restaurant","c":[23.18754,72.574]},
+  {"n":"Firpeal Hostel","t":"hostel","c":[23.21036,72.68409]},
+  {"n":"First Aid Centre Building","t":"building","c":[23.07699,72.62969]},
+  {"n":"Fish Market","t":"marketplace","c":[23.02473,72.58415]},
+  {"n":"FITCO_Nearyouu.com","t":"commercial","c":[23.01681,72.56282]},
+  {"n":"Five 11 Gandhinagar","t":"amusement_arcade","c":[23.20206,72.65729]},
+  {"n":"FLH2 Boys' PG","t":"hostel","c":[23.03158,72.55014]},
+  {"n":"Flower Park, Sabarmati Riverfront","t":"park","c":[23.01921,72.57367]},
+  {"n":"Flower Power","t":"artwork","c":[23.03285,72.50567]},
+  {"n":"Fly Ash Pond","t":"place","c":[23.27203,72.68053]},
+  {"n":"Fly Ash Pond","t":"place","c":[23.27462,72.68657]},
+  {"n":"Fly Ash Pond","t":"place","c":[23.27616,72.68472]},
+  {"n":"Flying Club Hangar","t":"place","c":[23.06915,72.61803]},
+  {"n":"Flying Club Hangar","t":"building","c":[23.0692,72.61803]},
+  {"n":"FOLO","t":"office","c":[23.04708,72.53745]},
+  {"n":"FONEBOOK RTO SUBHASHBRIDGE","t":"mobile_phone","c":[23.06645,72.58387]},
+  {"n":"Food Court sec.16","t":"restaurant","c":[23.23249,72.64916]},
+  {"n":"Food point 51 hotels","t":"fast_food","c":[23.23224,72.64906]},
+  {"n":"Food point Restaurant","t":"restaurant","c":[23.2322,72.64941]},
+  {"n":"Food Temple","t":"restaurant","c":[23.08476,72.56476]},
+  {"n":"Football ground","t":"pitch","c":[23.09992,72.58209]},
+  {"n":"FootBall Ground","t":"playground","c":[23.02894,72.50253]},
+  {"n":"Foram Clinic for Children","t":"clinic","c":[23.21639,72.63977]},
+  {"n":"Forensic Science Laboratory","t":"research_institute","c":[23.05244,72.60975]},
+  {"n":"Forest Department","t":"office","c":[23.21245,72.65041]},
+  {"n":"Fortune Inn Haveli","t":"hotel","c":[23.21725,72.64913]},
+  {"n":"Fountain Of Joy","t":"fountain","c":[23.02967,72.52501]},
+  {"n":"Four Points by Sheraton","t":"hotel","c":[23.02251,72.56767]},
+  {"n":"Fox Mandal","t":"office","c":[23.01215,72.50373]},
+  {"n":"French Haveli","t":"hotel","c":[23.01886,72.59172]},
+  {"n":"Fruit And Vegetable Market","t":"marketplace","c":[23.02314,72.58706]},
+  {"n":"Fuel Sertha Road","t":"fuel","c":[23.21178,72.52805]},
+  {"n":"Fullfills Ahmedabad","t":"cafe","c":[23.04243,72.54867]},
+  {"n":"Fun World","t":"place","c":[23.18745,72.64058]},
+  {"n":"Funny art","t":"artwork","c":[23.01284,72.50653]},
+  {"n":"GAGAN INRES Room","t":"building","c":[23.06432,72.61914]},
+  {"n":"Gagandeep Complex","t":"commercial","c":[23.01435,72.56574]},
+  {"n":"Gajanand Pauva House","t":"fast_food","c":[23.03718,72.52911]},
+  {"n":"Gala Argos","t":"commercial","c":[23.01968,72.56154]},
+  {"n":"Gala Aria","t":"apartments","c":[23.01661,72.47303]},
+  {"n":"Gala Aura","t":"building","c":[23.01952,72.46874]},
+  {"n":"Gala Luxuria","t":"building","c":[23.01818,72.46819]},
+  {"n":"Gala Villa Aqua","t":"bungalow","c":[22.9728,72.4588]},
+  {"n":"Galaxy 88 Residency","t":"apartments","c":[23.08393,72.67859]},
+  {"n":"Galaxy 88 Residency","t":"apartments","c":[23.08281,72.67809]},
+  {"n":"Gambol","t":"sports","c":[23.07586,72.50956]},
+  {"n":"Gandhi Charitable Homeopathy Clinic","t":"clinic","c":[22.99643,72.6099]},
+  {"n":"Gandhi corporation","t":"commercial","c":[23.04363,72.53925]},
+  {"n":"Gandhi corporation Parking","t":"parking","c":[23.04475,72.54087]},
+  {"n":"Gandhi Memorial Museum","t":"museum","c":[23.06066,72.58089]},
+  {"n":"Gandhi Uro Care","t":"hospital","c":[23.01653,72.56633]},
+  {"n":"Gandhigram","t":"information","c":[23.0271,72.56902]},
+  {"n":"Gandhigram Water Tower","t":"commercial","c":[23.02558,72.56911]},
+  {"n":"Gandhinagar","t":"city","c":[23.22329,72.64923]},
+  {"n":"Gandhinagar","t":"city","c":[23.22099,72.64582]},
+  {"n":"Gandhinagar","t":"place","c":[23.28196,72.68283]},
+  {"n":"Gandhinagar Athletic Complex","t":"stadium","c":[23.23289,72.63529]},
+  {"n":"Gandhinagar Bus Stop","t":"bus_station","c":[23.21678,72.64216]},
+  {"n":"Gandhinagar Bus Stop","t":"bus_station","c":[23.21659,72.64234]},
+  {"n":"Gandhinagar Capital","t":"station","c":[23.23484,72.63033]},
+  {"n":"Gandhinagar Capital","t":"place","c":[23.23484,72.63033]},
+  {"n":"Gandhinagar Gymkhana","t":"stadium","c":[23.23313,72.66585]},
+  {"n":"Gandhinagar Railway Station","t":"place","c":[23.23357,72.62938]},
+  {"n":"Gandhinagar Taluka","t":"place","c":[23.24211,72.66784]},
+  {"n":"Gandhinagar Thermal Power Station","t":"place","c":[23.24972,72.67101]},
+  {"n":"Gandhinagar TPS","t":"place","c":[23.25031,72.67654]},
+  {"n":"Ganesh Glory","t":"office","c":[23.11343,72.54148]},
+  {"n":"Ganesh Glory 11","t":"office","c":[23.11369,72.54049]},
+  {"n":"Ganpati Mandir","t":"place_of_worship","c":[23.03763,72.53016]},
+  {"n":"Ganpati Temple","t":"place_of_worship","c":[23.05831,72.61668]},
+  {"n":"Garden Paradise","t":"guest_house","c":[23.04518,72.46156]},
+  {"n":"Gaurav Bungalows","t":"bungalow","c":[22.99061,72.63677]},
+  {"n":"Gauri Plants Nursery Farm","t":"garden_centre","c":[23.13361,72.56605]},
+  {"n":"Gaushala","t":"animal_shelter","c":[23.0891,72.52348]},
+  {"n":"Gautam","t":"building","c":[22.99766,72.55983]},
+  {"n":"Gayathri Hospital, Ahmedabad","t":"hospital","c":[23.10182,72.66595]},
+  {"n":"Gayatri","t":"restaurant","c":[22.98119,72.63194]},
+  {"n":"Gayatri Childrens Hospital","t":"hospital","c":[23.06716,72.563]},
+  {"n":"Gayatri Clinic","t":"clinic","c":[23.23187,72.4863]},
+  {"n":"Gayatri Heart And Medical Hospital, Bhimjipura","t":"hospital","c":[23.06028,72.56476]},
+  {"n":"Gayatri Hospital","t":"hospital","c":[23.21268,72.63014]},
+  {"n":"Gayatri Hospital, Gandhinagar","t":"hospital","c":[23.21274,72.62998]},
+  {"n":"Gayatri Mandir","t":"place_of_worship","c":[23.06166,72.59146]},
+  {"n":"Gayatri Mandir","t":"place_of_worship","c":[23.20025,72.6432]},
+  {"n":"Gayatri X Ray Clinic and Health Care","t":"clinic","c":[23.05916,72.62133]},
+  {"n":"Gaytri mata Mandir","t":"place_of_worship","c":[23.23749,72.4944]},
+  {"n":"Gaytri sakti pith -kalol","t":"place_of_worship","c":[23.24733,72.48565]},
+  {"n":"Gcs Hospital","t":"hospital","c":[23.04657,72.6083]},
+  {"n":"GCS Medical college","t":"school","c":[23.03841,72.61114]},
+  {"n":"GCS Medical College Hospital and Research Centre","t":"hospital","c":[23.03893,72.61072]},
+  {"n":"GEB Colony","t":"society","c":[23.25696,72.6732]},
+  {"n":"GEB Hospital","t":"hospital","c":[23.25575,72.67063]},
+  {"n":"GEER Foundation Office","t":"office","c":[23.19544,72.64489]},
+  {"n":"Geeta Gauri Cinema","t":"bus_stop","c":[23.01741,72.63845]},
+  {"n":"Geeta Maternity and Polyclinic Nursing Home","t":"clinic","c":[22.98171,72.59822]},
+  {"n":"Geeta Maternity Hospital","t":"hospital","c":[23.0836,72.59012]},
+  {"n":"Geeta Nursing Home, Ahmedabad","t":"clinic","c":[23.00264,72.59718]},
+  {"n":"General Hospital Blood Bank, Ahmedabad","t":"blood_bank","c":[23.02805,72.6238]},
+  {"n":"General Hospital Blood Bank, Sola","t":"blood_bank","c":[23.08294,72.52477]},
+  {"n":"General Veterinary Clinic","t":"veterinary","c":[23.23374,72.66516]},
+  {"n":"Geratpur","t":"station","c":[22.91686,72.65518]},
+  {"n":"GERMI Building","t":"university","c":[23.15496,72.66528]},
+  {"n":"GGC Durga Puja Ground","t":"plot","c":[23.11327,72.55429]},
+  {"n":"Gh-0 Cross Roads","t":"place","c":[23.19727,72.63136]},
+  {"n":"Ghandi Cold Drink House","t":"cafe","c":[23.02462,72.58289]},
+  {"n":"Ghandinagar Loop","t":"place","c":[23.17251,72.57394]},
+  {"n":"Ghanshyam O/Blok","t":"guest_house","c":[23.07729,72.55441]},
+  {"n":"Ghatlodiya","t":"suburb","c":[23.07557,72.54973]},
+  {"n":"Gheekanta","t":"stop","c":[23.02878,72.58675]},
+  {"n":"Gheewala Hospital","t":"hospital","c":[23.01521,72.56382]},
+  {"n":"Ghodasar","t":"bus_stop","c":[22.97852,72.61018]},
+  {"n":"Ghuma","t":"suburb","c":[23.02951,72.4506]},
+  {"n":"Ghuma BRTS terminal","t":"bus_station","c":[23.03094,72.44833]},
+  {"n":"Giant Fish Statues","t":"artwork","c":[23.03119,72.50563]},
+  {"n":"Giant Mushrooms Installation","t":"artwork","c":[23.03138,72.50568]},
+  {"n":"GICT Building","t":"university","c":[23.03734,72.55212]},
+  {"n":"GIDC Bhavan, CEPT University","t":"university","c":[23.03544,72.55063]},
+  {"n":"GIDC office","t":"office","c":[22.97147,72.62787]},
+  {"n":"GIFT City","t":"suburb","c":[23.16257,72.6832]},
+  {"n":"GIFT City","t":"stop","c":[23.15335,72.68558]},
+  {"n":"GIFT City","t":"stop","c":[23.15337,72.68552]},
+  {"n":"GIFT City","t":"place","c":[23.15318,72.68545]},
+  {"n":"GIFT Fire Station","t":"fire_station","c":[23.16632,72.68383]},
+  {"n":"GIFT One","t":"commercial","c":[23.16472,72.68016]},
+  {"n":"GIFT Two","t":"commercial","c":[23.16464,72.68096]},
+  {"n":"Girdharnagar","t":"suburb","c":[23.05021,72.59789]},
+  {"n":"Giriraj Orthopaedic Hospital","t":"hospital","c":[23.00949,72.59888]},
+  {"n":"Girish","t":"fast_food","c":[23.02318,72.58934]},
+  {"n":"Girls Hostel","t":"university","c":[23.18681,72.63261]},
+  {"n":"Girls Hostel","t":"hostel","c":[23.12659,72.54384]},
+  {"n":"Girls Hostel(H2)","t":"hostel","c":[23.12752,72.5455]},
+  {"n":"Girls' Hostel 1","t":"hostel","c":[23.20123,72.58345]},
+  {"n":"Girls' Hostel 2","t":"hostel","c":[23.20115,72.58314]},
+  {"n":"Girls' Hostel 3","t":"hostel","c":[23.201,72.58337]},
+  {"n":"Gita Mandir","t":"place_of_worship","c":[23.01211,72.59096]},
+  {"n":"Gita Mandir","t":"taxi","c":[23.01475,72.59118]},
+  {"n":"Gita Mandir","t":"place_of_worship","c":[23.0152,72.59322]},
+  {"n":"Gita Mandir Bus Station","t":"bus_station","c":[23.01549,72.59185]},
+  {"n":"Gita Medical Stores","t":"pharmacy","c":[23.07955,72.57442]},
+  {"n":"Gita School","t":"school","c":[23.07883,72.56437]},
+  {"n":"Gitanjali Appartment","t":"building","c":[23.05424,72.54342]},
+  {"n":"Gitanjali Children Hospital","t":"hospital","c":[23.07382,72.65959]},
+  {"n":"Gitanjali Society","t":"society","c":[23.07677,72.57794]},
+  {"n":"Global Indian International School","t":"school","c":[23.1174,72.55326]},
+  {"n":"Global WebSoft Pvt Ltd","t":"office","c":[23.0508,72.57272]},
+  {"n":"GLS Institute of Commerce & NR School of business management","t":"college","c":[23.02582,72.55877]},
+  {"n":"GLS Institute of Computer Applications","t":"college","c":[23.02619,72.55858]},
+  {"n":"Gmers Medical College Hospital","t":"hospital","c":[23.08276,72.52461]},
+  {"n":"GMERS MEDICAL COLLEGE HOSPITAL GANDHINAGAR","t":"hospital","c":[23.21827,72.64063]},
+  {"n":"GNLU","t":"stop","c":[23.15448,72.64745]},
+  {"n":"GNLU","t":"place","c":[23.15439,72.64742]},
+  {"n":"GNLU library","t":"university","c":[23.15326,72.66071]},
+  {"n":"Go Colors Clothing","t":"building","c":[23.10233,72.59463]},
+  {"n":"Godrej Garden City","t":"quarter","c":[23.11096,72.554]},
+  {"n":"Godrej Garden City park","t":"garden","c":[23.10993,72.55417]},
+  {"n":"Gokul Appt Opp, Parasnagar, Sola Road, Naranpura, Ahmedabad","t":"residential","c":[23.05476,72.54422]},
+  {"n":"Gokul Gold","t":"residential","c":[22.9853,72.63048]},
+  {"n":"Gokuldham","t":"residential","c":[22.97965,72.45571]},
+  {"n":"Gokulnath","t":"locality","c":[22.99915,72.59272]},
+  {"n":"Gokulnath Chowk /Meera Cinema Char Rasta","t":"bus_stop","c":[22.99909,72.59322]},
+  {"n":"Gol Bank","t":"bank","c":[23.08345,72.58881]},
+  {"n":"Gol Limbda Bhajiya and Nashta House","t":"fast_food","c":[23.02009,72.58603]},
+  {"n":"gold coin complex A wing","t":"commercial","c":[23.0256,72.52736]},
+  {"n":"GoldSouq Complex","t":"commercial","c":[23.0281,72.55695]},
+  {"n":"Golf Academy","t":"school","c":[23.16971,72.53421]},
+  {"n":"Gomptipur Police Station","t":"police","c":[23.02101,72.61227]},
+  {"n":"Gomti Villa Farm","t":"events_venue","c":[23.06113,72.47163]},
+  {"n":"Good Night","t":"hotel","c":[23.02688,72.58166]},
+  {"n":"Gopal Dairy","t":"dairy","c":[22.99035,72.63689]},
+  {"n":"Gopnath Mahadev Mandir","t":"place_of_worship","c":[23.06881,72.56489]},
+  {"n":"Gora Ghuma","t":"station","c":[23.03867,72.45173]},
+  {"n":"Gordhan Thal","t":"restaurant","c":[23.03596,72.51112]},
+  {"n":"Gorvardhan AM Tripathi Muncipal Library","t":"library","c":[22.99832,72.60281]},
+  {"n":"Gota","t":"suburb","c":[23.101,72.54084]},
+  {"n":"Gota Lake","t":"place","c":[23.0961,72.5376]},
+  {"n":"Gotila Garden Lake","t":"park","c":[23.03989,72.49509]},
+  {"n":"Gotila Garden Talav","t":"park","c":[23.03989,72.49509]},
+  {"n":"Goverdhan Krupa","t":"place","c":[22.99259,72.61578]},
+  {"n":"Goverment Commerce College","t":"college","c":[23.23107,72.63867]},
+  {"n":"Goverment Marathi School","t":"school","c":[22.99267,72.61652]},
+  {"n":"Government Central Water Commission","t":"office","c":[23.21309,72.6507]},
+  {"n":"Government Dental College and Hospital","t":"hospital","c":[23.04991,72.60456]},
+  {"n":"Government Dental College, Ahemedabad","t":"college","c":[23.04972,72.60432]},
+  {"n":"Government Hospital","t":"hospital","c":[23.2304,72.65381]},
+  {"n":"Government hospital Adalaj","t":"hospital","c":[23.1677,72.58577]},
+  {"n":"Government Hospital Ghodasar","t":"hospital","c":[22.99132,72.6164]},
+  {"n":"Government Hospital Sector 22","t":"hospital","c":[23.23444,72.65859]},
+  {"n":"Government Hospital Sector-3A","t":"hospital","c":[23.20165,72.62789]},
+  {"n":"Government Library","t":"place","c":[22.99251,72.61634]},
+  {"n":"Government Polytechnic","t":"college","c":[23.02658,72.54751]},
+  {"n":"Government Spine Institute Hospital","t":"hospital","c":[23.05001,72.60803]},
+  {"n":"Govind Cycles","t":"bicycle","c":[22.99909,72.60163]},
+  {"n":"Govt Science College","t":"college","c":[23.23052,72.63872]},
+  {"n":"Govt. Primery School","t":"school","c":[23.24592,72.64549]},
+  {"n":"Goyal Intercity","t":"residential","c":[23.05017,72.52562]},
+  {"n":"GP Designs","t":"residential","c":[23.06902,72.56548]},
+  {"n":"GP Hut","t":"building","c":[23.08709,72.64327]},
+  {"n":"Grand View","t":"hotel","c":[23.18482,72.62386]},
+  {"n":"Grass Field","t":"park","c":[23.21386,72.68366]},
+  {"n":"Green","t":"place","c":[23.21244,72.6849]},
+  {"n":"Green Acres","t":"residential","c":[23.00771,72.51086]},
+  {"n":"Green Avenue Appartment","t":"residential","c":[23.08473,72.56758]},
+  {"n":"Green County, Gokuldham","t":"residential","c":[22.97943,72.45333]},
+  {"n":"Green Field","t":"place","c":[23.21418,72.68611]},
+  {"n":"Green Glades","t":"residential","c":[23.11254,72.55138]},
+  {"n":"Green Gujarat Nursery","t":"garden_centre","c":[23.05517,72.52171]},
+  {"n":"Green Gujrat Nursery","t":"garden","c":[23.05422,72.5235]},
+  {"n":"Green Gym","t":"playground","c":[23.03193,72.50664]},
+  {"n":"Green House Restaurant","t":"restaurant","c":[23.02726,72.58161]},
+  {"n":"Green Park","t":"residential","c":[22.98452,72.4562]},
+  {"n":"Green Part Society","t":"society","c":[23.10983,72.56315]},
+  {"n":"Green Part Society","t":"society","c":[23.10866,72.56351]},
+  {"n":"Green Part Society","t":"society","c":[23.1089,72.56074]},
+  {"n":"Green Part Society Part II","t":"society","c":[23.11105,72.56233]},
+  {"n":"Greenmosphere Park","t":"park","c":[23.09913,72.52672]},
+  {"n":"Greenobazaar","t":"supermarket","c":[23.02538,72.55425]},
+  {"n":"Griwiksh Hostel (Hostel G)","t":"hostel","c":[23.21031,72.6836]},
+  {"n":"Ground","t":"pitch","c":[23.1901,72.62693]},
+  {"n":"Gruh laxmi spices","t":"fast_food","c":[23.2071,72.53434]},
+  {"n":"GSEC Air Cargo Building","t":"building","c":[23.0682,72.61787]},
+  {"n":"GSRTC Bus Workshop","t":"commercial","c":[23.00249,72.58041]},
+  {"n":"GUDA Apartment","t":"apartments","c":[23.16604,72.65227]},
+  {"n":"GUDA Apartment","t":"apartments","c":[23.1654,72.65048]},
+  {"n":"GUDA Community Hall","t":"community_centre","c":[23.16688,72.65761]},
+  {"n":"GUDA Garden","t":"park","c":[23.16393,72.65052]},
+  {"n":"Guest House IITGN","t":"apartments","c":[23.21111,72.69015]},
+  {"n":"Gujarat Blood Bank, Naranpura","t":"blood_bank","c":[23.05539,72.56019]},
+  {"n":"Gujarat Blood Bank, Paldi","t":"blood_bank","c":[23.01653,72.56638]},
+  {"n":"GUJARAT CANCER MEDICAL COLLEGE's Blood Bank","t":"blood_bank","c":[23.03919,72.61057]},
+  {"n":"Gujarat Circuit House","t":"residential","c":[23.06238,72.59398]},
+  {"n":"Gujarat College","t":"college","c":[23.02186,72.56348]},
+  {"n":"Gujarat Daman Diu Geo- Spatila Data Centre Survey Of India","t":"office","c":[23.21041,72.65351]},
+  {"n":"Gujarat Forest Research Institute - Extension Office, Forest Dept","t":"office","c":[23.21206,72.65009]},
+  {"n":"Gujarat gas","t":"fuel","c":[23.1836,72.68764]},
+  {"n":"Gujarat Handicrafts","t":"furniture","c":[22.97909,72.58488]},
+  {"n":"Gujarat High Court","t":"courthouse","c":[23.08041,72.52361]},
+  {"n":"Gujarat High Court Auditorium","t":"building","c":[23.07821,72.52348]},
+  {"n":"Gujarat Hospital, Ahmedabad","t":"hospital","c":[23.00457,72.63863]},
+  {"n":"Gujarat Hotel (Gujarat Dhaba) ગુજરાત હોટલ ગુજરાત ઢાબા","t":"restaurant","c":[23.18261,72.68295]},
+  {"n":"Gujarat Housing Board","t":"commercial","c":[23.06381,72.55544]},
+  {"n":"Gujarat Information Commission","t":"office","c":[23.21392,72.65254]},
+  {"n":"Gujarat Institute Of Nursing Education And Research, Asarwa, Ahemedabad","t":"hospital","c":[23.04965,72.60716]},
+  {"n":"Gujarat Institute Of Psnchological Sciences Hospit","t":"hospital","c":[23.01855,72.53628]},
+  {"n":"Gujarat Law Society Grounds","t":"college","c":[23.02693,72.55923]},
+  {"n":"Gujarat Law Society Office Building","t":"office","c":[23.02631,72.55948]},
+  {"n":"Gujarat Maritime Board","t":"office","c":[23.2125,72.65648]},
+  {"n":"Gujarat Municipal Finance Board","t":"office","c":[23.21337,72.65614]},
+  {"n":"Gujarat National Law University","t":"university","c":[23.15183,72.66026]},
+  {"n":"Gujarat Police Academy, Karai","t":"school","c":[23.13224,72.65062]},
+  {"n":"Gujarat Pollution Control Board Paryavaran Bhavan","t":"office","c":[23.21169,72.65571]},
+  {"n":"Gujarat Public Service Commission","t":"office","c":[23.21071,72.65531]},
+  {"n":"Gujarat Research And Medical Institute Hospital","t":"hospital","c":[23.08695,72.62833]},
+  {"n":"Gujarat Stadium (Motera)","t":"bus_stop","c":[23.09455,72.59516]},
+  {"n":"GUJARAT State Cooperative Tribunal","t":"courthouse","c":[23.02573,72.57953]},
+  {"n":"Gujarat State Judicial Academy","t":"school","c":[23.08056,72.52056]},
+  {"n":"Gujarat State Land Development Corporation Ltd","t":"office","c":[23.21999,72.65826]},
+  {"n":"Gujarat State Police Welfare Hospital","t":"hospital","c":[23.05534,72.59009]},
+  {"n":"Gujarat State Road Transport Corporation | Bus Station | Gita Mandir","t":"bus_station","c":[23.0141,72.59246]},
+  {"n":"Gujarat State Warehousing Corporation","t":"office","c":[23.21429,72.6521]},
+  {"n":"Gujarat Technological University","t":"university","c":[23.10588,72.59373]},
+  {"n":"Gujarat travels","t":"travel_agency","c":[23.02611,72.52562]},
+  {"n":"Gujarat University","t":"university","c":[23.03727,72.54394]},
+  {"n":"Gujarat University","t":"university","c":[23.03953,72.54782]},
+  {"n":"Gujarat University Convention Centre","t":"commercial","c":[23.04395,72.5402]},
+  {"n":"Gujarat University Library","t":"library","c":[23.03827,72.54785]},
+  {"n":"Gujarat university police station","t":"police","c":[23.03474,72.5406]},
+  {"n":"Gujarat University Station","t":"school","c":[23.04485,72.54353]},
+  {"n":"Gujarati Medium Government School, Chandola","t":"school","c":[22.98021,72.58502]},
+  {"n":"Gujari Bazar","t":"commercial","c":[23.02058,72.57778]},
+  {"n":"Gujraj International Finance tea center","t":"garden_centre","c":[23.15059,72.69148]},
+  {"n":"Gujrat Child Care Hospital","t":"hospital","c":[23.01366,72.53039]},
+  {"n":"Gujrat Diagnostic Center and Pathology Laboratory","t":"hospital","c":[23.01649,72.56652]},
+  {"n":"Gujrat ind.dev.corporation","t":"office","c":[22.97143,72.62789]},
+  {"n":"Gujrat Vidhyapeeth","t":"university","c":[23.0439,72.56924]},
+  {"n":"GUJSAIL-MRO Building","t":"place","c":[23.07456,72.61685]},
+  {"n":"Gulab Tower","t":"commercial","c":[23.06363,72.5259]},
+  {"n":"Gulab Tower","t":"bus_stop","c":[23.06312,72.52557]},
+  {"n":"Gulabo and Co.","t":"cafe","c":[23.04155,72.55091]},
+  {"n":"Gulbai tekra","t":"suburb","c":[23.02657,72.54896]},
+  {"n":"Gulfam Complex","t":"commercial","c":[22.99498,72.58847]},
+  {"n":"Gulfam Raw House","t":"residential","c":[22.99521,72.58827]},
+  {"n":"Gulfam Row House","t":"bungalow","c":[22.99482,72.58847]},
+  {"n":"Gulmohar Park Mall","t":"commercial","c":[23.02654,72.50981]},
+  {"n":"Gulshan Row House","t":"bungalow","c":[22.99521,72.58793]},
+  {"n":"Gurudwara Gobinddham","t":"place_of_worship","c":[23.04687,72.5154]},
+  {"n":"GuruKrupa Hospital","t":"hospital","c":[23.06047,72.53521]},
+  {"n":"Gurukrupa Hospital, Ahmedabad","t":"hospital","c":[23.06044,72.5352]},
+  {"n":"Gurukul","t":"place_of_worship","c":[23.04571,72.52681]},
+  {"n":"Gurukul","t":"place","c":[23.1262,72.61324]},
+  {"n":"Gurukul Road","t":"train_station","c":[23.04588,72.53487]},
+  {"n":"Gurukul Road","t":"place","c":[23.04588,72.53487]},
+  {"n":"Guruma Samadhi Mandir","t":"place_of_worship","c":[23.12517,72.61231]},
+  {"n":"Gurunanak Hospital","t":"hospital","c":[22.98443,72.61688]},
+  {"n":"GVK Emergency Management And Research Institute","t":"school","c":[23.06828,72.6828]},
+  {"n":"Gwalia Sweets","t":"fast_food","c":[23.01743,72.47563]},
+  {"n":"Gwalia Sweets Private Limited","t":"restaurant","c":[23.10292,72.59529]},
+  {"n":"Gyan Bhandar","t":"library","c":[23.1252,72.61324]},
+  {"n":"Gyanda Girls High School","t":"school","c":[23.07228,72.54798]},
+  {"n":"Gyaspur Depot","t":"depot","c":[22.98495,72.52964]},
+  {"n":"Gym","t":"fitness_centre","c":[23.13568,72.55244]},
+  {"n":"Gymkhana","t":"sports_centre","c":[23.21824,72.67031]},
+  {"n":"Gymnasium","t":"fitness_centre","c":[23.02102,72.55552]},
+  {"n":"Gynaecare Women's Hospital","t":"hospital","c":[23.01344,72.52652]},
+  {"n":"H - Chemical","t":"college","c":[23.10755,72.59467]},
+  {"n":"H I","t":"building","c":[23.00602,72.5085]},
+  {"n":"H1 Boys hostel","t":"hostel","c":[23.12663,72.5448]},
+  {"n":"H3 New Boys hostel","t":"hostel","c":[23.1263,72.54579]},
+  {"n":"H3 World School","t":"school","c":[23.12738,72.56277]},
+  {"n":"Hajipura Garden","t":"garden","c":[23.04252,72.59049]},
+  {"n":"Half ticket","t":"clothes","c":[23.03375,72.56015]},
+  {"n":"Half Ticket","t":"clothes","c":[23.03795,72.56171]},
+  {"n":"HANDI HOTEL","t":"restaurant","c":[23.06598,72.5828]},
+  {"n":"Handmade Paper Shop","t":"attraction","c":[23.06357,72.57989]},
+  {"n":"Hansol","t":"residential","c":[23.08224,72.62703]},
+  {"n":"Hansol - sardarnagar","t":"locality","c":[23.08358,72.62486]},
+  {"n":"Hansol Garden","t":"garden","c":[23.08376,72.62289]},
+  {"n":"Hanspura","t":"place","c":[23.08108,72.68199]},
+  {"n":"Hanspura Bus stop","t":"bus_stop","c":[23.08477,72.68008]},
+  {"n":"Hanspura/Dehgam naka police station","t":"police","c":[23.08872,72.68677]},
+  {"n":"Happiness","t":"coffee","c":[23.04276,72.5496]},
+  {"n":"Happy petshop","t":"pet","c":[23.24124,72.50155]},
+  {"n":"Hare Krishna Mandir, Bhadaj","t":"place_of_worship","c":[23.09843,72.45732]},
+  {"n":"Harenbhai Viththalbhai Pandya Garden","t":"park","c":[23.0082,72.54468]},
+  {"n":"Harenbhai Viththalbhai Pandya Udhyan","t":"park","c":[23.0082,72.54468]},
+  {"n":"Hari Krishna Uro Surgical Hospital","t":"hospital","c":[23.0381,72.64399]},
+  {"n":"Hari Om residency","t":"apartments","c":[23.08665,72.61478]},
+  {"n":"Hari Urosurgical Hospital and Andrology Centre","t":"hospital","c":[23.03813,72.55919]},
+  {"n":"Harihar Society","t":"society","c":[22.99279,72.61073]},
+  {"n":"Hariom Bungalows","t":"bungalow","c":[23.10913,72.59435]},
+  {"n":"Hariom Multispeciality Hospital","t":"hospital","c":[22.99988,72.65753]},
+  {"n":"Harivallabhdas Kalidas Library","t":"library","c":[23.04689,72.52061]},
+  {"n":"Harjivan Hospital","t":"hospital","c":[23.25694,72.63363]},
+  {"n":"Harkuvar Setanin Haveli","t":"attraction","c":[23.02516,72.59066]},
+  {"n":"Harmony Harikesh","t":"residential","c":[23.08357,72.49959]},
+  {"n":"Harmony Status","t":"apartments","c":[23.08584,72.49596]},
+  {"n":"Harsh Hospital","t":"hospital","c":[22.95151,72.62444]},
+  {"n":"Harsh Neurosurgical Hospital","t":"hospital","c":[23.05416,72.57203]},
+  {"n":"HARSHAL PUBLICATION","t":"books","c":[23.02289,72.5719]},
+  {"n":"Harshil Medical Nursing Home, Isanpur","t":"clinic","c":[22.98136,72.59886]},
+  {"n":"Harshini Dental Clinic","t":"dentist","c":[23.23787,72.49052]},
+  {"n":"Harsiddh Hospital","t":"hospital","c":[23.07966,72.57403]},
+  {"n":"Hathi Singh Jain Temple","t":"place_of_worship","c":[23.04083,72.58966]},
+  {"n":"Hatkeshwar Circle","t":"locality","c":[22.99933,72.62451]},
+  {"n":"Hatkeshwar mandir","t":"place_of_worship","c":[23.02332,72.59384]},
+  {"n":"Have A Nice Day","t":"tea","c":[23.04228,72.55062]},
+  {"n":"Havmor","t":"restaurant","c":[23.03426,72.56084]},
+  {"n":"Havmor","t":"restaurant","c":[23.03818,72.51226]},
+  {"n":"Havmor","t":"building","c":[23.04229,72.54861]},
+  {"n":"Havmor Ice Creams","t":"ice_cream","c":[23.01741,72.47567]},
+  {"n":"Havmor restaurant","t":"restaurant","c":[23.02879,72.47752]},
+  {"n":"Havmor Restaurant","t":"restaurant","c":[23.03767,72.56578]},
+  {"n":"Havmore","t":"restaurant","c":[23.03426,72.56084]},
+  {"n":"Hazrat Amina BIbi Hospital","t":"hospital","c":[22.99477,72.58847]},
+  {"n":"Hazrat Makhdum Shah Masjid","t":"place_of_worship","c":[23.01394,72.58431]},
+  {"n":"HCG Cancer Centre","t":"hospital","c":[23.0705,72.52273]},
+  {"n":"Hcg Medi-Surge Hospitals Private Limited","t":"hospital","c":[23.02888,72.56431]},
+  {"n":"HCG Multi Specialty Hospital","t":"hospital","c":[23.02886,72.56429]},
+  {"n":"HCP Design, Planning and Management Pvt. Ltd","t":"office","c":[23.0484,72.57287]},
+  {"n":"HDFC bank","t":"bank","c":[22.96235,72.63266]},
+  {"n":"HDFC Bank","t":"bank","c":[23.08352,72.5909]},
+  {"n":"HDFC Bank","t":"bank","c":[23.00989,72.54658]},
+  {"n":"HDFC Bank","t":"atm","c":[23.01725,72.47581]},
+  {"n":"HDFC Bank","t":"bank","c":[23.05062,72.49956]},
+  {"n":"HDFC Bank","t":"bank","c":[23.00787,72.45442]},
+  {"n":"HDFC Bank","t":"bank","c":[23.01881,72.55648]},
+  {"n":"HDFC Bank Paldi Branch","t":"bank","c":[23.01371,72.55985]},
+  {"n":"HDFC Bank Relief Road Branch","t":"bank","c":[23.0263,72.58191]},
+  {"n":"Health Center","t":"hospital","c":[23.10394,72.56794]},
+  {"n":"Health Focus Physiotherapy Clinic","t":"clinic","c":[23.17614,72.63675]},
+  {"n":"Hebat Khan ki masijd","t":"place_of_worship","c":[23.01265,72.5823]},
+  {"n":"Heer Kamal","t":"apartments","c":[23.23433,72.66492]},
+  {"n":"Hello Stationary services","t":"stationery","c":[23.10834,72.58275]},
+  {"n":"Helmet Cross Roads Bus Station","t":"bus_station","c":[23.04442,72.54229]},
+  {"n":"Help Voluntary Blood Bank","t":"blood_bank","c":[23.00012,72.60479]},
+  {"n":"Hema","t":"building","c":[22.99825,72.55891]},
+  {"n":"Hemant Hospital and Maternity Home","t":"hospital","c":[23.23974,72.50086]},
+  {"n":"Hemato-Oncology Clinic","t":"clinic","c":[23.04026,72.55985]},
+  {"n":"Herbal Unani Clinic","t":"clinic","c":[23.0149,72.58228]},
+  {"n":"Heritage Handicraft","t":"clothes","c":[23.03799,72.56061]},
+  {"n":"Heritage Park","t":"park","c":[23.02471,72.57691]},
+  {"n":"Heritage sky","t":"locality","c":[23.00954,72.50954]},
+  {"n":"Het Childcare Hospital","t":"hospital","c":[23.00282,72.61834]},
+  {"n":"Het Eye Care","t":"hospital","c":[23.00856,72.56251]},
+  {"n":"Hi Petrol Pump","t":"fuel","c":[23.21652,72.63938]},
+  {"n":"Hi Tech Hospital","t":"hospital","c":[23.20541,72.6337]},
+  {"n":"High Court Garden","t":"garden","c":[23.07919,72.5249]},
+  {"n":"High Court Garden","t":"garden","c":[23.07984,72.52579]},
+  {"n":"Highrise mess","t":"restaurant","c":[23.15691,72.66891]},
+  {"n":"Highschool","t":"school","c":[23.02084,72.55204]},
+  {"n":"Hillton","t":"hotel","c":[23.18484,72.62917]},
+  {"n":"Hillwoods School","t":"school","c":[23.24618,72.6337]},
+  {"n":"Himalaya Bakery","t":"fast_food","c":[22.9798,72.57372]},
+  {"n":"Himalaya Mall","t":"mall","c":[23.04681,72.53095]},
+  {"n":"Himmatlal Park","t":"bus_stop","c":[23.02975,72.53241]},
+  {"n":"Hina Maternity Nursing home","t":"hospital","c":[23.05669,72.54498]},
+  {"n":"Hind Store","t":"supermarket","c":[23.11356,72.55558]},
+  {"n":"Hindu Muslim Ekta Trust Hospital","t":"hospital","c":[23.01299,72.58795]},
+  {"n":"Hindustan Petroleum","t":"fuel","c":[23.1768,72.57379]},
+  {"n":"Hindustan Petroleum Corporation Limited","t":"fuel","c":[23.01027,72.47546]},
+  {"n":"Hindustan Petroleum Corporation Limited","t":"fuel","c":[23.226,72.73102]},
+  {"n":"Hindustan Petroleum Corporation Limited","t":"fuel","c":[23.28123,72.75945]},
+  {"n":"Hindustan Petroleum Station","t":"fuel","c":[23.01205,72.56385]},
+  {"n":"Hiqom Hostel","t":"hostel","c":[23.20976,72.68366]},
+  {"n":"Hira Misthan","t":"confectionery","c":[23.10786,72.58465]},
+  {"n":"Hiral Darshan Flats A & B Block","t":"apartments","c":[23.00318,72.55815]},
+  {"n":"HiraManik Rajpurvala kanya vidhyalay","t":"residential","c":[23.2383,72.49052]},
+  {"n":"Hiranandani Signature","t":"commercial","c":[23.16325,72.67897]},
+  {"n":"Hirawadi","t":"bus_stop","c":[23.04567,72.641]},
+  {"n":"Hirnya Complex","t":"apartments","c":[23.03629,72.52605]},
+  {"n":"Historic City of Ahmadabad","t":"quarter","c":[23.02819,72.58717]},
+  {"n":"Hitech cooling tower","t":"commercial","c":[22.97141,72.63534]},
+  {"n":"HJ House","t":"office","c":[22.99872,72.60198]},
+  {"n":"HL College of Commerce","t":"college","c":[23.03701,72.55514]},
+  {"n":"HL Frankie","t":"fast_food","c":[23.01625,72.46466]},
+  {"n":"HL Institute of Business Administration","t":"college","c":[23.03704,72.55583]},
+  {"n":"HL Institute of Computer Applications and AES Institute of Computer Studies","t":"college","c":[23.0395,72.55293]},
+  {"n":"HN Safal House","t":"office","c":[23.01075,72.50295]},
+  {"n":"Hocco Eatery","t":"restaurant","c":[23.01758,72.47505]},
+  {"n":"Hockey Field IITGN","t":"pitch","c":[23.2118,72.68552]},
+  {"n":"Holiday Inn Express","t":"hotel","c":[23.01144,72.51062]},
+  {"n":"Hollywood Basti","t":"residential","c":[23.03005,72.54946]},
+  {"n":"Home Theatre","t":"cinema","c":[23.13594,72.55248]},
+  {"n":"Homeland Stay","t":"residential","c":[22.99661,72.59637]},
+  {"n":"Honda bike servises","t":"car_repair","c":[23.25233,72.48699]},
+  {"n":"Honda show room","t":"motorcycle","c":[23.2495,72.4859]},
+  {"n":"Honest","t":"restaurant","c":[23.03859,72.51266]},
+  {"n":"Honest Restaurant","t":"restaurant","c":[23.03091,72.46505]},
+  {"n":"Hope Hospital","t":"hospital","c":[22.98551,72.49356]},
+  {"n":"HOR Men","t":"place","c":[23.18776,72.62685]},
+  {"n":"HorizonCore Infosoft Pvt Ltd","t":"office","c":[22.99501,72.60225]},
+  {"n":"Hospital","t":"commercial","c":[23.0742,72.59207]},
+  {"n":"Hostel","t":"hostel","c":[23.0416,72.54518]},
+  {"n":"Hostel","t":"hostel","c":[23.04116,72.54569]},
+  {"n":"Hostel","t":"hostel","c":[23.04074,72.54403]},
+  {"n":"Hostel","t":"hostel","c":[23.04155,72.54216]},
+  {"n":"Hostel A","t":"dormitory","c":[23.00934,72.57054]},
+  {"n":"Hostel Area","t":"hostel","c":[23.20992,72.68461]},
+  {"n":"Hostel B","t":"hostel","c":[23.00862,72.57026]},
+  {"n":"Hostel C","t":"hostel","c":[23.00806,72.57009]},
+  {"n":"Hostel C","t":"hostel","c":[23.00824,72.57]},
+  {"n":"Hostel H1","t":"hostel","c":[23.09783,72.62755]},
+  {"n":"Hostel H2","t":"hostel","c":[23.09793,72.62785]},
+  {"n":"Hostel H3","t":"hostel","c":[23.09796,72.62817]},
+  {"n":"Hostel H4","t":"hostel","c":[23.09792,72.62849]},
+  {"n":"Hotel Alkan","t":"hotel","c":[23.02923,72.58346]},
+  {"n":"Hotel Amiras","t":"hotel","c":[23.27964,72.44108]},
+  {"n":"Hotel ashirvad","t":"hotel","c":[23.27859,72.44107]},
+  {"n":"Hotel Embassy","t":"guest_house","c":[23.02333,72.57848]},
+  {"n":"Hotel Emerland","t":"restaurant","c":[23.07414,72.65078]},
+  {"n":"Hotel Honey Bonney","t":"hotel","c":[23.03335,72.55788]},
+  {"n":"Hotel Hyatt","t":"hotel","c":[23.03921,72.53053]},
+  {"n":"Hotel Kamran Palace","t":"hotel","c":[23.02691,72.583]},
+  {"n":"Hotel King Palace","t":"hotel","c":[23.06399,72.58136]},
+  {"n":"Hotel marigol","t":"hotel","c":[23.22881,72.64844]},
+  {"n":"Hotel Musafir","t":"restaurant","c":[23.2527,72.48403]},
+  {"n":"Hotel Neptune","t":"hotel","c":[23.23911,72.49166]},
+  {"n":"Hotel Planet Landmark","t":"building","c":[23.02833,72.497]},
+  {"n":"Hotel Purohit Por","t":"restaurant","c":[22.99452,72.66583]},
+  {"n":"Hotel Royal Fort","t":"restaurant","c":[23.26222,72.74899]},
+  {"n":"Hotel royal hill","t":"hotel","c":[23.25229,72.48402]},
+  {"n":"Hotel Sahyog","t":"hotel","c":[23.27889,72.44176]},
+  {"n":"Hotel Satkar","t":"hotel","c":[23.27981,72.44165]},
+  {"n":"Hotel silver inn","t":"hotel","c":[23.2526,72.48408]},
+  {"n":"Hotel sindbad","t":"hotel","c":[23.25228,72.48548]},
+  {"n":"Hotel Surya Villas by SrUrban Hotels","t":"hotel","c":[23.04103,72.55209]},
+  {"n":"Hotel Westend","t":"motel","c":[23.02168,72.56794]},
+  {"n":"House of MG","t":"hotel","c":[23.02709,72.58166]},
+  {"n":"House of Prayer","t":"place_of_worship","c":[23.23058,72.66669]},
+  {"n":"House of Residence Women","t":"student_accommodation","c":[23.19038,72.62815]},
+  {"n":"House Of Teeth","t":"dentist","c":[23.12157,72.57233]},
+  {"n":"Housing Block","t":"society","c":[23.20846,72.68822]},
+  {"n":"HP Fuel Station","t":"fuel","c":[23.03311,72.51395]},
+  {"n":"HP Petrol Pump","t":"fuel","c":[23.03196,72.52447]},
+  {"n":"HP World","t":"computer","c":[23.02538,72.5302]},
+  {"n":"Hridaan Hospital & Pharmacy","t":"hospital","c":[23.09435,72.5469]},
+  {"n":"Hridaya Kunj","t":"attraction","c":[23.05992,72.58079]},
+  {"n":"Hrudhyam Commercial - NCON INFRA","t":"commercial","c":[23.17143,72.63569]},
+  {"n":"Hutheesing Jain Temple","t":"place_of_worship","c":[23.04083,72.58966]},
+  {"n":"Hyatt Ahmedabad (Vastrapore Lake)","t":"hotel","c":[23.03915,72.5305]},
+  {"n":"Hyatt Vastrapore Lake","t":"hotel","c":[23.03915,72.5305]},
+  {"n":"I - Chemical","t":"college","c":[23.10724,72.59499]},
+  {"n":"I Shree Health Club","t":"fitness_centre","c":[23.05994,72.53637]},
+  {"n":"ICD Khodiyar depot","t":"place","c":[23.16529,72.54932]},
+  {"n":"Ice factory","t":"drinking_water","c":[23.24013,72.50076]},
+  {"n":"Icici bank","t":"bank","c":[23.23957,72.50189]},
+  {"n":"ICICI Bank","t":"bank","c":[23.01882,72.55791]},
+  {"n":"ICICI Bank","t":"atm","c":[23.01765,72.47545]},
+  {"n":"ICICI Bank","t":"bank","c":[23.01892,72.55601]},
+  {"n":"IDBI Bank","t":"bank","c":[23.19661,72.6318]},
+  {"n":"IFFCO","t":"office","c":[23.2094,72.52667]},
+  {"n":"IIM","t":"bus_stop","c":[23.03463,72.53601]},
+  {"n":"IIT Gandhinagar","t":"college","c":[23.21276,72.68478]},
+  {"n":"IIT Gandhinagar","t":"college","c":[23.21482,72.68657]},
+  {"n":"IITGN Cricket Ground","t":"pitch","c":[23.21258,72.68874]},
+  {"n":"IITGN Gym","t":"fitness_centre","c":[23.21148,72.6888]},
+  {"n":"IITGN Volleyball Court","t":"pitch","c":[23.21175,72.6892]},
+  {"n":"Ijokha Hostel","t":"hostel","c":[23.20982,72.68495]},
+  {"n":"Ila Maternity Hospital - Gandhinagar","t":"hospital","c":[23.23189,72.65003]},
+  {"n":"iMaker infosoft","t":"residential","c":[23.21577,72.64895]},
+  {"n":"Imam Manzil - Khadi Weaving and Gramodhyog","t":"attraction","c":[23.06159,72.58033]},
+  {"n":"IMAX","t":"theatre","c":[23.07925,72.49781]},
+  {"n":"IMDC Dining Hall","t":"restaurant","c":[23.03345,72.53173]},
+  {"n":"In-Garden Cafe","t":"cafe","c":[23.01221,72.50622]},
+  {"n":"IN-SPACe","t":"commercial","c":[23.04341,72.4538]},
+  {"n":"Income Tax Office","t":"commercial","c":[23.03983,72.56988]},
+  {"n":"Inder Residency","t":"motel","c":[23.02215,72.56756]},
+  {"n":"India Post - Simandar City","t":"post_office","c":[23.18903,72.57586]},
+  {"n":"India Post, Darpan","t":"post_office","c":[23.04655,72.55279]},
+  {"n":"Indian Airforce VIP Lounge","t":"building","c":[23.0706,72.62076]},
+  {"n":"Indian Bank","t":"bank","c":[23.03232,72.51132]},
+  {"n":"Indian Bank","t":"bank","c":[23.00473,72.56457]},
+  {"n":"Indian Institute of Management Ahmedabad","t":"college","c":[23.03167,72.5352]},
+  {"n":"Indian Institute of Teacher Education","t":"school","c":[23.23695,72.63685]},
+  {"n":"Indian Institute of Teacher Education (IITE)","t":"office","c":[23.23695,72.63685]},
+  {"n":"Indian Oil","t":"fuel","c":[23.04745,72.5551]},
+  {"n":"Indian Oil","t":"fuel","c":[23.03965,72.59558]},
+  {"n":"Indian Oil","t":"fuel","c":[23.05751,72.55626]},
+  {"n":"Indian oil CNG n Petrol","t":"fuel","c":[23.02928,72.47503]},
+  {"n":"Indian Oil Fuel Tank","t":"building","c":[23.0676,72.61871]},
+  {"n":"Indian Oil Fuel Tank","t":"building","c":[23.06745,72.61889]},
+  {"n":"Indian Oil Petrol","t":"fuel","c":[23.25733,72.47806]},
+  {"n":"Indian Oil Petrol Pump","t":"fuel","c":[23.01954,72.52975]},
+  {"n":"Indian Red Cross Society Blood Bank, Ahmedabad","t":"blood_bank","c":[23.01232,72.55795]},
+  {"n":"Indira Women's Care and Multi Speciality Hospital","t":"hospital","c":[22.94809,72.59801]},
+  {"n":"Indoor Games","t":"sports_centre","c":[23.13566,72.55267]},
+  {"n":"Indoor Sports Complex IITGN","t":"commercial","c":[23.21169,72.68851]},
+  {"n":"Indraprasth Apartment","t":"apartments","c":[23.01115,72.51326]},
+  {"n":"Indraprasth Bungalows and Apartments","t":"apartments","c":[23.0108,72.53848]},
+  {"n":"IndraPrastha Appartment","t":"residential","c":[23.0903,72.55876]},
+  {"n":"Indraprastha Kadamb","t":"residential","c":[23.00673,72.50728]},
+  {"n":"Indroda","t":"residential","c":[23.19751,72.65646]},
+  {"n":"Indroda Broken Fort - K2","t":"attraction","c":[23.19878,72.65973]},
+  {"n":"Indroda Nature Park","t":"zoo","c":[23.1928,72.65053]},
+  {"n":"INDU MEDICARE","t":"hospital","c":[23.04519,72.46753]},
+  {"n":"Induben Khakhrawala","t":"convenience","c":[23.03258,72.56132]},
+  {"n":"Indus Hospital","t":"hospital","c":[23.09204,72.59111]},
+  {"n":"IndusInd Bank","t":"bank","c":[23.21591,72.64914]},
+  {"n":"Indusind Bank ATM","t":"atm","c":[23.07477,72.62352]},
+  {"n":"Indusland Bank","t":"bank","c":[22.99504,72.60228]},
+  {"n":"Infineon Infotech","t":"commercial","c":[23.04099,72.55876]},
+  {"n":"Infinity Food Court","t":"restaurant","c":[23.24714,72.74163]},
+  {"n":"Infinity Tower","t":"office","c":[23.01067,72.50564]},
+  {"n":"Infocity","t":"commercial","c":[23.19226,72.63971]},
+  {"n":"Infocity","t":"commercial","c":[23.19331,72.63461]},
+  {"n":"Infocity","t":"commercial","c":[23.19209,72.63972]},
+  {"n":"Infocity Club & Resort","t":"commercial","c":[23.19497,72.63611]},
+  {"n":"Infocus Diagnostics","t":"hospital","c":[23.0394,72.56268]},
+  {"n":"Information and Library Network Centre","t":"office","c":[23.18843,72.63325]},
+  {"n":"Information Sign","t":"information","c":[23.06057,72.5804]},
+  {"n":"INFOSENSE HOUSE","t":"office","c":[23.15966,72.64927]},
+  {"n":"inHungr","t":"food_court","c":[23.06304,72.65887]},
+  {"n":"Inspire Business Park","t":"office","c":[23.15011,72.54605]},
+  {"n":"Instittue of Advanced Reserach","t":"university","c":[23.14922,72.67021]},
+  {"n":"Institute For Plasma Research, IPR, Bhat","t":"college","c":[23.09814,72.62461]},
+  {"n":"Institute of Kidney Disease and Research Centre's Blood Bank","t":"blood_bank","c":[23.04999,72.60175]},
+  {"n":"Institute of Law (Block -L)","t":"office","c":[23.12759,72.54475]},
+  {"n":"Institute of Management (Block - M)","t":"office","c":[23.12898,72.5467]},
+  {"n":"Institute of Pharmacy(P-block)","t":"office","c":[23.1289,72.54778]},
+  {"n":"Institute of Science(S-block)","t":"office","c":[23.12811,72.54769]},
+  {"n":"Institute of Technology (Block A)","t":"college","c":[23.12903,72.5423]},
+  {"n":"Institute of Technology (Block B)","t":"college","c":[23.12771,72.54231]},
+  {"n":"Institute of Technology (Block C)","t":"college","c":[23.12904,72.54365]},
+  {"n":"Institute of Technology (Block D)","t":"college","c":[23.12771,72.54367]},
+  {"n":"Institute of Technology(PG-block)","t":"college","c":[23.12835,72.54213]},
+  {"n":"intec frp II unit","t":"building","c":[22.95825,72.63088]},
+  {"n":"International Guest House","t":"guest_house","c":[23.20912,72.66384]},
+  {"n":"International Management Development Center","t":"building","c":[23.03413,72.53188]},
+  {"n":"Interpretation Centre","t":"building","c":[23.04573,72.45466]},
+  {"n":"IOC","t":"fuel","c":[23.16145,72.69735]},
+  {"n":"IP School","t":"school","c":[23.106,72.57633]},
+  {"n":"IPR Guest House","t":"building","c":[23.09742,72.62756]},
+  {"n":"IPR Gym","t":"fitness_centre","c":[23.09744,72.62848]},
+  {"n":"Isanpur","t":"suburb","c":[22.98113,72.60129]},
+  {"n":"Isanpur","t":"bus_stop","c":[22.97622,72.60238]},
+  {"n":"Iscon Arcade","t":"commercial","c":[23.02839,72.55731]},
+  {"n":"Iscon Avenue","t":"commercial","c":[23.03529,72.56117]},
+  {"n":"Iscon Emporio","t":"mall","c":[23.02708,72.5246]},
+  {"n":"Iscon Ghantiya","t":"fast_food","c":[23.03984,72.52765]},
+  {"n":"Iscon Mega Mall","t":"mall","c":[23.03052,72.50711]},
+  {"n":"Iscon Platinum","t":"residential","c":[23.03106,72.47645]},
+  {"n":"Iscon ST bus stop","t":"bus_stop","c":[23.03156,72.5085]},
+  {"n":"Ishan Gynec Hospital","t":"hospital","c":[23.2369,72.49366]},
+  {"n":"Ishwarbhai patel garden","t":"park","c":[23.07219,72.57203]},
+  {"n":"Ishwarkrupa Emporium","t":"building","c":[23.00955,72.51564]},
+  {"n":"Iskcon Cross Road BRTS","t":"bus_station","c":[23.02715,72.50852]},
+  {"n":"Iskcon Garden","t":"park","c":[23.02877,72.5063]},
+  {"n":"ISKCON Mandir","t":"bus_stop","c":[23.02749,72.50495]},
+  {"n":"Iskcon Temple","t":"place_of_worship","c":[23.02837,72.50686]},
+  {"n":"ISRO, Ahmedabad","t":"bus_stop","c":[23.02769,72.51774]},
+  {"n":"IT Park","t":"place","c":[23.19349,72.62231]},
+  {"n":"ITI Astodia kalol","t":"commercial","c":[23.25278,72.51877]},
+  {"n":"ITI college","t":"college","c":[23.2372,72.64238]},
+  {"n":"ITI Gandhinagar","t":"office","c":[23.23816,72.64149]},
+  {"n":"Ivory Dental Care","t":"dentist","c":[23.24075,72.50016]},
+  {"n":"J - Chemical","t":"college","c":[23.10751,72.59531]},
+  {"n":"J J Hospital, Ahmedabad","t":"hospital","c":[23.07313,72.53684]},
+  {"n":"J K Dental Hospital","t":"dentist","c":[23.10085,72.5925]},
+  {"n":"J P farm","t":"residential","c":[23.06453,72.4708]},
+  {"n":"J.Chirag Surgical Hospital","t":"hospital","c":[23.04631,72.56241]},
+  {"n":"J.G. International School","t":"school","c":[23.06509,72.52613]},
+  {"n":"J.P. Commercial center","t":"commercial","c":[23.24071,72.50015]},
+  {"n":"Jadeshwar Van","t":"park","c":[23.01227,72.66236]},
+  {"n":"Jagannath Mandir, Temple","t":"place_of_worship","c":[23.01142,72.58108]},
+  {"n":"Jagatpur Lake","t":"place","c":[23.11443,72.54778]},
+  {"n":"Jagatpur Oxygen Park","t":"park","c":[23.11436,72.54771]},
+  {"n":"Jagdamba Sales Corporation","t":"electronics","c":[23.08576,72.63014]},
+  {"n":"Jagdish Chaat Pakodi Center","t":"fast_food","c":[23.0164,72.52437]},
+  {"n":"Jagdish Orthopadic Hospital","t":"hospital","c":[23.02098,72.54364]},
+  {"n":"Jagmohan Hospital, Ahmedabad","t":"hospital","c":[23.03831,72.56776]},
+  {"n":"Jahanvi Residency","t":"apartments","c":[22.98477,72.62905]},
+  {"n":"Jai Bajrang Bali Nursery","t":"garden","c":[23.05607,72.53707]},
+  {"n":"Jai Jalaram Parontha House","t":"restaurant","c":[23.02464,72.57148]},
+  {"n":"Jain Derasar","t":"place_of_worship","c":[23.21126,72.64075]},
+  {"n":"Jain Derasar","t":"place_of_worship","c":[23.08032,72.59226]},
+  {"n":"Jain Hospital","t":"hospital","c":[23.0521,72.59533]},
+  {"n":"Jain Hospital And Icu, Ahmedabad","t":"hospital","c":[23.04705,72.5333]},
+  {"n":"Jain Hospital and Icu, Jivraj Park","t":"hospital","c":[23.00583,72.53293]},
+  {"n":"Jain Hostel","t":"hostel","c":[23.03662,72.56017]},
+  {"n":"Jain Kutchi Bhavan","t":"building","c":[23.01644,72.56282]},
+  {"n":"Jain Nagar","t":"wine","c":[23.0886,72.58443]},
+  {"n":"Jain Society","t":"society","c":[23.01602,72.56342]},
+  {"n":"Jain Society","t":"society","c":[23.01673,72.56289]},
+  {"n":"Jain Temple","t":"place_of_worship","c":[23.03331,72.55998]},
+  {"n":"Jain Temple","t":"place_of_worship","c":[23.02119,72.55131]},
+  {"n":"Jainam Bunglows","t":"residential","c":[23.16315,72.65056]},
+  {"n":"Jainee Surgical Hospital","t":"hospital","c":[23.08033,72.56666]},
+  {"n":"Jaintilal Park BRTS","t":"bus_station","c":[23.02842,72.49101]},
+  {"n":"Jaju Plastic Surgery Center","t":"hospital","c":[23.04213,72.55927]},
+  {"n":"Jal Bhavan","t":"commercial","c":[23.02275,72.57018]},
+  {"n":"Jal Mandap","t":"park","c":[23.20746,72.68626]},
+  {"n":"Jal Mandap","t":"place","c":[23.21149,72.68415]},
+  {"n":"Jalandhar Sports","t":"building","c":[23.10888,72.59534]},
+  {"n":"Jalaram Hospital","t":"hospital","c":[23.21124,72.63659]},
+  {"n":"Jalaram Hospital, Ahmedabad","t":"hospital","c":[23.02779,72.52182]},
+  {"n":"Jalaram Mandir","t":"place_of_worship","c":[23.01803,72.56177]},
+  {"n":"Jalaram Parontha House","t":"deli","c":[23.04263,72.54932]},
+  {"n":"Jalaram Parotha house","t":"restaurant","c":[23.02849,72.47666]},
+  {"n":"Jalaram Parotha House","t":"hotel","c":[23.01783,72.56776]},
+  {"n":"Jaliyan Orthopaedic Hospital","t":"hospital","c":[23.02269,72.56973]},
+  {"n":"Jalsa Party Plot","t":"events_venue","c":[23.05535,72.51837]},
+  {"n":"Jalsabar Society","t":"society","c":[23.07875,72.59376]},
+  {"n":"Jama Masjid","t":"place_of_worship","c":[22.99339,72.50546]},
+  {"n":"Jama Masjid","t":"place_of_worship","c":[23.02383,72.58695]},
+  {"n":"Jamalpur","t":"suburb","c":[23.01392,72.58206]},
+  {"n":"Jamalpur","t":"community_centre","c":[23.00573,72.57407]},
+  {"n":"Jamalpur - sewing and computer class","t":"school","c":[23.00342,72.57368]},
+  {"n":"Jamalpur Darwaja","t":"attraction","c":[23.01243,72.58146]},
+  {"n":"Jamalpur Market","t":"marketplace","c":[23.0111,72.58015]},
+  {"n":"Jambavan Udhyan","t":"park","c":[23.01006,72.5403]},
+  {"n":"Jambudi Masjid","t":"place_of_worship","c":[23.01269,72.58444]},
+  {"n":"Jamiyatpura Swaminarayan Temple","t":"place_of_worship","c":[23.18146,72.56749]},
+  {"n":"Jamna Sagar Flat","t":"apartments","c":[23.07888,72.59175]},
+  {"n":"Jamyatpura","t":"place","c":[23.17604,72.55716]},
+  {"n":"Jamyatpura","t":"village","c":[23.17604,72.55716]},
+  {"n":"Janam Hospital","t":"hospital","c":[23.013,72.53045]},
+  {"n":"Janani Women and Children Hospital","t":"hospital","c":[22.96447,72.59053]},
+  {"n":"Jankalyan Hospital, Ahmedabad","t":"hospital","c":[23.00134,72.5905]},
+  {"n":"Jankalyan Janaseva Hospital","t":"hospital","c":[22.96341,72.59126]},
+  {"n":"JANKI POLY PLAST","t":"place_of_worship","c":[22.97383,72.59861]},
+  {"n":"Janta","t":"ice_cream","c":[23.04794,72.53373]},
+  {"n":"Janta Bakery","t":"bakery","c":[23.0367,72.57973]},
+  {"n":"JANTA ice cream","t":"fast_food","c":[23.21841,72.51519]},
+  {"n":"Janta Nagar (Parshwanath Nagar)","t":"bus_stop","c":[23.10713,72.58564]},
+  {"n":"Jantanagar -Ramol","t":"suburb","c":[23.00802,72.63033]},
+  {"n":"Janvi Farm","t":"place","c":[23.16035,72.64552]},
+  {"n":"Jariwala Women's Hospital","t":"hospital","c":[23.05472,72.59643]},
+  {"n":"Jarmarwala Hospital","t":"hospital","c":[23.01993,72.54588]},
+  {"n":"Jashodanagar Char Rasta","t":"bus_stop","c":[22.98387,72.624]},
+  {"n":"Jaspur","t":"place","c":[23.15406,72.51985]},
+  {"n":"Jaspur","t":"village","c":[23.15406,72.51985]},
+  {"n":"Jassi De Parathe","t":"restaurant","c":[23.01236,72.51103]},
+  {"n":"Jasuben Pizza","t":"fast_food","c":[23.02068,72.55408]},
+  {"n":"Jatan Children Hospital","t":"hospital","c":[23.01903,72.59335]},
+  {"n":"Jatan Children Hospital, Ahmedabad","t":"hospital","c":[23.06646,72.56281]},
+  {"n":"Jawahar Children Hospital, Gandhinagar","t":"hospital","c":[23.24031,72.50047]},
+  {"n":"Jawahar Chowk","t":"bus_stop","c":[22.99514,72.6051]},
+  {"n":"Jawed Habib Hair Studio","t":"hairdresser","c":[23.03985,72.50765]},
+  {"n":"Jawed Habib Hair Studio","t":"hairdresser","c":[23.04657,72.53116]},
+  {"n":"Jay bhavani vadapav","t":"fast_food","c":[23.25291,72.48368]},
+  {"n":"Jay Mataji Fast Food","t":"fast_food","c":[23.03713,72.5291]},
+  {"n":"Jay Orthopaedic Hospital","t":"hospital","c":[23.0521,72.60024]},
+  {"n":"Jay Orthopedic Hospital","t":"hospital","c":[23.02691,72.58721]},
+  {"n":"Jay Prasuti Gruh and Nursing Home","t":"clinic","c":[23.02829,72.47785]},
+  {"n":"Jay Shah","t":"place","c":[23.05685,72.52877]},
+  {"n":"Jay Somnath High School","t":"office","c":[22.9963,72.62048]},
+  {"n":"Jay Umiya Hospital","t":"hospital","c":[23.07289,72.55908]},
+  {"n":"Jay Visat Eminence","t":"apartments","c":[23.11925,72.56567]},
+  {"n":"Jay Watches & Co.","t":"watches","c":[22.99714,72.60818]},
+  {"n":"JAY WELLNESS CENTRE","t":"fitness_centre","c":[22.96833,72.60707]},
+  {"n":"Jaydeep Hospital, Ahmedabad","t":"hospital","c":[23.04742,72.55056]},
+  {"n":"Jayotindra Dave Muncipal Library","t":"library","c":[23.04331,72.58016]},
+  {"n":"Jayshri Medical Hospital","t":"hospital","c":[23.00488,72.63672]},
+  {"n":"JBR arcade","t":"commercial","c":[23.07403,72.51129]},
+  {"n":"JBR Residency","t":"apartments","c":[23.07393,72.51135]},
+  {"n":"JBR Residency Garden","t":"park","c":[23.07385,72.51122]},
+  {"n":"JD Nagarwala Police Sports Centre","t":"sports_centre","c":[23.05515,72.58818]},
+  {"n":"Jeel Children Hospital And Neonatal and Vaccination Center","t":"hospital","c":[23.05493,72.60082]},
+  {"n":"Jeet Tours & Travel","t":"travel_agency","c":[23.02643,72.60016]},
+  {"n":"Jeevan Dhara Hospital","t":"hospital","c":[23.02799,72.49084]},
+  {"n":"Jeevan Hospital","t":"hospital","c":[23.20883,72.64369]},
+  {"n":"Jeevandeep Hospital, Sardanagar","t":"hospital","c":[23.08567,72.63355]},
+  {"n":"Jeevandeep Hospital, Shashibaug","t":"hospital","c":[23.04941,72.59068]},
+  {"n":"Jenshiv Hospital - Physician","t":"hospital","c":[23.11374,72.54415]},
+  {"n":"Jethabhai Parmar Garden","t":"park","c":[23.04898,72.60093]},
+  {"n":"Jethabhai Parmar Garden Fountain","t":"fountain","c":[23.04911,72.60095]},
+  {"n":"Jhanvi Fracture and Orthopaedic Hospital","t":"hospital","c":[22.98807,72.60531]},
+  {"n":"Jigisha Nursing Home","t":"clinic","c":[23.06577,72.56698]},
+  {"n":"Jitendra B Modi","t":"place","c":[23.01715,72.52551]},
+  {"n":"Jivansudha Heart and Medical Hospital","t":"hospital","c":[23.0487,72.60599]},
+  {"n":"Jivkorbhai Lallubhai High School","t":"school","c":[22.99878,72.60265]},
+  {"n":"Jivraj Mehta Hospital","t":"hospital","c":[23.00828,72.54341]},
+  {"n":"Jivraj Mehta Hospital","t":"hospital","c":[23.00858,72.54325]},
+  {"n":"Jivraj park","t":"suburb","c":[23.00633,72.53652]},
+  {"n":"Jivraj Park","t":"train_station","c":[23.0055,72.53349]},
+  {"n":"JK MEDIRISE Disposable Medical Devices","t":"supermarket","c":[23.03389,72.5108]},
+  {"n":"JMC House","t":"apartments","c":[23.01892,72.55602]},
+  {"n":"Jodhpur","t":"suburb","c":[23.01693,72.52043]},
+  {"n":"Jodhpur Gym","t":"fitness_centre","c":[23.01496,72.50991]},
+  {"n":"Jodhpur swimming","t":"swimming_pool","c":[23.01481,72.51]},
+  {"n":"Jogeshwari Society","t":"bus_stop","c":[23.00051,72.63563]},
+  {"n":"Joggers Park","t":"park","c":[23.16195,72.6503]},
+  {"n":"Jogni mataji mandir","t":"place_of_worship","c":[23.25038,72.48575]},
+  {"n":"Joitiba General Hospital, Ahmedabad","t":"hospital","c":[22.97862,72.61188]},
+  {"n":"Josh chemical","t":"attraction","c":[23.10066,72.6827]},
+  {"n":"JRK FASHION","t":"fashion_accessories","c":[23.05644,72.54048]},
+  {"n":"Juhapura","t":"locality","c":[23.00563,72.5231]},
+  {"n":"Juhapura","t":"residential","c":[23.00419,72.52857]},
+  {"n":"Juice Centre","t":"fast_food","c":[23.18849,72.62707]},
+  {"n":"Jumma Masjid","t":"place_of_worship","c":[23.22783,72.66415]},
+  {"n":"Juna Koba","t":"stop","c":[23.14196,72.63863]},
+  {"n":"Juna Koba","t":"place","c":[23.14193,72.63855]},
+  {"n":"Juna Sachivalaya","t":"stop","c":[23.22891,72.65941]},
+  {"n":"Juna Sachivalaya","t":"place","c":[23.22893,72.65942]},
+  {"n":"Jurqia Hostel","t":"hostel","c":[23.20983,72.68555]},
+  {"n":"Just Chill Cafe","t":"fast_food","c":[23.21068,72.68454]},
+  {"n":"Just Dial","t":"apartments","c":[23.02571,72.55393]},
+  {"n":"Jyoti Eye Care Hospital","t":"hospital","c":[22.98316,72.60282]},
+  {"n":"Jyoti Eye Hospital- Phaco Laser Centre","t":"hospital","c":[23.01218,72.559]},
+  {"n":"Jyoti fiber glass work","t":"car_parts","c":[22.99637,72.63782]},
+  {"n":"Jyoti fibre glass","t":"artwork","c":[22.99619,72.63772]},
+  {"n":"Jyoti Maternity Hospital","t":"hospital","c":[23.02219,72.53852]},
+  {"n":"K - IC","t":"college","c":[23.10718,72.59564]},
+  {"n":"K ++","t":"cafe","c":[23.18861,72.62691]},
+  {"n":"K k shastri","t":"college","c":[23.00397,72.61679]},
+  {"n":"K R Raval School","t":"school","c":[23.07909,72.567]},
+  {"n":"K R SONS","t":"jewelry","c":[23.02602,72.52355]},
+  {"n":"K. S. School of Business Management and Computer Application","t":"college","c":[23.03647,72.54805]},
+  {"n":"K.G.N. Chinese Fry Centre","t":"restaurant","c":[23.0198,72.58386]},
+  {"n":"K.ka.shastri infirmation center","t":"information","c":[23.00938,72.54831]},
+  {"n":"Kabaddi ground","t":"pitch","c":[23.15411,72.66925]},
+  {"n":"Kabadi market","t":"marketplace","c":[22.98301,72.58369]},
+  {"n":"Kabhi B Bakery","t":"building","c":[23.07409,72.6226]},
+  {"n":"Kabir Restaurant","t":"restaurant","c":[23.07956,72.66907]},
+  {"n":"Kadam Maternity Home and Sonography Clinic","t":"clinic","c":[23.00617,72.59593]},
+  {"n":"Kadamb villas","t":"bungalow","c":[23.1077,72.64301]},
+  {"n":"Kadambari Society","t":"bus_stop","c":[23.00609,72.53105]},
+  {"n":"Kahaani Sports Academy","t":"pitch","c":[22.99794,72.51539]},
+  {"n":"Kahaani Sports Academy","t":"pitch","c":[22.99373,72.48948]},
+  {"n":"Kailash Kunj","t":"society","c":[23.10491,72.6674]},
+  {"n":"Kailash Raj","t":"apartments","c":[23.08096,72.64732]},
+  {"n":"Kailash Tower","t":"apartments","c":[23.0403,72.56072]},
+  {"n":"Kaivanya Building","t":"commercial","c":[23.02114,72.5551]},
+  {"n":"Kaizen Hospital","t":"hospital","c":[23.04698,72.54368]},
+  {"n":"Kaka Bhajipav","t":"hotel","c":[23.00371,72.63795]},
+  {"n":"Kaka fast food","t":"fast_food","c":[23.11039,72.67488]},
+  {"n":"Kaka fastfood","t":"fast_food","c":[23.11041,72.6748]},
+  {"n":"kAKA Ni Bhaji pav","t":"fast_food","c":[23.11102,72.67193]},
+  {"n":"Kaka ni bhajipav","t":"fast_food","c":[23.11134,72.67189]},
+  {"n":"Kaka's Shop","t":"general","c":[23.18852,72.62703]},
+  {"n":"Kakadiya Hospital","t":"hospital","c":[23.04011,72.63029]},
+  {"n":"Kakandi Bhavan","t":"dormitory","c":[23.12592,72.613]},
+  {"n":"Kalapi nagar","t":"society","c":[23.05066,72.61763]},
+  {"n":"Kalapurnam","t":"commercial","c":[23.03368,72.56089]},
+  {"n":"Kalasagar Flat","t":"apartments","c":[23.02722,72.52541]},
+  {"n":"Kalasagar Heights","t":"apartments","c":[23.09393,72.55806]},
+  {"n":"Kalasagar Mall","t":"supermarket","c":[23.06637,72.53169]},
+  {"n":"Kalatirth Tower","t":"commercial","c":[23.09934,72.5948]},
+  {"n":"Kali Cultural Garden","t":"park","c":[23.10736,72.57444]},
+  {"n":"Kali Road","t":"station","c":[23.09809,72.57809]},
+  {"n":"Kali Road","t":"place","c":[23.09809,72.57809]},
+  {"n":"Kalol","t":"place","c":[23.24522,72.49662]},
+  {"n":"Kalol -Ambica bus stop","t":"bus_stop","c":[23.23932,72.49138]},
+  {"n":"Kalol \"A' cabin","t":"level_crossing","c":[23.24015,72.50547]},
+  {"n":"Kalol Junction","t":"station","c":[23.24367,72.50336]},
+  {"n":"Kalol Nagarpalika Park","t":"park","c":[23.24391,72.49086]},
+  {"n":"Kalol police station","t":"police","c":[23.23215,72.50398]},
+  {"n":"Kalp Children Hospital","t":"hospital","c":[23.2152,72.64215]},
+  {"n":"Kalpana Maternity and Nursing Home, Ahmedabad","t":"clinic","c":[23.06365,72.53109]},
+  {"n":"Kalpataru Filling Station","t":"fuel","c":[23.23311,72.66944]},
+  {"n":"Kalptaru Hospital","t":"hospital","c":[23.04936,72.59451]},
+  {"n":"Kalpyan Pushti Haveli","t":"place_of_worship","c":[23.03843,72.53066]},
+  {"n":"Kalrav Children Hospital, Ahmedabad","t":"hospital","c":[23.0502,72.5375]},
+  {"n":"Kalrav Children Hospital, Gandhinagar","t":"hospital","c":[23.23218,72.65396]},
+  {"n":"Kalrav Maternity Hospital and Sonography Centre","t":"hospital","c":[23.04053,72.65839]},
+  {"n":"Kalrav Nenotal And Children Hospital","t":"hospital","c":[23.039,72.63658]},
+  {"n":"Kalrav Villa","t":"park","c":[23.08374,72.44493]},
+  {"n":"Kalupur Commercial Co-operative Bank","t":"bank","c":[23.04533,72.55178]},
+  {"n":"Kalupur Cooperative Commercial BANK","t":"bank","c":[23.12821,72.54396]},
+  {"n":"kalupur Police Station","t":"police","c":[23.02807,72.59385]},
+  {"n":"Kalupur Railway Station","t":"stop","c":[23.02469,72.60309]},
+  {"n":"Kalyani Nursing Home and Sonography Clinic","t":"clinic","c":[23.10221,72.57139]},
+  {"n":"Kamal Hospital","t":"hospital","c":[23.05969,72.61811]},
+  {"n":"Kamal Hospital, Ahmedabad","t":"hospital","c":[22.99471,72.61198]},
+  {"n":"Kamal Kund","t":"place","c":[23.21609,72.66684]},
+  {"n":"KAMAL STEEL","t":"office","c":[22.97587,72.63705]},
+  {"n":"Kamdhenu Ayurvedic Stores","t":"herbalist","c":[23.03229,72.46944]},
+  {"n":"Kameshwar College Of Education","t":"school","c":[23.01139,72.51199]},
+  {"n":"Kameshwar Park Society","t":"society","c":[22.98205,72.61084]},
+  {"n":"Kameshwar School","t":"school","c":[23.02822,72.52713]},
+  {"n":"Kamkho Patola Rajkotwala","t":"clothes","c":[23.02452,72.5313]},
+  {"n":"Kamla Cafe","t":"restaurant","c":[23.04424,72.51756]},
+  {"n":"Kanam Party Plot","t":"commercial","c":[23.18125,72.62974]},
+  {"n":"Kanam Residecy 2","t":"residential","c":[23.18054,72.62935]},
+  {"n":"Kanam Residency 1","t":"apartments","c":[23.18018,72.63042]},
+  {"n":"Kanan Maternity and Nursing Home","t":"clinic","c":[22.99775,72.60911]},
+  {"n":"Kanchi Orthopaedic Hospital","t":"hospital","c":[23.01095,72.54657]},
+  {"n":"Kanishka Dental Care","t":"dentist","c":[22.98724,72.60309]},
+  {"n":"Kankaria","t":"suburb","c":[23.00176,72.59409]},
+  {"n":"Kankaria East","t":"stop","c":[23.01545,72.60694]},
+  {"n":"Kankaria Football Ground","t":"park","c":[23.00684,72.59693]},
+  {"n":"Kankaria Lake","t":"bus_stop","c":[23.00318,72.59902]},
+  {"n":"Kankaria Lake - Public Park","t":"attraction","c":[23.00635,72.60144]},
+  {"n":"Kankaria Municipal Swimming Pool","t":"swimming_pool","c":[23.00286,72.60039]},
+  {"n":"Kankaria Railway Shed","t":"place","c":[23.01126,72.60352]},
+  {"n":"Kankaria Telephone exchange","t":"bus_station","c":[23.00243,72.59284]},
+  {"n":"Kankaria Zoo","t":"zoo","c":[23.00854,72.60242]},
+  {"n":"Kankaria Zoo","t":"zoo","c":[23.00816,72.60388]},
+  {"n":"Kankariya","t":"yard","c":[23.00956,72.60689]},
+  {"n":"Kanoria Hospital And Research Centre, Gandhinagar","t":"hospital","c":[23.09938,72.62856]},
+  {"n":"Kansar Garden Restaurant","t":"restaurant","c":[23.17519,72.62839]},
+  {"n":"Kapileswar Appartment","t":"residential","c":[23.24239,72.49637]},
+  {"n":"Kapileswar Mahadev","t":"place_of_worship","c":[23.2426,72.49048]},
+  {"n":"Karanj Bhag","t":"park","c":[23.02424,72.58227]},
+  {"n":"Karanj Police Station","t":"police","c":[23.03065,72.58413]},
+  {"n":"Karanj Police Station","t":"police","c":[23.02451,72.58204]},
+  {"n":"Karmachari Nagar","t":"society","c":[23.065,72.53907]},
+  {"n":"Karmachari Shiksan Tirth","t":"school","c":[23.06493,72.54158]},
+  {"n":"Karmayogi Bhavan","t":"office","c":[23.21366,72.65344]},
+  {"n":"Karmayogi Bhavan Block 1","t":"place","c":[23.21405,72.65298]},
+  {"n":"Karmayogi Bhavan Block-2","t":"place","c":[23.21342,72.65402]},
+  {"n":"Karnavati Club","t":"sports_centre","c":[23.02009,72.50346]},
+  {"n":"Karnavati Hospital Pvt. Ltd.","t":"hospital","c":[23.0217,72.57252]},
+  {"n":"Karnavati School of Dentistry","t":"office","c":[23.20299,72.58444]},
+  {"n":"Karnavati Super Speciality Hospital","t":"hospital","c":[23.06047,72.63981]},
+  {"n":"Karnavati University","t":"university","c":[23.2023,72.58361]},
+  {"n":"Karnavati University North Extension","t":"university","c":[23.20684,72.5825]},
+  {"n":"Karnvanath Mahadev, Shiv Temple","t":"place_of_worship","c":[23.04705,72.54982]},
+  {"n":"KARTAVYA PETROLEUM","t":"fuel","c":[23.2693,72.75534]},
+  {"n":"Kashi Vishwanath Mandir","t":"place_of_worship","c":[22.9947,72.61517]},
+  {"n":"Kashi-Vishvanath Temple","t":"place_of_worship","c":[23.08272,72.56568]},
+  {"n":"Kashiba General Hospital","t":"hospital","c":[22.95329,72.61589]},
+  {"n":"Kashiram Textiles","t":"bus_stop","c":[22.97687,72.58678]},
+  {"n":"Kashmira Building","t":"building","c":[23.0353,72.56044]},
+  {"n":"Kasturbhai Lalbhai Management Development Center","t":"building","c":[23.03085,72.53838]},
+  {"n":"kasturi nagar Iffco","t":"attraction","c":[23.18852,72.55634]},
+  {"n":"Kathiyawadi","t":"restaurant","c":[23.05812,72.67198]},
+  {"n":"Kavi Ramanlal Vasantlal Desai Muncipal Library","t":"library","c":[23.02569,72.64411]},
+  {"n":"Kavit Urosurgical Hospital","t":"hospital","c":[23.03964,72.56594]},
+  {"n":"KB ROYAL","t":"stationery","c":[23.12053,72.57179]},
+  {"n":"KD Blossom","t":"hospital","c":[23.13547,72.54156]},
+  {"n":"KD Hospital","t":"hospital","c":[23.13527,72.5414]},
+  {"n":"Keastox","t":"office","c":[23.07921,72.50135]},
+  {"n":"Kelika Badminton Academy","t":"pitch","c":[23.05687,72.47446]},
+  {"n":"Ken's Koffee Plus Plus","t":"cafe","c":[23.19643,72.63281]},
+  {"n":"Kendriya Nirman Sadan Central PWD","t":"office","c":[23.21197,72.65149]},
+  {"n":"Kendriya Vidyala Sabarmati","t":"school","c":[23.10065,72.58151]},
+  {"n":"Kendriya Vidyalaya Sabarmati","t":"school","c":[23.10099,72.5819]},
+  {"n":"Kendriya Vidyalaya SAC","t":"school","c":[23.03707,72.53373]},
+  {"n":"Kendriya Vidyalaya, Shahibaug","t":"school","c":[23.05158,72.58887]},
+  {"n":"Kendriya Vihar, Bopal","t":"society","c":[23.02169,72.4748]},
+  {"n":"Kenzer","t":"commercial","c":[23.03417,72.5611]},
+  {"n":"Kerala Store","t":"general","c":[23.04037,72.52728]},
+  {"n":"Keshar Kadam","t":"place","c":[23.05811,72.50479]},
+  {"n":"Kesharbhavani Medical Store","t":"pharmacy","c":[23.08553,72.56438]},
+  {"n":"Keshav Bungalows","t":"bungalow","c":[23.11286,72.66106]},
+  {"n":"Keshavam Eye Clinic","t":"clinic","c":[23.23293,72.65915]},
+  {"n":"Keshavbaug Party Plot","t":"events_venue","c":[23.02886,72.53089]},
+  {"n":"Keshvam Heights","t":"apartments","c":[23.12047,72.55695]},
+  {"n":"Kettl Cafe Sarkhej-Sanand Rd.","t":"cafe","c":[22.98762,72.44767]},
+  {"n":"KFC","t":"fast_food","c":[23.02164,72.55705]},
+  {"n":"KFC","t":"fast_food","c":[23.07216,72.61974]},
+  {"n":"Khadia","t":"suburb","c":[23.02139,72.58929]},
+  {"n":"Khamasa Parsi Agiyari","t":"place_of_worship","c":[23.02129,72.58474]},
+  {"n":"Khan Chishti masijd","t":"place_of_worship","c":[23.06015,72.58814]},
+  {"n":"Khan Jahan masijd","t":"place_of_worship","c":[23.01277,72.57802]},
+  {"n":"Khan Plaza","t":"commercial","c":[22.99535,72.58852]},
+  {"n":"Khana Clinic","t":"clinic","c":[22.95259,72.60238]},
+  {"n":"Khandwala Orthopeadic Hospital and Skin Clinic","t":"clinic","c":[23.02219,72.54568]},
+  {"n":"Khara Fracture and Orthopaedic Hospital","t":"hospital","c":[23.0827,72.58871]},
+  {"n":"Kheteswar Medical Educational and Research Centre Hospital","t":"hospital","c":[23.04718,72.56543]},
+  {"n":"Khetlaapa Tea Shop","t":"cafe","c":[23.19319,72.61488]},
+  {"n":"Khodiyar Junction","t":"station","c":[23.15592,72.5483]},
+  {"n":"Khodiyar Junction","t":"place","c":[23.15592,72.5483]},
+  {"n":"Khodiyar Maa Temple","t":"place_of_worship","c":[23.05152,72.60319]},
+  {"n":"Khodiyar Nagar","t":"society","c":[23.06384,72.54307]},
+  {"n":"Khodiyar Temple","t":"place_of_worship","c":[23.24348,72.49144]},
+  {"n":"Khodiyar Temple","t":"place_of_worship","c":[23.07657,72.57767]},
+  {"n":"Khodiyar Temple, New Ranip","t":"place_of_worship","c":[23.09259,72.56645]},
+  {"n":"Khokho/Kabaddi","t":"pitch","c":[23.00875,72.57137]},
+  {"n":"Khokhra","t":"suburb","c":[23.00084,72.61863]},
+  {"n":"Khokhra Municipal Garden","t":"garden","c":[23.00069,72.61975]},
+  {"n":"Khokhra Police Station","t":"police","c":[23.00166,72.61969]},
+  {"n":"Khoraj","t":"place","c":[23.14908,72.55444]},
+  {"n":"Khoraj","t":"hamlet","c":[23.14908,72.55444]},
+  {"n":"Khoraj Lake","t":"place","c":[23.15191,72.55503]},
+  {"n":"Khoraj Lake Garden","t":"park","c":[23.13719,72.55115]},
+  {"n":"Khush Eye Hospital","t":"hospital","c":[23.01863,72.55845]},
+  {"n":"Khushi Advertising","t":"office","c":[23.06649,72.5212]},
+  {"n":"Khushi Parlour","t":"kiosk","c":[23.16636,72.58032]},
+  {"n":"Kidney And Urology Hospital","t":"hospital","c":[23.04923,72.53343]},
+  {"n":"Kidney Hospital","t":"hospital","c":[23.04949,72.60749]},
+  {"n":"Kidny hospital, asarwa","t":"hospital","c":[23.04941,72.60749]},
+  {"n":"Killol Children Hospital","t":"hospital","c":[23.05203,72.56417]},
+  {"n":"Kilu ENT Hospital","t":"hospital","c":[22.99701,72.60637]},
+  {"n":"Kindergarten","t":"residential","c":[23.01984,72.54948]},
+  {"n":"Kirenben Maternity And Nursing Home","t":"clinic","c":[23.02251,72.51179]},
+  {"n":"Kirti Executive Lounge","t":"hotel","c":[23.02702,72.60115]},
+  {"n":"Kirtistambh","t":"place","c":[23.12472,72.61325]},
+  {"n":"Kishan Petroleum","t":"fuel","c":[23.17482,72.62717]},
+  {"n":"Kitchen","t":"restaurant","c":[23.01595,72.56697]},
+  {"n":"Kitchen & Dining Complex","t":"kitchen","c":[23.03146,72.5347]},
+  {"n":"KK Shah Jarodwala Science College","t":"college","c":[22.99872,72.60303]},
+  {"n":"KMC","t":"university","c":[23.18687,72.63151]},
+  {"n":"Knowlegde Consortium of Gujarat","t":"college","c":[23.03261,72.5436]},
+  {"n":"Koba Circle","t":"stop","c":[23.13226,72.63103]},
+  {"n":"Koba Circle","t":"place","c":[23.13226,72.63105]},
+  {"n":"Koba Gam","t":"train_station","c":[23.14761,72.64391]},
+  {"n":"Koba Gam","t":"place","c":[23.14761,72.64391]},
+  {"n":"Kochrab","t":"suburb","c":[23.01553,72.56892]},
+  {"n":"Kochrab Ashram","t":"museum","c":[23.01577,72.56672]},
+  {"n":"Kochrab Satyagraha Ashram","t":"attraction","c":[23.01589,72.56675]},
+  {"n":"Kolat","t":"place","c":[22.95485,72.42111]},
+  {"n":"Kolvada","t":"station","c":[23.27121,72.61217]},
+  {"n":"Kolvada","t":"place","c":[23.27121,72.61217]},
+  {"n":"Kotak Mahindra Bank","t":"bank","c":[23.03311,72.55998]},
+  {"n":"Kotak Mahindra Bank","t":"bank","c":[23.03848,72.56926]},
+  {"n":"Kotarpur","t":"place","c":[23.09629,72.65144]},
+  {"n":"Koteshwar","t":"place","c":[23.09689,72.61357]},
+  {"n":"Koteshwar","t":"village","c":[23.09689,72.61357]},
+  {"n":"Koteshwar Mahadev Temple / Mandir","t":"place_of_worship","c":[23.09455,72.6119]},
+  {"n":"Koteshwar Road","t":"stop","c":[23.1031,72.60215]},
+  {"n":"Koteshwar Road","t":"place","c":[23.10314,72.60213]},
+  {"n":"Koteshwar Village","t":"residential","c":[23.09626,72.6134]},
+  {"n":"Kothari Hospital Maternity and IUI Centre","t":"hospital","c":[23.08556,72.63054]},
+  {"n":"Kothari Hospital, Ahmedabad","t":"hospital","c":[23.08556,72.63054]},
+  {"n":"Kothari Onco Surgical Hospital","t":"hospital","c":[22.99619,72.60386]},
+  {"n":"Kothawala flats","t":"apartments","c":[23.01954,72.56788]},
+  {"n":"KP Courtyard","t":"residential","c":[22.98007,72.45148]},
+  {"n":"KP Villas","t":"bungalow","c":[22.98187,72.45345]},
+  {"n":"Kreations Hair & Beauty Studio","t":"hairdresser","c":[23.185,72.63]},
+  {"n":"Kripal Pg Homes","t":"apartments","c":[23.0434,72.51191]},
+  {"n":"Krishana Hospital, Gandhinagar","t":"hospital","c":[23.22193,72.72876]},
+  {"n":"Krishna Cold Drinks","t":"beverages","c":[23.04013,72.57959]},
+  {"n":"Krishna General Hospital","t":"hospital","c":[22.93826,72.61483]},
+  {"n":"Krishna Hospital","t":"hospital","c":[23.04023,72.57771]},
+  {"n":"Krishna Hospital","t":"hospital","c":[23.24082,72.49434]},
+  {"n":"Krishna Hospital and ICCU","t":"hospital","c":[23.06721,72.56319]},
+  {"n":"Krishna Maternity and Nursing Home","t":"hospital","c":[23.04508,72.5816]},
+  {"n":"Krishna Maternity Nursing Home","t":"clinic","c":[23.02865,72.47806]},
+  {"n":"Krishna Nagar Bus Statiom","t":"bus_station","c":[23.0771,72.65581]},
+  {"n":"Krishna Shalby Hospital","t":"hospital","c":[23.02393,72.44147]},
+  {"n":"Krishna Skin Clinic kalol","t":"clinic","c":[23.24112,72.5026]},
+  {"n":"Krishnakunj Society","t":"society","c":[23.02729,72.56467]},
+  {"n":"Krishnanagar bus stop","t":"bus_stop","c":[23.06008,72.64369]},
+  {"n":"Kroma Multispeciality Dental Clinic and Implant Centre","t":"dentist","c":[23.17945,72.63413]},
+  {"n":"Krunal","t":"residential","c":[23.02335,72.56917]},
+  {"n":"Krupa","t":"park","c":[22.9881,72.63484]},
+  {"n":"Krupa General Store","t":"supermarket","c":[23.21055,72.68548]},
+  {"n":"Krupanidhi Hospital","t":"hospital","c":[23.0153,72.56388]},
+  {"n":"Krushnakunj complex","t":"commercial","c":[23.18433,72.63501]},
+  {"n":"Kruti Orthopedic Hospital","t":"hospital","c":[23.04642,72.57095]},
+  {"n":"Kshatrtiyakund Bhavan","t":"dormitory","c":[23.12598,72.61356]},
+  {"n":"Kuber nagar Main bazar","t":"commercial","c":[23.07343,72.64159]},
+  {"n":"Kuber Residency","t":"apartments","c":[23.08769,72.49282]},
+  {"n":"Kubernagar garden","t":"park","c":[23.07508,72.642]},
+  {"n":"Kubernagar Main market - sindhi market","t":"supermarket","c":[23.07318,72.64144]},
+  {"n":"Kudasan","t":"suburb","c":[23.17044,72.62343]},
+  {"n":"Kuldeep Maternity and Surgical Hospital","t":"hospital","c":[23.24395,72.50451]},
+  {"n":"Kumud Heart Hospital and Medical Nursing Home, Ahmedabad","t":"hospital","c":[23.06062,72.5579]},
+  {"n":"Kunal Medical Hospital, Ahmedabad","t":"hospital","c":[22.99825,72.62506]},
+  {"n":"Kunvarji Finstock Pvt Ltd","t":"office","c":[22.99378,72.49885]},
+  {"n":"Kunvarji Realty Advisors","t":"office","c":[22.99379,72.49863]},
+  {"n":"Kushabhau Thakre Community Hall","t":"townhall","c":[22.98983,72.63608]},
+  {"n":"Kushi Women Hospital","t":"hospital","c":[23.00027,72.60819]},
+  {"n":"Kuvar Ba General Hospital","t":"hospital","c":[23.01149,72.6491]},
+  {"n":"KV No.1 Principal Home","t":"building","c":[23.23692,72.66567]},
+  {"n":"KV No.1 Teachers Quarters","t":"building","c":[23.23744,72.66536]},
+  {"n":"KV No.1 Teachers Staff Quarters","t":"building","c":[23.23722,72.66577]},
+  {"n":"KV No.1 Teachers Staff Quarters","t":"building","c":[23.2373,72.66515]},
+  {"n":"Kyzeel Hostel","t":"hostel","c":[23.20917,72.68555]},
+  {"n":"L - Electrical","t":"college","c":[23.10691,72.59527]},
+  {"n":"L Colony","t":"society","c":[23.02487,72.54616]},
+  {"n":"L P Hardware","t":"building","c":[23.02618,72.48245]},
+  {"n":"L. G. Hospital Blood Bank","t":"blood_bank","c":[22.99956,72.60505]},
+  {"n":"La Foret French class","t":"commercial","c":[23.0233,72.51891]},
+  {"n":"La Habitat","t":"residential","c":[23.06024,72.51006]},
+  {"n":"La Milano Pizzeria Prahladnagar","t":"restaurant","c":[23.01162,72.50522]},
+  {"n":"La Milano Pizzeria.","t":"restaurant","c":[23.10338,72.59583]},
+  {"n":"La Pino's Pizza.","t":"restaurant","c":[23.10348,72.59619]},
+  {"n":"Lab Building","t":"university","c":[23.18702,72.62799]},
+  {"n":"Lad Society","t":"society","c":[23.03682,72.52119]},
+  {"n":"Lad Society Common Plot","t":"society","c":[23.03683,72.52123]},
+  {"n":"Ladies & Gents Tailors","t":"building","c":[23.03535,72.52735]},
+  {"n":"Lady Care Womens Hospital Child Care","t":"hospital","c":[23.05384,72.54769]},
+  {"n":"Lakme Academy CG Road","t":"office","c":[23.0346,72.56026]},
+  {"n":"Lakulish Yoga University","t":"university","c":[23.1269,72.53896]},
+  {"n":"Lal Darwaja AMTS Bus Stop","t":"bus_station","c":[23.02457,72.57843]},
+  {"n":"Lal Darwaja Public Swimming Pool","t":"swimming_pool","c":[23.02417,72.57754]},
+  {"n":"Lal Minar","t":"place","c":[23.2132,72.68392]},
+  {"n":"Lala LAjpat marg","t":"bus_stop","c":[22.99799,72.61042]},
+  {"n":"Lalbhai Dalpatbhai Museum","t":"museum","c":[23.03317,72.5499]},
+  {"n":"Lalita Govind Udyan","t":"park","c":[23.12902,72.55348]},
+  {"n":"Lallubhai Gordhanbhai Municipal General Hospital","t":"hospital","c":[22.9994,72.60466]},
+  {"n":"Lambha","t":"place","c":[22.93177,72.57494]},
+  {"n":"Lambha Mandir","t":"place_of_worship","c":[22.94135,72.57981]},
+  {"n":"Lambha Skin Hospital","t":"hospital","c":[22.93391,72.57606]},
+  {"n":"Lapkaman","t":"suburb","c":[23.13146,72.49832]},
+  {"n":"Lapkaman","t":"village","c":[23.12874,72.49809]},
+  {"n":"Lapkaman Lake","t":"place","c":[23.13151,72.49851]},
+  {"n":"Lav Kush Nursery","t":"garden_centre","c":[23.02589,72.48876]},
+  {"n":"Lavanya Clinic","t":"clinic","c":[22.99289,72.60313]},
+  {"n":"Lavanya Society","t":"society","c":[23.00696,72.54401]},
+  {"n":"Lavingia Orthopedic Hospital","t":"hospital","c":[22.99228,72.60592]},
+  {"n":"Law Canteen(F2)","t":"restaurant","c":[23.12711,72.54505]},
+  {"n":"Law Garden","t":"park","c":[23.02645,72.56096]},
+  {"n":"Law Office of Kamalesh J Vora, Advocate","t":"office","c":[23.04674,72.5485]},
+  {"n":"Lawn Tennis Court","t":"pitch","c":[23.21062,72.68614]},
+  {"n":"Lawyers | Rajnikant Joshi, Pratixa Joshi","t":"office","c":[23.25013,72.50597]},
+  {"n":"Laxman Bajaj House -Mama","t":"locality","c":[23.07317,72.64038]},
+  {"n":"Laxmi Bakery","t":"bakery","c":[23.23136,72.66476]},
+  {"n":"Laxmi Bakery","t":"bakery","c":[23.1884,72.6267]},
+  {"n":"Laxmi Ganthia Rath","t":"restaurant","c":[23.02876,72.47657]},
+  {"n":"Laxmi Gokul","t":"building","c":[22.99781,72.55968]},
+  {"n":"Laxmi Heart and Medical Hospital","t":"hospital","c":[23.02831,72.47755]},
+  {"n":"LD College of Arts","t":"college","c":[23.03467,72.53804]},
+  {"n":"LD college of Engineering","t":"university","c":[23.03313,72.54612]},
+  {"n":"LD Engineering College","t":"platform","c":[23.03496,72.54888]},
+  {"n":"Le Jardin","t":"apartments","c":[23.02464,72.55854]},
+  {"n":"Lecture Theatre 1","t":"university","c":[23.18639,72.62849]},
+  {"n":"Lecture Theatre 2","t":"university","c":[23.18647,72.62879]},
+  {"n":"Lecture Theatre 3","t":"university","c":[23.18659,72.62887]},
+  {"n":"Leela Sandwich","t":"fast_food","c":[23.04079,72.52751]},
+  {"n":"Leelapur Bharot Community Ground","t":"community_centre","c":[23.14682,72.51324]},
+  {"n":"Leena","t":"building","c":[22.99775,72.55996]},
+  {"n":"Lekawada","t":"village","c":[23.26348,72.6942]},
+  {"n":"Lekhaag Hostel","t":"hostel","c":[23.20931,72.68492]},
+  {"n":"Lekhadia Hospital","t":"hospital","c":[23.00422,72.55576]},
+  {"n":"Leo Packers and Movers Ahmedabad","t":"building","c":[23.00426,72.53388]},
+  {"n":"LH Volleybal Ground","t":"pitch","c":[23.05975,72.50875]},
+  {"n":"Liberty","t":"building","c":[22.99819,72.5602]},
+  {"n":"Liberty Showroom","t":"shoes","c":[23.03685,72.56102]},
+  {"n":"LIC bimanagar","t":"office","c":[23.02349,72.53543]},
+  {"n":"Life Apollo Hospitals","t":"hospital","c":[23.1926,72.63855]},
+  {"n":"Life Care Clinic","t":"clinic","c":[22.94933,72.62388]},
+  {"n":"Life Care Clinic","t":"clinic","c":[22.98775,72.56735]},
+  {"n":"Life Care Hospital","t":"hospital","c":[23.03241,72.45959]},
+  {"n":"Life Care Institute Of Medical Sciences Research Hospital","t":"hospital","c":[23.04745,72.56164]},
+  {"n":"Life Science Park","t":"park","c":[23.0796,72.49479]},
+  {"n":"Lifecare Emergency Centre","t":"hospital","c":[23.03332,72.57899]},
+  {"n":"Lifeline Hospital","t":"hospital","c":[23.24643,72.49715]},
+  {"n":"Lilamani Corporate Heights","t":"office","c":[23.0622,72.57124]},
+  {"n":"Lilamani flats","t":"apartments","c":[23.08768,72.62292]},
+  {"n":"Lilanagar","t":"bus_stop","c":[23.03698,72.64005]},
+  {"n":"Lilavati Lalbhai Library","t":"library","c":[23.03722,72.55]},
+  {"n":"Limbaj temple","t":"place_of_worship","c":[23.18419,72.66266]},
+  {"n":"Line 3: GIFT City-GNLU: 5.416 km","t":"subway","c":[23.15515,72.68651]},
+  {"n":"Line 3: GNLU–GIFT City: 5.416 km","t":"subway","c":[23.15516,72.68645]},
+  {"n":"Lion Sharad Mehta Garden","t":"park","c":[23.04498,72.54734]},
+  {"n":"Lion's Nagar Primary School","t":"prep_school","c":[23.25063,72.51062]},
+  {"n":"Lions Karnavati Shantaben Vishnubhai Patel Eye Hospital","t":"hospital","c":[23.12258,72.50457]},
+  {"n":"Liren Advertising","t":"commercial","c":[23.03956,72.56048]},
+  {"n":"Little Flower","t":"hospital","c":[23.0461,72.53303]},
+  {"n":"Little Flower Neonatal and Pediatric Super Speciality Hospital","t":"hospital","c":[22.99365,72.60732]},
+  {"n":"Little Italy","t":"restaurant","c":[23.03241,72.50822]},
+  {"n":"Livewell Pain & Spine Hospital","t":"hospital","c":[23.04563,72.54208]},
+  {"n":"LM Referral Hospital","t":"hospital","c":[23.01895,72.5974]},
+  {"n":"Localizer Hut","t":"place","c":[23.064,72.61943]},
+  {"n":"Localizer Hut","t":"building","c":[23.06401,72.61944]},
+  {"n":"Locker Room","t":"building","c":[23.01136,72.57091]},
+  {"n":"Logieagle Private Limited","t":"office","c":[23.18483,72.62303]},
+  {"n":"Login","t":"tea","c":[23.04257,72.54972]},
+  {"n":"Login","t":"tea","c":[23.04253,72.5503]},
+  {"n":"Logo Wall","t":"attraction","c":[23.01089,72.56922]},
+  {"n":"Lokhandwala Complex","t":"commercial","c":[22.99338,72.57767]},
+  {"n":"Lokhandwala General Hospital","t":"hospital","c":[23.0347,72.59518]},
+  {"n":"Lokmanya Tilak Garden (Victoria Garden)","t":"park","c":[23.02115,72.57906]},
+  {"n":"Lokmanya Tilak Statue","t":"artwork","c":[23.02165,72.57938]},
+  {"n":"Loko by House of Makeba","t":"cafe","c":[23.06059,72.50009]},
+  {"n":"Loko by House of Makeba","t":"cafe","c":[23.03281,72.55684]},
+  {"n":"Lollo Rosso, Shantigram","t":"restaurant","c":[23.16482,72.53837]},
+  {"n":"Long Life Hospital, Ahmedabad","t":"hospital","c":[23.01304,72.56379]},
+  {"n":"Lotus Multispeciality Hospital","t":"hospital","c":[23.10445,72.60256]},
+  {"n":"Lotus Pond","t":"place","c":[23.18858,72.62889]},
+  {"n":"Lotus School","t":"school","c":[23.0184,72.52235]},
+  {"n":"Louis Kahn Plaza","t":"events_venue","c":[23.03192,72.53568]},
+  {"n":"Loving Community","t":"community_centre","c":[22.99949,72.64421]},
+  {"n":"LP Hutheesing Visual Art Center","t":"arts_centre","c":[23.03723,72.54964]},
+  {"n":"LT Parking","t":"parking","c":[23.18595,72.62879]},
+  {"n":"Lucky Tea Center","t":"fast_food","c":[23.24562,72.49784]},
+  {"n":"Lucky Tea Shop","t":"fast_food","c":[23.02756,72.58112]},
+  {"n":"Lulu Mall Ahmedabad","t":"place","c":[23.12367,72.59965]},
+  {"n":"M - Mechanical","t":"college","c":[23.10816,72.59471]},
+  {"n":"M B Patel Gyanjyot High School","t":"school","c":[23.0703,72.54605]},
+  {"n":"M G Farm & Party Plot","t":"events_venue","c":[23.0171,72.52341]},
+  {"n":"M K Secondary & M K Higher Secondary School","t":"school","c":[23.02636,72.5589]},
+  {"n":"M&P IP Protectors","t":"office","c":[23.02896,72.56965]},
+  {"n":"Maa Maternity and Nursing Home","t":"clinic","c":[23.24076,72.49364]},
+  {"n":"MAAC Studio","t":"studio","c":[23.0337,72.56084]},
+  {"n":"Madan Gopal ni Haveli","t":"building","c":[23.02088,72.59217]},
+  {"n":"Madhav","t":"building","c":[22.99919,72.55997]},
+  {"n":"Madhav Raj Bunglows","t":"residential","c":[22.9996,72.67058]},
+  {"n":"Madhav Smruti Municipal Park","t":"park","c":[23.05024,72.55729]},
+  {"n":"Madhavbaug Clinic","t":"clinic","c":[23.00011,72.60323]},
+  {"n":"Madhavdeep appartment","t":"building","c":[23.01047,72.52314]},
+  {"n":"Madhupura","t":"suburb","c":[23.04335,72.59079]},
+  {"n":"Madhupura Market","t":"marketplace","c":[23.04761,72.58871]},
+  {"n":"Madhuram Surgical Hospital","t":"hospital","c":[23.03287,72.62841]},
+  {"n":"Madhuvan Green Party Plot, Nikol","t":"park","c":[23.05891,72.6719]},
+  {"n":"Madhuvan Nursery","t":"garden_centre","c":[23.12991,72.68281]},
+  {"n":"Madhuvan society","t":"society","c":[23.24013,72.5001]},
+  {"n":"Magan Niwas","t":"place","c":[23.06047,72.58143]},
+  {"n":"Maganpura Police Chowki","t":"police","c":[23.08052,72.57857]},
+  {"n":"Magnate Lavish","t":"residential","c":[23.14497,72.53339]},
+  {"n":"Magson Fresh and Frozen","t":"confectionery","c":[23.10947,72.59141]},
+  {"n":"Maha Gujarat Blood Bank","t":"blood_bank","c":[22.99754,72.60243]},
+  {"n":"Mahadev Eye Care","t":"clinic","c":[23.0652,72.64261]},
+  {"n":"Mahadev Temple","t":"place_of_worship","c":[22.98536,72.63211]},
+  {"n":"Mahadev Temple","t":"place_of_worship","c":[22.9831,72.62481]},
+  {"n":"Mahajan Book Store","t":"place","c":[23.12847,72.54391]},
+  {"n":"Mahakali","t":"supermarket","c":[23.01674,72.46997]},
+  {"n":"Mahakali Mataji Temple","t":"place_of_worship","c":[23.26575,72.64224]},
+  {"n":"Mahalaxmi General and Eye Hospital","t":"hospital","c":[23.23982,72.49906]},
+  {"n":"Mahalaxmi Maternity Nursing Home and Sonography Center","t":"clinic","c":[23.08042,72.53551]},
+  {"n":"Mahalaxmi Physiocare","t":"clinic","c":[23.24039,72.49443]},
+  {"n":"Mahapragnaji Bridge Approach","t":"bus_stop","c":[23.05288,72.59522]},
+  {"n":"MAHARAJ Food Corner","t":"fast_food","c":[23.08394,72.58922]},
+  {"n":"Maharashtra Bhavan","t":"community_centre","c":[23.23542,72.66617]},
+  {"n":"Mahasagar travels ltd","t":"travel_agency","c":[23.02562,72.52527]},
+  {"n":"Mahatma Gandhi statue","t":"artwork","c":[23.06027,72.58099]},
+  {"n":"Mahatma Mandir","t":"station","c":[23.23394,72.63387]},
+  {"n":"Mahatma Mandir","t":"place_of_worship","c":[23.23232,72.6314]},
+  {"n":"Mahatma Mandir Convention and Exhibition Centre","t":"community_centre","c":[23.23128,72.63425]},
+  {"n":"Mahavir","t":"fast_food","c":[23.21055,72.685]},
+  {"n":"Mahavir Clinic & Nursing Home","t":"clinic","c":[23.10592,72.56969]},
+  {"n":"MAHAVIR KIRANA STORE","t":"grocery","c":[23.01507,72.56733]},
+  {"n":"Mahavir Motors","t":"building","c":[23.02618,72.48261]},
+  {"n":"Mahavirpuram","t":"building","c":[23.15173,72.65287]},
+  {"n":"Mahendrakumar Sampatlal Shah","t":"residential","c":[23.04979,72.59854]},
+  {"n":"Maheshwari Children Hospital","t":"hospital","c":[23.04035,72.5795]},
+  {"n":"Maheshwari kirana and parlour","t":"supermarket","c":[23.19729,72.61696]},
+  {"n":"Mahi Surgical Hospital","t":"hospital","c":[23.21937,72.7262]},
+  {"n":"Mahi Surgical Hospital","t":"hospital","c":[23.22415,72.72995]},
+  {"n":"Mahila Police station West","t":"police","c":[23.02918,72.54141]},
+  {"n":"Mahin Lifecare Services Pvt.Ltd","t":"hospital","c":[22.99316,72.52565]},
+  {"n":"Mahindra pickup showroom","t":"car","c":[23.25237,72.4844]},
+  {"n":"Mahlaxmi papad","t":"supermarket","c":[23.07398,72.64162]},
+  {"n":"Mahudara","t":"village","c":[23.24232,72.74823]},
+  {"n":"Maintenance Office","t":"office","c":[23.18411,72.57262]},
+  {"n":"Majmudar common plot","t":"park","c":[23.06547,72.63421]},
+  {"n":"Makarba","t":"suburb","c":[22.99634,72.50431]},
+  {"n":"Makeba Ventures LLP","t":"place","c":[23.10154,72.50961]},
+  {"n":"Malabar County 1","t":"building","c":[23.12335,72.54787]},
+  {"n":"Malabar county 2","t":"residential","c":[23.128,72.54887]},
+  {"n":"Malabar Exotica","t":"residential","c":[23.12893,72.55201]},
+  {"n":"Malav Lake","t":"park","c":[23.00687,72.53967]},
+  {"n":"Malav Talav","t":"park","c":[23.00687,72.53967]},
+  {"n":"Malaviya Cricket Ground","t":"pitch","c":[23.10304,72.58879]},
+  {"n":"Mamata Hospital","t":"hospital","c":[22.98451,72.49893]},
+  {"n":"Mamta Children Hospital, Ahmedabad","t":"hospital","c":[23.02399,72.53137]},
+  {"n":"Mamta Children Hospital, Gandhinagar","t":"hospital","c":[23.24489,72.64935]},
+  {"n":"Mamta Farm & Party Plot","t":"events_venue","c":[23.14262,72.53973]},
+  {"n":"Mamta Hospital","t":"hospital","c":[22.98098,72.50119]},
+  {"n":"Mamta Maternity Home","t":"hospital","c":[23.0235,72.59462]},
+  {"n":"Management Mess","t":"food_court","c":[23.12701,72.5456]},
+  {"n":"Management Parking","t":"parking","c":[23.13008,72.54683]},
+  {"n":"Manamiya Hava tower","t":"commercial","c":[23.02957,72.59502]},
+  {"n":"Manas complex","t":"commercial","c":[23.02566,72.52516]},
+  {"n":"Manas Complex","t":"commercial","c":[23.02547,72.52509]},
+  {"n":"Manav Mandir","t":"place_of_worship","c":[23.04622,72.53967]},
+  {"n":"Manegbaug","t":"park","c":[23.01146,72.55051]},
+  {"n":"Manek Baug","t":"bus_stop","c":[23.01831,72.54405]},
+  {"n":"Manek Baug Community Centre","t":"building","c":[23.0177,72.54371]},
+  {"n":"Manek Baug Water Tower","t":"commercial","c":[23.01575,72.54301]},
+  {"n":"Manek Chowk","t":"place","c":[23.02318,72.58895]},
+  {"n":"Maneklal Jethalal Library","t":"library","c":[23.02329,72.57069]},
+  {"n":"Maneklal Jethalal Public Library","t":"library","c":[22.99159,72.60734]},
+  {"n":"Manel Chowk","t":"quarter","c":[23.02318,72.58895]},
+  {"n":"Mangalam Flats Society","t":"society","c":[23.03156,72.6344]},
+  {"n":"Mangalam Global Enterprise Limited","t":"commercial","c":[23.03356,72.56608]},
+  {"n":"Mangaldas Ni Haveli","t":"restaurant","c":[23.02273,72.59209]},
+  {"n":"Mangaltirth Tower","t":"commercial","c":[23.00994,72.5479]},
+  {"n":"Mangaltirth Tower A-Wing","t":"commercial","c":[23.00999,72.54797]},
+  {"n":"Mangalya Vatika Party Plot","t":"events_venue","c":[23.01341,72.52053]},
+  {"n":"Mangeet Medical Nursing Home and Heart Care","t":"clinic","c":[23.01875,72.55422]},
+  {"n":"Mango Plus Cinema","t":"cinema","c":[23.06364,72.67739]},
+  {"n":"Manhar Doodh Ghar","t":"bakery","c":[23.03858,72.57982]},
+  {"n":"Maniar Hospital","t":"hospital","c":[23.03289,72.5553]},
+  {"n":"Manikarnikeshwar Mahadev Temple","t":"place_of_worship","c":[22.99784,72.6074]},
+  {"n":"Maninagar","t":"station","c":[22.99866,72.6114]},
+  {"n":"Maninagar","t":"suburb","c":[22.99771,72.60672]},
+  {"n":"Maninagar","t":"bus_stop","c":[22.99724,72.60643]},
+  {"n":"Maninagar","t":"place","c":[22.99866,72.6114]},
+  {"n":"Maninagar Bus stop","t":"bus_station","c":[22.99746,72.62596]},
+  {"n":"Maninagar Cross Road","t":"bus_stop","c":[22.99724,72.60643]},
+  {"n":"Maninagar Cross Roads","t":"place","c":[22.9973,72.60819]},
+  {"n":"Maninagar Dental Hospital and Implant Centre","t":"dentist","c":[22.99743,72.60509]},
+  {"n":"Maninagar East","t":"suburb","c":[22.99935,72.61372]},
+  {"n":"Maninagar Police Station","t":"police","c":[22.99845,72.60233]},
+  {"n":"Maninagar Railway Station","t":"bus_station","c":[22.9987,72.61094]},
+  {"n":"Maninagar Railway stop","t":"bus_stop","c":[22.99779,72.61131]},
+  {"n":"Maninagar Taluka","t":"place","c":[22.99255,72.60383]},
+  {"n":"Maninagr Railway Station","t":"bus_stop","c":[22.99781,72.61139]},
+  {"n":"Manipur Government School","t":"school","c":[23.03329,72.42941]},
+  {"n":"Manipur Greens","t":"society","c":[23.03293,72.42594]},
+  {"n":"Manish Eye Hospital - Ahmedabad","t":"hospital","c":[23.00211,72.55056]},
+  {"n":"Manki children store","t":"clothes","c":[23.05104,72.64428]},
+  {"n":"Manmandir","t":"clothes","c":[23.02692,72.55734]},
+  {"n":"Mann Hospital","t":"hospital","c":[23.21519,72.64113]},
+  {"n":"Manorama Garden","t":"garden","c":[23.08965,72.63944]},
+  {"n":"Manoramya Children Hospital and Neonatal Centre","t":"hospital","c":[22.99563,72.60391]},
+  {"n":"Manshi Multispeciality Hospital","t":"hospital","c":[23.06706,72.56216]},
+  {"n":"Mansi BAPS Swaminarayan Temple","t":"place_of_worship","c":[23.03282,72.52536]},
+  {"n":"Mantra - The Luxurious Spa™ Gandhinagar","t":"massage","c":[23.18206,72.62868]},
+  {"n":"Mar Gregorios Orthodox Church","t":"place_of_worship","c":[23.20654,72.62939]},
+  {"n":"Maradia Plaza","t":"commercial","c":[23.02635,72.55735]},
+  {"n":"Marengo CIMS Hospital","t":"hospital","c":[23.07003,72.5174]},
+  {"n":"Marichi Public Park","t":"park","c":[23.02144,72.52771]},
+  {"n":"Marigold Farm","t":"events_venue","c":[22.98951,72.47287]},
+  {"n":"Market","t":"supermarket","c":[23.0408,72.52568]},
+  {"n":"Marshall","t":"hotel","c":[23.03003,72.5993]},
+  {"n":"Maru Guajart","t":"building","c":[23.01046,72.52538]},
+  {"n":"Maruti Electric","t":"electrical","c":[23.0319,72.46965]},
+  {"n":"Maruti Hardware & Plywood","t":"hardware","c":[23.00691,72.45634]},
+  {"n":"Maruti Hospital Gynecologist","t":"hospital","c":[23.24092,72.50002]},
+  {"n":"Maruti Orthopedic Hospital, Nava Vadaj","t":"hospital","c":[23.06742,72.56111]},
+  {"n":"Maruti plaza","t":"commercial","c":[23.05107,72.64366]},
+  {"n":"Maruti Suzuki Arena (Starline Cars)","t":"building","c":[23.10813,72.5337]},
+  {"n":"Maruti Suzuki NEXA","t":"car","c":[23.01227,72.50346]},
+  {"n":"Marutidham","t":"place_of_worship","c":[23.13704,72.54209]},
+  {"n":"Maryam Hospital","t":"hospital","c":[22.9815,72.58886]},
+  {"n":"Masjid e Bahare Shariat","t":"place_of_worship","c":[22.99231,72.57656]},
+  {"n":"Masjid e Khatimul Ambiya","t":"place_of_worship","c":[22.97956,72.57594]},
+  {"n":"Master Crest","t":"commercial","c":[23.03907,72.56233]},
+  {"n":"Master Wada Paav","t":"kiosk","c":[23.02609,72.54404]},
+  {"n":"Material testing lab CEPT","t":"school","c":[23.03738,72.55093]},
+  {"n":"Mathuresh Society","t":"society","c":[23.25035,72.50642]},
+  {"n":"Matoshree Hospital, Ahmedabad","t":"hospital","c":[23.00068,72.54654]},
+  {"n":"Matru Chhaya Hospital","t":"hospital","c":[22.95414,72.61225]},
+  {"n":"Matru Hospital, Ahmedabad","t":"hospital","c":[23.03021,72.62293]},
+  {"n":"Matruchhaya Children Hospital","t":"hospital","c":[23.05842,72.5595]},
+  {"n":"Matrupooja Eye Hospital","t":"hospital","c":[22.97458,72.60241]},
+  {"n":"Matter Energy","t":"office","c":[23.16814,72.55133]},
+  {"n":"Matulya ENT Clinic","t":"clinic","c":[23.02005,72.52982]},
+  {"n":"Maulik Villa Row House","t":"bungalow","c":[23.01622,72.5232]},
+  {"n":"Maurya Nursery","t":"garden_centre","c":[23.11336,72.58727]},
+  {"n":"Max Fashion","t":"clothes","c":[23.01397,72.55997]},
+  {"n":"Max Fashion","t":"clothes","c":[23.02687,72.51015]},
+  {"n":"May flower Hospital","t":"hospital","c":[23.04558,72.54191]},
+  {"n":"May Flower Womens Hospital Pvt. Ltd.","t":"hospital","c":[23.04558,72.54191]},
+  {"n":"Maya CINEMA -CLOSED","t":"cinema","c":[23.08106,72.64152]},
+  {"n":"Maya Maternity Hospital","t":"hospital","c":[22.99493,72.60752]},
+  {"n":"Mayflower Women's Hospital","t":"hospital","c":[23.04567,72.54145]},
+  {"n":"Mayur","t":"building","c":[22.99805,72.5604]},
+  {"n":"Mayuransh elanza","t":"commercial","c":[23.01301,72.53004]},
+  {"n":"McDonald's","t":"fast_food","c":[23.03176,72.57019]},
+  {"n":"McDonald's","t":"fast_food","c":[23.04238,72.54865]},
+  {"n":"McDonald's","t":"fast_food","c":[23.02442,72.50733]},
+  {"n":"McDonald's","t":"restaurant","c":[23.01421,72.59738]},
+  {"n":"McDonald's","t":"fast_food","c":[23.02214,72.55675]},
+  {"n":"McDonald's","t":"fast_food","c":[23.02586,72.47624]},
+  {"n":"McDonald's","t":"fast_food","c":[23.01237,72.51112]},
+  {"n":"McDonald's","t":"fast_food","c":[23.19251,72.61642]},
+  {"n":"MD masala","t":"fast_food","c":[23.2412,72.48759]},
+  {"n":"Meat Market","t":"marketplace","c":[23.02477,72.58342]},
+  {"n":"Mechanical workshop","t":"university","c":[23.15484,72.66626]},
+  {"n":"Medical Center, IITGN","t":"pharmacy","c":[23.21169,72.68653]},
+  {"n":"Mediclaim Hospital","t":"hospital","c":[22.96466,72.59344]},
+  {"n":"Medicure Hospital","t":"hospital","c":[22.97048,72.59312]},
+  {"n":"Medilink Hospital, Ahmedabad","t":"hospital","c":[23.01739,72.53044]},
+  {"n":"Medilink Medical Store","t":"pharmacy","c":[23.01721,72.53039]},
+  {"n":"Meditation Ground","t":"pitch","c":[23.01986,72.55599]},
+  {"n":"Medra","t":"halt","c":[23.12865,72.70452]},
+  {"n":"Megh Malhar complex","t":"commercial","c":[23.21567,72.64877]},
+  {"n":"Meghaninagar","t":"bus_stop","c":[23.05946,72.61803]},
+  {"n":"Meghaninagar","t":"suburb","c":[23.05564,72.61564]},
+  {"n":"Meghaninagar Char Rasta","t":"bus_stop","c":[23.05444,72.61801]},
+  {"n":"Meher Villa","t":"bungalow","c":[23.01125,72.59705]},
+  {"n":"Mehmdabad - Khokhra","t":"suburb","c":[23.00016,72.61577]},
+  {"n":"Mehta Hospital, Siddhachal","t":"hospital","c":[23.04763,72.52589]},
+  {"n":"Mehul","t":"hotel","c":[23.02671,72.58195]},
+  {"n":"Memco Circle","t":"square","c":[23.06481,72.64298]},
+  {"n":"Memnagar","t":"suburb","c":[23.0517,72.53517]},
+  {"n":"Memnagar","t":"bus_stop","c":[23.04555,72.54242]},
+  {"n":"Memnagar Fire Station","t":"fire_station","c":[23.04551,72.551]},
+  {"n":"Memnagar Lake","t":"place","c":[23.04943,72.54218]},
+  {"n":"Memnagar Park","t":"park","c":[23.04946,72.54248]},
+  {"n":"Memnagar Water Tank","t":"place","c":[23.04515,72.55052]},
+  {"n":"Memon Ent Hospital","t":"hospital","c":[23.02723,72.58614]},
+  {"n":"Mercedes Benz Service Center","t":"car_repair","c":[23.02617,72.47955]},
+  {"n":"Mercedes-Benz","t":"car","c":[23.01953,72.55816]},
+  {"n":"Merudham","t":"place_of_worship","c":[23.12188,72.61625]},
+  {"n":"Metalia Hospital and ICCU, Diamond Market","t":"hospital","c":[23.03618,72.62979]},
+  {"n":"Metropole","t":"hotel","c":[23.02669,72.58193]},
+  {"n":"Metropolis Healthcare Ltd","t":"place","c":[23.17948,72.63358]},
+  {"n":"MG Hostel and PG Accommodation","t":"hotel","c":[23.22194,72.50373]},
+  {"n":"MG Science Canteen","t":"cafe","c":[23.03475,72.55142]},
+  {"n":"MG Science College","t":"college","c":[23.03529,72.55173]},
+  {"n":"Micro Machine Tools","t":"supermarket","c":[23.02064,72.67256]},
+  {"n":"Mid town Park","t":"park","c":[23.16487,72.53819]},
+  {"n":"Mil Kamdar society","t":"society","c":[23.23903,72.49812]},
+  {"n":"Milan Orthopaedic and Fracture Hospital","t":"hospital","c":[23.04622,72.53387]},
+  {"n":"MILESTONE","t":"building","c":[23.04808,72.52724]},
+  {"n":"Military Hospital","t":"hospital","c":[23.05891,72.60189]},
+  {"n":"Military Hospital Blood Bank, Ahmedabad","t":"blood_bank","c":[23.05712,72.61202]},
+  {"n":"Minal Infertility Clinic and Nursing Home","t":"hospital","c":[23.05195,72.5608]},
+  {"n":"Mini kankriya","t":"attraction","c":[23.07592,72.65776]},
+  {"n":"Mini Library (Hostel Area)","t":"library","c":[23.21034,72.68447]},
+  {"n":"Mini Treehouse","t":"artwork","c":[23.03175,72.50678]},
+  {"n":"Minip Madhukar Patel","t":"place","c":[23.06441,72.52837]},
+  {"n":"Miniso","t":"variety_store","c":[23.03251,72.55974]},
+  {"n":"Mint Academy for Hair - Beauty - Makeup","t":"office","c":[23.03458,72.56028]},
+  {"n":"Mirror Lake","t":"place","c":[23.20782,72.68567]},
+  {"n":"Mission Fit India","t":"fitness_centre","c":[22.96884,72.60676]},
+  {"n":"MISTRY & SHAH LLP","t":"office","c":[23.02234,72.5374]},
+  {"n":"MIthai & More","t":"confectionery","c":[23.01586,72.46845]},
+  {"n":"Mithakhali Stavya Hospital","t":"hospital","c":[22.99695,72.60166]},
+  {"n":"Mithila Society","t":"society","c":[23.01456,72.54343]},
+  {"n":"Mocha","t":"cafe","c":[23.03183,72.5113]},
+  {"n":"Modi Eye Care","t":"clinic","c":[23.05784,72.5498]},
+  {"n":"Mohamad Ahle Hadish","t":"place","c":[22.97964,72.57315]},
+  {"n":"Moinuddin Chisti Mosque","t":"place_of_worship","c":[23.0602,72.58834]},
+  {"n":"Moksha Residency","t":"apartments","c":[23.00235,72.54216]},
+  {"n":"Momai maa Temple","t":"place_of_worship","c":[23.18374,72.66223]},
+  {"n":"Mondeal Square","t":"office","c":[23.01231,72.50346]},
+  {"n":"Mondeal Square Block A","t":"office","c":[23.01214,72.50365]},
+  {"n":"Mondeal Square Block B","t":"office","c":[23.01231,72.50338]},
+  {"n":"Monginis","t":"pastry","c":[22.98375,72.60246]},
+  {"n":"Monginis Cake shop","t":"restaurant","c":[23.10894,72.59128]},
+  {"n":"Monte Carlo Exclusive Showroom","t":"clothes","c":[23.03992,72.53146]},
+  {"n":"Monte Carlo Exclusive Showroom","t":"clothes","c":[23.02004,72.55787]},
+  {"n":"Monte Carlo Exclusive Showroom","t":"clothes","c":[23.10282,72.59517]},
+  {"n":"Monte Carlo Showroom","t":"clothes","c":[23.01172,72.50842]},
+  {"n":"Monte Carlo Warehouse","t":"wholesale","c":[23.03517,72.55406]},
+  {"n":"Moraiya","t":"station","c":[22.93065,72.4408]},
+  {"n":"Morarji Desai Park","t":"park","c":[23.06149,72.58255]},
+  {"n":"Morden Dry Cleaners","t":"dry_cleaning","c":[23.01884,72.5545]},
+  {"n":"Mota Chiloda","t":"town","c":[23.22668,72.73046]},
+  {"n":"Mota chiloda police station","t":"police","c":[23.22781,72.73022]},
+  {"n":"Motera Stadium","t":"stop","c":[23.09679,72.59667]},
+  {"n":"Motera Stadium","t":"place","c":[23.09666,72.59661]},
+  {"n":"Mother Dairy","t":"dairy","c":[23.03553,72.51543]},
+  {"n":"Mother Nature","t":"garden_centre","c":[23.05506,72.55469]},
+  {"n":"Mother Teresa Square","t":"square","c":[23.02263,72.58196]},
+  {"n":"Mother's Maternity and Nursing Home","t":"hospital","c":[23.05269,72.54918]},
+  {"n":"Motherhood Womens and Child Care Hospital","t":"hospital","c":[23.07453,72.51251]},
+  {"n":"Moti Nagar society","t":"society","c":[23.23735,72.49863]},
+  {"n":"Moti Nagar society","t":"society","c":[23.23725,72.49943]},
+  {"n":"Mottotech industries","t":"attraction","c":[22.96866,72.6513]},
+  {"n":"Mount Carmel High School","t":"office","c":[23.22718,72.66511]},
+  {"n":"Mount Carmel School, Khanpur","t":"school","c":[23.03293,72.57663]},
+  {"n":"Moweb Technologies","t":"building","c":[23.03725,72.56091]},
+  {"n":"Mrs. Manekba Study Hall","t":"food_court","c":[23.02017,72.55075]},
+  {"n":"Mrugesh Graphic Designer","t":"building","c":[23.03491,72.43165]},
+  {"n":"Mt. Carmel School","t":"school","c":[23.03512,72.56806]},
+  {"n":"Mughli Bibi's Tomb","t":"attraction","c":[23.02375,72.58911]},
+  {"n":"Mukesh Industries","t":"bus_stop","c":[22.97401,72.59531]},
+  {"n":"Mukesh Provisional Store","t":"convenience","c":[22.98245,72.60331]},
+  {"n":"Mukhwaas","t":"kiosk","c":[23.02412,72.58712]},
+  {"n":"Mukta A2 Cinemas","t":"cinema","c":[23.02638,72.50979]},
+  {"n":"Mukti Dham","t":"crematorium","c":[23.24688,72.67947]},
+  {"n":"Mukund Eye Hospital","t":"hospital","c":[23.21572,72.6491]},
+  {"n":"Mumatpura","t":"suburb","c":[23.01849,72.49545]},
+  {"n":"Mumtaz Hospital","t":"hospital","c":[22.99662,72.57859]},
+  {"n":"Munciapl Prasuti Hospital","t":"hospital","c":[23.0376,72.57988]},
+  {"n":"muncipal parsuti Hospital","t":"hospital","c":[23.03763,72.57988]},
+  {"n":"Municipal Corporation Office","t":"bus_stop","c":[23.01979,72.58604]},
+  {"n":"Municipal Garden","t":"park","c":[23.07896,72.5675]},
+  {"n":"Municipal Market","t":"commercial","c":[23.03438,72.56119]},
+  {"n":"Municipal Park","t":"park","c":[23.0542,72.56208]},
+  {"n":"Municipal School","t":"school","c":[23.01554,72.55911]},
+  {"n":"Municipality School","t":"school","c":[23.08091,72.59245]},
+  {"n":"Munsipal Hospital","t":"hospital","c":[23.00917,72.58588]},
+  {"n":"Murlidhar","t":"beverages","c":[23.01398,72.52965]},
+  {"n":"Murlidhar Shyamal","t":"beverages","c":[23.01398,72.52965]},
+  {"n":"Muscle Freak Gym","t":"fitness_centre","c":[23.22965,72.66727]},
+  {"n":"Musical Fountain","t":"fountain","c":[23.08192,72.49415]},
+  {"n":"Musical Fountain","t":"place","c":[23.22174,72.65195]},
+  {"n":"Muthiya Gam","t":"locality","c":[23.09594,72.67958]},
+  {"n":"My dentist","t":"dentist","c":[23.00849,72.56117]},
+  {"n":"My Life Hospital","t":"hospital","c":[23.24083,72.49949]},
+  {"n":"My My","t":"clothes","c":[23.0378,72.56249]},
+  {"n":"My Stationaries","t":"stationery","c":[23.10954,72.5939]},
+  {"n":"My Tution","t":"books","c":[23.05707,72.53635]},
+  {"n":"MYBYK NID sardar bridge","t":"bicycle_rental","c":[23.01148,72.57332]},
+  {"n":"Mysorewala Surgical Hospital","t":"hospital","c":[23.02108,72.59008]},
+  {"n":"N - Civil","t":"college","c":[23.10803,72.5941]},
+  {"n":"Nada Chiloda","t":"bus_stop","c":[23.05493,72.64246]},
+  {"n":"Nadkarni's 21St Century Hospitals Pvt Ltd","t":"hospital","c":[22.998,72.63552]},
+  {"n":"Naeeka","t":"restaurant","c":[23.05523,72.59086]},
+  {"n":"Naginawadi","t":"park","c":[23.00531,72.60123]},
+  {"n":"Nahavir society","t":"society","c":[23.23943,72.48944]},
+  {"n":"Naidu nursery","t":"garden_centre","c":[23.02737,72.50441]},
+  {"n":"Nakshatra Van","t":"garden","c":[23.21693,72.66783]},
+  {"n":"Nalanda Bhavan","t":"dormitory","c":[23.12643,72.61293]},
+  {"n":"Nalanda Complex","t":"commercial","c":[23.03125,72.52695]},
+  {"n":"Nalanda School","t":"school","c":[23.07184,72.53949]},
+  {"n":"Naman Apartment","t":"apartments","c":[23.23483,72.66547]},
+  {"n":"name=Vogue Tourism LLP tourism=travel_agency office=travel_agent","t":"building","c":[22.99986,72.49959]},
+  {"n":"Namrata Heart and Medical Clinic","t":"clinic","c":[23.04898,72.60166]},
+  {"n":"Nanavati Maternity Hospital","t":"hospital","c":[23.00341,72.51892]},
+  {"n":"Nanavatty Fountaion","t":"fountain","c":[23.02169,72.57856]},
+  {"n":"Nandan Maternity Home","t":"hospital","c":[23.05218,72.5339]},
+  {"n":"NandanPark Society","t":"society","c":[23.08568,72.55933]},
+  {"n":"Nandanvan 2","t":"building","c":[23.01803,72.52244]},
+  {"n":"Nandanvan 3","t":"residential","c":[23.01618,72.52418]},
+  {"n":"Nandanvan 4","t":"apartments","c":[23.017,72.51675]},
+  {"n":"Nandini","t":"place","c":[23.05946,72.58036]},
+  {"n":"Naniji's home","t":"guest_house","c":[23.11502,72.56722]},
+  {"n":"Narang Eye Hospital, Munohwa By Pass Chowk","t":"hospital","c":[23.04821,72.60164]},
+  {"n":"Naranpura","t":"suburb","c":[23.05671,72.55086]},
+  {"n":"Naranpura Police Station","t":"police","c":[23.06347,72.56621]},
+  {"n":"Narayan Avenue","t":"residential","c":[23.10304,72.63357]},
+  {"n":"Narayana Business School","t":"college","c":[22.96601,72.47802]},
+  {"n":"Narayana Hrudayalaya Hospital","t":"hospital","c":[23.02264,72.62356]},
+  {"n":"Narayani ENT Clinic","t":"clinic","c":[23.21479,72.64297]},
+  {"n":"Narendra Modi Stadium","t":"stadium","c":[23.09179,72.59733]},
+  {"n":"Narendra Modi Stadium","t":"place","c":[23.09179,72.59733]},
+  {"n":"Naresh Hospital","t":"hospital","c":[23.00342,72.51863]},
+  {"n":"Narmada Canal","t":"stop","c":[23.12513,72.62211]},
+  {"n":"Narmada Canal","t":"place","c":[23.12509,72.62205]},
+  {"n":"Naroda","t":"station","c":[23.08541,72.65809]},
+  {"n":"Naroda","t":"suburb","c":[23.07326,72.65083]},
+  {"n":"Naroda Gam","t":"bus_station","c":[23.07711,72.65579]},
+  {"n":"Naroda GIDC","t":"place","c":[23.09137,72.66972]},
+  {"n":"Naroda S.T. Workshop","t":"bus_stop","c":[23.06425,72.64297]},
+  {"n":"Narol","t":"bus_stop","c":[22.97298,72.5896]},
+  {"n":"Narol Circle","t":"attraction","c":[22.97282,72.58835]},
+  {"n":"Narol gam","t":"suburb","c":[22.94839,72.59779]},
+  {"n":"Narol ICU and Multi Speciality Hospital","t":"hospital","c":[22.96467,72.59037]},
+  {"n":"Narsinh Mehta Statue","t":"artwork","c":[23.039,72.52885]},
+  {"n":"National Cloth Factory","t":"bus_stop","c":[22.99552,72.57021]},
+  {"n":"National Company Law Tribunal (NCLT) Ahmedabad Bench","t":"courthouse","c":[23.05501,72.51673]},
+  {"n":"National Forensic Sciences University","t":"university","c":[23.20959,72.66241]},
+  {"n":"National Handloom Corporation","t":"supermarket","c":[23.0274,72.55868]},
+  {"n":"National Institute of Cooperative Management","t":"office","c":[23.1914,72.63751]},
+  {"n":"National Institute of Design - NID Gandhinagar","t":"college","c":[23.18668,72.63153]},
+  {"n":"National Institute of Design (NID)","t":"college","c":[23.00998,72.5703]},
+  {"n":"National Institute of Design (NID)","t":"school","c":[23.01119,72.56961]},
+  {"n":"National Institute of Occupational Health","t":"research_institute","c":[23.05467,72.61027]},
+  {"n":"Natural Ice Cream","t":"fast_food","c":[23.03288,72.56555]},
+  {"n":"Nature Corner","t":"place","c":[23.02055,72.55524]},
+  {"n":"Nature Park","t":"park","c":[23.07741,72.49538]},
+  {"n":"Nav Grah Van","t":"garden","c":[23.21809,72.66653]},
+  {"n":"Nava Naroda","t":"suburb","c":[23.06874,72.6735]},
+  {"n":"Nava vadej bus stop","t":"bus_station","c":[23.05508,72.5711]},
+  {"n":"Nava-Vadaj","t":"suburb","c":[23.06822,72.5641]},
+  {"n":"Navajivan Postoffice","t":"building","c":[23.04383,72.56602]},
+  {"n":"Navajivan Trust","t":"building","c":[23.04346,72.56602]},
+  {"n":"Navarangpura Police Station","t":"police","c":[23.03501,72.56722]},
+  {"n":"Navchetan School","t":"school","c":[23.01524,72.56308]},
+  {"n":"Navdeep","t":"commercial","c":[23.0406,72.56875]},
+  {"n":"Navdeep Hospital","t":"hospital","c":[23.00344,72.59642]},
+  {"n":"Navdip Palace","t":"apartments","c":[23.04803,72.63746]},
+  {"n":"Navi Masjid (Masjid-e-Nawab)","t":"place_of_worship","c":[22.99576,72.58679]},
+  {"n":"Navjivan hospital","t":"hospital","c":[22.98597,72.50087]},
+  {"n":"Navjivan Hospital","t":"hospital","c":[23.11494,72.58155]},
+  {"n":"Navjivan Hospital, Gandhinagar","t":"hospital","c":[23.21494,72.64063]},
+  {"n":"Navjivan Maternity and Orthopaedic Hospital, Ahmedabad","t":"hospital","c":[23.05436,72.64287]},
+  {"n":"Navjivan Orthopaedic and Maternity Hospital","t":"hospital","c":[23.05369,72.64271]},
+  {"n":"Navjyot Eye Hospital, Ahmedabad","t":"hospital","c":[23.0575,72.57036]},
+  {"n":"Navkaar Hospital","t":"clinic","c":[23.01661,72.46956]},
+  {"n":"Navkalp Children Hospital","t":"hospital","c":[23.00598,72.55994]},
+  {"n":"Navkar Children Hospital, Ahmedabad","t":"hospital","c":[23.01627,72.52982]},
+  {"n":"Navkar Clinic & Health Care","t":"clinic","c":[23.17822,72.63662]},
+  {"n":"Navkar Dental Clinic","t":"dentist","c":[23.09512,72.54619]},
+  {"n":"Navkar Ear Nose Throat Hospital","t":"hospital","c":[23.0084,72.56131]},
+  {"n":"Navkar Hospital","t":"hospital","c":[23.01291,72.54577]},
+  {"n":"Navkar Plastic Surgery Hospital","t":"hospital","c":[23.01443,72.56293]},
+  {"n":"Navkar Surgical Hospital","t":"hospital","c":[23.0487,72.56651]},
+  {"n":"Navkar traders","t":"building","c":[23.07756,72.55484]},
+  {"n":"Navneet Computer Centre","t":"school","c":[23.1255,72.61385]},
+  {"n":"Navneet Memorial Hospital","t":"hospital","c":[23.03096,72.56102]},
+  {"n":"Navodaya Hospital for Neonates and Children","t":"hospital","c":[23.11121,72.58471]},
+  {"n":"Navrang Restuarant","t":"deli","c":[23.04265,72.54927]},
+  {"n":"Navrang School","t":"school","c":[23.04836,72.55636]},
+  {"n":"Navrangpura","t":"bus_station","c":[23.03559,72.56419]},
+  {"n":"Navratna Corporate Park","t":"commercial","c":[23.02895,72.49198]},
+  {"n":"Nayan nagar payal park","t":"society","c":[23.05467,72.63926]},
+  {"n":"Nayara","t":"fuel","c":[23.11165,72.50221]},
+  {"n":"Nayara Energy Ltd.","t":"fuel","c":[23.25032,72.74225]},
+  {"n":"Nayara Petrol","t":"fuel","c":[23.12683,72.55621]},
+  {"n":"NC Mehta Gallery","t":"museum","c":[23.03327,72.54987]},
+  {"n":"NCSC DA (VRC)","t":"office","c":[23.08102,72.6518]},
+  {"n":"Neelkamal Hospital Pvt Ltd (Pooja Hospital)","t":"hospital","c":[23.0839,72.59125]},
+  {"n":"Neelkanth Auto","t":"car_wash","c":[23.18069,72.63863]},
+  {"n":"Neelkanth Elegance","t":"apartments","c":[23.00938,72.52201]},
+  {"n":"Neelkanth Mahadeva Temple","t":"place_of_worship","c":[23.04511,72.60521]},
+  {"n":"Neeta travels","t":"travel_agency","c":[23.02574,72.52534]},
+  {"n":"Neha Children Hospitals and Neonatal Centre","t":"hospital","c":[23.00316,72.59522]},
+  {"n":"Nehru Amphitheatre","t":"theatre","c":[23.03937,72.52834]},
+  {"n":"Nehru Nagar","t":"bus_stop","c":[23.02253,72.54169]},
+  {"n":"Neil Hospital, Ahmedabad","t":"hospital","c":[23.05299,72.53058]},
+  {"n":"Nemi designign center","t":"commercial","c":[23.01563,72.5656]},
+  {"n":"Neo Children Hospital","t":"hospital","c":[23.06432,72.55002]},
+  {"n":"Neptune Harmony","t":"building","c":[23.02833,72.49732]},
+  {"n":"Nescafe","t":"cafe","c":[23.03714,72.54433]},
+  {"n":"Nescafe","t":"cafe","c":[23.20989,72.68442]},
+  {"n":"NesCafe","t":"cafe","c":[23.18857,72.62728]},
+  {"n":"Net House","t":"place","c":[23.1894,72.62955]},
+  {"n":"Net House","t":"place","c":[23.18928,72.62956]},
+  {"n":"Netherlands Business Support Office","t":"office","c":[23.03466,72.56679]},
+  {"n":"Netr-The Eye Care Clinic, Ahmedabad","t":"clinic","c":[23.02802,72.52639]},
+  {"n":"Netra Jyoti Eye and Ent Hospital","t":"hospital","c":[23.10934,72.58851]},
+  {"n":"Netra Raksha Hospital, Thakkarbapa Nagar","t":"hospital","c":[23.03923,72.63831]},
+  {"n":"Netralaya-The Eye Associates","t":"hospital","c":[23.0193,72.55725]},
+  {"n":"Netram Care Eye Hospital","t":"hospital","c":[23.06209,72.53058]},
+  {"n":"Neuron Neuro Surgical Hospital","t":"hospital","c":[23.03785,72.5764]},
+  {"n":"NeuroPanch Ayurved Hospital","t":"hospital","c":[23.22982,72.66682]},
+  {"n":"New ambica cycles","t":"bicycle","c":[23.24054,72.50083]},
+  {"n":"New ArjunNagar Society","t":"society","c":[23.23882,72.48895]},
+  {"n":"New Bhrahmakshatriya Society","t":"society","c":[23.01589,72.56463]},
+  {"n":"New Boys Hostel(H3)","t":"hostel","c":[23.12632,72.54578]},
+  {"n":"New Building","t":"office","c":[23.1288,72.54527]},
+  {"n":"New Chandra","t":"building","c":[22.99804,72.55879]},
+  {"n":"New Cloth Market","t":"commercial","c":[23.01891,72.59938]},
+  {"n":"New Esquire","t":"guest_house","c":[23.02683,72.58165]},
+  {"n":"New India colony","t":"society","c":[23.06167,72.67218]},
+  {"n":"New Life Hospital","t":"hospital","c":[22.99549,72.57906]},
+  {"n":"New LJ Institute of Engineering and Technology","t":"office","c":[23.03784,72.50962]},
+  {"n":"New Panchayat Circle (New PC)","t":"theatre","c":[23.20984,72.68435]},
+  {"n":"New Ranip","t":"suburb","c":[23.09253,72.56132]},
+  {"n":"New Rashtriya Bhajiya House","t":"kiosk","c":[23.03641,72.56922]},
+  {"n":"New Sachivalay","t":"office","c":[23.22067,72.6578]},
+  {"n":"New Sachivalaya Finance Department","t":"office","c":[23.22035,72.65848]},
+  {"n":"New Shraddha Hospital","t":"hospital","c":[22.97979,72.59694]},
+  {"n":"New Surya Apartments","t":"apartments","c":[23.02497,72.55683]},
+  {"n":"New York Timber","t":"place","c":[23.02736,72.50234]},
+  {"n":"NewGunjan Flats","t":"apartments","c":[23.07299,72.56056]},
+  {"n":"Nexus Ahmedabad One","t":"mall","c":[23.03977,72.53119]},
+  {"n":"NFSU Boys Hostel","t":"student_accommodation","c":[23.2091,72.66162]},
+  {"n":"NFSU Cafeteria","t":"fast_food","c":[23.20966,72.66278]},
+  {"n":"NFSU Fountain","t":"fountain","c":[23.20978,72.66306]},
+  {"n":"NFSU Girls Hostel","t":"student_accommodation","c":[23.20835,72.66256]},
+  {"n":"NFSU Guest House","t":"guest_house","c":[23.20868,72.66208]},
+  {"n":"NFSU Parking","t":"parking","c":[23.21095,72.66081]},
+  {"n":"NICM","t":"commercial","c":[23.19155,72.63643]},
+  {"n":"Nidhi Eye Hospital, Ahmedabad","t":"hospital","c":[23.06194,72.55181]},
+  {"n":"Nidhi Hospital, Ahmedabad","t":"hospital","c":[23.04009,72.5614]},
+  {"n":"NIFT","t":"college","c":[23.19141,72.62916]},
+  {"n":"Nijanand Society","t":"society","c":[23.08926,72.56182]},
+  {"n":"Nikanth Complex","t":"commercial","c":[23.08023,72.56719]},
+  {"n":"Niky Hospital","t":"hospital","c":[23.24641,72.66067]},
+  {"n":"Nilam Snacks","t":"fast_food","c":[23.05504,72.53989]},
+  {"n":"Nilesh","t":"building","c":[22.99851,72.56019]},
+  {"n":"Nilkanth Complex","t":"commercial","c":[23.08031,72.56672]},
+  {"n":"Nilkanth Hospital","t":"hospital","c":[22.99148,72.61171]},
+  {"n":"Nilkanth Mahadev","t":"residential","c":[23.07978,72.56721]},
+  {"n":"NIM Auditorium","t":"music_school","c":[23.12879,72.54635]},
+  {"n":"Niral Heart and Medicare and Skin Clinic","t":"clinic","c":[23.24061,72.50042]},
+  {"n":"Niramay Clinic","t":"clinic","c":[23.23907,72.67044]},
+  {"n":"Niranaynagar garnala","t":"place","c":[23.07243,72.55858]},
+  {"n":"Nirant","t":"social_facility","c":[23.18019,72.57475]},
+  {"n":"Nirant 2","t":"social_facility","c":[23.18827,72.58021]},
+  {"n":"Nirant Cross Roads","t":"train_station","c":[22.99972,72.65889]},
+  {"n":"Nirant Cross Roads","t":"stop","c":[22.9999,72.65851]},
+  {"n":"Nirant Cross Roads","t":"place","c":[22.99972,72.65889]},
+  {"n":"Nirma Health Centre","t":"hospital","c":[23.12706,72.543]},
+  {"n":"Nirma Mess, Nirma Gym","t":"fitness_centre","c":[23.12687,72.54571]},
+  {"n":"NIRMA University","t":"college","c":[23.1281,72.54458]},
+  {"n":"Nirma University Gym","t":"fitness_centre","c":[23.12676,72.54581]},
+  {"n":"Nirma Vidhya Vihar","t":"school","c":[23.12529,72.54632]},
+  {"n":"Nirma Vidyavihar","t":"school","c":[23.04256,72.51651]},
+  {"n":"Nirmaan Plot","t":"plot","c":[23.12754,72.55594]},
+  {"n":"Nirnay Nagar","t":"society","c":[23.0698,72.55245]},
+  {"n":"Niruj Rheumotogy Clinic","t":"clinic","c":[22.9981,72.60214]},
+  {"n":"Nisha IVF Centre","t":"hospital","c":[23.03109,72.47316]},
+  {"n":"Nishan School","t":"school","c":[23.08032,72.56351]},
+  {"n":"Nishant E N T Hospital","t":"hospital","c":[23.01688,72.56678]},
+  {"n":"Nishat","t":"restaurant","c":[23.02487,72.58294]},
+  {"n":"Nishra Restaurant","t":"restaurant","c":[23.18711,72.57289]},
+  {"n":"Nita s home","t":"locality","c":[23.09017,72.65045]},
+  {"n":"Nitaben Shekhat Hospital","t":"hospital","c":[23.21522,72.64238]},
+  {"n":"Nivesh Life","t":"commercial","c":[23.03666,72.51172]},
+  {"n":"Niyati Ent Hospital","t":"hospital","c":[23.02012,72.56152]},
+  {"n":"Noble Clinic","t":"clinic","c":[22.97772,72.60051]},
+  {"n":"Noopur Tower","t":"commercial","c":[23.01627,72.51291]},
+  {"n":"Noor Mobile Shop","t":"building","c":[22.97897,72.572]},
+  {"n":"North Lawns","t":"garden","c":[23.03843,72.55001]},
+  {"n":"Nova Pulse Ivf Clinic Ahmedabad Pvt.Ltd.","t":"clinic","c":[23.03852,72.55858]},
+  {"n":"Novotel Ahmedabad","t":"hotel","c":[23.02398,72.50728]},
+  {"n":"Novus Logics","t":"office","c":[23.0622,72.5713]},
+  {"n":"NSIC","t":"commercial","c":[23.04104,72.56807]},
+  {"n":"nure mohmad General hospital","t":"hospital","c":[23.25115,72.49051]},
+  {"n":"Nutan Vidya Vihar","t":"school","c":[23.06816,72.54288]},
+  {"n":"Nutanshakti Nagar Society Part-II","t":"society","c":[22.99151,72.61015]},
+  {"n":"O'Vanta by House of Makeba","t":"restaurant","c":[23.06062,72.50005]},
+  {"n":"OAT","t":"theatre","c":[23.18897,72.62683]},
+  {"n":"Ochre Revival","t":"office","c":[23.02152,72.54937]},
+  {"n":"Odhav Orthopaedic Hospital","t":"hospital","c":[23.01237,72.64503]},
+  {"n":"Odhav police station (new building)","t":"police","c":[23.02594,72.6725]},
+  {"n":"Odoo / OpenERP / TinyERP pvt ltd","t":"office","c":[23.19342,72.63769]},
+  {"n":"Office of assistant of exsice","t":"office","c":[23.24349,72.49883]},
+  {"n":"Office of Chief Secretary","t":"office","c":[23.21992,72.65858]},
+  {"n":"Ognaj","t":"village","c":[23.11779,72.51368]},
+  {"n":"Ognaj Lake","t":"place","c":[23.11981,72.51511]},
+  {"n":"OH KIDS","t":"baby_goods","c":[23.05056,72.6662]},
+  {"n":"OH KIDS 2","t":"baby_goods","c":[23.05315,72.67032]},
+  {"n":"Old Gujari Bazaar (Sunday Market)","t":"marketplace","c":[23.02144,72.57744]},
+  {"n":"Old High Court","t":"train_station","c":[23.03729,72.56721]},
+  {"n":"Old High Court","t":"place","c":[23.03729,72.56721]},
+  {"n":"Old Mess IIT Gandhinagar","t":"food_court","c":[23.21078,72.68566]},
+  {"n":"Old Stock Market","t":"building","c":[23.02338,72.58914]},
+  {"n":"Olivewoods Club House","t":"park","c":[23.06098,72.44614]},
+  {"n":"Om Children Hospital","t":"hospital","c":[23.06207,72.5307]},
+  {"n":"Om Dental Hospital","t":"hospital","c":[23.24209,72.49461]},
+  {"n":"Om Pediatric and Neonatal Criticare Hospital","t":"hospital","c":[23.09973,72.59148]},
+  {"n":"Om Prasuti Gruha Hospital","t":"hospital","c":[23.16169,72.58711]},
+  {"n":"Om securities","t":"office","c":[23.07909,72.50145]},
+  {"n":"Om shanti","t":"place_of_worship","c":[23.08731,72.61923]},
+  {"n":"Om shanti nagar 2","t":"society","c":[22.94612,72.59722]},
+  {"n":"Om shanti nagar 3","t":"society","c":[22.95192,72.61136]},
+  {"n":"Om Sukalp Apartments","t":"apartments","c":[22.99311,72.60892]},
+  {"n":"Om Surgical Nursing Home","t":"clinic","c":[23.01792,72.55826]},
+  {"n":"One Tree Hill Garden","t":"garden","c":[23.00486,72.59802]},
+  {"n":"ONGC Bus Depo","t":"bus_stop","c":[23.10364,72.58677]},
+  {"n":"ONGC kalol","t":"attraction","c":[23.21594,72.51991]},
+  {"n":"Open air food market","t":"restaurant","c":[23.02331,72.58888]},
+  {"n":"Opp. snehkunj Society","t":"society","c":[23.23606,72.49877]},
+  {"n":"Orchard","t":"residential","c":[23.11524,72.55426]},
+  {"n":"Orchard","t":"residential","c":[23.11427,72.5542]},
+  {"n":"Orchard Building park","t":"park","c":[23.11521,72.55392]},
+  {"n":"Orchid Elegance","t":"apartments","c":[23.0177,72.4696]},
+  {"n":"Orchid Harmony","t":"residential","c":[22.99469,72.46779]},
+  {"n":"Orchid Paradise","t":"apartments","c":[23.01723,72.47094]},
+  {"n":"Orchid Whitefield","t":"residential","c":[22.99839,72.50426]},
+  {"n":"Orphicy Tuitions","t":"office","c":[23.01212,72.51473]},
+  {"n":"Ortho Kids Clinic","t":"clinic","c":[23.01861,72.52979]},
+  {"n":"Osia","t":"supermarket","c":[23.0505,72.49602]},
+  {"n":"Overhead water reservoir","t":"place","c":[23.18266,72.66235]},
+  {"n":"OWND","t":"clothes","c":[23.11973,72.56748]},
+  {"n":"Oxygen Park","t":"park","c":[22.98452,72.62939]},
+  {"n":"Oxygen Park, Sindhu Bhavan Road","t":"park","c":[23.04137,72.48685]},
+  {"n":"P Manubhai Medical and Provision Stores","t":"pharmacy","c":[23.23145,72.66461]},
+  {"n":"P.N.Desai Eye Hospital","t":"hospital","c":[23.04974,72.53175]},
+  {"n":"Paarijat Eclat","t":"apartments","c":[23.02855,72.50509]},
+  {"n":"Paarijat Eclat","t":"apartments","c":[23.02851,72.50561]},
+  {"n":"Pagarav Multi Speciality Hospital & ICU","t":"hospital","c":[23.24391,72.65123]},
+  {"n":"Pakiza Pan Parlour","t":"building","c":[22.9786,72.57056]},
+  {"n":"Palaj","t":"place","c":[23.21971,72.69456]},
+  {"n":"Palak crystal","t":"locality","c":[23.03065,72.5102]},
+  {"n":"Palak Eye Hospital","t":"hospital","c":[22.99493,72.60688]},
+  {"n":"Palak Hospital, Ahmedabad","t":"hospital","c":[22.99895,72.62519]},
+  {"n":"Palak Prime","t":"commercial","c":[23.02719,72.50066]},
+  {"n":"Paldi","t":"train_station","c":[23.01851,72.56241]},
+  {"n":"Paldi","t":"suburb","c":[23.01455,72.56354]},
+  {"n":"Paldi","t":"place","c":[23.01851,72.56241]},
+  {"n":"Paldi Bus Stand","t":"hospital","c":[23.01403,72.5646]},
+  {"n":"Paldi Municipal Garden","t":"garden","c":[23.01251,72.56408]},
+  {"n":"Palladian By R.Sheladia","t":"apartments","c":[23.0216,72.51764]},
+  {"n":"Palladium","t":"commercial","c":[22.99924,72.50155]},
+  {"n":"Palladium Mall","t":"mall","c":[23.05812,72.52088]},
+  {"n":"Pallav J M Desai Memorial Hospital (Better Health Pvt.Ltd.)","t":"hospital","c":[22.99476,72.6141]},
+  {"n":"Palm Greens","t":"society","c":[22.99941,72.50517]},
+  {"n":"Palodiya","t":"place","c":[23.05526,72.43976]},
+  {"n":"Panache Academy","t":"school","c":[23.01397,72.52881]},
+  {"n":"Pancha Lake","t":"park","c":[23.00922,72.5121]},
+  {"n":"Pancha Talav","t":"park","c":[23.00922,72.5121]},
+  {"n":"Panchal Urology Centre, Ahmedabad","t":"hospital","c":[23.04372,72.55016]},
+  {"n":"Panchayat Circle","t":"building","c":[23.21061,72.68444]},
+  {"n":"Panchdev Mahadev Mandir","t":"place_of_worship","c":[23.06545,72.54244]},
+  {"n":"Panchsheel Park","t":"residential","c":[23.23523,72.66412]},
+  {"n":"Panchshil Hospital","t":"hospital","c":[23.08433,72.59198]},
+  {"n":"Panchvati Plaza","t":"commercial","c":[23.23695,72.49396]},
+  {"n":"Panchvati Van","t":"garden","c":[23.21744,72.66828]},
+  {"n":"Pandav Park","t":"garden","c":[23.06957,72.53593]},
+  {"n":"Pandit Deendayal Energy University","t":"university","c":[23.15637,72.66509]},
+  {"n":"Panjrapole","t":"suburb","c":[23.02755,72.54331]},
+  {"n":"Pankit Nursing Home","t":"clinic","c":[23.03978,72.56611]},
+  {"n":"Pankti Clinic","t":"clinic","c":[23.23469,72.6581]},
+  {"n":"Paradise","t":"apartments","c":[22.9979,72.55952]},
+  {"n":"Param Multispeciality Hospital","t":"hospital","c":[23.10474,72.59762]},
+  {"n":"Paramdham Temple","t":"place_of_worship","c":[23.02797,72.52064]},
+  {"n":"Paramount","t":"restaurant","c":[23.02457,72.58237]},
+  {"n":"Paras Hospital","t":"hospital","c":[23.03421,72.58044]},
+  {"n":"Parasnagar BRTS stand","t":"bus_station","c":[23.05554,72.54323]},
+  {"n":"Parasnagar Jain Derasar","t":"place_of_worship","c":[23.05408,72.54429]},
+  {"n":"Parekh's Hospital Pvt.Ltd","t":"hospital","c":[23.0141,72.53022]},
+  {"n":"Parijat Children Hospital","t":"hospital","c":[23.02939,72.59056]},
+  {"n":"Parikh Orthopedic Hospital","t":"hospital","c":[22.9964,72.60866]},
+  {"n":"Parimal Garden","t":"park","c":[23.02043,72.55613]},
+  {"n":"Parimal Hospital","t":"hospital","c":[23.09586,72.59583]},
+  {"n":"Parimal Hospital, Ahmedabad","t":"hospital","c":[22.99977,72.60906]},
+  {"n":"Parimal Multispeciality Hospital","t":"hospital","c":[23.01727,72.5577]},
+  {"n":"Paris Hotel","t":"guest_house","c":[23.02805,72.59811]},
+  {"n":"Pariseema Annexure","t":"commercial","c":[23.02889,72.55847]},
+  {"n":"Pariseema Complex","t":"commercial","c":[23.02854,72.55825]},
+  {"n":"Paritosh","t":"commercial","c":[23.04836,72.57293]},
+  {"n":"Park Plaza","t":"hotel","c":[23.02392,72.56705]},
+  {"n":"Parking Area","t":"parking","c":[23.21251,72.6836]},
+  {"n":"Parma Spine & Pain Hospital","t":"hospital","c":[23.24263,72.50271]},
+  {"n":"Parmeshwar 5","t":"guest_house","c":[23.12239,72.57337]},
+  {"n":"Parshwanath Atlantis Park","t":"residential","c":[23.11981,72.62335]},
+  {"n":"Parshwanath Divine","t":"residential","c":[23.11834,72.62146]},
+  {"n":"Parsi Community Center","t":"events_venue","c":[23.01082,72.59734]},
+  {"n":"Parth Eye Hospital, Ahmedabad","t":"hospital","c":[23.00481,72.59013]},
+  {"n":"Parth Eye Hospital, Isanpur","t":"hospital","c":[22.97989,72.59976]},
+  {"n":"Parth Flavour","t":"restaurant","c":[23.04832,72.57133]},
+  {"n":"Parth Hospital, Ahmedabad","t":"hospital","c":[23.08378,72.58891]},
+  {"n":"Parth Maternity and Medical Nursing Home","t":"clinic","c":[23.05422,72.64291]},
+  {"n":"Parth Public Park","t":"park","c":[23.01402,72.52329]},
+  {"n":"Parth Surgical Hospital, Ahmedabad","t":"hospital","c":[23.003,72.55442]},
+  {"n":"Partheswar Temple","t":"place_of_worship","c":[22.96757,72.60746]},
+  {"n":"Party Lawn","t":"place","c":[23.1689,72.53726]},
+  {"n":"Parvati Jadav Hospital","t":"hospital","c":[23.07634,72.65447]},
+  {"n":"Patang - The Revolving Restaurant","t":"restaurant","c":[23.02635,72.57217]},
+  {"n":"Patel E.N.T Hospital","t":"hospital","c":[23.04779,72.57121]},
+  {"n":"Patel ENT Hospital","t":"hospital","c":[23.24001,72.50118]},
+  {"n":"Patel Ice Cream","t":"ice_cream","c":[23.23402,72.65253]},
+  {"n":"Patel.K.K.Muni Library","t":"library","c":[23.07448,72.65682]},
+  {"n":"Pathikashram","t":"bus_stop","c":[23.21628,72.64266]},
+  {"n":"Pathikashram Nilaya","t":"hotel","c":[23.21789,72.6428]},
+  {"n":"Patidar","t":"clothes","c":[23.02843,72.55505]},
+  {"n":"Pavan Appratment","t":"apartments","c":[23.06982,72.64836]},
+  {"n":"Payal park co-op society setelite","t":"society","c":[23.02713,72.52263]},
+  {"n":"Payload Electronics Lab, Physical Research Laboratory","t":"electronics","c":[23.04426,72.49543]},
+  {"n":"PDEU","t":"stop","c":[23.15492,72.66123]},
+  {"n":"PDEU Highrise Hostel","t":"hostel","c":[23.15785,72.66991]},
+  {"n":"PDPU","t":"place","c":[23.15492,72.66111]},
+  {"n":"PDPU Highrise Hostel","t":"hostel","c":[23.15785,72.66991]},
+  {"n":"PDPU Solar Park","t":"place","c":[23.15346,72.66934]},
+  {"n":"Pearl Dental Care","t":"dentist","c":[23.09349,72.54554]},
+  {"n":"Pearl Eye Hospital","t":"hospital","c":[23.00984,72.5806]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.04237,72.5146]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.0319,72.57669]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.03056,72.56403]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.03341,72.57632]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.02216,72.56755]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.03535,72.56021]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.01068,72.50487]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.01499,72.50433]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.03938,72.53045]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.024,72.50733]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.02784,72.51212]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.06535,72.58417]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.04598,72.50812]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.04418,72.48206]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.04778,72.57041]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.11211,72.62909]},
+  {"n":"Permit Shop","t":"alcohol","c":[23.08261,72.61661]},
+  {"n":"Peshant House Hospital","t":"hospital","c":[23.01276,72.5671]},
+  {"n":"Pet Park","t":"place","c":[23.0199,72.55547]},
+  {"n":"Petrol CNG pump","t":"fuel","c":[23.02197,72.65082]},
+  {"n":"Petrol Pump","t":"fuel","c":[23.25602,72.4798]},
+  {"n":"Petrol Pump -Indian Oil","t":"fuel","c":[23.02694,72.52607]},
+  {"n":"Petrol pump Nava Naroda","t":"fuel","c":[23.07971,72.66786]},
+  {"n":"Petrol pump Sertha Road","t":"fuel","c":[23.21178,72.52805]},
+  {"n":"Petrotech India","t":"place","c":[23.25493,72.63343]},
+  {"n":"Pharma Canteen(F1)","t":"restaurant","c":[23.12828,72.54732]},
+  {"n":"Phoenix","t":"commercial","c":[23.04175,72.55188]},
+  {"n":"Physical Research Laboratory","t":"office","c":[23.03572,72.5428]},
+  {"n":"Physical Research Laboratory, Astronomy division","t":"office","c":[23.04435,72.4946]},
+  {"n":"Physical Research Laboratory, Thaltej Campus","t":"university","c":[23.04345,72.49429]},
+  {"n":"Pickleball","t":"pitch","c":[23.00844,72.57127]},
+  {"n":"Picnic Party Plot","t":"park","c":[23.08554,72.64897]},
+  {"n":"Pinakin Dala Hospital","t":"hospital","c":[23.02944,72.59332]},
+  {"n":"Pinakin Dalal Hospital","t":"hospital","c":[23.02942,72.59332]},
+  {"n":"Pincrest","t":"residential","c":[23.11605,72.55526]},
+  {"n":"Pinecrest Garden","t":"garden","c":[23.11556,72.55479]},
+  {"n":"Piplaj","t":"place","c":[22.96988,72.56069]},
+  {"n":"Pixiophile Solution Pvt. Ltd.","t":"office","c":[23.08971,72.65644]},
+  {"n":"Pizza Hut","t":"restaurant","c":[23.02671,72.47695]},
+  {"n":"PK KHAUSA & LIVE ALOOPURI, KARNAVATI-VIP ROAD, MUMATPURA","t":"restaurant","c":[23.01566,72.48632]},
+  {"n":"Planet Earth","t":"building","c":[23.07995,72.49365]},
+  {"n":"Planet Women Fertility and Counseling","t":"hospital","c":[23.02493,72.54341]},
+  {"n":"Plant zone Nursery & Farm","t":"garden_centre","c":[23.11755,72.61723]},
+  {"n":"Platform 1","t":"platform","c":[23.02571,72.60108]},
+  {"n":"Platform 1","t":"platform","c":[23.07738,72.58871]},
+  {"n":"Platform 1","t":"platform","c":[23.07165,72.58713]},
+  {"n":"Platform 10-11","t":"platform","c":[23.02552,72.60244]},
+  {"n":"Platform 12","t":"platform","c":[23.02468,72.60266]},
+  {"n":"Platform 2-2A-3","t":"platform","c":[23.02624,72.60145]},
+  {"n":"Platform 2-3","t":"platform","c":[23.07768,72.58814]},
+  {"n":"Platform 2-3","t":"platform","c":[23.07251,72.58709]},
+  {"n":"Platform 4-5","t":"platform","c":[23.02641,72.6019]},
+  {"n":"Platform 4-5","t":"platform","c":[23.07761,72.58791]},
+  {"n":"Platform 6-7","t":"platform","c":[23.02509,72.60203]},
+  {"n":"Platform 8-9","t":"platform","c":[23.02633,72.60223]},
+  {"n":"Platinum Plaza","t":"supermarket","c":[23.24083,72.5032]},
+  {"n":"Play Area and Open Gym","t":"playground","c":[23.21786,72.66731]},
+  {"n":"Play Court","t":"pitch","c":[23.02103,72.55621]},
+  {"n":"Plumeria Cafe","t":"cafe","c":[22.96135,72.42391]},
+  {"n":"PM Shri K.V. No.-1","t":"school","c":[23.23725,72.66634]},
+  {"n":"PM Shri Kendriya Vidyalaya Ahmedabad Cantt","t":"school","c":[23.06337,72.59928]},
+  {"n":"Podar International School","t":"school","c":[23.10979,72.59067]},
+  {"n":"Podar International School","t":"school","c":[22.99062,72.66558]},
+  {"n":"Police Head Quaters, Ranip","t":"residential","c":[23.0781,72.58223]},
+  {"n":"Police Stadium","t":"stadium","c":[23.05642,72.58635]},
+  {"n":"Police Stadium","t":"bus_stop","c":[23.05632,72.58842]},
+  {"n":"Police Station, Hatkesh","t":"police","c":[23.04671,72.55302]},
+  {"n":"Polio Foundation","t":"hospital","c":[23.00471,72.53749]},
+  {"n":"Pooja fastfood","t":"fast_food","c":[23.24086,72.50103]},
+  {"n":"Pooja Hospital, Ahmedabad","t":"hospital","c":[23.05621,72.62077]},
+  {"n":"Poojan Children Hospital And Neonatal Care Centre","t":"hospital","c":[23.07294,72.55915]},
+  {"n":"Poojan Maternity and Infertility Clinic","t":"clinic","c":[23.07309,72.65285]},
+  {"n":"Poojan Women Hospital","t":"hospital","c":[23.24041,72.49422]},
+  {"n":"Popatlal Chhotalal Dani Garden","t":"park","c":[23.01194,72.54305]},
+  {"n":"Popatlal Chhotalal Dani Udhyan","t":"park","c":[23.01194,72.54305]},
+  {"n":"Port And Transport Dept","t":"office","c":[23.22058,72.65878]},
+  {"n":"Post office, sec-7","t":"building","c":[23.20889,72.64156]},
+  {"n":"Prabhat Chowk","t":"square","c":[23.0682,72.54395]},
+  {"n":"Prabhu Nursing Home, Ahmedabad","t":"clinic","c":[22.99936,72.63574]},
+  {"n":"Prabhudas Thakkar College","t":"school","c":[23.00335,72.56692]},
+  {"n":"Prabhujyot Inst. Of G.I. Endoscopy and Laproscop","t":"hospital","c":[23.01002,72.54654]},
+  {"n":"Praful Dairy Parlour","t":"restaurant","c":[23.10653,72.57605]},
+  {"n":"Pragatinagar Garden","t":"park","c":[23.06428,72.55642]},
+  {"n":"Pragya Phase 1","t":"commercial","c":[23.16203,72.68241]},
+  {"n":"Prahlad Nagar Cross Roads","t":"society","c":[23.01191,72.50672]},
+  {"n":"Prahladbhai Patel Joggers Park","t":"park","c":[23.04352,72.55438]},
+  {"n":"Prahladnagar","t":"suburb","c":[23.01145,72.50929]},
+  {"n":"Prahladnagar Garden","t":"park","c":[23.01297,72.5061]},
+  {"n":"Prakash Bhojnalaya","t":"fast_food","c":[23.07801,72.59014]},
+  {"n":"Prakash School","t":"school","c":[23.04005,72.52337]},
+  {"n":"Prakashnagar","t":"locality","c":[22.97812,72.59986]},
+  {"n":"Pramukh Corporate","t":"office","c":[23.15822,72.65092]},
+  {"n":"Pramukh Hospital and Research Centre","t":"hospital","c":[22.93829,72.61498]},
+  {"n":"Pramukh Neurosurgical Hosptial","t":"hospital","c":[23.04118,72.56217]},
+  {"n":"Pramukh Residency","t":"apartments","c":[23.02206,72.52817]},
+  {"n":"Pramukh Tangent","t":"commercial","c":[23.19216,72.61662]},
+  {"n":"Prarthna Hall","t":"building","c":[23.1265,72.6132]},
+  {"n":"Prasad Hospital, Ahmedabad","t":"hospital","c":[23.04965,72.65735]},
+  {"n":"Prasang Farm Party Plot","t":"events_venue","c":[23.18424,72.62378]},
+  {"n":"Pratapnagar","t":"suburb","c":[23.01872,72.61679]},
+  {"n":"Pratham Hospital","t":"hospital","c":[23.24045,72.49405]},
+  {"n":"Prathama Blood Centre","t":"blood_bank","c":[23.00621,72.54179]},
+  {"n":"Prathana Bhoomi - Prayers ground","t":"attraction","c":[23.06003,72.58111]},
+  {"n":"Prathna Maternity Home","t":"hospital","c":[23.20899,72.6368]},
+  {"n":"Prathna Surgical And Medical Hospital","t":"hospital","c":[23.0566,72.64116]},
+  {"n":"Prathna Vihar Society","t":"society","c":[23.01565,72.54186]},
+  {"n":"Pratik Solanki","t":"place","c":[23.20783,72.63735]},
+  {"n":"Pravda Media Foundation","t":"office","c":[23.02754,72.48552]},
+  {"n":"Premabhai Hall","t":"public_hall","c":[23.02382,72.582]},
+  {"n":"Premal Dental Clinic","t":"dentist","c":[23.00296,72.60755]},
+  {"n":"Premsurishwarji Jain Sanskrit Pathshala","t":"school","c":[23.12539,72.61443]},
+  {"n":"Premvati","t":"food_court","c":[23.03303,72.525]},
+  {"n":"Prerana Gynec and Maternity Hospital","t":"hospital","c":[22.9748,72.60227]},
+  {"n":"Prerna Arbour Complex","t":"commercial","c":[23.03245,72.55929]},
+  {"n":"Prerna Tirth Derasar","t":"place_of_worship","c":[23.02141,72.5199]},
+  {"n":"President Plaza","t":"commercial","c":[23.05162,72.5189]},
+  {"n":"Pride Heritage Villas","t":"bungalow","c":[23.14278,72.53924]},
+  {"n":"Pride Plaza","t":"hotel","c":[23.03813,72.51455]},
+  {"n":"Primary Health Centre","t":"place","c":[23.24155,72.64584]},
+  {"n":"Primary Health Centre Secor-23","t":"place","c":[23.23864,72.65197]},
+  {"n":"Primary Healthcare Center Uvarsad","t":"building","c":[23.20907,72.58521]},
+  {"n":"Prime Dental Care","t":"dentist","c":[23.12155,72.5472]},
+  {"n":"Prince Bhaji Pav","t":"restaurant","c":[22.995,72.60503]},
+  {"n":"Prince Residency","t":"apartments","c":[23.1044,72.65907]},
+  {"n":"Print Vision","t":"office","c":[23.02016,72.55269]},
+  {"n":"Pritamnagar Akhada","t":"sports_centre","c":[23.01795,72.56512]},
+  {"n":"Pritamnagar Skating Rink","t":"place","c":[23.01776,72.56474]},
+  {"n":"Priya Farm","t":"place","c":[23.16806,72.64222]},
+  {"n":"Priyal Hospital","t":"hospital","c":[23.06055,72.66442]},
+  {"n":"PRL Auditorium","t":"university","c":[23.03553,72.54357]},
+  {"n":"PRL Guesthouse","t":"guest_house","c":[23.03249,72.53782]},
+  {"n":"Prl thaltz hostel","t":"hostel","c":[23.0436,72.49292]},
+  {"n":"Pro AE Show","t":"building","c":[23.07766,72.49725]},
+  {"n":"Projector Box","t":"building","c":[23.04946,72.52828]},
+  {"n":"PROPOSED SITE","t":"place","c":[23.12598,72.63562]},
+  {"n":"Pruthvi Medical Nursing Home and Heart Centre","t":"clinic","c":[23.04775,72.56266]},
+  {"n":"Psm Hospital","t":"hospital","c":[23.22238,72.50715]},
+  {"n":"Public Bathroom","t":"public_bath","c":[23.01385,72.50583]},
+  {"n":"Puffiza","t":"fast_food","c":[23.02763,72.55887]},
+  {"n":"Pulse Iccu and Hospital","t":"hospital","c":[23.06046,72.56667]},
+  {"n":"Puma","t":"building","c":[23.10312,72.59557]},
+  {"n":"Pump Room","t":"building","c":[23.20873,72.66153]},
+  {"n":"Punchdev mandir","t":"place_of_worship","c":[23.23437,72.65951]},
+  {"n":"Puneet Maternity Nursing Home","t":"hospital","c":[23.05142,72.59614]},
+  {"n":"Punit Ashram","t":"place_of_worship","c":[23.00242,72.60568]},
+  {"n":"Punit Flats","t":"apartments","c":[22.99828,72.56073]},
+  {"n":"Punit Van","t":"park","c":[23.21707,72.6676]},
+  {"n":"Punit Van Parking","t":"parking","c":[23.21844,72.66767]},
+  {"n":"Punjabi Flavours","t":"deli","c":[23.04263,72.5493]},
+  {"n":"Purezr Live Cake & Bakery","t":"bakery","c":[22.98389,72.60238]},
+  {"n":"Purohit","t":"restaurant","c":[23.03422,72.5611]},
+  {"n":"Purohit Chavana and Sweet Mart","t":"fast_food","c":[23.01829,72.4716]},
+  {"n":"Purple Line Extension","t":"proposed","c":[23.16955,72.68055]},
+  {"n":"Purusharth Surgical Hospital","t":"hospital","c":[23.22956,72.64854]},
+  {"n":"Purvdeep Society","t":"bus_stop","c":[22.99617,72.6342]},
+  {"n":"Purvi Flats","t":"apartments","c":[23.02109,72.55021]},
+  {"n":"Pushkar Valley","t":"apartments","c":[23.06287,72.67746]},
+  {"n":"Pushkar-I Apartments","t":"apartments","c":[23.00846,72.56856]},
+  {"n":"Pushp Hospital and Maternity Home","t":"hospital","c":[23.11433,72.57877]},
+  {"n":"Pushpa Children Hospital and Neonatal Care","t":"hospital","c":[23.10678,72.59807]},
+  {"n":"Pushpam Hospital, Ahmedabad","t":"hospital","c":[23.10299,72.56973]},
+  {"n":"Pushpkunj Gate","t":"place","c":[23.00384,72.5989]},
+  {"n":"Puspak estate","t":"place","c":[22.97087,72.63548]},
+  {"n":"PVR Cinemas","t":"theatre","c":[23.0685,72.57601]},
+  {"n":"PVR Motera","t":"cinema","c":[23.10306,72.59589]},
+  {"n":"PVR, acropolis mall","t":"cinema","c":[23.04909,72.51606]},
+  {"n":"Pvt travels Sahjanand Travels","t":"bus_stop","c":[23.02574,72.52524]},
+  {"n":"QnQ","t":"commercial","c":[23.03911,72.56276]},
+  {"n":"Queen Victoria statue canopy","t":"artwork","c":[23.02164,72.57892]},
+  {"n":"Quickshef","t":"fast_food","c":[23.26423,72.66612]},
+  {"n":"Quinches","t":"cafe","c":[23.04163,72.54907]},
+  {"n":"Quresh Nagar Society","t":"society","c":[22.99549,72.51656]},
+  {"n":"R J Tibrewal Commerce College","t":"college","c":[23.03412,72.53092]},
+  {"n":"R K Shah Eye Hospital","t":"hospital","c":[23.23281,72.50031]},
+  {"n":"R K vadapav","t":"deli","c":[23.04242,72.54926]},
+  {"n":"R World","t":"cinema","c":[23.1801,72.56549]},
+  {"n":"R. Tolat Eye Clinic","t":"clinic","c":[23.01374,72.56039]},
+  {"n":"R.K.OMLET","t":"deli","c":[23.04547,72.55179]},
+  {"n":"R3 Mall","t":"mall","c":[23.04637,72.54033]},
+  {"n":"RA.B.GI.U Muncipal Library","t":"library","c":[23.02854,72.59631]},
+  {"n":"Rabari Colony","t":"society","c":[23.00547,72.63541]},
+  {"n":"Rabari Colony","t":"society","c":[23.00312,72.63357]},
+  {"n":"Rabari Colony","t":"bus_stop","c":[23.00438,72.6369]},
+  {"n":"Rachana Hospital","t":"hospital","c":[23.04893,72.60168]},
+  {"n":"Radesan","t":"residential","c":[23.17615,72.65483]},
+  {"n":"Radha Krishna Hospital","t":"hospital","c":[23.04892,72.60418]},
+  {"n":"Radha Krishnan Enterprises","t":"dairy","c":[23.16616,72.58111]},
+  {"n":"Radha Madhav temple bhadaj","t":"place_of_worship","c":[23.09836,72.46995]},
+  {"n":"Radhavallabh Mandir","t":"place_of_worship","c":[22.99537,72.60662]},
+  {"n":"Radhe Children Hospital","t":"hospital","c":[23.2062,72.63412]},
+  {"n":"Radhe Clinic","t":"clinic","c":[23.20727,72.63615]},
+  {"n":"Radhe Hospital","t":"hospital","c":[23.18178,72.62808]},
+  {"n":"RADHE KRISHNA","t":"residential","c":[23.00546,72.53134]},
+  {"n":"Radhe Krishna Heritage","t":"residential","c":[23.00056,72.67182]},
+  {"n":"Radhe Upavan Resort","t":"resort","c":[22.93485,72.67844]},
+  {"n":"Radhey Infinity","t":"apartments","c":[23.18483,72.63957]},
+  {"n":"Radhika","t":"university","c":[23.03735,72.55066]},
+  {"n":"Radiant School of Science","t":"school","c":[23.19779,72.60569]},
+  {"n":"Radisson Blu","t":"hotel","c":[23.02329,72.55721]},
+  {"n":"Raghudeep Eye Clinic","t":"clinic","c":[23.04698,72.5277]},
+  {"n":"Raghukul Ortho Hospital","t":"hospital","c":[23.03959,72.63541]},
+  {"n":"Raghunath Party Plot","t":"community_centre","c":[23.04078,72.5065]},
+  {"n":"Raghuvir Eye Hospital","t":"hospital","c":[22.99479,72.60747]},
+  {"n":"Railway Colony","t":"society","c":[23.09654,72.58056]},
+  {"n":"Railway Colony","t":"society","c":[23.00382,72.61087]},
+  {"n":"Railway Cricket Ground","t":"pitch","c":[23.00239,72.61085]},
+  {"n":"Railway Stadium","t":"pitch","c":[23.07261,72.59004]},
+  {"n":"Rainbow Super Speciality Children's Hospital","t":"hospital","c":[23.04609,72.52862]},
+  {"n":"Raindrops Building","t":"commercial","c":[23.02742,72.5578]},
+  {"n":"Raipur - Khadiya","t":"residential","c":[23.02057,72.59033]},
+  {"n":"Raipur Gate","t":"attraction","c":[23.01744,72.59478]},
+  {"n":"Raj Ent Hospital","t":"hospital","c":[23.05199,72.5641]},
+  {"n":"Raj Maternity Home","t":"hospital","c":[22.97902,72.61059]},
+  {"n":"Raj Maternity Home","t":"hospital","c":[23.20484,72.64124]},
+  {"n":"Raj Nursing Home, Ahmedabad","t":"clinic","c":[23.05243,72.60022]},
+  {"n":"Rajavir","t":"locality","c":[23.08048,72.64484]},
+  {"n":"Rajdeep Appartment","t":"apartments","c":[22.99255,72.61599]},
+  {"n":"Rajdhani Bungalows","t":"bungalow","c":[23.08867,72.56452]},
+  {"n":"Rajdhani Guest House","t":"guest_house","c":[23.02525,72.58159]},
+  {"n":"Rajdip Children Hospital","t":"hospital","c":[23.08992,72.59031]},
+  {"n":"Rajeshwari Society","t":"society","c":[23.11318,72.56649]},
+  {"n":"Rajgruhi","t":"building","c":[22.99794,72.55985]},
+  {"n":"Rajhans Cinemas","t":"cinema","c":[23.06642,72.5317]},
+  {"n":"Rajiv Nagar","t":"society","c":[23.00972,72.53675]},
+  {"n":"Rajni Women's Hospital and Research Centre","t":"hospital","c":[22.99143,72.63383]},
+  {"n":"Rajpath Club","t":"sports_centre","c":[23.03464,72.50935]},
+  {"n":"Rajpur Gomtipur","t":"suburb","c":[23.0137,72.62058]},
+  {"n":"Rajput Eye Hospital","t":"hospital","c":[23.01296,72.63887]},
+  {"n":"Rajshree Park Society","t":"society","c":[23.07845,72.59342]},
+  {"n":"Rajvadu Restaurant","t":"restaurant","c":[23.00421,72.53977]},
+  {"n":"Rajvee Ortho Spine and Child Neuro Hospital","t":"hospital","c":[23.04558,72.54182]},
+  {"n":"Raksha Hospital Pvt Ltd","t":"hospital","c":[23.03604,72.51747]},
+  {"n":"Ram Krishna Temple","t":"place_of_worship","c":[22.99166,72.60621]},
+  {"n":"Ram Rajya Nagar","t":"bus_stop","c":[23.00807,72.63813]},
+  {"n":"RAMA PIR NO TEKRO","t":"residential","c":[23.06261,72.57412]},
+  {"n":"Ramada","t":"hotel","c":[23.01061,72.50485]},
+  {"n":"Ramanand gurukul swastik hall","t":"community_centre","c":[23.0479,72.52672]},
+  {"n":"Ramani travels","t":"travel_agency","c":[23.02613,72.52538]},
+  {"n":"Rambag","t":"suburb","c":[22.9982,72.59969]},
+  {"n":"Rambaug","t":"bus_stop","c":[22.99992,72.60067]},
+  {"n":"Rambaug Post office","t":"bus_stop","c":[22.99891,72.60136]},
+  {"n":"Rambaug Post Office","t":"post_office","c":[22.99838,72.59602]},
+  {"n":"Ramdev Farsan","t":"restaurant","c":[23.10842,72.58248]},
+  {"n":"Ramdev nagar","t":"society","c":[23.02644,72.51209]},
+  {"n":"Ramdev Nagar","t":"bus_stop","c":[23.02752,72.51263]},
+  {"n":"Rameshwar mandir","t":"place_of_worship","c":[23.0209,72.59195]},
+  {"n":"Rameshwar Multi Speciality Hospital","t":"hospital","c":[23.05828,72.6222]},
+  {"n":"Rameshwar Park","t":"bus_stop","c":[23.01366,72.63847]},
+  {"n":"Ramji Mandir","t":"place_of_worship","c":[23.0837,72.58952]},
+  {"n":"Ramnagar Chowk","t":"place","c":[23.08333,72.5901]},
+  {"n":"Ramol -Jantanagar","t":"suburb","c":[22.98672,72.64588]},
+  {"n":"Ramtudi Fashion","t":"clothes","c":[22.99453,72.65485]},
+  {"n":"Rancharda","t":"place","c":[23.06964,72.44105]},
+  {"n":"Ranchhod pura","t":"place","c":[23.08749,72.45371]},
+  {"n":"Ranchoddray temple","t":"place_of_worship","c":[23.20638,72.64]},
+  {"n":"Randesan","t":"stop","c":[23.17909,72.64732]},
+  {"n":"Randesan","t":"place","c":[23.17911,72.6473]},
+  {"n":"Randheja","t":"village","c":[23.29171,72.63807]},
+  {"n":"Randheja","t":"place","c":[23.29712,72.63381]},
+  {"n":"Rangam Multispeciality Hospital","t":"hospital","c":[23.00992,72.6451]},
+  {"n":"Rangbhavan","t":"theatre","c":[23.01854,72.54745]},
+  {"n":"Rangmanch OAT, IIT Gandhinagar","t":"theatre","c":[23.21644,72.68768]},
+  {"n":"Rangoli International School","t":"school","c":[23.23933,72.7133]},
+  {"n":"Rangshree Clinic","t":"clinic","c":[23.04294,72.55795]},
+  {"n":"Ranip","t":"train_station","c":[23.06767,72.57408]},
+  {"n":"Ranip","t":"suburb","c":[23.07662,72.57642]},
+  {"n":"Ranip","t":"place","c":[23.06767,72.57408]},
+  {"n":"Ranip BRTS","t":"bus_stop","c":[23.06767,72.57568]},
+  {"n":"Ranip Bus stop","t":"bus_stop","c":[23.08104,72.5772]},
+  {"n":"Ranip GSRTC","t":"bus_station","c":[23.06838,72.57579]},
+  {"n":"Ranip Police Station","t":"police","c":[23.08061,72.578]},
+  {"n":"Ranip Police Station","t":"commercial","c":[23.0663,72.58236]},
+  {"n":"Ranip Vegetable market","t":"greengrocer","c":[23.07968,72.57455]},
+  {"n":"Ranna Park","t":"suburb","c":[22.99991,72.56282]},
+  {"n":"Rasala Nature Park","t":"park","c":[23.02241,72.55933]},
+  {"n":"Rasam Thal","t":"restaurant","c":[23.18498,72.63124]},
+  {"n":"Rashi Van","t":"garden","c":[23.21737,72.6663]},
+  {"n":"Rasranjan","t":"bakery","c":[23.04229,72.54873]},
+  {"n":"Ratan Deep Surgical And Endoscopy Clinic","t":"clinic","c":[22.99901,72.60824]},
+  {"n":"Ratan Hospital","t":"hospital","c":[23.00093,72.59525]},
+  {"n":"Ratan Hospital","t":"hospital","c":[22.97706,72.59292]},
+  {"n":"Ratanpura garden","t":"park","c":[22.99347,72.65743]},
+  {"n":"Rathi Hospital","t":"hospital","c":[23.0228,72.5261]},
+  {"n":"Ratna Paradise","t":"apartments","c":[23.13598,72.55211]},
+  {"n":"Ratnaakar Beaumonde","t":"apartments","c":[23.01764,72.51807]},
+  {"n":"Ratnam Complex","t":"commercial","c":[23.0277,72.55798]},
+  {"n":"Ratnam Eye Hospital","t":"hospital","c":[23.00829,72.55951]},
+  {"n":"Ratnamani Party Plot","t":"events_venue","c":[23.02511,72.52117]},
+  {"n":"Ratnamani Towers","t":"office","c":[23.02622,72.52536]},
+  {"n":"Ratnaraj Residency","t":"apartments","c":[23.19324,72.61344]},
+  {"n":"Ratnasagar Part-2","t":"residential","c":[23.08304,72.52093]},
+  {"n":"Raval School","t":"school","c":[23.24133,72.48978]},
+  {"n":"Ravi J. Matthai Centre for Educational Innovation","t":"building","c":[23.03244,72.53623]},
+  {"n":"Ravi Surgical Hospital, Ahmedabad","t":"hospital","c":[22.99808,72.60986]},
+  {"n":"Raviniketan Appartments","t":"residential","c":[23.03934,72.52724]},
+  {"n":"Ravishankar Raval Bhavan","t":"commercial","c":[23.02357,72.56006]},
+  {"n":"Raysan","t":"stop","c":[23.16639,72.64831]},
+  {"n":"Raysan","t":"residential","c":[23.16698,72.66049]},
+  {"n":"Raysan","t":"place","c":[23.16638,72.64833]},
+  {"n":"RBL Bank","t":"bank","c":[23.01933,72.55725]},
+  {"n":"RC TECHNICAL INSTITUTE","t":"college","c":[23.08305,72.53072]},
+  {"n":"Readymadepocket","t":"clothes","c":[23.02772,72.58803]},
+  {"n":"Real Paprika","t":"restaurant","c":[23.02126,72.5435]},
+  {"n":"Red Line, Ahmedabad Metro","t":"subway","c":[23.04729,72.56451]},
+  {"n":"Red Line, Ahmedabad Metro","t":"subway","c":[23.12435,72.62155]},
+  {"n":"Red Line, Ahmedabad Metro","t":"subway","c":[23.1532,72.64693]},
+  {"n":"Red Line, Ahmedabad Metro","t":"subway","c":[23.15532,72.64779]},
+  {"n":"Regional Passport Office, Ahmedabad","t":"building","c":[23.03195,72.55015]},
+  {"n":"Regional Transport Office, Ahmedabad","t":"public_building","c":[23.06672,72.58137]},
+  {"n":"Rehmati Bakery","t":"bakery","c":[23.03704,72.56904]},
+  {"n":"Rehoboth Christian Assembly","t":"place_of_worship","c":[23.00102,72.53688]},
+  {"n":"Reliance Aviation Building","t":"building","c":[23.07406,72.61342]},
+  {"n":"Reliance Aviation Oil Tank","t":"building","c":[23.07427,72.61314]},
+  {"n":"Reliance Market","t":"marketplace","c":[23.04467,72.58804]},
+  {"n":"Reliance mart","t":"mall","c":[23.04467,72.58803]},
+  {"n":"Reliance Smart","t":"general","c":[23.03001,72.55482]},
+  {"n":"Reliance Smart","t":"supermarket","c":[23.04758,72.52658]},
+  {"n":"Reliance SMART Bazaar","t":"supermarket","c":[22.98805,72.66369]},
+  {"n":"Relief Cinema","t":"cinema","c":[23.02663,72.58291]},
+  {"n":"Relief Cyber Cafe","t":"cafe","c":[23.02632,72.58304]},
+  {"n":"Relince Digital","t":"department_store","c":[23.06804,72.57581]},
+  {"n":"Rembrandt Building","t":"commercial","c":[23.02592,72.55614]},
+  {"n":"Remedy Hospital","t":"hospital","c":[22.98309,72.60052]},
+  {"n":"Renaissance Ahmedabad Hotel","t":"hotel","c":[23.07524,72.52664]},
+  {"n":"Research Park","t":"university","c":[23.21889,72.69106]},
+  {"n":"Research Park Block 09","t":"office","c":[23.21325,72.68354]},
+  {"n":"Reshambhai Fertility Hospital","t":"hospital","c":[23.05391,72.59644]},
+  {"n":"Resource Centre","t":"library","c":[23.18893,72.62858]},
+  {"n":"Revdi Bazar","t":"commercial","c":[23.02656,72.59801]},
+  {"n":"Revdi Bazar","t":"suburb","c":[23.02685,72.59854]},
+  {"n":"Revolution Bike Store","t":"bicycle","c":[23.03212,72.52412]},
+  {"n":"Rhythm Cardio Pulmonory Care Centre and Medical Hospital","t":"hospital","c":[23.05212,72.5608]},
+  {"n":"Rhythm Heart and Medical Hospital","t":"hospital","c":[23.11339,72.58318]},
+  {"n":"Rich Holidays","t":"travel_agency","c":[23.07494,72.64244]},
+  {"n":"Riddhi Clinic","t":"clinic","c":[23.22785,72.49474]},
+  {"n":"Riddhi Maternity Home","t":"hospital","c":[23.05846,72.55553]},
+  {"n":"Riddhi Medical Nursing Home","t":"clinic","c":[22.99383,72.6038]},
+  {"n":"Riddhi Raw House","t":"residential","c":[23.03777,72.43873]},
+  {"n":"Riddhi Siddhi (Parinay) Society,","t":"society","c":[23.08478,72.56836]},
+  {"n":"Riddhi Siddhi Hospital","t":"hospital","c":[23.24099,72.50314]},
+  {"n":"Riddhi Towers","t":"commercial","c":[23.01883,72.52239]},
+  {"n":"Ridham Bunglows","t":"residential","c":[23.00232,72.5419]},
+  {"n":"Ridham Enterprise","t":"place","c":[23.04181,72.56918]},
+  {"n":"Rifle Club","t":"nightclub","c":[23.03509,72.57625]},
+  {"n":"Rioconn","t":"office","c":[23.0156,72.50445]},
+  {"n":"Rising Star Tennis Academy","t":"pitch","c":[23.02165,72.51799]},
+  {"n":"RituRaj The Wedding Studio","t":"clothes","c":[23.04641,72.66398]},
+  {"n":"Riverfront Biodiversity Park","t":"park","c":[22.99609,72.56117]},
+  {"n":"Riverfront Children's Park","t":"garden","c":[23.06529,72.59608]},
+  {"n":"Riverfront Cycling Track Entrance","t":"track","c":[23.06063,72.58747]},
+  {"n":"Riverfront Cycling Track Entrance 1","t":"track","c":[23.06191,72.58997]},
+  {"n":"Riverfront Garden","t":"park","c":[23.04327,72.57243]},
+  {"n":"Riverfront House","t":"office","c":[23.02879,72.57269]},
+  {"n":"Riverfront Park","t":"park","c":[23.05643,72.58222]},
+  {"n":"Riverfront Promonade Entrence","t":"track","c":[23.06028,72.58677]},
+  {"n":"Riverfront Sports Park","t":"sports_centre","c":[23.04283,72.57595]},
+  {"n":"Riverfront Sports Park","t":"sports_centre","c":[23.00733,72.57076]},
+  {"n":"RIVERLEAF","t":"clothes","c":[23.05207,72.67057]},
+  {"n":"Riviera Greens","t":"society","c":[22.98238,72.45911]},
+  {"n":"Robotics Gallery","t":"building","c":[23.08028,72.49246]},
+  {"n":"Rohini Public Park","t":"park","c":[23.03903,72.52048]},
+  {"n":"Romano","t":"clothes","c":[23.0328,72.56039]},
+  {"n":"Rosemaarry Womens Hospital","t":"hospital","c":[23.03182,72.52601]},
+  {"n":"Rosemary Womens Hospital","t":"hospital","c":[23.03187,72.526]},
+  {"n":"Roshan General Hospital","t":"hospital","c":[22.96303,72.61044]},
+  {"n":"Rotery Hospital","t":"hospital","c":[23.24125,72.48946]},
+  {"n":"Royal Enfield showroom","t":"commercial","c":[23.03955,72.56231]},
+  {"n":"Royal Maternity and Nursing Home","t":"clinic","c":[23.0307,72.47268]},
+  {"n":"Royal Orchid","t":"residential","c":[23.00636,72.50649]},
+  {"n":"Royal Pride","t":"restaurant","c":[22.98157,72.63293]},
+  {"n":"Royal Square","t":"office","c":[23.07493,72.50994]},
+  {"n":"RTO Circle","t":"locality","c":[23.06853,72.58173]},
+  {"n":"RTO Circle","t":"bus_stop","c":[23.06848,72.58089]},
+  {"n":"RTO fitness Check Point","t":"gadi passing online check point","c":[23.23751,72.73565]},
+  {"n":"RTO Gandhinagar","t":"commercial","c":[23.19974,72.62439]},
+  {"n":"Ruchit Flats","t":"apartments","c":[23.00751,72.54614]},
+  {"n":"Rudabai Stepwell with inscription","t":"information","c":[23.16673,72.57966]},
+  {"n":"Rudra Plus","t":"commercial","c":[23.03248,72.55966]},
+  {"n":"Rudraksh Hospital","t":"hospital","c":[23.06263,72.64369]},
+  {"n":"Rugved Multispeciality Hospital","t":"hospital","c":[23.05043,72.64685]},
+  {"n":"Rugveda Practur and Orthopaedic Hospital, Ahmedabad","t":"hospital","c":[23.00216,72.54672]},
+  {"n":"Rukshmani Government Hospital","t":"hospital","c":[22.99948,72.61973]},
+  {"n":"Rukshmani Hospital","t":"hospital","c":[22.99928,72.61931]},
+  {"n":"Rukshmani Medical Hospital","t":"hospital","c":[23.00318,72.63348]},
+  {"n":"Rukshmani Surgical Hospital","t":"hospital","c":[23.05183,72.64161]},
+  {"n":"Runscape","t":"commercial","c":[23.13484,72.54168]},
+  {"n":"Rupalee Cinema","t":"cinema","c":[23.02784,72.57986]},
+  {"n":"Rupam Women's Clinic","t":"clinic","c":[22.99827,72.5944]},
+  {"n":"Rush arcade","t":"supermarket","c":[23.23892,72.49108]},
+  {"n":"Rushabh Medi-Surge Hospital Pvt Ltd","t":"hospital","c":[23.0126,72.51782]},
+  {"n":"Rushabh Uro Hospital","t":"hospital","c":[23.04618,72.53376]},
+  {"n":"Rushil Cancer And Endocrine Care","t":"hospital","c":[23.02131,72.54352]},
+  {"n":"Ruta Eye Hospital","t":"hospital","c":[23.24112,72.49696]},
+  {"n":"S G Hospital Chandlodiya","t":"hospital","c":[23.08489,72.55122]},
+  {"n":"Saamarth Heaven III","t":"apartments","c":[23.11995,72.60531]},
+  {"n":"Sabarbag Society","t":"society","c":[23.07783,72.59329]},
+  {"n":"Sabarmati","t":"station","c":[23.07707,72.58907]},
+  {"n":"Sabarmati","t":"suburb","c":[23.08399,72.58762]},
+  {"n":"Sabarmati","t":"stop","c":[23.08562,72.59218]},
+  {"n":"Sabarmati","t":"place","c":[23.08557,72.59221]},
+  {"n":"Sabarmati 'D' cabin","t":"technical_station","c":[23.10208,72.57083]},
+  {"n":"Sabarmati 'F' Cabin","t":"technical_station","c":[23.08625,72.57153]},
+  {"n":"Sabarmati A Cabin","t":"vacancy_detection","c":[23.05045,72.59241]},
+  {"n":"Sabarmati Ashram","t":"attraction","c":[23.06014,72.58072]},
+  {"n":"Sabarmati Bridge Cabin","t":"technical_station","c":[23.06621,72.58863]},
+  {"n":"Sabarmati Gas CNG Station","t":"fuel","c":[23.27052,72.75631]},
+  {"n":"Sabarmati Jail","t":"prison","c":[23.0749,72.58412]},
+  {"n":"Sabarmati Junction","t":"station","c":[23.07126,72.58703]},
+  {"n":"Sabarmati Junction","t":"stop","c":[23.07781,72.58852]},
+  {"n":"Sabarmati Police Station","t":"police","c":[23.08527,72.59162]},
+  {"n":"Sabarmati Railway Station","t":"construction","c":[23.06967,72.58645]},
+  {"n":"Sabarmati Society","t":"society","c":[23.07938,72.59194]},
+  {"n":"Sabarmati South Bridge Cabin","t":"technical_station","c":[23.06026,72.58992]},
+  {"n":"Sabarmati Swimming pool","t":"swimming_pool","c":[23.08064,72.59291]},
+  {"n":"Sabarmati Swimming Pool BRTS Stand","t":"transportation","c":[23.08152,72.59336]},
+  {"n":"Sabermati Ashram Guesthouse","t":"hotel","c":[23.06138,72.57997]},
+  {"n":"Sabri Kathiyavadi, panjabi","t":"restaurant","c":[23.05918,72.67084]},
+  {"n":"Sachin Tower A and B Block","t":"commercial","c":[23.01305,72.52465]},
+  {"n":"Sachin Tower C and D Block","t":"commercial","c":[23.01289,72.52422]},
+  {"n":"Sachin Tower E and F Block","t":"commercial","c":[23.01269,72.52469]},
+  {"n":"Sachin Tower G and H Block","t":"commercial","c":[23.01223,72.52439]},
+  {"n":"Sachivalaya","t":"stop","c":[23.21507,72.65877]},
+  {"n":"Sachivalaya","t":"place","c":[23.21507,72.65875]},
+  {"n":"Sachivalaya Gymkhana","t":"sports_centre","c":[23.23244,72.66734]},
+  {"n":"Sachivalaya Helipad","t":"place","c":[23.21791,72.65903]},
+  {"n":"Sadguru Landmark","t":"building","c":[23.08076,72.67642]},
+  {"n":"Sadhi maa temple","t":"place_of_worship","c":[23.12945,72.55393]},
+  {"n":"Saf The Gym Hatijan","t":"fitness_centre","c":[22.95303,72.66159]},
+  {"n":"Safa Collection","t":"fabric","c":[23.06886,72.58682]},
+  {"n":"Safal Amrakunj Bunglows","t":"residential","c":[22.97796,72.45535]},
+  {"n":"Safal Children Hospital","t":"hospital","c":[23.00127,72.58777]},
+  {"n":"Safal Hospital","t":"hospital","c":[22.95712,72.61182]},
+  {"n":"Safal Parivesh","t":"residential","c":[23.00636,72.50824]},
+  {"n":"Safal Pegasus","t":"commercial","c":[23.01245,72.51121]},
+  {"n":"Safal Vihaan","t":"residential","c":[22.98467,72.46012]},
+  {"n":"Sagar Appartment","t":"residential","c":[23.01245,72.53003]},
+  {"n":"Sagar Hospital, Ahmedabad","t":"hospital","c":[23.00639,72.53358]},
+  {"n":"Sagar Multi Speciality Hospital","t":"hospital","c":[23.04896,72.58157]},
+  {"n":"Sagar Orthopaedic Hospital, Bapunagar","t":"hospital","c":[23.03624,72.63034]},
+  {"n":"Sagar Sangeet Heights","t":"apartments","c":[23.08361,72.51675]},
+  {"n":"Sahajanand College","t":"school","c":[23.02583,72.5431]},
+  {"n":"Sahajananda School of Achivers","t":"school","c":[23.24977,72.74011]},
+  {"n":"Sahara","t":"hotel","c":[23.02535,72.58297]},
+  {"n":"Sahijpur","t":"suburb","c":[23.05318,72.63022]},
+  {"n":"Sahijpur","t":"halt","c":[23.06522,72.63605]},
+  {"n":"Sahijpur boga","t":"suburb","c":[23.05629,72.62997]},
+  {"n":"Sahil Guest House","t":"guest_house","c":[23.02576,72.58156]},
+  {"n":"Sahjanand Eye Care Hospital","t":"hospital","c":[23.04034,72.55325]},
+  {"n":"Sahjanand Orthopaedic Hospital","t":"hospital","c":[23.01263,72.51789]},
+  {"n":"Sahpur Chakla","t":"square","c":[23.03936,72.57974]},
+  {"n":"Sahvadi","t":"locality","c":[22.97366,72.56719]},
+  {"n":"Sahyog General Hospital and Nursing Home","t":"hospital","c":[22.98703,72.47321]},
+  {"n":"Sahyog Hospital","t":"hospital","c":[22.9869,72.4733]},
+  {"n":"Sahyog Hospital","t":"hospital","c":[22.98747,72.47885]},
+  {"n":"Sai baba","t":"place_of_worship","c":[23.08878,72.65001]},
+  {"n":"Sai Baba Temple","t":"place_of_worship","c":[23.06621,72.53259]},
+  {"n":"Sai Baba Temple","t":"place_of_worship","c":[23.08042,72.62039]},
+  {"n":"Sai Exports Ltd","t":"office","c":[23.05408,72.57127]},
+  {"n":"SAI Group Badminton Court","t":"pitch","c":[23.05196,72.64102]},
+  {"n":"Sai Krupa Hospital","t":"hospital","c":[23.01883,72.5135]},
+  {"n":"Saibaba Temple","t":"place_of_worship","c":[22.98663,72.63006]},
+  {"n":"Saij Sertha Road","t":"station","c":[23.20918,72.52067]},
+  {"n":"Saij Sertha Road","t":"place","c":[23.20918,72.52067]},
+  {"n":"Saijpur post office","t":"post_office","c":[23.05927,72.63759]},
+  {"n":"Sainath Orhtopaedic Hospital","t":"hospital","c":[23.05922,72.53604]},
+  {"n":"Sakal Residency","t":"apartments","c":[23.10802,72.59152]},
+  {"n":"Sakar 2","t":"commercial","c":[23.02313,72.57252]},
+  {"n":"Sakar 4","t":"attraction","c":[23.02352,72.57179]},
+  {"n":"Sakar English School","t":"school","c":[23.10889,72.59184]},
+  {"n":"Sakar Granito (India) Pvt. Ltd.","t":"office","c":[23.01484,72.56612]},
+  {"n":"Sakar Khan masijd","t":"place_of_worship","c":[23.03047,72.59521]},
+  {"n":"Sakar School Bus Stop","t":"bus_stop","c":[23.10911,72.59097]},
+  {"n":"Saket Appartment","t":"residential","c":[23.08451,72.56705]},
+  {"n":"Sakha Surti Locho & Rasawala Khaman","t":"fast_food","c":[22.97828,72.6107]},
+  {"n":"Sakuntal Hat","t":"fashion","c":[23.01402,72.52839]},
+  {"n":"Sal Hospital and Medical Institute","t":"hospital","c":[23.04946,72.5244]},
+  {"n":"SAL University","t":"university","c":[23.08356,72.49465]},
+  {"n":"Samadhi Mandir Ground","t":"place_of_worship","c":[23.12547,72.61246]},
+  {"n":"Samaj Infotech","t":"commercial","c":[23.1847,72.62971]},
+  {"n":"Samanvay Residency A block","t":"apartments","c":[23.01722,72.4715]},
+  {"n":"Samanvay Residency B Block","t":"apartments","c":[23.01714,72.47121]},
+  {"n":"Samanvay Residency C Block","t":"apartments","c":[23.01763,72.47107]},
+  {"n":"Samanvay Residency D Block","t":"apartments","c":[23.0177,72.47136]},
+  {"n":"Samarpan Flats A-J","t":"apartments","c":[23.25246,72.48431]},
+  {"n":"Samarpan General Hospital, Ahmedabad","t":"hospital","c":[23.1053,72.52541]},
+  {"n":"Samarpan Maternity And Urosurgical Hospital","t":"hospital","c":[23.0507,72.51571]},
+  {"n":"Samarpan Paltry Plots","t":"park","c":[23.02799,72.51388]},
+  {"n":"Samarpan science and commerce college","t":"college","c":[23.26042,72.6475]},
+  {"n":"Samarth E-Mobility Pvt. Ltd.","t":"office","c":[23.23121,72.50835]},
+  {"n":"Samartheshwar Mahadev Temple","t":"place_of_worship","c":[23.02823,72.5598]},
+  {"n":"Samata Hospital Pvt.Ltd","t":"hospital","c":[23.0827,72.54691]},
+  {"n":"Samatva Bungalows","t":"bungalow","c":[23.00522,72.45707]},
+  {"n":"Samatva Complex","t":"commercial","c":[23.00692,72.45641]},
+  {"n":"Sambar Cafe","t":"restaurant","c":[23.03339,72.43542]},
+  {"n":"Sambhaav House","t":"apartments","c":[23.03465,72.51789]},
+  {"n":"Sambhar Cafe","t":"cafe","c":[23.03344,72.43707]},
+  {"n":"Sambharnath temple","t":"place_of_worship","c":[23.02477,72.59495]},
+  {"n":"Sambhav General Hospital","t":"hospital","c":[23.00653,72.5833]},
+  {"n":"Sambhavi Apartments","t":"apartments","c":[23.07131,72.53958]},
+  {"n":"Sambhavi Apartments A-Block","t":"apartments","c":[23.07146,72.53964]},
+  {"n":"Sambhavi Apartments B-Block","t":"apartments","c":[23.07164,72.54003]},
+  {"n":"Sambhavi Apartments C-Block","t":"apartments","c":[23.07126,72.53975]},
+  {"n":"Sambhavi Apartments D-Block","t":"apartments","c":[23.07134,72.53995]},
+  {"n":"Sambhavi Apartments E-Block","t":"apartments","c":[23.07144,72.54014]},
+  {"n":"Samdev Urology and Surgery Clinic","t":"clinic","c":[23.0403,72.55838]},
+  {"n":"Samir Duplex","t":"bungalow","c":[22.9952,72.58913]},
+  {"n":"Samkeet I","t":"residential","c":[23.01945,72.51662]},
+  {"n":"Samkeet II","t":"residential","c":[23.02002,72.51582]},
+  {"n":"Samkit Hospital Icu and Iccu","t":"hospital","c":[23.00572,72.5329]},
+  {"n":"Samprat Residence","t":"apartments","c":[23.04669,72.46752]},
+  {"n":"Samprat Residence","t":"apartments","c":[23.04674,72.46788]},
+  {"n":"Samras Boy's Hostel","t":"hostel","c":[23.038,72.53853]},
+  {"n":"Samras Girl's Hostel","t":"hostel","c":[23.03797,72.53973]},
+  {"n":"Samrasi - Premium Bhojnalaya","t":"restaurant","c":[23.18008,72.57358]},
+  {"n":"Samruddhi complex","t":"commercial","c":[23.04126,72.56803]},
+  {"n":"Samruddhi Complex","t":"commercial","c":[23.05225,72.67064]},
+  {"n":"Samruddhi Jwellers","t":"jewelry","c":[23.08499,72.56467]},
+  {"n":"Samsarpan school","t":"school","c":[23.26075,72.64835]},
+  {"n":"Samsung care","t":"electronics","c":[23.24038,72.50083]},
+  {"n":"Samved Orthopaedic Hospital, Ahmedabad","t":"hospital","c":[23.04053,72.5582]},
+  {"n":"Sanatan 1","t":"residential","c":[23.1892,72.57824]},
+  {"n":"Sanatan 2","t":"residential","c":[23.18951,72.57878]},
+  {"n":"Sanatan 3","t":"residential","c":[23.18987,72.57926]},
+  {"n":"Sanathal","t":"station","c":[22.96452,72.47041]},
+  {"n":"Sandipani Park","t":"park","c":[23.03366,72.51696]},
+  {"n":"Sangath","t":"commercial","c":[23.04829,72.52661]},
+  {"n":"Sanghavi Hospital Pvt. Ltd.","t":"hospital","c":[23.0067,72.55637]},
+  {"n":"Sanghvi Hospital","t":"hospital","c":[23.05849,72.55547]},
+  {"n":"Sangini Hospital","t":"hospital","c":[23.02504,72.52331]},
+  {"n":"Sanidhaya Maternity and Nursing Home","t":"clinic","c":[23.01432,72.53015]},
+  {"n":"Sanidhya Green","t":"residential","c":[23.00141,72.51323]},
+  {"n":"Sanidhya Multi Speciality Hospital & Trauma Centre","t":"hospital","c":[23.26612,72.66853]},
+  {"n":"Sanjay park","t":"building","c":[23.10394,72.56895]},
+  {"n":"Sanjeevani Fracture andAccident Hospital","t":"hospital","c":[23.04875,72.60621]},
+  {"n":"Sanjeevani Hospital, Ahmedabad","t":"hospital","c":[23.05957,72.53565]},
+  {"n":"Sanjivan Heart and Medical Hospital","t":"hospital","c":[23.08377,72.59032]},
+  {"n":"Sanjivani Babycare Hospital","t":"hospital","c":[23.17937,72.63343]},
+  {"n":"Sanjivani Children Hospital","t":"hospital","c":[23.20858,72.6366]},
+  {"n":"Sanjivani Eye Hospital","t":"hospital","c":[23.04603,72.56153]},
+  {"n":"Sanjivani Eye Hospital and Phaco Centre, Ahmedabad","t":"hospital","c":[23.04599,72.56157]},
+  {"n":"Sanjivani Heart And Medical Hospital - Gandhinagar","t":"hospital","c":[23.19249,72.61329]},
+  {"n":"Sanjivani Heart and Medical Hospital (Ahmedabad)","t":"hospital","c":[23.05782,72.57015]},
+  {"n":"Sanjivani Hospital, Gandhinagar","t":"hospital","c":[23.23248,72.66868]},
+  {"n":"Sanjivani Maternity","t":"hospital","c":[23.01307,72.5246]},
+  {"n":"Sanjivani Super Speciality Hospital","t":"hospital","c":[23.04022,72.5282]},
+  {"n":"Sankalp Eye Hospital, Ahmedabad","t":"hospital","c":[23.00529,72.53724]},
+  {"n":"Sankalp Iconic tower","t":"office","c":[23.02603,72.5032]},
+  {"n":"Sankat Mochan Hanuman Temple","t":"place_of_worship","c":[23.05456,72.59043]},
+  {"n":"Sankat Mochan Nursery","t":"garden_centre","c":[23.03771,72.51477]},
+  {"n":"Sanket Children Hospial","t":"hospital","c":[23.00738,72.55891]},
+  {"n":"Sanket Children's Speciality Hospital","t":"hospital","c":[23.03791,72.64427]},
+  {"n":"Sanmani Restaurant","t":"restaurant","c":[23.0237,72.5995]},
+  {"n":"Sannidhya Eye Hospital","t":"hospital","c":[23.00609,72.55578]},
+  {"n":"Sannidhya Hospital","t":"hospital","c":[23.0183,72.5626]},
+  {"n":"Sannidhya Hospital","t":"hospital","c":[23.01663,72.46962]},
+  {"n":"Sanskar Heart Care And Medical Hospital","t":"hospital","c":[23.09812,72.58911]},
+  {"n":"Sanskar Kendra","t":"museum","c":[23.01309,72.5694]},
+  {"n":"Sanskar Kendra - City Museum","t":"museum","c":[23.01309,72.5694]},
+  {"n":"Sanskardham open parking","t":"parking","c":[23.03078,72.42789]},
+  {"n":"Sanskardham Primary School","t":"school","c":[23.03067,72.42741]},
+  {"n":"Sanskardham School Hostel","t":"hostel","c":[23.02902,72.42791]},
+  {"n":"Sanskriti Kunj","t":"park","c":[23.20477,72.66203]},
+  {"n":"Sanstar House","t":"office","c":[23.01453,72.55963]},
+  {"n":"Sant Asharamji Ashram","t":"place_of_worship","c":[23.09316,72.60245]},
+  {"n":"Sant nirankari Ashram","t":"place_of_worship","c":[23.08688,72.64796]},
+  {"n":"Santej","t":"village","c":[23.1082,72.47419]},
+  {"n":"Santshree Satramdas Udyan","t":"park","c":[23.08431,72.62942]},
+  {"n":"Sapana Clinic","t":"clinic","c":[23.24643,72.50861]},
+  {"n":"Sapphire Complex","t":"commercial","c":[23.02792,72.55724]},
+  {"n":"Sarabhai Estate","t":"residential","c":[23.05293,72.59326]},
+  {"n":"Saraiya Plastic Surgery And Burns Hospital","t":"hospital","c":[23.01527,72.56383]},
+  {"n":"Saral Sapphire","t":"residential","c":[23.00021,72.67156]},
+  {"n":"Sarangpur","t":"suburb","c":[23.01978,72.59979]},
+  {"n":"Sarangpur","t":"suburb","c":[23.02759,72.60731]},
+  {"n":"Saraswati Eye Hospital, Ahmedabad","t":"hospital","c":[23.0638,72.64221]},
+  {"n":"Saraswati Institute of Pharmaceutical Sciences","t":"college","c":[23.27205,72.75725]},
+  {"n":"Sarathi Public Park","t":"park","c":[23.05127,72.54186]},
+  {"n":"Sardar Garden","t":"park","c":[23.2414,72.49556]},
+  {"n":"Sardar Hosital","t":"hospital","c":[22.99909,72.60092]},
+  {"n":"Sardar Hospital","t":"hospital","c":[23.03802,72.64455]},
+  {"n":"Sardar patel Bhavan Block- C","t":"building","c":[23.02136,72.58565]},
+  {"n":"Sardar patel Bhavan Block-A","t":"building","c":[23.02075,72.58571]},
+  {"n":"Sardar Patel Bhavan Block-B","t":"building","c":[23.0211,72.58601]},
+  {"n":"Sardar Patel Garden","t":"park","c":[23.06838,72.51486]},
+  {"n":"Sardar Patel Institute of Economic & Social Research","t":"college","c":[23.04733,72.52031]},
+  {"n":"Sardar Patel Institute of Public Administration","t":"college","c":[23.03042,72.52279]},
+  {"n":"Sardar Patel National Memorial","t":"museum","c":[23.06134,72.5912]},
+  {"n":"Sardar Patel Society","t":"society","c":[22.99311,72.60985]},
+  {"n":"Sardar Patel Sports Complex","t":"sports_centre","c":[23.09262,72.59787]},
+  {"n":"Sardar Patel Stadium","t":"place","c":[23.04216,72.56439]},
+  {"n":"Sardar Vallabhbhai Patel International Airport","t":"residential","c":[23.07588,72.63121]},
+  {"n":"Sardar Vallabhbhai Patel International Airport Fire Station","t":"fire_station","c":[23.07783,72.63055]},
+  {"n":"Sardar Vallabhbhai Patel Statue","t":"artwork","c":[23.22408,72.64757]},
+  {"n":"Sardargram","t":"station","c":[23.0715,72.64244]},
+  {"n":"SardarNagar Community Garden","t":"garden","c":[23.08109,72.62422]},
+  {"n":"Sardarnagar Police Station","t":"police","c":[23.08043,72.62052]},
+  {"n":"Sargasan","t":"residential","c":[23.18441,72.61502]},
+  {"n":"Sargasan Cross Road","t":"place","c":[23.19294,72.61553]},
+  {"n":"Sargasan Lake","t":"place","c":[23.18702,72.61688]},
+  {"n":"Sarita Udhyan","t":"park","c":[23.20263,72.65978]},
+  {"n":"Sarjan Maternity and Nursing Home","t":"clinic","c":[23.00231,72.54833]},
+  {"n":"Sarkari Ayurved Hospital","t":"hospital","c":[23.23634,72.65418]},
+  {"n":"Sarkhej","t":"station","c":[22.9821,72.49752]},
+  {"n":"Sarkhej","t":"place","c":[22.98348,72.50072]},
+  {"n":"Sarkhej Roza","t":"place_of_worship","c":[22.99342,72.50539]},
+  {"n":"Sarovar Platinum","t":"commercial","c":[23.00649,72.59273]},
+  {"n":"Sarsij Dental Clinic","t":"dentist","c":[22.98076,72.6027]},
+  {"n":"Sarthak Clinic","t":"clinic","c":[23.21178,72.63006]},
+  {"n":"Sarthak Flats","t":"community_centre","c":[23.19734,72.61688]},
+  {"n":"Sarthak Mall","t":"place","c":[23.1952,72.61461]},
+  {"n":"Sarthak Mall Garden","t":"place","c":[23.19513,72.6149]},
+  {"n":"Sarthak Orthopaedic Hospital, Parimal Crosssing","t":"hospital","c":[23.01944,72.55862]},
+  {"n":"Sarvamangal Women Hospital","t":"hospital","c":[23.01341,72.53041]},
+  {"n":"Sarvaswa 1","t":"residential","c":[23.18927,72.57744]},
+  {"n":"Sarvaswa 2","t":"building","c":[23.18919,72.58038]},
+  {"n":"Sarveshwar Mahadev Temple","t":"place_of_worship","c":[23.07487,72.57848]},
+  {"n":"Sarvopari Mall","t":"commercial","c":[23.05899,72.53774]},
+  {"n":"Saswat Bank","t":"bank","c":[23.01407,72.52859]},
+  {"n":"Satelite Police Station","t":"police","c":[23.02769,72.511]},
+  {"n":"Satellite Orthopaedic Hospital And Research Centre Pvt Ltd","t":"hospital","c":[23.01373,72.52536]},
+  {"n":"Satkar Complex","t":"commercial","c":[23.02961,72.55777]},
+  {"n":"SatLeo Labs Pvt. Ltd.","t":"office","c":[23.02847,72.53017]},
+  {"n":"Sattadhar Benquet","t":"hotel","c":[23.2488,72.48479]},
+  {"n":"Sattadhar bhojnalay","t":"restaurant","c":[23.24843,72.48486]},
+  {"n":"Satva","t":"building","c":[23.00252,72.56109]},
+  {"n":"Satva","t":"building","c":[23.00225,72.56126]},
+  {"n":"Satva Residency","t":"apartments","c":[23.00219,72.56102]},
+  {"n":"Satva Vikas School","t":"school","c":[23.04158,72.49591]},
+  {"n":"Satyagrah Chhavni","t":"locality","c":[23.03004,72.51382]},
+  {"n":"Satyam 1","t":"commercial","c":[23.1872,72.57311]},
+  {"n":"Satyam 2","t":"commercial","c":[23.18773,72.57394]},
+  {"n":"Satyam 3","t":"commercial","c":[23.18745,72.57353]},
+  {"n":"Satyam Children Hospital","t":"hospital","c":[23.11487,72.58387]},
+  {"n":"Satyam Complex","t":"commercial","c":[23.07467,72.51202]},
+  {"n":"Satyam Hospital","t":"hospital","c":[23.09401,72.54678]},
+  {"n":"Satyamev Hospital","t":"hospital","c":[23.12044,72.58154]},
+  {"n":"Satyesh Residency","t":"apartments","c":[22.98891,72.46319]},
+  {"n":"Sauber Environmental Solutions Pvt. Ltd.","t":"office","c":[23.0261,72.50309]},
+  {"n":"Saumya Children Hospital and Neonatal Care Center","t":"hospital","c":[23.02179,72.54207]},
+  {"n":"Savalia Hospital, (Dr. Anjana J Savalia)","t":"doctors","c":[23.03334,72.63779]},
+  {"n":"Saviour Annexe Hospital","t":"hospital","c":[23.03686,72.56995]},
+  {"n":"Savvy Swaraaj Sports Club","t":"building","c":[23.10442,72.54931]},
+  {"n":"Savvy Swaraj Jain Derasar","t":"place_of_worship","c":[23.10728,72.55105]},
+  {"n":"SBG room","t":"university","c":[23.18854,72.627]},
+  {"n":"SBI","t":"bank","c":[23.01327,72.52986]},
+  {"n":"SBI bank","t":"commercial","c":[23.156,72.66561]},
+  {"n":"School of Achiever","t":"school","c":[23.17055,72.62865]},
+  {"n":"School of Arts and Sciences","t":"university","c":[23.03754,72.55372]},
+  {"n":"School of Languages","t":"college","c":[23.03674,72.54816]},
+  {"n":"School of Management","t":"university","c":[23.20837,72.66324]},
+  {"n":"schoolnet India Limited","t":"office","c":[23.02143,72.55531]},
+  {"n":"Science City","t":"theme_park","c":[23.07768,72.49437]},
+  {"n":"Science City Road","t":"attraction","c":[23.081,72.49831]},
+  {"n":"Science Lab","t":"school","c":[23.12655,72.61424]},
+  {"n":"Scoop N Munch","t":"cafe","c":[23.13613,72.55023]},
+  {"n":"Screen","t":"building","c":[23.04832,72.52916]},
+  {"n":"Sector 1","t":"residential","c":[23.2002,72.64581]},
+  {"n":"Sector 10","t":"neighbourhood","c":[23.21562,72.65504]},
+  {"n":"Sector 10","t":"commercial","c":[23.21914,72.65681]},
+  {"n":"Sector 10 A","t":"neighbourhood","c":[23.22039,72.6577]},
+  {"n":"Sector 10 B","t":"neighbourhood","c":[23.22433,72.66149]},
+  {"n":"Sector 11","t":"neighbourhood","c":[23.21962,72.64786]},
+  {"n":"Sector 12","t":"neighbourhood","c":[23.22238,72.64114]},
+  {"n":"Sector 13","t":"neighbourhood","c":[23.22751,72.63326]},
+  {"n":"Sector 14","t":"neighbourhood","c":[23.23692,72.63276]},
+  {"n":"Sector 15","t":"neighbourhood","c":[23.2339,72.63904]},
+  {"n":"Sector 16","t":"neighbourhood","c":[23.23044,72.64649]},
+  {"n":"Sector 17","t":"neighbourhood","c":[23.2276,72.65374]},
+  {"n":"Sector 18","t":"neighbourhood","c":[23.21679,72.66474]},
+  {"n":"Sector 19","t":"neighbourhood","c":[23.22225,72.66947]},
+  {"n":"Sector 1A","t":"residential","c":[23.18524,72.57396]},
+  {"n":"Sector 1B","t":"residential","c":[23.18642,72.57729]},
+  {"n":"Sector 1C","t":"residential","c":[23.18673,72.57797]},
+  {"n":"Sector 1D","t":"residential","c":[23.18481,72.57734]},
+  {"n":"Sector 2","t":"residential","c":[23.20215,72.63714]},
+  {"n":"Sector 2 public park","t":"park","c":[23.20281,72.63699]},
+  {"n":"Sector 20","t":"neighbourhood","c":[23.22827,72.67207]},
+  {"n":"Sector 21 Market","t":"marketplace","c":[23.2312,72.66685]},
+  {"n":"Sector 21 Park","t":"park","c":[23.23497,72.66464]},
+  {"n":"Sector 22","t":"neighbourhood","c":[23.23576,72.65734]},
+  {"n":"Sector 23","t":"neighbourhood","c":[23.23769,72.65092]},
+  {"n":"Sector 24","t":"neighbourhood","c":[23.24215,72.64387]},
+  {"n":"Sector 25","t":"neighbourhood","c":[23.24798,72.63702]},
+  {"n":"Sector 26","t":"neighbourhood","c":[23.25434,72.64061]},
+  {"n":"Sector 27","t":"neighbourhood","c":[23.25144,72.64982]},
+  {"n":"Sector 28","t":"neighbourhood","c":[23.24704,72.65634]},
+  {"n":"Sector 28 Garden","t":"park","c":[23.24872,72.6593]},
+  {"n":"Sector 29","t":"neighbourhood","c":[23.24413,72.66292]},
+  {"n":"Sector 3","t":"residential","c":[23.20428,72.62977]},
+  {"n":"Sector 3 New Garden","t":"park","c":[23.20114,72.62579]},
+  {"n":"Sector 3 Park","t":"park","c":[23.20665,72.63062]},
+  {"n":"Sector 30","t":"neighbourhood","c":[23.24028,72.6712]},
+  {"n":"Sector 30 Park","t":"park","c":[23.23806,72.67195]},
+  {"n":"Sector 3A","t":"residential","c":[23.18806,72.57526]},
+  {"n":"Sector 3B","t":"residential","c":[23.1881,72.57609]},
+  {"n":"Sector 3C","t":"residential","c":[23.18809,72.57707]},
+  {"n":"Sector 4","t":"residential","c":[23.20951,72.62312]},
+  {"n":"Sector 4","t":"residential","c":[23.18912,72.57889]},
+  {"n":"Sector 5","t":"neighbourhood","c":[23.21825,72.6277]},
+  {"n":"Sector 5","t":"residential","c":[23.18679,72.5796]},
+  {"n":"Sector 6","t":"neighbourhood","c":[23.21516,72.63562]},
+  {"n":"Sector 6","t":"residential","c":[23.18376,72.57832]},
+  {"n":"Sector 7","t":"neighbourhood","c":[23.21098,72.64304]},
+  {"n":"Sector 7","t":"neighbourhood","c":[23.21035,72.64199]},
+  {"n":"Sector 7 Garden","t":"park","c":[23.21091,72.64316]},
+  {"n":"Sector 7 Police Station","t":"building","c":[23.21151,72.63957]},
+  {"n":"Sector 8","t":"residential","c":[23.20606,72.65084]},
+  {"n":"Sector 9","t":"neighbourhood","c":[23.21385,72.66315]},
+  {"n":"Sector-1","t":"stop","c":[23.2049,72.64317]},
+  {"n":"Sector-1","t":"place","c":[23.20531,72.64339]},
+  {"n":"Sector-10A","t":"stop","c":[23.21147,72.65019]},
+  {"n":"Sector-10A","t":"place","c":[23.21148,72.65019]},
+  {"n":"Sector-16","t":"station","c":[23.23388,72.65017]},
+  {"n":"Sector-16","t":"place","c":[23.23388,72.65017]},
+  {"n":"Sector-24","t":"station","c":[23.23851,72.64148]},
+  {"n":"Sector-24","t":"place","c":[23.23851,72.64148]},
+  {"n":"Sector-24 Garden","t":"park","c":[23.24299,72.64474]},
+  {"n":"Sector1","t":"residential","c":[23.07453,72.56053]},
+  {"n":"Security Hut","t":"place","c":[23.07597,72.62793]},
+  {"n":"Security Hut","t":"place","c":[23.06755,72.62001]},
+  {"n":"Security Office","t":"building","c":[23.20501,72.68488]},
+  {"n":"Seema Hall","t":"events_venue","c":[23.01339,72.52006]},
+  {"n":"Sehat Hospital Clinic","t":"clinic","c":[22.9932,72.52582]},
+  {"n":"Senior Citizen Park","t":"park","c":[23.00726,72.54753]},
+  {"n":"Senior Citizen Park-AMC","t":"park","c":[23.08156,72.5669]},
+  {"n":"Senior Faculty Quarters","t":"building","c":[23.01098,72.57067]},
+  {"n":"Sentara Multispeciality Hospital","t":"hospital","c":[23.11252,72.58345]},
+  {"n":"Sentossa Greenland","t":"residential","c":[23.10126,72.49522]},
+  {"n":"SEO Giants","t":"office","c":[23.03979,72.52911]},
+  {"n":"Serendeep Mansions","t":"residential","c":[23.01818,72.44508]},
+  {"n":"Sertha","t":"place","c":[23.20058,72.54519]},
+  {"n":"Sertha","t":"village","c":[23.20058,72.54519]},
+  {"n":"Serveshwar Mahadev Temple","t":"place_of_worship","c":[23.10583,72.5483]},
+  {"n":"Setu Surgical Hospital, Ahmedabad","t":"hospital","c":[23.05409,72.64291]},
+  {"n":"Seva Cafe","t":"cafe","c":[23.03467,72.56037]},
+  {"n":"Seva Clinic","t":"clinic","c":[22.96297,72.6092]},
+  {"n":"Sevak Maternity & Surgical Hospital","t":"hospital","c":[23.09689,72.59606]},
+  {"n":"Seven Heaven","t":"apartments","c":[22.99842,72.56044]},
+  {"n":"Seventh Heaven","t":"commercial","c":[22.99333,72.51384]},
+  {"n":"Sewage Treatment Plant","t":"place","c":[23.18608,72.62697]},
+  {"n":"SGVP Aarogyam","t":"hospital","c":[23.13259,72.54047]},
+  {"n":"Shaaheed vir rushikesh park","t":"park","c":[23.05238,72.66647]},
+  {"n":"Shachi Women's Hospital","t":"hospital","c":[23.06635,72.58383]},
+  {"n":"Shades of Black Spalon","t":"hairdresser","c":[23.04405,72.5297]},
+  {"n":"Shah Alam","t":"bus_stop","c":[22.99987,72.58297]},
+  {"n":"Shah E Alam Roza","t":"place_of_worship","c":[22.9941,72.58958]},
+  {"n":"Shah E Alam Roza","t":"suburb","c":[22.99417,72.58939]},
+  {"n":"Shah Hospital - Vadaj","t":"hospital","c":[23.05241,72.56972]},
+  {"n":"Shahi Masjid","t":"place_of_worship","c":[22.99769,72.58869]},
+  {"n":"Shahi Masjid - Dargah Hazrat Ali Sher Bangali","t":"place_of_worship","c":[23.01044,72.56519]},
+  {"n":"Shahi Masjid - Shah e Alam Dargah","t":"place_of_worship","c":[22.99444,72.58894]},
+  {"n":"Shahibaug","t":"suburb","c":[23.05564,72.59655]},
+  {"n":"Shahibaug Municipal Saraswati Mandir School","t":"school","c":[23.05119,72.58647]},
+  {"n":"Shahibaug Police Station","t":"police","c":[23.04978,72.58889]},
+  {"n":"Shahibaug Underbridge","t":"bus_stop","c":[23.05272,72.5905]},
+  {"n":"Shahpur Medical Hospital","t":"hospital","c":[23.03601,72.57817]},
+  {"n":"Shahpur Station","t":"station","c":[23.03921,72.58103]},
+  {"n":"Shahur Medical Hospital","t":"hospital","c":[23.03603,72.57818]},
+  {"n":"Shail Eye Hospital","t":"hospital","c":[23.05214,72.561]},
+  {"n":"Shailesh Rudra","t":"place","c":[23.02878,72.62824]},
+  {"n":"Shaishav Children Hospital","t":"hospital","c":[23.05924,72.53727]},
+  {"n":"Shaishav Children Hospital And Neonatal Care Unit","t":"hospital","c":[23.00344,72.51875]},
+  {"n":"Shaishav Children Hospital, Ahmedabad","t":"hospital","c":[23.05925,72.53729]},
+  {"n":"Shaishya Tennis Acdemy","t":"pitch","c":[23.00291,72.49758]},
+  {"n":"Shakti Society","t":"society","c":[22.9949,72.57841]},
+  {"n":"Shakur Children Hospital","t":"hospital","c":[22.9795,72.59834]},
+  {"n":"Shalby Hospital","t":"hospital","c":[23.01902,72.50663]},
+  {"n":"Shaligram Oxygen Park","t":"park","c":[23.01652,72.46571]},
+  {"n":"Shalimar Complex","t":"commercial","c":[23.00989,72.56226]},
+  {"n":"Shalin Complex","t":"commercial","c":[22.99755,72.60463]},
+  {"n":"Shalin Eyecare Hospital, Ahmedabad","t":"hospital","c":[23.0473,72.5622]},
+  {"n":"Shalin Hospital, Ahmedabad","t":"hospital","c":[23.01304,72.5457]},
+  {"n":"Shalin-3","t":"residential","c":[23.22733,72.61863]},
+  {"n":"Shangrila Bunglows","t":"community_centre","c":[23.05689,72.50896]},
+  {"n":"shantam children's Hospital","t":"hospital","c":[23.23255,72.65329]},
+  {"n":"Shanti Multi Speciality Hospital","t":"hospital","c":[23.02417,72.52953]},
+  {"n":"Shanti Sadan","t":"arts_centre","c":[23.02854,72.58228]},
+  {"n":"Shantigram","t":"place","c":[23.16129,72.53433]},
+  {"n":"Shantigram","t":"town","c":[23.16129,72.53433]},
+  {"n":"Shantilal Parikh Hospital and Check Up Clinic","t":"hospital","c":[23.03733,72.57069]},
+  {"n":"Shantinath Mahadev","t":"place_of_worship","c":[23.13882,72.54994]},
+  {"n":"Shantnam Eye Care Hospital","t":"hospital","c":[23.04563,72.542]},
+  {"n":"Shapath 1 Towers","t":"office","c":[23.0358,72.51125]},
+  {"n":"Shapath 2 Towers","t":"office","c":[23.03603,72.51136]},
+  {"n":"Shapath IV","t":"commercial","c":[23.01553,72.50446]},
+  {"n":"Shapath V","t":"commercial","c":[23.01459,72.50428]},
+  {"n":"Sharada Medical Nursing Home and Eye Care Pvt. Ltd.","t":"clinic","c":[23.2152,72.64086]},
+  {"n":"Sharda Clinic and Hospital","t":"hospital","c":[23.04423,72.605]},
+  {"n":"Sharda Eye Hospital","t":"hospital","c":[23.08706,72.5921]},
+  {"n":"Sharda Eye Hospital Phaco And Laser Centre - Ahmedabad","t":"hospital","c":[23.0501,72.53388]},
+  {"n":"Sharda Surgical Hospital","t":"hospital","c":[22.99703,72.60934]},
+  {"n":"Shardamandir School","t":"school","c":[23.01329,72.54947]},
+  {"n":"Shardanagar Park","t":"park","c":[23.01014,72.55044]},
+  {"n":"Shardanagar Society","t":"society","c":[23.24005,72.48837]},
+  {"n":"Shashvat Child Care","t":"clinic","c":[22.99109,72.61748]},
+  {"n":"Shashvat Eternia","t":"residential","c":[23.12038,72.5577]},
+  {"n":"Shashvat Hospital","t":"hospital","c":[23.20459,72.63317]},
+  {"n":"Shashwat Apartments, Bodakdev","t":"apartments","c":[23.04089,72.51411]},
+  {"n":"Shashwat Complex","t":"commercial","c":[23.02299,72.56717]},
+  {"n":"Shashwat Hospital and Research Center, Ahmedabad","t":"hospital","c":[23.0583,72.5333]},
+  {"n":"Shastri Nagar","t":"society","c":[23.03024,72.63724]},
+  {"n":"Shaurya Hospital, Ahmedabad","t":"hospital","c":[23.01097,72.56263]},
+  {"n":"SHAYONA SCHOOL","t":"school","c":[23.08013,72.53849]},
+  {"n":"Sheath hospital","t":"hospital","c":[23.00188,72.55442]},
+  {"n":"Shefali Complex","t":"hotel","c":[23.01452,72.56592]},
+  {"n":"Sheikh Mohimmad atik","t":"kiosk","c":[23.02431,72.58374]},
+  {"n":"Shell","t":"fuel","c":[23.01212,72.51248]},
+  {"n":"Shell","t":"fuel","c":[22.98714,72.62694]},
+  {"n":"Shell","t":"fuel","c":[23.2373,72.71396]},
+  {"n":"Shell Petrol Pump","t":"fuel","c":[23.02812,72.48523]},
+  {"n":"Shell Pump","t":"fuel","c":[23.05737,72.51021]},
+  {"n":"Sherkotda","t":"suburb","c":[23.01297,72.60146]},
+  {"n":"Sheth C N English Medium School","t":"school","c":[23.01916,72.55015]},
+  {"n":"Sheth C. N. School Ground","t":"pitch","c":[23.02023,72.55158]},
+  {"n":"Sheth C.N. Bal Vidyalaya","t":"school","c":[23.01843,72.55111]},
+  {"n":"Sheth C.N. Boys Hostel","t":"dormitory","c":[23.0207,72.55114]},
+  {"n":"Sheth C.N. Computer Center","t":"school","c":[23.01956,72.55035]},
+  {"n":"Sheth C.N. English Center","t":"school","c":[23.01992,72.55023]},
+  {"n":"Sheth C.N. Girls Hostel","t":"dormitory","c":[23.01956,72.55083]},
+  {"n":"Sheth C.N. Mid School","t":"school","c":[23.01905,72.55153]},
+  {"n":"Sheth C.N. Technical Center","t":"building","c":[23.01975,72.55158]},
+  {"n":"Sheth Chimanlal Nagindas College of Fine Arts","t":"college","c":[23.02144,72.54877]},
+  {"n":"Sheth Chimanlal Nagindas Vidyavihar","t":"school","c":[23.019,72.54938]},
+  {"n":"Sheth Hospital and Maternity Home","t":"hospital","c":[23.00231,72.55493]},
+  {"n":"Sheth Jamnabhai Bhagubhai Trust","t":"hospital","c":[23.02598,72.5919]},
+  {"n":"Sheth Mangaldas Girdhardas Memorial Hall","t":"townhall","c":[23.02267,72.57072]},
+  {"n":"Sheth N.N Saravajanik Hospital","t":"hospital","c":[23.29059,72.63542]},
+  {"n":"Sheth. C.N. College of Education","t":"school","c":[23.01802,72.55038]},
+  {"n":"ShiftEro Home Shifting Services","t":"office","c":[22.92735,72.59767]},
+  {"n":"Shiholi","t":"village","c":[23.24359,72.72922]},
+  {"n":"Shiholi Lake","t":"place","c":[23.24393,72.73136]},
+  {"n":"Shikhar Bunglows","t":"residential","c":[23.1191,72.63342]},
+  {"n":"Shilaj","t":"suburb","c":[23.05444,72.47208]},
+  {"n":"Shilaj","t":"residential","c":[23.05528,72.47029]},
+  {"n":"Shilp","t":"public_building","c":[23.03289,72.56044]},
+  {"n":"Shilp Aperia","t":"commercial","c":[23.02843,72.49847]},
+  {"n":"Shilp Building","t":"commercial","c":[23.0329,72.5605]},
+  {"n":"Shilp Bunglows","t":"residential","c":[23.06128,72.66322]},
+  {"n":"Shilp E.N.T Clinic and Hospital","t":"hospital","c":[23.10896,72.59304]},
+  {"n":"Shilp Industries","t":"place","c":[22.97057,72.56063]},
+  {"n":"Shilp Orthopaedics And Trauma Centre","t":"hospital","c":[22.9831,72.60287]},
+  {"n":"Shilpa Medical Store","t":"pharmacy","c":[23.04782,72.63717]},
+  {"n":"Shine Swati","t":"residential","c":[23.12204,72.5569]},
+  {"n":"Shital Mahindra","t":"commercial","c":[23.00782,72.47788]},
+  {"n":"Shiv Jyoti Eye Hospital","t":"hospital","c":[23.03882,72.63313]},
+  {"n":"Shiv mandir","t":"place_of_worship","c":[23.10629,72.57804]},
+  {"n":"Shiv Mandir","t":"place_of_worship","c":[23.11932,72.6517]},
+  {"n":"Shiv Mandir (Temple of Lord Shiva)","t":"place_of_worship","c":[22.99153,72.60638]},
+  {"n":"Shiv Park","t":"locality","c":[23.09008,72.65059]},
+  {"n":"Shiv Shakti Nagar","t":"bus_stop","c":[23.1105,72.5846]},
+  {"n":"Shiv Sharddha Nursing Home and Super Speciality Clinics","t":"clinic","c":[23.05452,72.59719]},
+  {"n":"Shiv temple","t":"place_of_worship","c":[23.21388,72.64112]},
+  {"n":"Shiva's Cafe","t":"cafe","c":[23.19232,72.61652]},
+  {"n":"Shivalik 5","t":"building","c":[23.01116,72.56285]},
+  {"n":"Shivalik 9","t":"place","c":[23.02842,72.55216]},
+  {"n":"Shivalik Arcade","t":"commercial","c":[23.01164,72.50832]},
+  {"n":"Shivalik Greenview","t":"residential","c":[23.15749,72.54425]},
+  {"n":"Shivalik Satyamev","t":"commercial","c":[23.02603,72.47593]},
+  {"n":"Shivalik Shilp","t":"supermarket","c":[23.02699,72.50668]},
+  {"n":"Shivam 1","t":"office","c":[23.18701,72.57339]},
+  {"n":"Shivam 2","t":"office","c":[23.18742,72.57404]},
+  {"n":"Shivam Apartments","t":"apartments","c":[23.10642,72.57752]},
+  {"n":"Shivam Appartments","t":"residential","c":[23.06877,72.5648]},
+  {"n":"Shivam Children Hospital and Pediatric Critical Care Centre","t":"hospital","c":[23.00032,72.60374]},
+  {"n":"Shivam Clinic","t":"clinic","c":[23.18167,72.6373]},
+  {"n":"Shivam Eye Hospital","t":"clinic","c":[22.9994,72.63597]},
+  {"n":"Shivam Heart and Medical Hospital","t":"hospital","c":[23.05672,72.63413]},
+  {"n":"Shivam Hospital","t":"hospital","c":[23.03999,72.57786]},
+  {"n":"Shivam Hospital","t":"hospital","c":[23.03332,72.4659]},
+  {"n":"Shivam Medical Hospital, Sardar Nagar","t":"hospital","c":[23.08098,72.6213]},
+  {"n":"Shivam Orthopaedic and Gynec Hospital","t":"hospital","c":[23.03631,72.53253]},
+  {"n":"Shivam PG","t":"hostel","c":[23.02763,72.48104]},
+  {"n":"Shivam Surgical and Dental Hospital","t":"hospital","c":[23.11458,72.58283]},
+  {"n":"Shivam Surgical Hospital","t":"hospital","c":[23.07303,72.65288]},
+  {"n":"Shivam X-ray & Sonography clinic","t":"hospital","c":[23.05762,72.57008]},
+  {"n":"Shivanand Complex","t":"commercial","c":[23.06827,72.5667]},
+  {"n":"Shivani Apartment","t":"apartments","c":[23.02777,72.54129]},
+  {"n":"Shivranjani","t":"bus_station","c":[23.0243,72.5313]},
+  {"n":"Shlok Medical and Heart Hospital","t":"hospital","c":[22.9872,72.60342]},
+  {"n":"Shoppers’ Plaza","t":"mall","c":[23.16396,72.53936]},
+  {"n":"Shopping ahemadabad","t":"clothes","c":[23.00042,72.60025]},
+  {"n":"Shopping Centre, Sector-2/A","t":"commercial","c":[23.20203,72.63711]},
+  {"n":"SHOTT","t":"amusement_arcade","c":[23.04387,72.48265]},
+  {"n":"Shraddha Bhakti Maternity Hospital","t":"hospital","c":[23.20723,72.63579]},
+  {"n":"Shraddha Children Hospital","t":"hospital","c":[22.97576,72.60222]},
+  {"n":"Shraddha Hospital","t":"hospital","c":[22.98027,72.59501]},
+  {"n":"Shraddha Hospital, Gandhinagar","t":"hospital","c":[23.2423,72.4988]},
+  {"n":"Shraddha Multi Speciality Hospital","t":"hospital","c":[23.03202,72.57735]},
+  {"n":"Shraddha Multispecialist Hospital","t":"hospital","c":[23.03204,72.57735]},
+  {"n":"Shraddha Orthopaedic Hospital","t":"hospital","c":[22.98104,72.59852]},
+  {"n":"Shraddha School","t":"school","c":[23.01861,72.52458]},
+  {"n":"Shraddha Surgical Hospital, Ahmedabad","t":"hospital","c":[23.04823,72.53338]},
+  {"n":"Shraddhadeep Pathology Lab and Blood Bank","t":"blood_bank","c":[23.22696,72.64652]},
+  {"n":"Shravan Public Park","t":"park","c":[23.03705,72.52344]},
+  {"n":"Shree Aaiji Super Market","t":"supermarket","c":[23.08563,72.56464]},
+  {"n":"Shree Akshar Dairy Parlour","t":"dairy","c":[23.16681,72.58128]},
+  {"n":"Shree Aman Hospital","t":"hospital","c":[23.08449,72.59142]},
+  {"n":"Shree Ambaji Mandir","t":"place_of_worship","c":[23.28405,72.76014]},
+  {"n":"Shree Bahuchar Studio","t":"photo_studio","c":[23.01751,72.47503]},
+  {"n":"Shree Balaji Agora Residency","t":"apartments","c":[23.11989,72.62544]},
+  {"n":"Shree Bhagwat Vidhyapith","t":"place_of_worship","c":[23.08924,72.52225]},
+  {"n":"Shree Bharti Vallabh Hospital","t":"hospital","c":[23.04959,72.59288]},
+  {"n":"Shree Charbhuja Book Store","t":"stationery","c":[23.24447,72.64912]},
+  {"n":"Shree Gayatri Homeo Pharmacy","t":"pharmacy","c":[23.22686,72.64649]},
+  {"n":"Shree Govardhan Nathji Ni Haveli","t":"place_of_worship","c":[23.233,72.66213]},
+  {"n":"Shree Gurukrupa Clinic","t":"clinic","c":[22.95283,72.6167]},
+  {"n":"Shree Hari Clinic","t":"clinic","c":[23.01598,72.51364]},
+  {"n":"Shree hari fiber product p ltd","t":"attraction","c":[23.02889,72.6821]},
+  {"n":"Shree Harikrupa Hospital","t":"hospital","c":[23.02006,72.56156]},
+  {"n":"Shree Jalarambapa Mandir","t":"place_of_worship","c":[23.08851,72.52193]},
+  {"n":"Shree Jee Eye and Orthopedic Hospital","t":"hospital","c":[23.02864,72.59663]},
+  {"n":"Shree Kaniyalal Nathuram Gurjar Park","t":"park","c":[23.08073,72.63352]},
+  {"n":"Shree Mahakali Mataji Temple","t":"place_of_worship","c":[23.18725,72.6158]},
+  {"n":"Shree Maharshi Arvind Garden","t":"park","c":[23.05606,72.55573]},
+  {"n":"Shree Mahavir Mutlispeciality Hospital and Icu","t":"hospital","c":[23.0603,72.5355]},
+  {"n":"Shree Maternity and Nursing Home, Ahmedabad","t":"clinic","c":[23.01634,72.52985]},
+  {"n":"Shree Muktajivan Swami Bapa Smruti Mandir","t":"place_of_worship","c":[22.97322,72.6115]},
+  {"n":"Shree Naklang Hanuman / Shree Naklang Mahadev","t":"place_of_worship","c":[23.01362,72.47326]},
+  {"n":"Shree Nathe Hospital","t":"hospital","c":[22.9812,72.60236]},
+  {"n":"Shree Raj Hospital, Ahmedabad","t":"hospital","c":[23.04619,72.53261]},
+  {"n":"Shree Rajratan General & Surgical Hospital","t":"hospital","c":[23.2119,72.6393]},
+  {"n":"Shree Rang Aroma","t":"residential","c":[23.1847,72.65019]},
+  {"n":"Shree Rang Avadhut Mandir","t":"place_of_worship","c":[23.0887,72.52169]},
+  {"n":"Shree Rang Earth & Heaven","t":"apartments","c":[23.11848,72.60554]},
+  {"n":"Shree Rang Oasis શ્રી રંગ ઓએસિસ","t":"residential","c":[23.18443,72.65175]},
+  {"n":"Shree Rang Pineapple","t":"residential","c":[23.11911,72.60545]},
+  {"n":"Shree Rang Upvan","t":"residential","c":[23.1578,72.65763]},
+  {"n":"Shree Range Entire Society","t":"society","c":[23.166,72.65035]},
+  {"n":"Shree Ratanraj General Hospital","t":"hospital","c":[23.24531,72.64726]},
+  {"n":"Shree Sahjanand Travels","t":"bus_stop","c":[23.02562,72.52533]},
+  {"n":"Shree Sai Baba Mandir","t":"place_of_worship","c":[23.10731,72.576]},
+  {"n":"Shree Sai Children Hospital","t":"hospital","c":[23.11461,72.58389]},
+  {"n":"Shree Sai Mandir","t":"place_of_worship","c":[23.20706,72.63095]},
+  {"n":"Shree Sanket Vijay Variya Jain Bhawan","t":"apartments","c":[23.02133,72.52017]},
+  {"n":"Shree Sargesvar Mahadev Temple","t":"place_of_worship","c":[23.18558,72.61583]},
+  {"n":"Shree Satay Narayan Mandir","t":"place_of_worship","c":[23.24451,72.49811]},
+  {"n":"Shree Satyanarayan Nursery And Farm","t":"garden_centre","c":[23.01004,72.47494]},
+  {"n":"Shree Shakti General Hospital","t":"hospital","c":[22.96669,72.58935]},
+  {"n":"Shree Siddh Vijay Hanumanji Mandir","t":"place_of_worship","c":[23.01568,72.44692]},
+  {"n":"Shree Swaminarayan Gurukul Vishwavidya Pratishthanam - SGVP","t":"college","c":[23.04531,72.53376]},
+  {"n":"Shree Swaminarayan Institute Of Technology","t":"university","c":[23.11541,72.63003]},
+  {"n":"Shree Swaminarayan Mandir Kalupur","t":"place_of_worship","c":[23.02998,72.59126]},
+  {"n":"Shree Swaminarayan Temple Gadi Sansthan","t":"place_of_worship","c":[22.99554,72.61073]},
+  {"n":"Shree Swaminarayan Vishranti Bhuvan (Under Bhuj)","t":"place_of_worship","c":[23.10969,72.62996]},
+  {"n":"Shree Trivedi International Courier & Cargo service","t":"post_depot","c":[23.02142,72.5534]},
+  {"n":"Shree Umiya Multi Speciality Hospital","t":"hospital","c":[23.01965,72.59368]},
+  {"n":"Shree Vaijnath Malaneshwar Mahadev Temple","t":"place_of_worship","c":[23.23623,72.66319]},
+  {"n":"Shree Verai Mataji Temple","t":"place_of_worship","c":[23.18563,72.61657]},
+  {"n":"Shree Vishweshwar Mahadev Temple","t":"place_of_worship","c":[23.02913,72.52795]},
+  {"n":"Shreedhar Bhakti","t":"apartments","c":[23.18333,72.63999]},
+  {"n":"Shreedhar Hospital, Ahmedabad","t":"hospital","c":[23.00008,72.65913]},
+  {"n":"Shreeeji Milk Palace","t":"fast_food","c":[23.23703,72.49387]},
+  {"n":"Shreeja Krupa Children Hospital","t":"hospital","c":[23.03238,72.57741]},
+  {"n":"Shreejee Hospital","t":"hospital","c":[22.97914,72.61953]},
+  {"n":"Shreeji Children Hospital","t":"hospital","c":[23.02945,72.47472]},
+  {"n":"Shreeji Children Hospital","t":"hospital","c":[23.23979,72.49435]},
+  {"n":"Shreeji Children's Hospital","t":"hospital","c":[22.98178,72.6029]},
+  {"n":"Shreeji Clinic and Nursing Home","t":"clinic","c":[23.08351,72.59116]},
+  {"n":"Shreeji Dairy","t":"commercial","c":[22.9911,72.616]},
+  {"n":"Shreeji Dental Clinic and Implant Centre","t":"dentist","c":[22.99985,72.60643]},
+  {"n":"Shreeji Enclave","t":"apartments","c":[23.01577,72.51328]},
+  {"n":"Shreeji ENT and Orthopaedic Hospital","t":"hospital","c":[23.04643,72.53438]},
+  {"n":"Shreeji Krupa Bombay Vadapav","t":"fast_food","c":[23.03714,72.52904]},
+  {"n":"Shreeji krupa vadapav","t":"fast_food","c":[23.04234,72.54919]},
+  {"n":"Shreeji Maternity and Surgical Nursing Home","t":"clinic","c":[23.01322,72.51863]},
+  {"n":"Shreeji Neonatal and Child Care","t":"hospital","c":[23.05443,72.59594]},
+  {"n":"Shreeji Nivas","t":"building","c":[22.99805,72.56002]},
+  {"n":"Shreeji Orthopaedic And Ent Hospital","t":"hospital","c":[23.04718,72.53331]},
+  {"n":"SHREEJI PLYWOOD CENTER","t":"commercial","c":[22.98789,72.48532]},
+  {"n":"Shreeji Signature","t":"place","c":[23.18471,72.62291]},
+  {"n":"Shreekrishna Hospital and Health Care Centre","t":"hospital","c":[23.05836,72.53325]},
+  {"n":"Shreem Multispeciality Dental Clinic","t":"dentist","c":[23.17799,72.6293]},
+  {"n":"Shreenath Heaven","t":"apartments","c":[23.05335,72.67911]},
+  {"n":"Shreenath Heaven","t":"apartments","c":[23.0533,72.6787]},
+  {"n":"ShrenikBhai Plaza","t":"commercial","c":[23.03761,72.54979]},
+  {"n":"Shrey Hospital","t":"hospital","c":[23.03766,72.56477]},
+  {"n":"SHREY HOSPITAL","t":"hospital","c":[22.9836,72.49847]},
+  {"n":"Shrey Maternity and Nursing Home","t":"clinic","c":[23.22791,72.65317]},
+  {"n":"Shreyas","t":"train_station","c":[23.0136,72.54922]},
+  {"n":"Shreyas","t":"place","c":[23.0136,72.54922]},
+  {"n":"Shreyas Dental Hospital","t":"hospital","c":[23.04825,72.56177]},
+  {"n":"Shreyas Foundation School","t":"school","c":[23.01454,72.5401]},
+  {"n":"Shreyas Orthopedic Hospital, Ahmedabad","t":"hospital","c":[23.11543,72.58228]},
+  {"n":"Shreyas Orthopedic Hospital, Vasna","t":"hospital","c":[23.00228,72.54823]},
+  {"n":"Shreyas Speciality Hospital","t":"hospital","c":[23.00232,72.51753]},
+  {"n":"Shri Adalaj (M.) Milk Producers Cooperative Society Ltd.","t":"dairy","c":[23.16625,72.58115]},
+  {"n":"Shri Avirat Frp Cooling Tower","t":"commercial","c":[23.01576,72.63508]},
+  {"n":"Shri Gordhandas Charitable Hospital","t":"hospital","c":[23.04091,72.52642]},
+  {"n":"Shri Hanumanji Temple","t":"place_of_worship","c":[23.23273,72.49405]},
+  {"n":"Shri Ji Kripa Prasuti Griha Hospital","t":"hospital","c":[22.95339,72.61278]},
+  {"n":"Shri Maruti Nandan","t":"restaurant","c":[23.02169,72.55702]},
+  {"n":"Shri Rang Hospitaland Research Centre","t":"hospital","c":[23.07679,72.53906]},
+  {"n":"Shri Sai Dental Clinic","t":"dentist","c":[22.9659,72.58695]},
+  {"n":"Shri Shankar Bhuvan Nashta House","t":"kiosk","c":[23.03987,72.5779]},
+  {"n":"Shri V R Shah school","t":"school","c":[23.0098,72.54873]},
+  {"n":"Shri Yogeshwar General Hospital","t":"hospital","c":[23.08129,72.53806]},
+  {"n":"Shridhaj Orthopaedic Hospital","t":"hospital","c":[23.00577,72.53306]},
+  {"n":"Shrii Ganesh Party Plot","t":"events_venue","c":[23.13093,72.5772]},
+  {"n":"Shriji Bombay Vada Pav","t":"fast_food","c":[23.02988,72.47463]},
+  {"n":"ShriNagar society","t":"society","c":[23.24115,72.49811]},
+  {"n":"Shrinand Nagar","t":"society","c":[23.00111,72.51689]},
+  {"n":"Shrinath Estate","t":"artwork","c":[22.96677,72.58408]},
+  {"n":"Shrinivas Appartment","t":"apartments","c":[22.99263,72.61558]},
+  {"n":"Shriram Hospital","t":"hospital","c":[23.24065,72.49589]},
+  {"n":"Shrreeji Surgical Hospital","t":"hospital","c":[22.99816,72.62517]},
+  {"n":"Shrushti","t":"commercial","c":[23.0408,72.54553]},
+  {"n":"Shruti ENT Hospital","t":"hospital","c":[22.99728,72.6092]},
+  {"n":"Shruti Maternity and Surgical Nursing Home","t":"clinic","c":[23.05662,72.54487]},
+  {"n":"Shruti Surgical Hospital","t":"hospital","c":[23.24067,72.49332]},
+  {"n":"Shubh Aarambh","t":"apartments","c":[23.18403,72.64794]},
+  {"n":"Shubham Ent Hospital","t":"hospital","c":[23.0218,72.64571]},
+  {"n":"Shubham Maternity Hospital","t":"hospital","c":[23.20793,72.6467]},
+  {"n":"Shukan Avenue","t":"supermarket","c":[23.25251,72.48378]},
+  {"n":"Shukan Maternity Home","t":"hospital","c":[22.99681,72.65625]},
+  {"n":"Shukan Residency","t":"apartments","c":[23.09388,72.54523]},
+  {"n":"Shukan Sky","t":"residential","c":[23.17308,72.63876]},
+  {"n":"Shukan Villas Flats","t":"community_centre","c":[23.19614,72.61705]},
+  {"n":"Shushilaben Neonatal And Child Care Centre","t":"hospital","c":[23.03104,72.61494]},
+  {"n":"Shushma flat","t":"apartments","c":[23.03629,72.56504]},
+  {"n":"Shushtrut Hospital","t":"hospital","c":[23.009,72.56227]},
+  {"n":"Shwetang Flats","t":"apartments","c":[23.01767,72.52253]},
+  {"n":"Shyam Clinic","t":"clinic","c":[22.95045,72.6222]},
+  {"n":"Shyam Elegance","t":"apartments","c":[23.10731,72.65977]},
+  {"n":"Shyam Maternity Hospital","t":"hospital","c":[23.24683,72.64707]},
+  {"n":"Shyam Sahaj Apartments","t":"apartments","c":[23.02454,72.54088]},
+  {"n":"Shyam Shraddha Appartments","t":"residential","c":[23.01039,72.53188]},
+  {"n":"Shyam Sunder Row Houses","t":"residential","c":[23.04734,72.53728]},
+  {"n":"Shyam Urological Hospital","t":"hospital","c":[23.01935,72.55729]},
+  {"n":"Shyamal Orthopaedic Hospital","t":"hospital","c":[23.01336,72.52638]},
+  {"n":"Shyamal Row Houses II","t":"residential","c":[23.01517,72.52934]},
+  {"n":"Shyamrang Bunglows","t":"community_centre","c":[23.19721,72.61787]},
+  {"n":"Shyamvrund Apartments","t":"apartments","c":[23.01259,72.52641]},
+  {"n":"Siddharaj Zold","t":"residential","c":[23.19419,72.61345]},
+  {"n":"Siddhart ICON","t":"apartments","c":[23.12212,72.55558]},
+  {"n":"Siddhart Luxuria","t":"residential","c":[23.12139,72.55603]},
+  {"n":"Siddheshwari Society","t":"society","c":[23.23585,72.49094]},
+  {"n":"Siddhi Computer and Mobile","t":"electronics","c":[23.01315,72.5189]},
+  {"n":"Siddhi Heart and Medical Hospital","t":"hospital","c":[23.0729,72.55917]},
+  {"n":"Siddhi Hospital, Ahmedabad","t":"hospital","c":[23.06721,72.64292]},
+  {"n":"Siddhi Vinayak Hospital, Ahmedabad","t":"hospital","c":[23.00414,72.60645]},
+  {"n":"Siddhi Vinayak Park","t":"apartments","c":[22.98846,72.61537]},
+  {"n":"Siddhi Vinayak Towers","t":"office","c":[22.99431,72.49896]},
+  {"n":"Siddhivinayak Hospital, Ahmedabad","t":"hospital","c":[23.01755,72.5577]},
+  {"n":"Siddhraj Zori","t":"place","c":[23.19241,72.61335]},
+  {"n":"Sidhhi Vinayak Residency","t":"apartments","c":[23.06278,72.65916]},
+  {"n":"Sidi Bashid mosque, the shaking minarets","t":"place_of_worship","c":[23.02377,72.5997]},
+  {"n":"Sidi Saiyad Mosque","t":"place_of_worship","c":[23.02702,72.58101]},
+  {"n":"Signature - 2","t":"commercial","c":[22.98765,72.49304]},
+  {"n":"Signature - 2","t":"commercial","c":[22.98809,72.4931]},
+  {"n":"Sikandar Bakht Nagar","t":"society","c":[22.99898,72.57249]},
+  {"n":"Silicon Towers","t":"office","c":[23.02851,72.55899]},
+  {"n":"Silicon WebX","t":"office","c":[22.99387,72.51854]},
+  {"n":"Silver Avenue","t":"building","c":[23.1061,72.59694]},
+  {"n":"Silver plazza","t":"supermarket","c":[23.24132,72.50135]},
+  {"n":"Silver Residency 2","t":"apartments","c":[23.07396,72.51387]},
+  {"n":"Silver Square","t":"office","c":[23.05015,72.49867]},
+  {"n":"Simandhar City","t":"residential","c":[23.17816,72.57477]},
+  {"n":"Simandhar Park Society","t":"apartments","c":[23.06867,72.53584]},
+  {"n":"Simor","t":"locality","c":[23.09704,72.68555]},
+  {"n":"Sindhi Panchayat Ellisbridge","t":"building","c":[23.01984,72.55325]},
+  {"n":"Sindhu Bhavan Banquet Hall","t":"events_venue","c":[23.04114,72.50168]},
+  {"n":"Sindhu Bhavan Park","t":"park","c":[23.04157,72.50169]},
+  {"n":"Sindhwai Temple","t":"place_of_worship","c":[22.99007,72.63555]},
+  {"n":"Sir L.A. Shah Law College","t":"college","c":[23.0259,72.55924]},
+  {"n":"Sitababa Hospital","t":"hospital","c":[23.06268,72.53779]},
+  {"n":"Sitabaug Society","t":"society","c":[22.99221,72.60947]},
+  {"n":"Sitabaug Society Area","t":"society","c":[22.99262,72.60902]},
+  {"n":"Site For CWHCA","t":"commercial","c":[23.0235,72.58262]},
+  {"n":"Sivanta Apartments","t":"apartments","c":[23.05929,72.57808]},
+  {"n":"Sivmm Kidney Hospital","t":"hospital","c":[23.08348,72.59122]},
+  {"n":"Skin and Cosmetology Clinic","t":"clinic","c":[23.18987,72.60839]},
+  {"n":"Skinfluent Clinic","t":"doctors","c":[23.05221,72.5921]},
+  {"n":"SkinYoga","t":"supermarket","c":[23.021,72.55468]},
+  {"n":"Sky Walk","t":"place","c":[23.20993,72.68402]},
+  {"n":"Skyblue","t":"stationery","c":[23.01646,72.46906]},
+  {"n":"Skywalk The Element","t":"office","c":[23.11382,72.54167]},
+  {"n":"Skyz Restaurant and Banquet","t":"restaurant","c":[23.01167,72.50817]},
+  {"n":"SLIMS - Som Lalit Institute of Management Studies","t":"college","c":[23.0337,72.5538]},
+  {"n":"Smarana Apartment","t":"apartments","c":[22.99812,72.51828]},
+  {"n":"Smart Point","t":"supermarket","c":[23.22938,72.66712]},
+  {"n":"Smile India Dental Clinic","t":"dentist","c":[23.24145,72.50304]},
+  {"n":"Smita Towers","t":"commercial","c":[23.05765,72.53433]},
+  {"n":"Smriti Mandir","t":"place_of_worship","c":[23.08065,72.58963]},
+  {"n":"Smruti Eye Hospital","t":"clinic","c":[23.03955,72.63027]},
+  {"n":"Smruti Fracture Orthopedic Hospital","t":"hospital","c":[23.04631,72.53453]},
+  {"n":"Smruti Hospital","t":"hospital","c":[23.00546,72.59041]},
+  {"n":"Smruti Multi Speciality Hospital","t":"hospital","c":[22.97431,72.61159]},
+  {"n":"SMS Multi-Speciality Hospital","t":"hospital","c":[23.11704,72.60782]},
+  {"n":"Smt Shobhadevi Ent Hospital","t":"hospital","c":[23.06497,72.64268]},
+  {"n":"Smt. Manekba Swadhyay Khand","t":"food_court","c":[23.02017,72.55075]},
+  {"n":"Smt. N.H.L. Municipal Medical College","t":"college","c":[23.01859,72.57138]},
+  {"n":"Smt. Shardaben Hospital Blood Bank","t":"blood_bank","c":[23.033,72.61075]},
+  {"n":"Smt.NHL Municipal Medical College Hospital","t":"hospital","c":[23.01872,72.57143]},
+  {"n":"SMVS Hospital","t":"hospital","c":[23.17745,72.64101]},
+  {"n":"SMVS Swaminarayan Mandir","t":"place_of_worship","c":[23.09447,72.54498]},
+  {"n":"SN Collage","t":"college","c":[23.02835,72.51489]},
+  {"n":"SN School","t":"school","c":[23.02817,72.51492]},
+  {"n":"Sneh Clinic","t":"clinic","c":[22.99879,72.60822]},
+  {"n":"Sneh Kunj Society","t":"society","c":[23.23554,72.49955]},
+  {"n":"Sneh Orthopaedic Hospital","t":"hospital","c":[23.00243,72.55423]},
+  {"n":"Snehrashmi Assembly Hall","t":"place","c":[23.0202,72.55215]},
+  {"n":"Sobha Dream Heritage","t":"residential","c":[23.16107,72.69518]},
+  {"n":"Sobo Center","t":"commercial","c":[23.01724,72.47535]},
+  {"n":"SoBo Centre","t":"mall","c":[23.01744,72.47518]},
+  {"n":"Sofcon India Pvt. Ltd.","t":"commercial","c":[23.04852,72.57069]},
+  {"n":"Soham Plaza","t":"commercial","c":[22.995,72.60484]},
+  {"n":"Soheb Guest House","t":"guest_house","c":[23.02536,72.58159]},
+  {"n":"Sola","t":"attraction","c":[23.05754,72.54351]},
+  {"n":"Sola","t":"suburb","c":[23.06924,72.51113]},
+  {"n":"Sola cross road BRTS stand","t":"bus_station","c":[23.05274,72.5468]},
+  {"n":"SOLA POLICE STATION","t":"police","c":[23.08696,72.52907]},
+  {"n":"Sola-Thaltej Overbridge","t":"artwork","c":[23.06328,72.51526]},
+  {"n":"Solitaire Car Studio","t":"car_wash","c":[23.03471,72.50038]},
+  {"n":"Somani Polyclinic","t":"clinic","c":[23.23519,72.50486]},
+  {"n":"Someshwar Residency","t":"apartments","c":[23.03608,72.45462]},
+  {"n":"Somnathji Mandir","t":"place_of_worship","c":[23.06657,72.52733]},
+  {"n":"Sompura Moorti Art","t":"interior_decoration","c":[23.03397,72.51057]},
+  {"n":"Sonal Maternity Hospital","t":"hospital","c":[23.0548,72.62088]},
+  {"n":"Soni ni Chali","t":"bus_stop","c":[23.02055,72.63844]},
+  {"n":"Soni Nursing Home","t":"clinic","c":[23.07266,72.66049]},
+  {"n":"Sonipur Rupal","t":"halt","c":[23.27991,72.60392]},
+  {"n":"Sonipur Rupal","t":"place","c":[23.27991,72.60392]},
+  {"n":"SOT","t":"university","c":[23.15561,72.66445]},
+  {"n":"SOU Booking","t":"travel_agency","c":[23.03976,72.56198]},
+  {"n":"South Bopal","t":"neighbourhood","c":[23.02277,72.46951]},
+  {"n":"South Bopal","t":"car_wash","c":[23.0218,72.47477]},
+  {"n":"South Bopal BRTS Terminal","t":"bus_stop","c":[23.0161,72.4656]},
+  {"n":"Space Application Center","t":"office","c":[23.02717,72.51884]},
+  {"n":"Spandan Hospital, Ahmedabad","t":"hospital","c":[23.00345,72.51892]},
+  {"n":"Sparsh Multi Speciality Hospital","t":"hospital","c":[22.96631,72.62493]},
+  {"n":"Sparsh Netralaya","t":"hospital","c":[23.05395,72.59543]},
+  {"n":"Sparsh Orthopedic Oncology Clinic","t":"clinic","c":[23.02319,72.56993]},
+  {"n":"Sparsh Pain and Physiotherapy Clinic","t":"clinic","c":[23.23182,72.48633]},
+  {"n":"Sparsh Residency","t":"apartments","c":[23.11325,72.65837]},
+  {"n":"Sparsh Xpress Spa","t":"coworking_space","c":[23.02621,72.48231]},
+  {"n":"SPEC INDIA","t":"office","c":[23.03669,72.56169]},
+  {"n":"Special Court Marriage Lawyer Sanjay Sharma","t":"office","c":[23.10323,72.5436]},
+  {"n":"Sphere Louge","t":"bar","c":[23.01084,72.50485]},
+  {"n":"Spice","t":"hotel","c":[23.01254,72.56797]},
+  {"n":"Spoons n straws","t":"fast_food","c":[23.05121,72.64376]},
+  {"n":"Sports Authority of Gujarat","t":"building","c":[23.05037,72.66118]},
+  {"n":"Sports Authority of India","t":"sports_centre","c":[23.23408,72.63675]},
+  {"n":"Sports Club of Gujarat","t":"sports_centre","c":[23.04084,72.56464]},
+  {"n":"Sports Complex, Gujarat Sports Authority","t":"commercial","c":[22.99865,72.62008]},
+  {"n":"SPT-1","t":"university","c":[23.15476,72.66676]},
+  {"n":"SPT-2","t":"university","c":[23.15526,72.66558]},
+  {"n":"SRAG tennis academy","t":"pitch","c":[23.04714,72.5345]},
+  {"n":"Sri Siddi Vinayak Mandir","t":"place_of_worship","c":[23.23528,72.66599]},
+  {"n":"Sri Udupi","t":"restaurant","c":[23.04999,72.49925]},
+  {"n":"SriNagar society","t":"society","c":[23.2405,72.49661]},
+  {"n":"SriNagar society","t":"society","c":[23.24023,72.49831]},
+  {"n":"SRP RUNNING TRACK","t":"track","c":[23.05948,72.64823]},
+  {"n":"SSIT (shree Swaminarayan institute of technology)","t":"college","c":[23.11499,72.63014]},
+  {"n":"St Josheph School","t":"school","c":[23.10391,72.56948]},
+  {"n":"St Mary's Orthodox Cathedral","t":"place_of_worship","c":[23.00661,72.58628]},
+  {"n":"St Poet Narsinh Mehta Lake","t":"park","c":[23.0385,72.5289]},
+  {"n":"St. Mary's Cathedral","t":"place_of_worship","c":[23.00674,72.58635]},
+  {"n":"St. Mary's School Vatva","t":"school","c":[22.96136,72.60705]},
+  {"n":"St. Xavier's College","t":"college","c":[23.03153,72.5521]},
+  {"n":"St. Xavier's College","t":"college","c":[23.03291,72.5517]},
+  {"n":"St. Xavier's High School","t":"school","c":[23.21121,72.64865]},
+  {"n":"St. Xavier's High School, Loyola Hall","t":"school","c":[23.04788,72.54908]},
+  {"n":"St. Xavier's School, Loyola Hall, Navrangpura","t":"school","c":[23.04865,72.54905]},
+  {"n":"St.Xavier's High School","t":"school","c":[23.08445,72.63041]},
+  {"n":"Stadium","t":"train_station","c":[23.03984,72.56168]},
+  {"n":"Stadium","t":"place","c":[23.03984,72.56168]},
+  {"n":"Staff Parking","t":"parking","c":[23.01139,72.56878]},
+  {"n":"Staff Quarters","t":"residential","c":[23.00962,72.57081]},
+  {"n":"Staff Quater","t":"residential","c":[23.20672,72.68536]},
+  {"n":"STAG AMC Thaltej","t":"sports_centre","c":[23.049,72.49579]},
+  {"n":"Stallions Cafe","t":"cafe","c":[23.08432,72.48786]},
+  {"n":"Stanza","t":"residential","c":[23.01021,72.45935]},
+  {"n":"Star Bazaar","t":"supermarket","c":[23.01685,72.5155]},
+  {"n":"Star Bazaar","t":"supermarket","c":[23.02696,72.52421]},
+  {"n":"Star Door To Door (M)","t":"post_depot","c":[23.03321,72.56496]},
+  {"n":"Starbucks","t":"cafe","c":[23.03196,72.51076]},
+  {"n":"Starbucks","t":"cafe","c":[23.18496,72.63041]},
+  {"n":"Starling Hospital","t":"hospital","c":[23.18143,72.70016]},
+  {"n":"State Bank of India","t":"atm","c":[23.02633,72.50775]},
+  {"n":"State Bank of India","t":"bank","c":[23.04629,72.6409]},
+  {"n":"State Bank of India","t":"bank","c":[23.24088,72.50295]},
+  {"n":"State Bank of India","t":"bank","c":[23.08043,72.57444]},
+  {"n":"State Bank of India","t":"bank","c":[23.02628,72.48271]},
+  {"n":"State Bank of India","t":"bank","c":[23.18728,72.57317]},
+  {"n":"State Bank of India","t":"bank","c":[23.1953,72.61463]},
+  {"n":"State Bank of India","t":"bank","c":[23.01686,72.47255]},
+  {"n":"State Bank of India","t":"bank","c":[23.05024,72.49858]},
+  {"n":"State Bank of India","t":"bank","c":[23.23242,72.6534]},
+  {"n":"State Bank Of India","t":"atm","c":[23.03534,72.54293]},
+  {"n":"State Bank OF India","t":"place","c":[23.0456,72.56986]},
+  {"n":"State Bank of India, St. Xavier's School Road Branch","t":"bank","c":[23.04582,72.55236]},
+  {"n":"Stavan Eye Clinic","t":"clinic","c":[23.01126,72.5645]},
+  {"n":"Stavya Roots","t":"residential","c":[23.05814,72.50177]},
+  {"n":"Stavya Spine Hospital and Research Institute","t":"hospital","c":[23.02593,72.56607]},
+  {"n":"Steps","t":"clothes","c":[23.08163,72.49441]},
+  {"n":"Sterling City","t":"bus_station","c":[23.03232,72.46915]},
+  {"n":"Sterling Greenwoods Lake Resort","t":"resort","c":[23.13588,72.5165]},
+  {"n":"Sterling Hospital Div. Of Addlife Medical Institute Pvt. Ltd.","t":"hospital","c":[23.04876,72.53127]},
+  {"n":"Sterling Hospital's Blood Bank","t":"blood_bank","c":[23.04887,72.53136]},
+  {"n":"Stop N Stay","t":"motel","c":[23.18005,72.57415]},
+  {"n":"STP ! IITGN","t":"place","c":[23.21668,72.68862]},
+  {"n":"Student Activity Block","t":"residential","c":[23.03177,72.53169]},
+  {"n":"Student Activity Center 1","t":"sports_centre","c":[23.1893,72.62674]},
+  {"n":"Student Activity Center 2","t":"university","c":[23.19037,72.62783]},
+  {"n":"Student Lounge","t":"community_centre","c":[23.21048,72.68463]},
+  {"n":"Student Mess (Jaiswal + Mohani)","t":"food_court","c":[23.21074,72.68357]},
+  {"n":"Student Service Office","t":"commercial","c":[23.03689,72.55026]},
+  {"n":"Students Mess","t":"restaurant","c":[23.00892,72.57043]},
+  {"n":"Studio Works","t":"commercial","c":[23.04019,72.561]},
+  {"n":"Stuti 1","t":"residential","c":[23.18799,72.57886]},
+  {"n":"Stuti 2","t":"residential","c":[23.18834,72.57858]},
+  {"n":"Stuti 3","t":"building","c":[23.18976,72.58043]},
+  {"n":"SubCentre, Alampur","t":"place","c":[23.25131,72.70839]},
+  {"n":"SubCentre, Chiloda","t":"place","c":[23.22397,72.73389]},
+  {"n":"SubCentre, Dantali","t":"place","c":[23.14633,72.49525]},
+  {"n":"SubCentre, Dashela","t":"place","c":[23.27256,72.72951]},
+  {"n":"SubCentre, Dhanap","t":"place","c":[23.26098,72.75711]},
+  {"n":"SubCentre, Dholakuva","t":"place","c":[23.19097,72.64606]},
+  {"n":"SubCentre, Jamyatpura","t":"place","c":[23.17451,72.55532]},
+  {"n":"SubCentre, Khodiyar","t":"place","c":[23.14975,72.54123]},
+  {"n":"SubCentre, Khoraj","t":"building","c":[23.14849,72.55777]},
+  {"n":"SubCentre, Koba","t":"place","c":[23.15074,72.64028]},
+  {"n":"SubCentre, Kudasan","t":"place","c":[23.17057,72.621]},
+  {"n":"SubCentre, Lavarpur","t":"place","c":[23.18125,72.70089]},
+  {"n":"SubCentre, Limbadiya","t":"place","c":[23.12474,72.68534]},
+  {"n":"SubCentre, Por","t":"place","c":[23.16515,72.61262]},
+  {"n":"SubCentre, Prantiya","t":"place","c":[23.20095,72.71457]},
+  {"n":"SubCentre, Randheja","t":"place","c":[23.2935,72.63482]},
+  {"n":"SubCentre, Santej","t":"place","c":[23.10602,72.47595]},
+  {"n":"SubCentre, Shahpur","t":"place","c":[23.18244,72.66249]},
+  {"n":"SubCentre, Shertha","t":"place","c":[23.20059,72.54778]},
+  {"n":"SubCentre, Shiholi","t":"place","c":[23.24531,72.72695]},
+  {"n":"SubCentre, Sonipur","t":"place","c":[23.28873,72.60139]},
+  {"n":"SubCentre, Tarapur","t":"place","c":[23.18466,72.59851]},
+  {"n":"SubCentre, Valad","t":"place","c":[23.14714,72.68527]},
+  {"n":"SubCentre, Vavol","t":"place","c":[23.22705,72.62265]},
+  {"n":"SubCentre, Zundal","t":"place","c":[23.13478,72.5833]},
+  {"n":"Subhash Bridge","t":"bus_stop","c":[23.06555,72.58372]},
+  {"n":"Substation","t":"university","c":[23.18585,72.62915]},
+  {"n":"Subway","t":"fast_food","c":[23.03851,72.51288]},
+  {"n":"Subway","t":"restaurant","c":[23.04649,72.52945]},
+  {"n":"Subway","t":"fast_food","c":[23.04228,72.54918]},
+  {"n":"Subway.","t":"restaurant","c":[23.10352,72.59607]},
+  {"n":"Sughad PHC","t":"place","c":[23.124,72.62406]},
+  {"n":"Sukan Complex","t":"commercial","c":[23.03662,72.56017]},
+  {"n":"Sukan Park","t":"park","c":[23.01931,72.5408]},
+  {"n":"Sukan Udyan","t":"park","c":[23.01931,72.5408]},
+  {"n":"Sukhipura Park","t":"park","c":[23.01253,72.5516]},
+  {"n":"Sukhmani hospital","t":"hospital","c":[23.0365,72.56962]},
+  {"n":"Sukhmani Hospital / Saviour Annexe Hospital","t":"hospital","c":[23.03649,72.56964]},
+  {"n":"Sukhrampura","t":"suburb","c":[23.02255,72.61466]},
+  {"n":"Sultan Qutbuddin masijd","t":"place_of_worship","c":[23.03547,72.58713]},
+  {"n":"Suman City Mall","t":"building","c":[23.21615,72.64909]},
+  {"n":"Suman Hospital","t":"hospital","c":[22.98148,72.61116]},
+  {"n":"Suman Tower","t":"commercial","c":[23.21652,72.64929]},
+  {"n":"Sun Central Place","t":"commercial","c":[23.02985,72.47788]},
+  {"n":"Sun flower women hospital","t":"hospital","c":[23.04576,72.54129]},
+  {"n":"Sun South WInds","t":"apartments","c":[23.01558,72.4681]},
+  {"n":"Sun SouthTrade","t":"office","c":[23.02407,72.47032]},
+  {"n":"Sundaram 1-3","t":"office","c":[23.18693,72.57389]},
+  {"n":"Sundarvan","t":"park","c":[23.02654,72.52106]},
+  {"n":"Sundarvan Epitome","t":"apartments","c":[23.02575,72.52192]},
+  {"n":"Sundial","t":"artwork","c":[23.05863,72.58435]},
+  {"n":"Sunflower Infertility Clinic","t":"clinic","c":[23.04556,72.54136]},
+  {"n":"Sunflower Womens Endo Infertility and Hospital Pvt. Ltd.","t":"hospital","c":[23.04576,72.54129]},
+  {"n":"Sunrise garden","t":"garden","c":[23.11573,72.55285]},
+  {"n":"Sunrise Park Bunglows","t":"commercial","c":[23.0426,72.52824]},
+  {"n":"Sunset Drive-in Cinema","t":"cinema","c":[23.04849,72.52832]},
+  {"n":"Super Mall","t":"commercial","c":[23.03054,72.55848]},
+  {"n":"Super mall 1","t":"commercial","c":[23.19614,72.63367]},
+  {"n":"Super Mall 2","t":"commercial","c":[23.19633,72.63225]},
+  {"n":"Super packers bopp tape trades","t":"artwork","c":[23.01235,72.62203]},
+  {"n":"Super Surgical Hospital, Ahmedabad","t":"hospital","c":[23.03541,72.55946]},
+  {"n":"Super Tea Stall","t":"tea","c":[23.03764,72.56982]},
+  {"n":"Supermart","t":"commercial","c":[23.05737,72.67192]},
+  {"n":"Supratech Voluntary Blood Bank","t":"blood_bank","c":[23.04794,72.52711]},
+  {"n":"Supreme Smile Dental Clinic","t":"dentist","c":[23.22397,72.6156]},
+  {"n":"Supshilpa","t":"building","c":[22.99794,72.55913]},
+  {"n":"Suraj Dental Clinic","t":"dentist","c":[23.24001,72.49704]},
+  {"n":"Suramya Apartments","t":"apartments","c":[23.03548,72.52654]},
+  {"n":"Suramya Cricket Academy","t":"pitch","c":[23.00662,72.48595]},
+  {"n":"Suramya Status","t":"apartments","c":[23.08519,72.52242]},
+  {"n":"Surdhara 3","t":"locality","c":[23.00956,72.50851]},
+  {"n":"Surel Apartment","t":"apartments","c":[23.03259,72.51254]},
+  {"n":"Suresh Rathod House","t":"park","c":[22.98182,72.6123]},
+  {"n":"Sureshbhai Prajapati","t":"kiosk-indorni sabu dana khichdi","c":[23.02302,72.54318]},
+  {"n":"Surveen Children Hospital And Vaccination Centre","t":"hospital","c":[23.05536,72.52091]},
+  {"n":"Survey of India","t":"office","c":[23.2103,72.65354]},
+  {"n":"Surya-Ami Appartment","t":"residential","c":[23.08392,72.56818]},
+  {"n":"Suryajyot Lake","t":"place","c":[23.1999,72.64941]},
+  {"n":"Sushri Jasumatiben Shantilal Surti Charitable General Hospital","t":"hospital","c":[23.02567,72.53196]},
+  {"n":"Sushrut Hospital, Ahmedabad","t":"hospital","c":[23.00904,72.56223]},
+  {"n":"Sutaria","t":"place","c":[23.00002,72.6257]},
+  {"n":"Suvan Eye Care","t":"hospital","c":[23.0577,72.63695]},
+  {"n":"Suvidha Shopping Centre","t":"convenience","c":[23.01446,72.55915]},
+  {"n":"Suvidhinath","t":"apartments","c":[22.99995,72.56372]},
+  {"n":"Suyash Status","t":"apartments","c":[23.17512,72.64166]},
+  {"n":"SVPIMSR-AHMEDABAD","t":"hospital","c":[23.01964,72.57171]},
+  {"n":"SWA Bungalows","t":"bungalow","c":[23.11964,72.6078]},
+  {"n":"Swa.Lalbhai Kundivala Muncipal Library","t":"library","c":[23.0185,72.58666]},
+  {"n":"Swagat Afford","t":"residential","c":[23.19105,72.62108]},
+  {"n":"Swagat Bungalows Bus Stop","t":"bus_stop","c":[23.10936,72.59271]},
+  {"n":"Swagat Bunglows BRTS","t":"bus_station","c":[23.02788,72.48588]},
+  {"n":"Swagat City","t":"residential","c":[23.16011,72.58554]},
+  {"n":"Swagat Complex","t":"commercial","c":[23.02959,72.55818]},
+  {"n":"Swagat Cricket Ground","t":"pitch","c":[23.12546,72.70284]},
+  {"n":"Swagat Mall","t":"mall","c":[23.16026,72.58737]},
+  {"n":"Swagat Rainforest 4","t":"community_centre","c":[23.19813,72.61457]},
+  {"n":"Swami Sadanand Hospital","t":"hospital","c":[22.95985,72.61174]},
+  {"n":"Swaminarayan","t":"place_of_worship","c":[23.00553,72.55226]},
+  {"n":"Swaminarayan Akshardham Temple","t":"place_of_worship","c":[23.2294,72.67408]},
+  {"n":"Swaminarayan Avenue","t":"residential","c":[23.07539,72.56553]},
+  {"n":"Swaminarayan Dham","t":"society","c":[23.18096,72.63996]},
+  {"n":"Swaminarayan Dham International School","t":"commercial","c":[23.18065,72.64228]},
+  {"n":"Swaminarayan International School, Ranip","t":"school","c":[23.0823,72.56572]},
+  {"n":"Swaminarayan Mandir","t":"place_of_worship","c":[23.04506,72.53379]},
+  {"n":"Swaminarayan Mandir","t":"place_of_worship","c":[23.20153,72.63793]},
+  {"n":"Swaminarayan Mandir","t":"bus_stop","c":[22.99489,72.6117]},
+  {"n":"Swaminarayan Museum","t":"museum","c":[23.05538,72.55072]},
+  {"n":"Swaminarayan- BAPS Temple","t":"place_of_worship","c":[23.08114,72.56653]},
+  {"n":"Swamy Vivekananda Vidhyavihar School","t":"school","c":[23.2203,72.6354]},
+  {"n":"Swapn Healthcare Hospital Pvt. Ltd","t":"hospital","c":[22.98342,72.59718]},
+  {"n":"Swapneel – 5","t":"commercial","c":[23.04035,72.55417]},
+  {"n":"Swari Ent Hospital, Ahmedabad","t":"hospital","c":[23.06687,72.58382]},
+  {"n":"Swarnim Bunglows","t":"residential","c":[23.1646,72.65071]},
+  {"n":"Swarnim Business Hub-1","t":"building","c":[23.11844,72.55592]},
+  {"n":"Swarnim Gujarat Sports University","t":"university","c":[23.23183,72.63845]},
+  {"n":"Swarnim Park","t":"park","c":[23.22465,72.64568]},
+  {"n":"Swarnim Sankul 2","t":"place","c":[23.21834,72.65642]},
+  {"n":"Swarnim Sankul- 1","t":"office","c":[23.21982,72.65735]},
+  {"n":"Swaroop 1","t":"residential","c":[23.18867,72.57954]},
+  {"n":"Swaroop 2","t":"residential","c":[23.18843,72.57918]},
+  {"n":"Swaroop 3","t":"residential","c":[23.18888,72.57857]},
+  {"n":"Swaroop 4","t":"residential","c":[23.18914,72.57919]},
+  {"n":"Swaroop 5","t":"residential","c":[23.18937,72.57955]},
+  {"n":"Swaroop 6","t":"building","c":[23.18994,72.57985]},
+  {"n":"Swaroop 7","t":"residential","c":[23.18888,72.57989]},
+  {"n":"Swarrnim International School","t":"school","c":[23.17784,72.584]},
+  {"n":"Swasthya Multi Speciality Hospital","t":"hospital","c":[23.24167,72.49144]},
+  {"n":"Swastic Center","t":"attraction","c":[22.97186,72.58856]},
+  {"n":"Swastik Hospital, Ahmedabad","t":"hospital","c":[23.03953,72.67597]},
+  {"n":"Swastik Square","t":"office","c":[22.99492,72.60461]},
+  {"n":"Swastik Surgical Hospital And Dental Clinic, Ahmedabad","t":"hospital","c":[23.00347,72.51891]},
+  {"n":"Swati Snacks","t":"restaurant","c":[23.02445,72.55898]},
+  {"n":"Swati Trinity","t":"commercial","c":[22.99328,72.47163]},
+  {"n":"Synergy Neonatal and Pediatric Centre","t":"hospital","c":[22.99573,72.60825]},
+  {"n":"Taco Bell","t":"fast_food","c":[23.02179,72.55695]},
+  {"n":"Tagore Hall","t":"townhall","c":[23.01291,72.57108]},
+  {"n":"Tagore Hall Parking","t":"parking_space","c":[23.01243,72.57049]},
+  {"n":"Taj Skyline","t":"hotel","c":[23.04399,72.482]},
+  {"n":"Takshashila East End","t":"apartments","c":[23.00162,72.60962]},
+  {"n":"Takshshila Bhavan","t":"dormitory","c":[23.12648,72.61348]},
+  {"n":"Takshshila Food Court","t":"restaurant","c":[23.02754,72.55923]},
+  {"n":"Talavadi Circle","t":"attraction","c":[23.08159,72.61636]},
+  {"n":"Talsania Clinic","t":"clinic","c":[23.01785,72.55829]},
+  {"n":"Talsingh","t":"kiosk-nagar cholafadi","c":[23.0264,72.54435]},
+  {"n":"Tan-man bhaji pav","t":"fast_food","c":[23.00718,72.66381]},
+  {"n":"Tandoor & Tadka","t":"restaurant","c":[23.10961,72.59422]},
+  {"n":"Tandoorworkz","t":"restaurant","c":[23.02,72.55807]},
+  {"n":"Tapan Hospital Pvt Ltd","t":"hospital","c":[23.03603,72.62974]},
+  {"n":"Tape Me Ft","t":"clothes","c":[23.02768,72.55778]},
+  {"n":"Tapovan Adinath Jain Temple","t":"place_of_worship","c":[23.12472,72.61238]},
+  {"n":"Tapovan Circle","t":"stop","c":[23.12011,72.61581]},
+  {"n":"Tapovan Circle","t":"place","c":[23.12014,72.61583]},
+  {"n":"Tapovan Gaushala","t":"place","c":[23.12331,72.61245]},
+  {"n":"Tapovan Sanskar Peeth","t":"school","c":[23.12494,72.61334]},
+  {"n":"Tapovan Sanskarpith School","t":"school","c":[23.12617,72.61432]},
+  {"n":"Tapovan Vatsalya Dham English Medium School","t":"school","c":[23.12655,72.61234]},
+  {"n":"Tarapur","t":"place","c":[23.1858,72.59811]},
+  {"n":"Tarapur","t":"village","c":[23.1858,72.59811]},
+  {"n":"Tata","t":"car","c":[23.01909,72.55568]},
+  {"n":"Tata Consultancy Services","t":"commercial","c":[23.19246,72.62828]},
+  {"n":"Tata Mootrs","t":"car","c":[22.99233,72.53661]},
+  {"n":"TATA power","t":"charging_station","c":[23.28137,72.75961]},
+  {"n":"Tatva Enterprise","t":"electrical","c":[23.04034,72.63962]},
+  {"n":"TatvaSoft","t":"office","c":[23.03514,72.50042]},
+  {"n":"TB Hospital","t":"hospital","c":[23.0151,72.59083]},
+  {"n":"TDW Furniture Private Limited","t":"furniture","c":[23.02709,72.52177]},
+  {"n":"Tea Post","t":"cafe","c":[23.02131,72.55297]},
+  {"n":"Tea stall","t":"place","c":[23.20898,72.64357]},
+  {"n":"Tea stall","t":"place","c":[23.21087,72.64136]},
+  {"n":"Tea stall","t":"place","c":[23.21269,72.64722]},
+  {"n":"Tea Stall","t":"building","c":[23.04243,72.54867]},
+  {"n":"TeaPost","t":"tea","c":[23.21055,72.68504]},
+  {"n":"Tech Decade","t":"office","c":[23.0799,72.50165]},
+  {"n":"Technology and Research","t":"college","c":[23.23886,72.63904]},
+  {"n":"Technomine INC","t":"building","c":[23.03581,72.56117]},
+  {"n":"Tej Eye Centre Superspeciality Eye Hospital","t":"hospital","c":[23.21073,72.63646]},
+  {"n":"Tejal Eye Hospital","t":"hospital","c":[23.0791,72.57533]},
+  {"n":"Tejas Surgical Hospital","t":"hospital","c":[23.21533,72.64221]},
+  {"n":"TEJASYA ORTHOPAEDIC HOSPITAL - DR RAVI PATEL orthopaedic surgeon","t":"hospital","c":[23.04971,72.67012]},
+  {"n":"Telarica","t":"clothes","c":[23.02782,72.55786]},
+  {"n":"Telav","t":"place","c":[22.98304,72.43522]},
+  {"n":"Temple","t":"place_of_worship","c":[23.08007,72.56703]},
+  {"n":"Temple","t":"place_of_worship","c":[23.01516,72.56669]},
+  {"n":"Temple","t":"attraction","c":[23.09697,72.47033]},
+  {"n":"Temple","t":"place_of_worship","c":[22.98494,72.62957]},
+  {"n":"Temple Avenue Building","t":"place_of_worship","c":[23.00863,72.54799]},
+  {"n":"Temporary Cricket Field","t":"pitch","c":[23.21406,72.68946]},
+  {"n":"Temporary Football Field","t":"pitch","c":[23.21432,72.68831]},
+  {"n":"Temporary workshops & exhibitions","t":"building","c":[23.07921,72.49583]},
+  {"n":"Tender Touch Children's Hospital","t":"hospital","c":[23.03236,72.52474]},
+  {"n":"Tennis Academy of Ahmedabad","t":"pitch","c":[23.01053,72.56597]},
+  {"n":"Tennis Court","t":"pitch","c":[23.02932,72.50454]},
+  {"n":"Tennis Court","t":"pitch","c":[23.12594,72.54672]},
+  {"n":"Tennis Courts","t":"pitch","c":[23.17035,72.53757]},
+  {"n":"Test","t":"place","c":[23.22822,72.67394]},
+  {"n":"TGB","t":"fast_food","c":[23.00581,72.55529]},
+  {"n":"TGB","t":"fast_food","c":[23.05102,72.64456]},
+  {"n":"TGB","t":"bakery","c":[23.03997,72.55498]},
+  {"n":"Thakkar Nagar Approach","t":"bus_stop","c":[23.04121,72.64055]},
+  {"n":"Thakkarabapa Nagar","t":"society","c":[23.04044,72.64298]},
+  {"n":"Thakorbaug Market","t":"marketplace","c":[23.03261,72.56169]},
+  {"n":"Thakorbhai Desai Hall","t":"community_centre","c":[23.02448,72.56002]},
+  {"n":"Thaltej","t":"suburb","c":[23.04854,72.51174]},
+  {"n":"Thaltej","t":"stop","c":[23.04975,72.51599]},
+  {"n":"Thaltej Electric Substation","t":"place","c":[23.04899,72.5178]},
+  {"n":"Thaltej Fire Dpt.","t":"fire_station","c":[23.05375,72.49911]},
+  {"n":"Thaltej Gam","t":"stop","c":[23.05018,72.50702]},
+  {"n":"Thaltej Metro","t":"place","c":[23.04927,72.51918]},
+  {"n":"Thanksweb","t":"office","c":[23.0683,72.57594]},
+  {"n":"The Ambez Banquet hall","t":"commercial","c":[23.12253,72.55596]},
+  {"n":"The Arvind Store","t":"clothes","c":[22.99304,72.60413]},
+  {"n":"The Belgian Waffle","t":"restaurant","c":[23.10963,72.59384]},
+  {"n":"The Belvedere Golf and Country Club","t":"place","c":[23.17066,72.53181]},
+  {"n":"The Bougan Farm","t":"events_venue","c":[23.14595,72.52924]},
+  {"n":"The Cafe Baraco","t":"cafe","c":[23.04445,72.55051]},
+  {"n":"The Cafe Date","t":"cafe","c":[23.03404,72.50182]},
+  {"n":"The Corner Block","t":"commercial","c":[23.0236,72.47105]},
+  {"n":"The dark roast","t":"cafe","c":[23.01249,72.50335]},
+  {"n":"The Fern Hotel","t":"hotel","c":[23.06447,72.52232]},
+  {"n":"The Fortune","t":"apartments","c":[23.08301,72.68038]},
+  {"n":"The fountain hotel","t":"restaurant","c":[23.13066,72.56788]},
+  {"n":"The Grand Bhagwati","t":"hotel","c":[23.04246,72.51441]},
+  {"n":"The Grand Vinayak Hotel","t":"hotel","c":[23.23535,72.66624]},
+  {"n":"The Grill Street","t":"restaurant","c":[23.02679,72.50797]},
+  {"n":"The Gujarat Cancer & Research Institute Blood Bank","t":"blood_bank","c":[23.05094,72.60727]},
+  {"n":"The Gujarat Club","t":"sports_centre","c":[23.02281,72.58004]},
+  {"n":"The Gujarat Research and Medical Institute ( Rajasthan Hospital)","t":"hospital","c":[23.05529,72.59691]},
+  {"n":"The Gyan Café","t":"cafe","c":[23.10484,72.53798]},
+  {"n":"The Haqq Factory Store","t":"supermarket","c":[22.98681,72.48206]},
+  {"n":"The Holistic Medical Centre Ayulink Ayurveda Hospital","t":"hospital","c":[23.03798,72.5596]},
+  {"n":"The House of Khaman","t":"restaurant","c":[23.03961,72.56441]},
+  {"n":"The House of Makeba","t":"restaurant","c":[23.11707,72.62834]},
+  {"n":"The House of Makeba","t":"restaurant","c":[23.03282,72.55689]},
+  {"n":"The House of Makeba","t":"restaurant","c":[23.03957,72.50506]},
+  {"n":"The House of Makeba","t":"restaurant","c":[23.07506,72.50971]},
+  {"n":"The House of Makeba","t":"restaurant","c":[23.18473,72.63919]},
+  {"n":"The House of Makeba","t":"restaurant","c":[23.14593,72.54625]},
+  {"n":"The House of Makeba (Bhat)","t":"restaurant","c":[23.11707,72.62834]},
+  {"n":"The Leela Gandhinagar","t":"hotel","c":[23.23413,72.62889]},
+  {"n":"The Meadows","t":"residential","c":[23.16102,72.54138]},
+  {"n":"The Meadows Gokuldham By Pacifica","t":"residential","c":[22.97904,72.45869]},
+  {"n":"The Metropole Hotel","t":"hotel","c":[23.06527,72.58426]},
+  {"n":"The Mill Owner's Building of Le Corbusier","t":"attraction","c":[23.03262,72.57099]},
+  {"n":"The NEW LITTLE FLOWER SCHOOL","t":"school","c":[23.10432,72.57818]},
+  {"n":"The Noble Consultancy-2 BHK | 3 BHK | 4 BHK | Office | Shop premium property","t":"office","c":[23.11432,72.55879]},
+  {"n":"The North Park","t":"residential","c":[23.17226,72.53733]},
+  {"n":"The OLD LITTLE FLOWER SCHOOL","t":"school","c":[23.10269,72.57759]},
+  {"n":"The Orient Club","t":"sports_centre","c":[23.02316,72.56825]},
+  {"n":"The Orion","t":"office","c":[23.12509,72.53903]},
+  {"n":"The Parterre","t":"hotel","c":[23.0509,72.50372]},
+  {"n":"The Poutinerie","t":"fast_food","c":[23.07208,72.61964]},
+  {"n":"The Raymond Shop","t":"clothes","c":[23.23067,72.66759]},
+  {"n":"The Reserve Bank of India","t":"bank","c":[23.03307,72.56958]},
+  {"n":"The Ridge","t":"commercial","c":[23.02472,72.50581]},
+  {"n":"The Siddheshwari Society","t":"society","c":[23.23581,72.49087]},
+  {"n":"The State Bank of India, Ahmedabad Office","t":"bank","c":[23.02454,72.57943]},
+  {"n":"The State Bank of India, Ahmedabad Office","t":"bank","c":[23.03283,72.55987]},
+  {"n":"The Storeys","t":"residential","c":[23.17016,72.52659]},
+  {"n":"The Times of India","t":"office","c":[23.03423,72.56973]},
+  {"n":"The Tourism Experts","t":"travel_agency","c":[23.03385,72.56007]},
+  {"n":"The Ummed Ahmedabad","t":"hotel","c":[23.0824,72.61652]},
+  {"n":"The Vitreoretina Clinic and Eye Hospital","t":"hospital","c":[23.0389,72.51614]},
+  {"n":"The Waffling Station","t":"restaurant","c":[23.03228,72.55518]},
+  {"n":"Ticket Window","t":"ticket","c":[23.02737,72.52145]},
+  {"n":"Tiitanium City Center Business Park","t":"commercial","c":[23.0117,72.52316]},
+  {"n":"Tiitanium City Center Mall","t":"building","c":[23.01256,72.52276]},
+  {"n":"Tilak","t":"residential","c":[23.26689,72.64479]},
+  {"n":"Tilak Hospital (Multispeciality), Ahmedabad","t":"hospital","c":[23.03343,72.62228]},
+  {"n":"Tim Hortons","t":"cafe","c":[23.0727,72.62005]},
+  {"n":"Time Square 1","t":"office","c":[23.04984,72.50132]},
+  {"n":"Times Square","t":"office","c":[23.02807,72.55804]},
+  {"n":"Times Square Building","t":"office","c":[23.03457,72.5602]},
+  {"n":"Timtim","t":"restaurant","c":[23.03627,72.50349]},
+  {"n":"Tintoda","t":"station","c":[23.2478,72.54751]},
+  {"n":"Tirth","t":"apartments","c":[23.08503,72.59419]},
+  {"n":"Tirtham Surgical and Laparoscopic Centre","t":"hospital","c":[23.06386,72.53045]},
+  {"n":"TIRUPATI TEMPLE","t":"place_of_worship","c":[23.12755,72.53837]},
+  {"n":"Titan World","t":"watches","c":[23.10322,72.59564]},
+  {"n":"Titanium CIty Center D E F Block","t":"commercial","c":[23.01152,72.52339]},
+  {"n":"Titanium City Center G H Block","t":"commercial","c":[23.0117,72.52267]},
+  {"n":"Titanium Plaza","t":"commercial","c":[23.0089,72.50726]},
+  {"n":"Titanium Square","t":"office","c":[23.05081,72.51862]},
+  {"n":"Tiwaris Dental Clinic","t":"dentist","c":[22.99883,72.60796]},
+  {"n":"TKB cake shop","t":"deli","c":[23.03034,72.47401]},
+  {"n":"TM Systems Pvt. Ltd.","t":"office","c":[23.03108,72.56241]},
+  {"n":"Tomb of Ahmad Shah","t":"attraction","c":[23.02379,72.58792]},
+  {"n":"Tomb of Sardar Khan","t":"place_of_worship","c":[23.01549,72.58421]},
+  {"n":"Torrent","t":"place","c":[23.07202,72.59157]},
+  {"n":"Tower kalol","t":"attraction","c":[23.24529,72.49781]},
+  {"n":"Town Planning & Valuation Department, CTP Office","t":"office","c":[23.21084,72.65261]},
+  {"n":"Tragad","t":"place","c":[23.12835,72.55866]},
+  {"n":"Tragad","t":"village","c":[23.12835,72.55866]},
+  {"n":"Tragad Circket Ground","t":"pitch","c":[23.12551,72.55724]},
+  {"n":"Tragad Lake","t":"place","c":[23.12909,72.5536]},
+  {"n":"Tremont Group","t":"residential","c":[23.1357,72.5527]},
+  {"n":"Triangular Garden","t":"park","c":[23.02539,72.5495]},
+  {"n":"Trikonya Garden","t":"park","c":[23.02539,72.5495]},
+  {"n":"Trilok Appartment","t":"apartments","c":[22.99229,72.61583]},
+  {"n":"Trisha Hospital","t":"clinic","c":[23.07317,72.55947]},
+  {"n":"Trisha Trauma Centre and Icu","t":"hospital","c":[23.0714,72.55913]},
+  {"n":"Trishul House","t":"place","c":[23.06606,72.54168]},
+  {"n":"Triveni Vista","t":"apartments","c":[23.02592,72.54967]},
+  {"n":"Trupti Heart and Medical Hospital, Ahmedabad","t":"hospital","c":[23.00429,72.59051]},
+  {"n":"Trupti Hospital, Saijpur","t":"hospital","c":[23.06389,72.64229]},
+  {"n":"Trupti Ice Cream","t":"ice_cream","c":[23.23046,72.64903]},
+  {"n":"TTEC Ahmedabad","t":"commercial","c":[22.98952,72.48934]},
+  {"n":"Tulip Citadel Towers","t":"commercial","c":[23.01203,72.53835]},
+  {"n":"Tulip Garden","t":"garden","c":[23.18617,72.62649]},
+  {"n":"Tulip Women's Hospital","t":"hospital","c":[23.02017,72.51895]},
+  {"n":"Tulsi Bunglows","t":"residential","c":[23.22924,72.61627]},
+  {"n":"Tulsi Residency, Near Sandapani School, Haridarshan Char Rasta, Naroda","t":"apartments","c":[23.07134,72.67738]},
+  {"n":"Turquoise 2","t":"commercial","c":[22.9916,72.47261]},
+  {"n":"TVS Chetak","t":"building","c":[23.0262,72.48253]},
+  {"n":"TVS star","t":"motorcycle","c":[23.02098,72.63264]},
+  {"n":"Twinkle Residency","t":"apartments","c":[23.01633,72.52367]},
+  {"n":"Two-wheeler, Three-wheeler and cattle are forbidden on the expressway NE-1","t":"information","c":[22.98826,72.62918]},
+  {"n":"U. N.Mehta Institute Of Cardiology and Research Centre","t":"hospital","c":[23.05273,72.60131]},
+  {"n":"U.N. Mehta Eye Hospital","t":"hospital","c":[22.95895,72.619]},
+  {"n":"Uday park","t":"park","c":[23.04086,72.52858]},
+  {"n":"Udgam School For Children","t":"commercial","c":[23.05024,72.51974]},
+  {"n":"Udipi Cafe","t":"cafe","c":[23.01441,72.56542]},
+  {"n":"Udit Hospital Multi Speciality","t":"hospital","c":[23.05025,72.52092]},
+  {"n":"Udyog Bhavan","t":"public_building","c":[23.2224,72.64661]},
+  {"n":"Udyog Mandir","t":"place_of_worship","c":[23.05954,72.57996]},
+  {"n":"Ukti Maternity Hospital","t":"hospital","c":[23.23551,72.65997]},
+  {"n":"Uma Maternity and Nursing Home","t":"clinic","c":[23.06624,72.66271]},
+  {"n":"Uma Tools and Traders","t":"hardware","c":[23.24363,72.64861]},
+  {"n":"UMAROSE NURSERY GOTA","t":"garden_centre","c":[23.09513,72.52893]},
+  {"n":"Umed Park Society","t":"society","c":[23.06764,72.53221]},
+  {"n":"Umiya Hospital","t":"hospital","c":[23.24051,72.49523]},
+  {"n":"Umiya Maa Temple, Ranchrada","t":"place_of_worship","c":[23.07081,72.43742]},
+  {"n":"Umiya Mata Nu Mandir","t":"place_of_worship","c":[23.0543,72.47709]},
+  {"n":"Umiya nagar Society","t":"society","c":[23.24206,72.48807]},
+  {"n":"Umiya Surgical Hospital","t":"hospital","c":[23.05915,72.5507]},
+  {"n":"Umiya villa","t":"bungalow","c":[23.24782,72.48528]},
+  {"n":"Umiya Xerox","t":"copyshop","c":[23.22916,72.65352]},
+  {"n":"Umiyashree Bunglows","t":"building","c":[23.07272,72.51069]},
+  {"n":"UN10","t":"apartments","c":[23.02925,72.50265]},
+  {"n":"Under ground Parking","t":"parking_space","c":[23.06814,72.57619]},
+  {"n":"Under the Neem Trees","t":"restaurant","c":[23.03226,72.50496]},
+  {"n":"Union Bank of India","t":"bank","c":[23.01693,72.47292]},
+  {"n":"Unique Speciality Clinic","t":"clinic","c":[22.98211,72.58594]},
+  {"n":"United Colors Of Benetton","t":"clothes","c":[23.10289,72.59542]},
+  {"n":"Unitedworld Institute of Design","t":"office","c":[23.2042,72.58431]},
+  {"n":"Unitedworld School of Business","t":"office","c":[23.20343,72.58395]},
+  {"n":"UnitedWorld School of Law","t":"office","c":[23.20291,72.58396]},
+  {"n":"Unity Food Court","t":"restaurant","c":[23.24695,72.74063]},
+  {"n":"Unity Infoway","t":"office","c":[23.21684,72.64909]},
+  {"n":"University Building","t":"school","c":[23.03962,72.54742]},
+  {"n":"University Building","t":"school","c":[23.03985,72.54787]},
+  {"n":"University Building","t":"school","c":[23.0437,72.54214]},
+  {"n":"University Centre","t":"university","c":[23.03843,72.55223]},
+  {"n":"Uniza by Rajyash","t":"building","c":[23.03192,72.5108]},
+  {"n":"Unlock The Salon","t":"hairdresser","c":[23.1845,72.62972]},
+  {"n":"Unlocked","t":"cafe","c":[23.03303,72.55773]},
+  {"n":"Uno Pizza","t":"cafe","c":[23.04239,72.54922]},
+  {"n":"Unodari Bhavan Parking","t":"parking","c":[23.18121,72.57313]},
+  {"n":"Upashraya","t":"building","c":[23.12429,72.61239]},
+  {"n":"Upasna","t":"building","c":[22.99794,72.56026]},
+  {"n":"Upper Crest","t":"restaurant","c":[23.01688,72.47032]},
+  {"n":"Upper crust cafe","t":"cafe","c":[23.04108,72.52693]},
+  {"n":"Upper Crust Cafe","t":"restaurant","c":[23.04121,72.54857]},
+  {"n":"Upper Deck","t":"restaurant","c":[23.19186,72.61665]},
+  {"n":"Urban Dosa House","t":"restaurant","c":[23.18466,72.6293]},
+  {"n":"Urban Health Centre","t":"place","c":[23.20316,72.63619]},
+  {"n":"Urban Health Centre, Pethapur","t":"place","c":[23.26587,72.66901]},
+  {"n":"Urjanagar-1 Society","t":"society","c":[23.17381,72.64211]},
+  {"n":"Urmi Homeopathic Clinic","t":"clinic","c":[23.2344,72.65279]},
+  {"n":"Urmi Hospital","t":"hospital","c":[23.24359,72.65176]},
+  {"n":"Urva Children Hospital and Neonatal Care","t":"hospital","c":[23.01338,72.52647]},
+  {"n":"Urvashi Apartments","t":"apartments","c":[23.03072,72.56242]},
+  {"n":"Urvashi Nursing Home","t":"clinic","c":[23.0343,72.58022]},
+  {"n":"Urvi Maternity Hospital","t":"hospital","c":[23.23296,72.65914]},
+  {"n":"Usha - Deep Hospital and Nursing Home","t":"hospital","c":[23.05221,72.55981]},
+  {"n":"Usmanpura","t":"train_station","c":[23.04584,72.56498]},
+  {"n":"Usmanpura","t":"suburb","c":[23.04949,72.56726]},
+  {"n":"Usmanpura","t":"place","c":[23.04584,72.56498]},
+  {"n":"Usmanpura Gam Garden","t":"park","c":[23.04721,72.57219]},
+  {"n":"Usmanpura Garden","t":"park","c":[23.04749,72.56855]},
+  {"n":"Usmanpura Imaging Centre","t":"doctors","c":[23.21655,72.63975]},
+  {"n":"Utkarsh hospital","t":"hospital","c":[23.10793,72.57838]},
+  {"n":"Utkarsh Hospital, Ahmedabad","t":"hospital","c":[23.1079,72.57837]},
+  {"n":"Utsav Public Park","t":"park","c":[23.01163,72.51593]},
+  {"n":"Uttamnagar","t":"neighbourhood","c":[22.99309,72.60539]},
+  {"n":"Uttamnagar Garden","t":"park","c":[22.99215,72.60676]},
+  {"n":"Uttamnagar Garden (Public Park)","t":"garden","c":[22.9922,72.60675]},
+  {"n":"Uvarsad","t":"place","c":[23.20907,72.58735]},
+  {"n":"Uvarsad","t":"village","c":[23.20907,72.58735]},
+  {"n":"Uvarsad Stepwell","t":"attraction","c":[23.2102,72.58271]},
+  {"n":"V and M Orthopaedic Centre","t":"hospital","c":[22.99703,72.60684]},
+  {"n":"V- Corner","t":"commercial","c":[23.23906,72.49075]},
+  {"n":"V-Trans","t":"building","c":[23.27606,72.4436]},
+  {"n":"V. S. Hospital Blood Bank","t":"blood_bank","c":[23.01932,72.57087]},
+  {"n":"V.N.Shah Library","t":"library","c":[23.02177,72.62371]},
+  {"n":"Vachhani Hospital","t":"hospital","c":[23.17941,72.63409]},
+  {"n":"Vachnamrat","t":"residential","c":[23.05941,72.65344]},
+  {"n":"Vadaj","t":"train_station","c":[23.06767,72.56576]},
+  {"n":"Vadaj","t":"place","c":[23.06767,72.56576]},
+  {"n":"Vadaj Orthopaedic Hospital","t":"hospital","c":[23.05762,72.5693]},
+  {"n":"Vadilal Sarabhai Hospital","t":"commercial","c":[23.01883,72.57142]},
+  {"n":"Vadsar","t":"village","c":[23.15429,72.47102]},
+  {"n":"Vahedi Hospital","t":"hospital","c":[22.99936,72.58596]},
+  {"n":"Vaijanath Mahadev Mandir","t":"place_of_worship","c":[23.00212,72.51368]},
+  {"n":"Vaishali Complex","t":"commercial","c":[23.02865,72.55766]},
+  {"n":"Vaishali Hospital","t":"hospital","c":[23.02835,72.47738]},
+  {"n":"Vaishno Devi Mataji Mandir","t":"place_of_worship","c":[23.07903,72.58955]},
+  {"n":"Vaishnodevi Mandir","t":"place_of_worship","c":[23.13767,72.54378]},
+  {"n":"Vakhariya School _ Colage campus","t":"school","c":[23.23763,72.49507]},
+  {"n":"Valabhi Bhavan","t":"dormitory","c":[23.12618,72.61291]},
+  {"n":"Vallabh Surgical Hospital","t":"hospital","c":[23.05948,72.53603]},
+  {"n":"Vallabheswar mahadev mandir","t":"place_of_worship","c":[22.96213,72.60733]},
+  {"n":"Vallabhpark","t":"bus_station","c":[23.10152,72.57652]},
+  {"n":"Vallabhpark row house","t":"bungalow","c":[22.96336,72.60813]},
+  {"n":"Valu Hospital","t":"hospital","c":[23.0462,72.56166]},
+  {"n":"Vanaangan","t":"residential","c":[23.11771,72.55528]},
+  {"n":"Vananta","t":"residential","c":[23.118,72.55434]},
+  {"n":"Vanata Garden","t":"garden","c":[23.11793,72.55414]},
+  {"n":"Vande mataram park","t":"park","c":[23.06494,72.56921]},
+  {"n":"Vandemataram Icon","t":"apartments","c":[23.09754,72.54755]},
+  {"n":"Vani Hospital & IVF center","t":"hospital","c":[22.99465,72.61575]},
+  {"n":"Vani IVF Center","t":"hospital","c":[22.99466,72.61542]},
+  {"n":"Vanza Hospital","t":"hospital","c":[23.03075,72.47401]},
+  {"n":"Vardan Eye Hospital, Ahmedabad","t":"hospital","c":[23.07285,72.55904]},
+  {"n":"Vardhman Group IND","t":"supermarket","c":[23.05049,72.65186]},
+  {"n":"Vardhman Nagar Society","t":"society","c":[23.24134,72.49469]},
+  {"n":"Varsha Fashion Private Limited","t":"clothes","c":[22.9175,72.52891]},
+  {"n":"Varsoda ni Chali","t":"residential","c":[23.08038,72.5911]},
+  {"n":"Varun engineering","t":"commercial","c":[22.97407,72.63229]},
+  {"n":"Vasant Vihar","t":"society","c":[23.06363,72.59604]},
+  {"n":"Vasant Vihar Society","t":"society","c":[23.23511,72.493]},
+  {"n":"Vasavda Community Centre","t":"community_centre","c":[22.99989,72.61935]},
+  {"n":"Vasna","t":"suburb","c":[23.00201,72.54724]},
+  {"n":"Vasna Bus Station","t":"bus_station","c":[23.00223,72.54763]},
+  {"n":"Vastrakutir","t":"clothes","c":[23.03218,72.51155]},
+  {"n":"Vastral","t":"train_station","c":[23.0036,72.64759]},
+  {"n":"Vastral","t":"suburb","c":[22.99487,72.66244]},
+  {"n":"Vastral","t":"place","c":[23.0036,72.64759]},
+  {"n":"Vastral Bus Depot","t":"place","c":[23.01023,72.66178]},
+  {"n":"Vastral Gam","t":"train_station","c":[22.99714,72.66739]},
+  {"n":"Vastral Gam","t":"place","c":[22.99714,72.66739]},
+  {"n":"Vastral Lake Park","t":"park","c":[22.99955,72.66806]},
+  {"n":"Vastral Sports Complex","t":"sports_centre","c":[22.98785,72.66065]},
+  {"n":"Vastrapur","t":"station","c":[23.00791,72.51744]},
+  {"n":"Vastrapur","t":"suburb","c":[23.04009,72.52904]},
+  {"n":"Vastrapur Police Station","t":"police","c":[23.04918,72.52327]},
+  {"n":"Vasudev ind.estate","t":"building","c":[23.01586,72.6352]},
+  {"n":"Vasudha Eye Hospital","t":"hospital","c":[23.08345,72.58951]},
+  {"n":"Vasundhara Medical Hospital","t":"hospital","c":[23.03483,72.62527]},
+  {"n":"Vatsalya","t":"place","c":[23.18383,72.56996]},
+  {"n":"Vatsalya and Sinchan","t":"residential","c":[23.18319,72.57029]},
+  {"n":"Vatsalya Children Hospital, Ahmedabad","t":"hospital","c":[23.04828,72.53379]},
+  {"n":"Vatsalya Dental Care","t":"dentist","c":[23.24105,72.50261]},
+  {"n":"Vatsalya Dental Clinic","t":"dentist","c":[23.24245,72.4965]},
+  {"n":"Vatsalya Gynec Hospital","t":"hospital","c":[23.0067,72.53258]},
+  {"n":"Vatsalya Maternity and Nursing Home","t":"hospital","c":[23.24233,72.49651]},
+  {"n":"Vatsalya Maternity Nursing Home","t":"clinic","c":[23.03448,72.52123]},
+  {"n":"Vatsalya Neonatal and Children Hospital","t":"hospital","c":[23.02087,72.63884]},
+  {"n":"Vatsraj Apartment","t":"apartments","c":[23.01807,72.52465]},
+  {"n":"Vatva","t":"station","c":[22.959,72.6298]},
+  {"n":"Vatva police","t":"police","c":[22.97185,72.6275]},
+  {"n":"Vatva Police Station","t":"police","c":[22.95771,72.61172]},
+  {"n":"Vatva woter tank tower","t":"commercial","c":[22.97225,72.64543]},
+  {"n":"Vavol Lake","t":"place","c":[23.22774,72.62236]},
+  {"n":"Vayusena Chowkdi","t":"place","c":[23.14681,72.46974]},
+  {"n":"Vechaar: Utensils Museum","t":"museum","c":[22.99444,72.53573]},
+  {"n":"Vedam Hospital","t":"hospital","c":[23.24213,72.49493]},
+  {"n":"Vedant Skyline","t":"residential","c":[22.99922,72.67151]},
+  {"n":"Vedanta","t":"commercial","c":[23.04662,72.56928]},
+  {"n":"Vedanta Institute Of Medical Sciences Hospital","t":"hospital","c":[23.04021,72.55985]},
+  {"n":"Vedanth Medical Hospital","t":"hospital","c":[22.98178,72.60686]},
+  {"n":"Vedika Happy Valley Homes","t":"apartments","c":[23.17521,72.6422]},
+  {"n":"Vejalpur","t":"suburb","c":[23.00694,72.52084]},
+  {"n":"Vejalpur Crossing","t":"level_crossing","c":[23.00236,72.50718]},
+  {"n":"Vejalpur Police Chowky","t":"police","c":[23.0041,72.52266]},
+  {"n":"Vejalpur Police Station","t":"police","c":[22.99672,72.53718]},
+  {"n":"Venkaria Ortho Hospital","t":"hospital","c":[23.03887,72.631]},
+  {"n":"Venture Studio","t":"office","c":[23.03964,72.55493]},
+  {"n":"Venus Atlantis","t":"commercial","c":[23.01156,72.51155]},
+  {"n":"Venus Guest House","t":"guest_house","c":[23.02586,72.58156]},
+  {"n":"Venus Parkland","t":"residential","c":[23.00271,72.5207]},
+  {"n":"Venus Square","t":"office","c":[23.02447,72.55654]},
+  {"n":"Venus Tape","t":"office","c":[22.97795,72.63143]},
+  {"n":"VGEC Girls Hostel","t":"hostel","c":[23.10766,72.59634]},
+  {"n":"Vibes9 V9 Cafe","t":"cafe","c":[23.06778,72.48706]},
+  {"n":"Vibrant Silver 1","t":"building","c":[23.0345,72.46111]},
+  {"n":"Vibrant Silver I","t":"apartments","c":[23.03459,72.46103]},
+  {"n":"Victoria Heights","t":"apartments","c":[23.06035,72.65383]},
+  {"n":"Victoria Jubilee Hospital","t":"hospital","c":[23.02515,72.59932]},
+  {"n":"Victoria Residency","t":"apartments","c":[23.0595,72.65377]},
+  {"n":"Vidhan Sabha - Gujarat","t":"office","c":[23.21826,72.65892]},
+  {"n":"Vidhya Dental Clinic","t":"dentist","c":[23.23497,72.50587]},
+  {"n":"Vidhyut Nagar Society","t":"society","c":[23.2359,72.49359]},
+  {"n":"Vidyaben Vasant Gajendragadkar Udyan","t":"park","c":[23.02645,72.54041]},
+  {"n":"Vidyarthi","t":"books","c":[23.02482,72.59029]},
+  {"n":"Vijaliya Hanuman Temple","t":"place_of_worship","c":[23.12199,72.54144]},
+  {"n":"Vijay Nagar","t":"society","c":[23.05619,72.56234]},
+  {"n":"Vijay Park","t":"bus_stop","c":[23.05139,72.64185]},
+  {"n":"Vijay Sales","t":"supermarket","c":[23.04584,72.52991]},
+  {"n":"Vikas Medical and Heart Hospital","t":"hospital","c":[23.07308,72.65279]},
+  {"n":"Vikram A. Sarabhai Community Science Centre","t":"community_centre","c":[23.03667,72.54922]},
+  {"n":"Vikram Park","t":"park","c":[23.04289,72.50853]},
+  {"n":"Vikram Sarabhai Library","t":"library","c":[23.03163,72.53635]},
+  {"n":"VikramNagar Community Hall","t":"community_centre","c":[23.02959,72.50251]},
+  {"n":"VikramNagar Nursery","t":"park","c":[23.03054,72.50163]},
+  {"n":"VikramNagar Park","t":"park","c":[23.02947,72.5007]},
+  {"n":"VikramNagar Park","t":"park","c":[23.0284,72.50305]},
+  {"n":"VikramNagar Park","t":"park","c":[23.03013,72.50304]},
+  {"n":"VikramNagar Play Ground","t":"playground","c":[23.02872,72.50307]},
+  {"n":"VikramNagar Water Tank","t":"place","c":[23.0293,72.50247]},
+  {"n":"Vikramsheela Bhavan","t":"dormitory","c":[23.12622,72.61358]},
+  {"n":"Villa Sarabhai","t":"bungalow","c":[23.05361,72.59355]},
+  {"n":"Villa Shodhan","t":"attraction","c":[23.02493,72.56736]},
+  {"n":"Vimala Hospital","t":"hospital","c":[22.96789,72.61787]},
+  {"n":"Vimla Hospital","t":"hospital","c":[22.97674,72.62313]},
+  {"n":"Vinayak Children Hospital-Ahmedabad","t":"hospital","c":[23.08044,72.56797]},
+  {"n":"Vinayak Orthopaedic Hospital, Pathika S.T. Stand","t":"hospital","c":[23.21504,72.64284]},
+  {"n":"Vinayak Orthopedic","t":"hospital","c":[23.24012,72.50107]},
+  {"n":"Vinoba Kutir - Mira Kutir","t":"place","c":[23.05968,72.58071]},
+  {"n":"Vinu Mankad Municipal Gym & Swimming Pool","t":"swimming_pool","c":[23.08007,72.56305]},
+  {"n":"Violet Line","t":"subway","c":[23.15398,72.66682]},
+  {"n":"Vipul Dudhiya","t":"commercial","c":[23.03993,72.56294]},
+  {"n":"Vir Savarkar Vasna Municipal Swimming Pool","t":"sports_centre","c":[23.00453,72.54981]},
+  {"n":"Viratnagar","t":"bus_stop","c":[23.02756,72.6388]},
+  {"n":"Visa Hanuman","t":"place_of_worship","c":[23.0229,72.5938]},
+  {"n":"Viscap Consultancy Services Pvt. Ltd.","t":"commercial","c":[23.04549,72.50763]},
+  {"n":"Visha Jain Oswal Club","t":"apartments","c":[23.01367,72.54237]},
+  {"n":"Vishaka Elysium","t":"residential","c":[23.12116,72.55466]},
+  {"n":"Vishakha","t":"residential","c":[23.11785,72.55362]},
+  {"n":"Vishakha garden","t":"garden","c":[23.11785,72.55296]},
+  {"n":"Vishal Tower Block A","t":"commercial","c":[23.01651,72.51243]},
+  {"n":"Vishal Tower Block B&C","t":"commercial","c":[23.0168,72.51266]},
+  {"n":"Vishal Tower Garden","t":"commercial","c":[23.01653,72.51286]},
+  {"n":"Vishala","t":"restaurant","c":[22.99364,72.53571]},
+  {"n":"Vishala","t":"locality","c":[22.99549,72.53355]},
+  {"n":"Vishwa Ent Hospital","t":"hospital","c":[23.02203,72.52533]},
+  {"n":"Vishwa Medical And Heart Hospital","t":"hospital","c":[23.0029,72.59572]},
+  {"n":"Vishwa Shantiniketan society","t":"society","c":[23.07921,72.56535]},
+  {"n":"Vishwakarma College","t":"school","c":[23.1142,72.60838]},
+  {"n":"Vishwakarma Community Hall","t":"building","c":[23.24013,72.49664]},
+  {"n":"Vishwakarma Government Engineering College, Chandkheda","t":"college","c":[23.10593,72.59433]},
+  {"n":"Vishwamitra Public Park","t":"park","c":[23.01802,72.52526]},
+  {"n":"Vishwas Kamdhenu Panchgavya Aarogya Hospital","t":"hospital","c":[23.16911,72.61296]},
+  {"n":"Vision Care Eye Hospital, Ahmedabad","t":"hospital","c":[23.02207,72.54621]},
+  {"n":"Vismay Child Care Hospital","t":"hospital","c":[23.01986,72.51208]},
+  {"n":"Vithalbhai Patel Bhavan","t":"place","c":[23.21909,72.65687]},
+  {"n":"Vivan Square","t":"office","c":[23.02627,72.52603]},
+  {"n":"Vivek Children Hospital, Khokhara","t":"hospital","c":[23.00175,72.6183]},
+  {"n":"Vivekanad Society","t":"society","c":[23.23943,72.48843]},
+  {"n":"Vivekanand Lake Park","t":"park","c":[23.05162,72.53706]},
+  {"n":"VIVEKANAND VIDYALAYA","t":"school","c":[23.0095,72.63628]},
+  {"n":"Vizcare Hospital","t":"hospital","c":[23.09973,72.53632]},
+  {"n":"Vodafone Idea","t":"mobile_phone","c":[23.2157,72.64896]},
+  {"n":"Vodafone Store","t":"commercial","c":[23.0395,72.56304]},
+  {"n":"Volga","t":"hotel","c":[23.02682,72.58203]},
+  {"n":"Volleyball Court","t":"pitch","c":[23.00854,72.57006]},
+  {"n":"Volleyball Court","t":"playground","c":[23.02944,72.50318]},
+  {"n":"Volleyball Ground","t":"pitch","c":[23.21155,72.68456]},
+  {"n":"Vraj Dental Clinic","t":"dentist","c":[23.09747,72.53705]},
+  {"n":"Vraj Hospital and Heart Care Center","t":"hospital","c":[22.98062,72.6022]},
+  {"n":"Vraj Vihar -8","t":"society","c":[23.00851,72.51041]},
+  {"n":"Vraj Vihar-8","t":"society","c":[23.00871,72.51022]},
+  {"n":"Vrindavan","t":"restaurant","c":[23.13335,72.63347]},
+  {"n":"VRL Logistics","t":"place","c":[22.97368,72.49188]},
+  {"n":"Vrundavan Bunglows","t":"residential","c":[23.16475,72.64924]},
+  {"n":"Vrundavan Children Hospital","t":"hospital","c":[23.01697,72.56673]},
+  {"n":"Vrundavan Homes","t":"apartments","c":[23.16318,72.64997]},
+  {"n":"Vrundavan Hospital, Ahmedabad","t":"hospital","c":[23.04717,72.55824]},
+  {"n":"VRUNDAVAN NURSERY & PLANTATION","t":"garden_centre","c":[23.06779,72.57224]},
+  {"n":"Vrundavan Restaurant;AKHBAR NAGAR CIRCLE","t":"restaurant","c":[23.06742,72.56457]},
+  {"n":"W - Workshop","t":"college","c":[23.10808,72.59526]},
+  {"n":"Waah","t":"restaurant","c":[23.03423,72.56101]},
+  {"n":"Waaree Energies Ltd Gandhinagar","t":"place","c":[23.19596,72.63377]},
+  {"n":"Wagh Bakri House","t":"office","c":[23.01925,72.55514]},
+  {"n":"Wagh Bakri Tea Group","t":"office","c":[23.01925,72.55513]},
+  {"n":"Wagh Bakri Tea Lounge","t":"cafe","c":[23.01994,72.56038]},
+  {"n":"Wagh Bakri Tea World","t":"cafe","c":[23.07217,72.61965]},
+  {"n":"Walking and Jogging Track","t":"track","c":[23.217,72.6678]},
+  {"n":"Water Lily","t":"residential","c":[23.16574,72.53721]},
+  {"n":"We care automobiles","t":"car_repair","c":[23.12753,72.55666]},
+  {"n":"Welcare Women's Hospital","t":"hospital","c":[23.04532,72.56231]},
+  {"n":"Well pets","t":"coworking_space","c":[23.02609,72.48214]},
+  {"n":"Wellspring IVF & Women's Hospital","t":"clinic","c":[23.01266,72.52275]},
+  {"n":"West Cost pharma","t":"pharmacy","c":[23.08753,72.53676]},
+  {"n":"Western Dedicated Freight Corridor","t":"construction","c":[23.23805,72.44861]},
+  {"n":"Western Dedicated Freight Corridor","t":"construction","c":[22.92385,72.43257]},
+  {"n":"Western Railway DRM OFFICE","t":"office","c":[23.03949,72.60904]},
+  {"n":"Western Railway Line","t":"rail","c":[23.0579,72.59006]},
+  {"n":"White Cross Blood Bank, Naroda","t":"blood_bank","c":[23.06503,72.64267]},
+  {"n":"White House","t":"locality","c":[23.24679,72.48554]},
+  {"n":"White House","t":"office","c":[23.02332,72.55574]},
+  {"n":"White House-The Kitchen Store","t":"building","c":[23.17869,72.63687]},
+  {"n":"White Screen Cinemas","t":"cinema","c":[23.20222,72.65731]},
+  {"n":"Wide Angle","t":"cinema","c":[23.0246,72.5073]},
+  {"n":"Will's Lifestyle.","t":"clothes","c":[23.10301,72.59561]},
+  {"n":"Workshop","t":"building","c":[23.11549,72.62962]},
+  {"n":"Workshop(W-block)","t":"office","c":[23.12841,72.543]},
+  {"n":"World Art Hub","t":"commercial","c":[23.02615,72.5121]},
+  {"n":"World Trade Centre-GIFT City","t":"commercial","c":[23.16361,72.688]},
+  {"n":"WTC Tower-A","t":"office","c":[23.16302,72.6873]},
+  {"n":"WTC Tower-B","t":"office","c":[23.16327,72.68761]},
+  {"n":"WTC Tower-C","t":"commercial","c":[23.16397,72.68838]},
+  {"n":"WTC Tower-D","t":"office","c":[23.16416,72.6887]},
+  {"n":"WTP","t":"place","c":[23.21199,72.68291]},
+  {"n":"Wyndham Ahmedabad","t":"hotel","c":[23.0059,72.45413]},
+  {"n":"Xerox and parlor","t":"copyshop","c":[23.24131,72.50263]},
+  {"n":"XongoLab","t":"place","c":[23.03438,72.56245]},
+  {"n":"Yamaha Showroom","t":"commercial","c":[23.03944,72.56209]},
+  {"n":"Yas Enterprise","t":"mobile_phone","c":[23.24085,72.50143]},
+  {"n":"Yash Hospital, Gandhinagar","t":"hospital","c":[23.23934,72.49621]},
+  {"n":"Yash Icon","t":"commercial","c":[23.16545,72.65152]},
+  {"n":"Yash Tax Consultant","t":"commercial","c":[23.04569,72.56988]},
+  {"n":"Yashdeep Dental Clinic","t":"dentist","c":[23.2087,72.63662]},
+  {"n":"Yashdeep Eye & Children Hospital","t":"hospital","c":[23.2089,72.63671]},
+  {"n":"Yashdeep Heart and Medical Hospital","t":"hospital","c":[23.23279,72.65855]},
+  {"n":"Yes Bank","t":"bank","c":[23.01196,72.51302]},
+  {"n":"YMCA Club","t":"sports_centre","c":[23.00469,72.50168]},
+  {"n":"Yoeshwar Residency","t":"apartments","c":[23.04708,72.64961]},
+  {"n":"Yoga","t":"fitness_centre","c":[23.21146,72.68782]},
+  {"n":"Yoga","t":"commercial","c":[23.03978,72.55993]},
+  {"n":"Yoga Nursery","t":"garden","c":[23.017,72.53553]},
+  {"n":"Yoga Pavillion","t":"place","c":[23.02061,72.55635]},
+  {"n":"Yoga Rhythms","t":"sports_centre","c":[23.01149,72.55536]},
+  {"n":"Yogiji Medical Hospital","t":"hospital","c":[22.99854,72.62475]},
+  {"n":"York IE APAC PVT LTD","t":"office","c":[23.02458,72.47871]},
+  {"n":"Zalak Nursery","t":"garden_centre","c":[23.12119,72.51225]},
+  {"n":"Zeal Maternity And Nursing Home","t":"hospital","c":[23.05449,72.60295]},
+  {"n":"Zebar School","t":"school","c":[23.04848,72.49419]},
+  {"n":"Zebrata Fashion Wear","t":"mall","c":[23.24875,72.74158]},
+  {"n":"Zen Cafe","t":"cafe","c":[23.03622,72.54943]},
+  {"n":"Zenkins Technologies Private Limited","t":"office","c":[23.04305,72.67901]},
+  {"n":"Zero-Designs Private Ltd.,","t":"commercial","c":[23.02799,72.50479]},
+  {"n":"Zibrata","t":"restaurant","c":[23.24835,72.74145]},
+  {"n":"Zignuts Technolab Private Limited","t":"office","c":[23.19243,72.61319]},
+  {"n":"Zold Main Entry Gate","t":"place","c":[23.19393,72.61377]},
+  {"n":"Zold Swimming Pool","t":"swimming_pool","c":[23.19435,72.61355]},
+  {"n":"Zoolta Minara","t":"attraction","c":[23.02799,72.60101]},
+  {"n":"Zuber Avenue","t":"apartments","c":[22.99601,72.58713]},
+  {"n":"Zudio-North Plaza Motera","t":"building","c":[23.10204,72.5942]},
+  {"n":"Zundal","t":"suburb","c":[23.13538,72.58209]},
+  {"n":"Zundal Lake","t":"place","c":[23.13583,72.58343]},
+  {"n":"Zydus Corporate Park","t":"office","c":[23.13188,72.54268]},
+  {"n":"Zydus Hospitals","t":"hospital","c":[23.0585,72.51744]},
+  {"n":"Zydus Wellness","t":"commercial","c":[23.02788,72.50451]},
+  {"n":"चिराग़ जवेल्लर्स","t":"jewelry","c":[22.99502,72.61263]},
+  {"n":"श्री","t":"place","c":[22.96326,72.60838]},
+  {"n":"होटल मीरेकल","t":"hotel","c":[23.01496,72.59514]},
+  {"n":"ઓગણજ","t":"place","c":[23.11779,72.51368]},
+  {"n":"ખાત્રજ","t":"place","c":[23.13651,72.44422]},
+  {"n":"ડૉ. વનીકર ઉદ્યાન","t":"park","c":[23.03016,72.56697]},
+  {"n":"લપકામણ","t":"place","c":[23.12874,72.49809]},
+  {"n":"લલિતા ગોવિંદ ઉદ્યાન","t":"park","c":[23.12902,72.55348]},
+  {"n":"વડસર","t":"place","c":[23.15429,72.47102]},
+  {"n":"વીજળીયા હનુમાન મંદિર","t":"place_of_worship","c":[23.12199,72.54144]},
+  {"n":"સધી માં મંદિર","t":"place_of_worship","c":[23.12945,72.55393]},
+  {"n":"સાંતેજ","t":"place","c":[23.1082,72.47419]},
+  {"n":"હાથીજણ","t":"place","c":[22.94111,72.66745]},
+] as const;

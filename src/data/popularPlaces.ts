@@ -130,6 +130,10 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'Swarnim Sankul (CM Office & Cabinet)', t: 'science', c: [23.2240, 72.6570], k: 'swarnim sankul cmo cm office ministers cabinet new sachivalaya secretariat vidhansabha', s: 'sachivalaya' },
   { n: 'Gujarat Vidhan Sabha (Legislative Assembly)', t: 'monument', c: [23.2250, 72.6560], k: 'vidhan sabha legislative assembly vithalbhai patel bhavan sachivalaya gandhinagar', s: 'sachivalaya' },
   { n: 'Gujarat Secretariat (Sachivalaya)', t: 'science', c: [23.2245, 72.6550], k: 'sachivalaya secretariat gandhinagar government vidhansabha ministry', s: 'sachivalaya' },
+  { n: 'Udyog Bhavan Gandhinagar', t: 'science', c: [23.2224, 72.6466], k: 'udyog bhavan sector 11 gandhinagar industries commissioner commerce office', s: 'sector_10a' },
+  { n: 'Karmayogi Bhavan', t: 'science', c: [23.2137, 72.6534], k: 'karmayogi bhavan sector 10a gandhinagar government office secretariat', s: 'sachivalaya' },
+  { n: 'Swarnim Park Gandhinagar', t: 'park', c: [23.2246, 72.6457], k: 'swarnim park gandhinagar central vista garden sector 11 12', s: 'sachivalaya' },
+  { n: 'Indroda Nature Park', t: 'park', c: [23.1928, 72.6505], k: 'indroda park dinosaur fossil zoo garden gandhinagar geer foundation', s: 'dholakuva_circle' },
 
   // ── Temples ─────────────────────────────────────────────────────────────
   { n: 'Akshardham Temple Gandhinagar', t: 'temple', c: [23.2237, 72.6642], k: 'akshardham swaminarayan mandir gandhinagar sector 20', s: 'akshardham' },
@@ -140,6 +144,7 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'Jagannath Temple Jamalpur', t: 'temple', c: [22.9925, 72.5855], k: 'jagannath mandir rathyatra jamalpur' },
   { n: 'Camp Hanuman Temple', t: 'temple', c: [23.0655, 72.5810], k: 'camp hanuman shahibaug cantonment military' },
   { n: 'Vaishnodevi Temple', t: 'temple', c: [23.1377, 72.5438], k: 'vaishnodevi temple mandir sg highway circle khodiyar' },
+  { n: 'Dadabhagwan Trimandir (Adalaj)', t: 'temple', c: [23.1785, 72.5721], k: 'trimandir dada bhagwan adalaj gandhinagar highway temple' },
 
   // ── Malls, Cinemas & Markets ────────────────────────────────────────────
   { n: 'Ahmedabad One Mall (Alpha One)', t: 'mall', c: [23.0398, 72.5312], k: 'alpha one mall nexus vastrapur shopping cinema cinepolis' },
@@ -248,6 +253,7 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'Gujarat College', t: 'education', c: [23.0140, 72.5600], k: 'gujarat arts science college ellisbridge' },
   { n: 'Physical Research Laboratory (PRL)', t: 'research', c: [23.0385, 72.5452], k: 'prl navrangpura space research institute isro' },
   { n: 'Space Applications Centre (ISRO SAC)', t: 'research', c: [23.0230, 72.5380], k: 'isro sac jodhpur tekra satellite communication bopal' },
+  { n: 'Institute for Plasma Research (IPR Bhat)', t: 'research', c: [23.0981, 72.6246], k: 'ipr plasma research bhat gandhinagar koteshwar nuclear fusion' },
 
   // ── Hospitals & Healthcare ───────────────────────────────────────────────
   { n: 'Civil Hospital Ahmedabad & BJ Medical', t: 'hospital', c: [23.0500, 72.6017], k: 'civil hospital asarwa bj medical college government hospital' },
@@ -282,9 +288,20 @@ export const popularPlaces: PopularPlace[] = [
   { n: 'Dadhichi Rishi Bridge', t: 'bridge', c: [23.0522, 72.5775], k: 'dadhichi bridge vadaj shahibaug riverfront' },
   { n: 'Subhash Bridge', t: 'bridge', c: [23.0600, 72.5839], k: 'subhash bridge sabarmati rto ashram riverfront' },
 
-  // ── Key Neighbourhoods ──────────────────────────────────────────────────
-  { n: 'Infocity Gandhinagar', t: 'area', c: [23.1922, 72.6397], k: 'infocity sector 9 tech hub gandhinagar' },
-  { n: 'GIFT City Gandhinagar', t: 'area', c: [23.1550, 72.6850], k: 'gift city fintech ifsc gandhinagar' },
+  // ── Key Neighbourhoods, Gandhinagar Sectors & Corridor Hubs ──────────────
+  { n: 'Infocity Gandhinagar', t: 'area', c: [23.1922, 72.6397], k: 'infocity sector 9 tech hub gandhinagar', s: 'infocity' },
+  { n: 'GIFT City Gandhinagar', t: 'area', c: [23.1550, 72.6850], k: 'gift city fintech ifsc gandhinagar', s: 'gift_city' },
+  { n: 'Sargasan Cross Road', t: 'area', c: [23.1929, 72.6155], k: 'sargasan cross road kh-0 sg highway gandhinagar flats societies', s: 'infocity' },
+  { n: 'Kudasan', t: 'area', c: [23.1704, 72.6234], k: 'kudasan reliance cross road pratham flats societies gandhinagar', s: 'randesan' },
+  { n: 'Raysan', t: 'area', c: [23.1664, 72.6483], k: 'raysan raisan pdpu pdeu flats societies gandhinagar', s: 'raysan' },
+  { n: 'Randesan', t: 'area', c: [23.1791, 72.6473], k: 'randesan urjanagar city pulse flats societies gandhinagar', s: 'randesan' },
+  { n: 'Adani Shantigram', t: 'area', c: [23.1613, 72.5343], k: 'adani shantigram township flats villas golf sg highway vaishnodevi' },
+  { n: 'Adalaj', t: 'area', c: [23.1647, 72.5821], k: 'adalaj cross road trimandir vav gandhinagar highway' },
+  { n: 'Zundal', t: 'area', c: [23.1354, 72.5821], k: 'zundal circle sp ring road tragad chandkheda', s: 'tapovan_circle' },
+  { n: 'Khoraj', t: 'area', c: [23.1491, 72.5544], k: 'khoraj sg highway vaishnodevi adalaj shantigram' },
+  { n: 'Bhat', t: 'area', c: [23.1027, 72.6329], k: 'bhat circle agora apollo hospital airport gandhinagar road', s: 'koteshwar_road' },
+  { n: 'Vavol', t: 'area', c: [23.2270, 72.6226], k: 'vavol sector 4 5 uvarsad road gandhinagar societies flats', s: 'mahatma_mandir' },
+  { n: 'Pethapur', t: 'area', c: [23.2659, 72.6690], k: 'pethapur sector 24 27 28 gandhinagar societies flats', s: 'sector_24' },
   { n: 'Town Hall', t: 'area', c: [23.0227, 72.5707], k: 'town hall ellisbridge ashram road' },
   { n: 'Satellite', t: 'area', c: [23.0130, 72.5250], k: 'satellite shivranjani jodhpur' },
   { n: 'Prahlad Nagar', t: 'area', c: [23.0095, 72.5095], k: 'prahladnagar corporate road corporate park' },

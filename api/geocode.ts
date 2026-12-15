@@ -106,7 +106,16 @@ const LOCAL_TRANSIT_POINTS: LocalTransitPoint[] = [
   { id: 'agashiye', name: 'Agashiye Restaurant', aliases: ['house of mg', 'agashiye thali'], lat: 23.0270, lng: 72.5816, type: 'landmark' },
   { id: 'swati_snacks', name: 'Swati Snacks', aliases: ['swati snacks law garden'], lat: 23.0244, lng: 72.5590, type: 'landmark' },
   { id: 'vaishnodevi_circle', name: 'Vaishnodevi Circle', aliases: ['sg highway vaishnodevi', 'nirma university'], lat: 23.1377, lng: 72.5438, type: 'landmark' },
-  { id: 'swarnim_park', name: 'Swarnim Park Gandhinagar', aliases: ['central park gandhinagar', 'vidhan sabha park'], lat: 23.2201, lng: 72.6514, type: 'landmark' },
+  { id: 'swarnim_park', name: 'Swarnim Park Gandhinagar', aliases: ['central park gandhinagar', 'vidhan sabha park'], lat: 23.2246, lng: 72.6457, type: 'landmark' },
+  { id: 'indroda_park', name: 'Indroda Nature Park', aliases: ['indroda park', 'dinosaur park gandhinagar', 'geer foundation'], lat: 23.1928, lng: 72.6505, type: 'landmark' },
+  { id: 'udyog_bhavan', name: 'Udyog Bhavan Gandhinagar', aliases: ['udyog bhavan', 'karmayogi bhavan', 'sector 11 gandhinagar'], lat: 23.2224, lng: 72.6466, type: 'landmark' },
+  { id: 'adani_shantigram', name: 'Adani Shantigram', aliases: ['shantigram township', 'shantigram sg highway'], lat: 23.1613, lng: 72.5343, type: 'landmark' },
+  { id: 'sargasan', name: 'Sargasan Cross Road', aliases: ['sargasan', 'sargasan gandhinagar'], lat: 23.1929, lng: 72.6155, type: 'landmark' },
+  { id: 'kudasan', name: 'Kudasan', aliases: ['kudasan gandhinagar', 'reliance cross road'], lat: 23.1704, lng: 72.6234, type: 'landmark' },
+  { id: 'adalaj', name: 'Adalaj Stepwell (Ni Vav)', aliases: ['adalaj', 'adalaj ni vav', 'trimandir adalaj'], lat: 23.1653, lng: 72.5808, type: 'landmark' },
+  { id: 'zundal', name: 'Zundal', aliases: ['zundal circle', 'zundal ring road'], lat: 23.1354, lng: 72.5821, type: 'landmark' },
+  { id: 'bhat_ipr', name: 'Bhat (IPR & Apollo)', aliases: ['bhat circle', 'ipr bhat', 'agora mall bhat'], lat: 23.1027, lng: 72.6329, type: 'landmark' },
+  { id: 'vavol', name: 'Vavol Gandhinagar', aliases: ['vavol', 'pethapur'], lat: 23.2270, lng: 72.6226, type: 'landmark' },
 ];
 
 function findLocalMatches(query: string, limit = 6): LocalTransitPoint[] {

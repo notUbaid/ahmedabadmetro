@@ -286,5 +286,59 @@ describe('Search Intent & Landmark Matching Suite', () => {
       const elapsedMs = performance.now() - t0;
       expect(elapsedMs).toBeLessThan(90); // 6 full queries combined < 90ms (avg < 15ms/query)
     });
+
+    it('supports residential societies, apartments, flats, townships & commercial complexes cleanly', () => {
+      warmLocalPlacesSearchIndex(localPlaces);
+      expect(localPlaces.length).toBeGreaterThanOrEqual(4500);
+
+      for (const exactQuery of ['Adhikar Society', 'Amardeep Flats', 'Orchid Elegance', 'Godrej Garden City', 'Shivalik']) {
+        const intent = parseSearchIntent(exactQuery);
+        const matches = matchLocalPlaces(localPlaces, intent.cleanedQuery, intent.tokens, 8);
+        expect(matches.length).toBeGreaterThan(0);
+        expect(matches.some((m) => m.place.n.toLowerCase().includes(exactQuery.toLowerCase()))).toBe(true);
+      }
+
+      // Phonetic typo match for apartment complex name
+      const typoApt = parseSearchIntent('orkid elegance');
+      const typoMatches = matchLocalPlaces(localPlaces, typoApt.cleanedQuery, typoApt.tokens, 8);
+      expect(typoMatches.some((m) => m.place.n === 'Orchid Elegance')).toBe(true);
+
+      // Category search across societies, flats, and commercial offices
+      const socIntent = parseSearchIntent('society');
+      expect(matchLocalPlaces(localPlaces, socIntent.cleanedQuery, socIntent.tokens, 12).length).toBeGreaterThanOrEqual(10);
+
+      const flatsIntent = parseSearchIntent('flats');
+      expect(matchLocalPlaces(localPlaces, flatsIntent.cleanedQuery, flatsIntent.tokens, 12).length).toBeGreaterThanOrEqual(10);
+    });
+
+    it('covers Gandhinagar sectors, government bhavans, corridor townships & societies', () => {
+      warmLocalPlacesSearchIndex(localPlaces);
+
+      const gandhinagarLocalCount = localPlaces.filter((p) => p.c[0] >= 23.09).length;
+      expect(gandhinagarLocalCount).toBeGreaterThanOrEqual(1400);
+
+      for (const q of [
+        'Kudasan',
+        'Sargasan Cross Road',
+        'Adani Shantigram',
+        'Indroda Nature Park',
+        'Udyog Bhavan',
+        'Zundal',
+        'Vavol',
+        'Pethapur',
+      ]) {
+        const intent = parseSearchIntent(q);
+        const curated = matchCuratedPlaces(popularPlaces, intent.cleanedQuery, intent.tokens);
+        const local = matchLocalPlaces(localPlaces, intent.cleanedQuery, intent.tokens, 8);
+        expect(curated.length + local.length).toBeGreaterThan(0);
+      }
+
+      // Specific Gandhinagar society / flat entries from OSM corridor download
+      for (const localQuery of ['Swagat Rainforest', 'Shukan Villas', 'Urjanagar', 'Karmayogi Bhavan']) {
+        const intent = parseSearchIntent(localQuery);
+        const hits = matchLocalPlaces(localPlaces, intent.cleanedQuery, intent.tokens, 8);
+        expect(hits.length).toBeGreaterThan(0);
+      }
+    });
   });
 });

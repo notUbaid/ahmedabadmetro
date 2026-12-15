@@ -35,7 +35,7 @@ const getLocalPlaces = (): Promise<readonly LocalPlaceItem[]> => {
 const RECENT_SEARCHES_KEY = 'metro_recent_searches';
 const MAX_RECENT_SEARCHES = 3;
 
-type SearchEntityType = 'station' | 'place' | 'landmark' | 'address' | 'cafe' | 'restaurant' | 'mall' | 'cinema' | 'park' | 'hospital';
+type SearchEntityType = 'station' | 'place' | 'landmark' | 'address' | 'residential' | 'cafe' | 'restaurant' | 'mall' | 'cinema' | 'park' | 'hospital';
 
 interface RecentSearch {
   name: string;
@@ -44,7 +44,7 @@ interface RecentSearch {
   type: SearchEntityType;
 }
 
-const VALID_RECENT_TYPES = new Set(['station', 'place', 'landmark', 'address', 'cafe', 'restaurant', 'mall', 'cinema', 'park', 'hospital']);
+const VALID_RECENT_TYPES = new Set(['station', 'place', 'landmark', 'address', 'residential', 'cafe', 'restaurant', 'mall', 'cinema', 'park', 'hospital']);
 
 const getRecentSearches = (): RecentSearch[] => {
   try {
@@ -139,6 +139,12 @@ const mapRawCategoryToSearchType = (rawType: string): SearchEntityType => {
   if (tNorm === 'hospital' || tNorm === 'clinic') return 'hospital';
   if (['monument', 'temple', 'mosque', 'museum', 'science', 'college', 'university', 'bridge', 'stadium', 'attraction', 'place_of_worship'].includes(tNorm)) {
     return 'landmark';
+  }
+  if (['apartments', 'residential', 'society', 'flats', 'dormitory', 'bungalow', 'terrace', 'housing', 'hostel'].includes(tNorm)) {
+    return 'residential';
+  }
+  if (['commercial', 'office', 'company', 'it', 'coworking_space', 'estate_agent', 'building', 'retail'].includes(tNorm)) {
+    return 'address';
   }
   return 'place';
 };
@@ -817,15 +823,6 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
     }
   };
 
-  const handleCategoryQuickSearch = (searchTerm: string) => {
-    isSelectedRef.current = false;
-    skipNextDebounceRef.current = true;
-    setShowRecent(false);
-    setQuery(searchTerm);
-    inputRef.current?.focus();
-    void executeSearch(searchTerm, true);
-  };
-
   const renderTypeIcon = (type: SearchEntityType, isRecommended = false) => {
     if (isRecommended) {
       return <Navigation className="w-4 h-4 text-primary" />;
@@ -847,6 +844,8 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
         return <Hospital className="w-4 h-4 text-rose-500" />;
       case 'landmark':
         return <Landmark className="w-4 h-4 text-amber-500" />;
+      case 'residential':
+        return <Building2 className="w-4 h-4 text-sky-500" />;
       case 'address':
         return <Building2 className="w-4 h-4 text-muted-foreground" />;
       default:
@@ -875,6 +874,8 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
         return t('search.hospital', language);
       case 'landmark':
         return t('search.landmark', language);
+      case 'residential':
+        return t('search.residential', language);
       case 'address':
         return t('search.address', language);
       default:
@@ -941,7 +942,7 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
             enterKeyHint="search"
             role="combobox"
             aria-label={t('search.placeholder', language)}
-            aria-expanded={Boolean((showResults && results.length > 0) || (showRecent && !query))}
+            aria-expanded={Boolean((showResults && results.length > 0) || (showRecent && recentSearches.length > 0 && !query))}
             aria-autocomplete="list"
             aria-controls="search-results-list"
             aria-activedescendant={selectedIndex >= 0 ? `search-item-${selectedIndex}` : undefined}
@@ -960,65 +961,35 @@ export const SearchBar = ({ onLocationSelect, onStationSelect }: SearchBarProps)
           )}
         </div>
 
-        {/* Explore Categories & Recent searches dropdown */}
-        {showRecent && !query && (
+        {/* Recent searches dropdown */}
+        {showRecent && recentSearches.length > 0 && !query && (
           <div
             id="search-results-list"
             role="listbox"
             className="absolute top-full left-0 right-0 mt-2 bg-background/90 backdrop-blur-md rounded-xl shadow-lg border border-border overflow-hidden"
           >
-            <div className="px-4 pt-3 pb-2.5 border-b border-border/70">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">
-                {t('search.quickExplore', language)}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { label: t('search.cat.cafes', language), q: 'cafe', icon: <Coffee className="w-3 h-3 text-amber-600" /> },
-                  { label: t('search.cat.restaurants', language), q: 'restaurant', icon: <UtensilsCrossed className="w-3 h-3 text-orange-500" /> },
-                  { label: t('search.cat.malls', language), q: 'mall', icon: <ShoppingBag className="w-3 h-3 text-purple-500" /> },
-                  { label: t('search.cat.parks', language), q: 'park', icon: <Trees className="w-3 h-3 text-emerald-500" /> },
-                  { label: t('search.cat.monuments', language), q: 'monument', icon: <Landmark className="w-3 h-3 text-amber-500" /> },
-                  { label: t('search.cat.hospitals', language), q: 'hospital', icon: <Hospital className="w-3 h-3 text-rose-500" /> },
-                ].map((chip) => (
-                  <button
-                    key={chip.q}
-                    type="button"
-                    onClick={() => handleCategoryQuickSearch(chip.q)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-muted/80 hover:bg-primary/10 hover:text-primary border border-border/60 transition-colors"
-                  >
-                    {chip.icon}
-                    <span>{chip.label}</span>
-                  </button>
-                ))}
-              </div>
+            <div className="px-4 py-2 text-xs text-muted-foreground font-medium border-b border-border">
+              {t('search.recentSearches', language)}
             </div>
-
-            {recentSearches.length > 0 && (
-              <>
-                <div className="px-4 py-2 text-xs text-muted-foreground font-medium border-b border-border">
-                  {t('search.recentSearches', language)}
+            {recentSearches.map((recent, index) => (
+              <button
+                key={`${recent.name}-${index}`}
+                id={`search-item-${index}`}
+                role="option"
+                aria-selected={selectedIndex === index}
+                onClick={() => handleRecentSelect(recent)}
+                className={cn(
+                  "w-full px-4 py-3 text-left transition-colors border-b border-border last:border-0 flex items-center gap-3",
+                  selectedIndex === index ? "bg-primary/10 text-foreground" : "hover:bg-muted"
+                )}
+              >
+                <Clock className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">{recent.name}</p>
                 </div>
-                {recentSearches.map((recent, index) => (
-                  <button
-                    key={`${recent.name}-${index}`}
-                    id={`search-item-${index}`}
-                    role="option"
-                    aria-selected={selectedIndex === index}
-                    onClick={() => handleRecentSelect(recent)}
-                    className={cn(
-                      "w-full px-4 py-3 text-left transition-colors border-b border-border last:border-0 flex items-center gap-3",
-                      selectedIndex === index ? "bg-primary/10 text-foreground" : "hover:bg-muted"
-                    )}
-                  >
-                    <Clock className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{recent.name}</p>
-                    </div>
-                    {renderTypeIcon(recent.type)}
-                  </button>
-                ))}
-              </>
-            )}
+                {renderTypeIcon(recent.type)}
+              </button>
+            ))}
           </div>
         )}
 

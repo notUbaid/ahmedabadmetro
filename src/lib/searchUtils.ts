@@ -138,12 +138,14 @@ export function toPhoneticKey(input: string): string {
     .replace(/th/g, 't')
     .replace(/kh/g, 'k')
     .replace(/sh/g, 's')
-    .replace(/ch/g, 'c')
+    .replace(/ch/g, '_')
     .replace(/ck|q/g, 'k')
     .replace(/x/g, 'ks')
+    .replace(/ow/g, 'o')
     .replace(/w/g, 'v')
     .replace(/c(?=[eiy])/g, 's')
     .replace(/c/g, 'k')
+    .replace(/_/g, 'c')
     .replace(/ee|ea|ei|ie/g, 'i')
     .replace(/oo|ou|uu/g, 'u')
     .replace(/ai|ay/g, 'e')
@@ -307,6 +309,16 @@ const matchesWordFuzzy = (
   if (targetWord.includes(tokenMeta.raw)) return true;
 
   if (tokenMeta.phonetic && targetWordPhonetic && tokenMeta.phonetic === targetWordPhonetic) {
+    return true;
+  }
+
+  if (
+    tokenMeta.phonetic.length >= 4 &&
+    targetWordPhonetic.length >= 4 &&
+    tokenMeta.phonetic[0] === targetWordPhonetic[0] &&
+    Math.abs(tokenMeta.phonetic.length - targetWordPhonetic.length) <= 1 &&
+    boundedEditDistance(tokenMeta.phonetic, targetWordPhonetic, 1) <= 1
+  ) {
     return true;
   }
 
@@ -487,6 +499,9 @@ const CATEGORY_SYNONYM_GROUPS: { keywords: string[]; categories: string[] }[] = 
   { keywords: ['stadium', 'arena', 'sports'], categories: ['sports_centre', 'pitch', 'stadium'] },
   { keywords: ['library', 'books'], categories: ['library'] },
   { keywords: ['bridge'], categories: ['bridge', 'rail'] },
+  { keywords: ['society', 'societies', 'flat', 'flats', 'apartment', 'apartments', 'residency', 'residential', 'bungalow', 'bungalows', 'tenament', 'tenaments', 'enclave', 'homes'], categories: ['apartments', 'residential', 'dormitory', 'bungalow', 'terrace', 'society'] },
+  { keywords: ['office', 'offices', 'company', 'corporate', 'coworking', 'complex', 'commercial'], categories: ['office', 'commercial', 'company', 'it', 'coworking_space', 'retail'] },
+  { keywords: ['locality', 'area', 'sector', 'nagar', 'colony', 'neighbourhood', 'suburb'], categories: ['suburb', 'neighbourhood', 'quarter', 'locality'] },
 ];
 
 // Precomputed phonetic lookup for category keywords so typos like "resturant" or "hospitl" match category buckets

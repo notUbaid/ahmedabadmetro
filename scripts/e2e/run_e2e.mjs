@@ -208,10 +208,27 @@ async function run() {
     // 4) Typo / mispronunciation tolerance ("ellis brudge" -> Ellis Bridge) with instant local resolution
     await clearBtn.click();
     await sleep(80);
+    assert(!(await pageA.locator('text=/Explore Nearby/i').isVisible().catch(() => false)), 'SearchBar hides Explore Nearby category segmentation when empty', errors);
     await searchInput.fill('ellis brudge');
     await sleep(140);
     const ellisFuzzy = pageA.locator('[role="option"]:has-text("Ellis Bridge")').first();
     assert(await ellisFuzzy.isVisible(), 'SearchBar resolves misspelled "ellis brudge" to Ellis Bridge instantaneously', errors);
+
+    // 5) Residential societies / apartments / flats resolve from offline localPlaces database
+    await clearBtn.click();
+    await sleep(60);
+    await searchInput.fill('Orchid Elegance');
+    await sleep(140);
+    const orchidRes = pageA.locator('[role="option"]:has-text("Orchid Elegance")').first();
+    assert(await orchidRes.isVisible(), 'SearchBar resolves residential apartment complex "Orchid Elegance" from offline index', errors);
+
+    // 6) Gandhinagar & Ahmedabad-Gandhinagar corridor hubs & flats resolve instantaneously
+    await clearBtn.click();
+    await sleep(60);
+    await searchInput.fill('Swagat Rainforest');
+    await sleep(140);
+    const gndFlat = pageA.locator('[role="option"]:has-text("Swagat Rainforest")').first();
+    assert(await gndFlat.isVisible(), 'SearchBar resolves Gandhinagar residential society "Swagat Rainforest" offline', errors);
     await mobileCtx.close();
 
     // =========================================================================
