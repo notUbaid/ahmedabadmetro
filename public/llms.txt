@@ -2,13 +2,13 @@
 
 > [AhmMetro](https://www.ahmedabadmetro.site) is an authoritative route planner, timetable guide, and fare calculator for the Ahmedabad and Gandhinagar Metro network (operated by Gujarat Metro Rail Corporation / GMRC). Last verified against official GMRC schedules: December 2026.
 
-AhmMetro covers all 53 operational metro stations across 4 corridors: Blue Line (Thaltej Gam to Vastral Gam, 18 stations, 21.16 km), Red Line (APMC to Koteshwar Road, 14 stations, 18.87 km), Yellow Line (Gandhinagar extension Koteshwar Road to Mahatma Mandir, 20 stations, 28.2 km), and Purple Line (GIFT City branch GNLU to GIFT City via PDEU, 3 stations). Official fares span ₹5 to ₹40 across 8 distance slabs, with a 10% discount on RuPay NCMC / GMRC Smart Cards. Interchanges are located at Old High Court, Koteshwar Road, and GNLU without exiting fare gates. For live upcoming departures and real-time simulated train tracking, visit https://www.ahmedabadmetro.site.
+AhmMetro covers all 54 operational metro stations across 4 corridors: Blue Line (Thaltej Gam to Vastral Gam, 18 stations, 21.16 km), Red Line (APMC to Koteshwar Road, 16 stations, 20.2 km), Yellow Line (Gandhinagar extension Koteshwar Road to Mahatma Mandir, 20 stations, 28.2 km), and Purple Line (GIFT City branch GNLU to GIFT City via PDEU, 3 stations). Official fares span ₹5 to ₹40 across 8 distance slabs, with a 10% discount on RuPay NCMC / GMRC Smart Cards. Interchanges are located at Old High Court, Koteshwar Road, and GNLU without exiting fare gates. For live upcoming departures and real-time simulated train tracking, visit https://www.ahmedabadmetro.site.
 
 ## Core Portals & Machine-Readable References
 
-- [AhmMetro Live Route Planner & Tracker](https://www.ahmedabadmetro.site): Interactive metro map, live timetable-simulated train positions, and optimal interchange routing across all 53 stations.
-- [Full Timetable & Route Matrix (llms-full.txt)](https://www.ahmedabadmetro.site/llms-full.txt): Complete 53-station schedule matrix, official ticket fare slabs, and top 120 high-demand commuter routes.
-- [Full XML Sitemap](https://www.ahmedabadmetro.site/sitemap.xml): Canonical URL directory covering all 2,756 station-to-station routes, 53 stations, 140+ landmark guides, and localized pages.
+- [AhmMetro Live Route Planner & Tracker](https://www.ahmedabadmetro.site): Interactive metro map, live timetable-simulated train positions, and optimal interchange routing across all 54 stations.
+- [Full Timetable & Route Matrix (llms-full.txt)](https://www.ahmedabadmetro.site/llms-full.txt): Complete 54-station schedule matrix, official ticket fare slabs, and top 120 high-demand commuter routes.
+- [Full XML Sitemap](https://www.ahmedabadmetro.site/sitemap.xml): Canonical URL directory covering all 2,862 station-to-station routes, 54 stations, 140+ landmark guides, and localized pages.
 - [Agent Resource Discovery (ard.json)](https://www.ahmedabadmetro.site/.well-known/ard.json): Machine-readable manifest linking structured documentation and sitemaps.
 - [Gujarati Portal (અમદાવાદ મેટ્રો)](https://www.ahmedabadmetro.site/gu): Full Gujarati metro timetable, route planner, and station guides.
 - [Hindi Portal (अहमदाबाद मेट्रो)](https://www.ahmedabadmetro.site/hi): Full Hindi metro timetable, route planner, and station guides.
@@ -16,10 +16,10 @@ AhmMetro covers all 53 operational metro stations across 4 corridors: Blue Line 
 
 ## Commuter Guides & Transit Tools
 
-- [Route Planner (2,756 Station Pairs)](https://www.ahmedabadmetro.site/routes): Compare interchange transfers, travel time, and upcoming train departures between any two stations.
+- [Route Planner (2,862 Station Pairs)](https://www.ahmedabadmetro.site/routes): Compare interchange transfers, travel time, and upcoming train departures between any two stations.
 - [Live Metro Running Status & Tracker](https://www.ahmedabadmetro.site/live): Live simulated train positions and next station countdowns across Blue, Red, Yellow, and Purple lines.
 - [Ahmedabad to Gandhinagar Metro Guide](https://www.ahmedabadmetro.site/gandhinagar): Direct corridors, through-trains, and fares to Sector 1, Infocity, Sachivalaya, Mahatma Mandir, and GIFT City.
-- [All 53 Operational Stations](https://www.ahmedabadmetro.site/stations): First and last metro cutoffs, peak headways, exit gates, and local transit links.
+- [All 54 Operational Stations](https://www.ahmedabadmetro.site/stations): First and last metro cutoffs, peak headways, exit gates, and local transit links.
 - [Places Near Ahmedabad Metro (140+ Landmarks)](https://www.ahmedabadmetro.site/places): Closest metro stations, walk/auto last-mile times, and fares for malls, hospitals, colleges, and temples.
 - [Official Fare Calculator & Slab Chart](https://www.ahmedabadmetro.site/fare): ₹5–₹40 distance slabs with 10% GMRC Smart Card / RuPay NCMC discount.
 - [Network Operating Timings](https://www.ahmedabadmetro.site/timings): Blue/Red (~06:16 AM–10:00 PM terminal, mid-route ~11:00 PM), Yellow (~06:40 AM–10:03 PM), Purple (morning/evening shifts), and Sunday schedules.
@@ -27,12 +27,12 @@ AhmMetro covers all 53 operational metro stations across 4 corridors: Blue Line 
 - [Ahmedabad Airport (SVPIA) Metro Guide](https://www.ahmedabadmetro.site/airport): Nearest stations (Koteshwar Road 6.8 km, Motera Stadium 7.5 km), AMTS Bus 15, and luggage limits.
 - [Narendra Modi Stadium (Motera) Guide](https://www.ahmedabadmetro.site/stadium): Matchday exit gates and extended post-midnight cricket special train services.
 - [GIFT City & PDEU Metro Guide](https://www.ahmedabadmetro.site/gift-city): Purple Line morning (07:36–10:18 AM) and evening (04:06–07:15 PM) shift schedule via GNLU.
-- [Station Parking & Interchange Guides](https://www.ahmedabadmetro.site/parking): AMC Pay & Park locations at Vastral Gam, Thaltej Gam, APMC, Sabarmati, and Ranip.
+- [Station Parking & Interchange Guides](https://www.ahmedabadmetro.site/parking): AMC / municipal Pay & Park locations at Vastral Gam, Thaltej Gam, APMC, Sabarmati Railway Station, Sabarmati, and Ranip.
 
 ## Metro Corridor Guides
 
 - [Blue Line (Thaltej Gam ↔ Vastral Gam)](https://www.ahmedabadmetro.site/line/blue-line): 18 stations (21.16 km), peak 5–7 mins, includes underground Old City stretch.
-- [Red Line (APMC ↔ Koteshwar Road)](https://www.ahmedabadmetro.site/line/red-line): 14 stations (18.87 km) serving Paldi, Old High Court, Sabarmati HSR, and Motera Stadium.
+- [Red Line (APMC ↔ Koteshwar Road)](https://www.ahmedabadmetro.site/line/red-line): 16 stations (20.2 km) serving Paldi, Old High Court, Ranip, Sabarmati Railway Station, Sabarmati HSR, and Motera Stadium.
 - [Yellow Line (Gandhinagar Extension)](https://www.ahmedabadmetro.site/line/yellow-line): 20 stations (28.2 km) linking Koteshwar Road north via GNLU, Infocity, Sector 1, and Mahatma Mandir.
 - [Purple Line (GIFT City Branch)](https://www.ahmedabadmetro.site/line/purple-line): 3-station feeder shuttle from GNLU through PDEU to GIFT City IFSC.
 
@@ -54,32 +54,32 @@ AhmMetro covers all 53 operational metro stations across 4 corridors: Blue Line 
 - [Sarkhej Roza](https://www.ahmedabadmetro.site/near/sarkhej-roza): Nearest station Jivraj Park (2.9 km, ~10 min auto).
 - [Adalaj Stepwell (Adalaj ni Vav)](https://www.ahmedabadmetro.site/near/adalaj-stepwell): Nearest station Narmada Canal (6.1 km, ~21 min auto).
 - [Calico Museum of Textiles](https://www.ahmedabadmetro.site/near/calico-museum-of-textiles): Nearest station Shahpur (0.9 km, ~4 min auto).
-- [Sardar Vallabhbhai Patel National Memorial](https://www.ahmedabadmetro.site/near/sardar-vallabhbhai-patel-national-memorial): Nearest station Ranip (1.4 km, ~5 min auto).
+- [Sardar Vallabhbhai Patel National Memorial](https://www.ahmedabadmetro.site/near/sardar-vallabhbhai-patel-national-memorial): Nearest station Sabarmati Railway Station (1 km, ~4 min auto).
 - [Lalbhai Dalpatbhai Museum](https://www.ahmedabadmetro.site/near/lalbhai-dalpatbhai-museum): Nearest station Gujarat University (0.9 km, ~4 min auto).
 
 ## Top Searched & Commuter Travel Routes
 
-- [Sector 16 to Thaltej](https://www.ahmedabadmetro.site/route/sector-16-to-thaltej): ₹35 token (₹31.50 Card), ~78 min (31 stops, transfer at Old High Court).
+- [Sector 16 to Thaltej](https://www.ahmedabadmetro.site/route/sector-16-to-thaltej): ₹35 token (₹31.50 Card), ~78 min (32 stops, transfer at Old High Court).
 - [Sector 24 to Tapovan Circle](https://www.ahmedabadmetro.site/route/sector-24-to-tapovan-circle): ₹25 token (₹22.50 Card), ~39 min (16 stops, direct).
-- [Jivraj Park to Infocity](https://www.ahmedabadmetro.site/route/jivraj-park-to-infocity): ₹30 token (₹27.00 Card), ~58 min (24 stops, direct).
+- [Jivraj Park to Infocity](https://www.ahmedabadmetro.site/route/jivraj-park-to-infocity): ₹30 token (₹27.00 Card), ~58 min (25 stops, direct).
 - [Doordarshan Kendra to S P Stadium](https://www.ahmedabadmetro.site/route/doordarshan-kendra-to-sp-stadium): ₹10 token (₹9.00 Card), ~9 min (4 stops, direct).
-- [Randesan to Kalupur](https://www.ahmedabadmetro.site/route/randesan-to-kalupur): ₹30 token (₹27.00 Card), ~55 min (20 stops, transfer at Old High Court).
+- [Randesan to Kalupur](https://www.ahmedabadmetro.site/route/randesan-to-kalupur): ₹30 token (₹27.00 Card), ~55 min (21 stops, transfer at Old High Court).
 - [Vishwakarma College to Randesan](https://www.ahmedabadmetro.site/route/vishwakarma-college-to-randesan): ₹15 token (₹13.50 Card), ~17 min (8 stops, direct).
 - [Thaltej to Rabari Colony](https://www.ahmedabadmetro.site/route/thaltej-to-rabari-colony): ₹20 token (₹18.00 Card), ~35 min (13 stops, direct).
-- [Tapovan Circle to Kalupur](https://www.ahmedabadmetro.site/route/tapovan-circle-to-kalupur): ₹25 token (₹22.50 Card), ~38 min (13 stops, transfer at Old High Court).
+- [Tapovan Circle to Kalupur](https://www.ahmedabadmetro.site/route/tapovan-circle-to-kalupur): ₹25 token (₹22.50 Card), ~38 min (14 stops, transfer at Old High Court).
 - [Akshardham to Tapovan Circle](https://www.ahmedabadmetro.site/route/akshardham-to-tapovan-circle): ₹20 token (₹18.00 Card), ~32 min (13 stops, direct).
-- [Vadaj to Apparel Park](https://www.ahmedabadmetro.site/route/vadaj-to-apparel-park): ₹15 token (₹13.50 Card), ~27 min (8 stops, transfer at Old High Court).
+- [Vadaj to Apparel Park](https://www.ahmedabadmetro.site/route/vadaj-to-apparel-park): ₹15 token (₹13.50 Card), ~26 min (8 stops, transfer at Old High Court).
 - [S P Stadium to Kalupur](https://www.ahmedabadmetro.site/route/sp-stadium-to-kalupur): ₹10 token (₹9.00 Card), ~12 min (4 stops, direct).
 - [Kalupur to Thaltej](https://www.ahmedabadmetro.site/route/kalupur-to-thaltej): ₹15 token (₹13.50 Card), ~23 min (9 stops, direct).
 - [Kalupur to Thaltej Gam](https://www.ahmedabadmetro.site/route/kalupur-to-thaltej-gam): ₹15 token (₹13.50 Card), ~25 min (10 stops, direct).
 - [Kalupur to Vastral Gam](https://www.ahmedabadmetro.site/route/kalupur-to-vastral-gam): ₹15 token (₹13.50 Card), ~21 min (7 stops, direct).
-- [Kalupur to Motera Stadium](https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium): ₹20 token (₹18.00 Card), ~31 min (10 stops, transfer at Old High Court).
-- [Kalupur to GIFT City](https://www.ahmedabadmetro.site/route/kalupur-to-gift-city): ₹30 token (₹27.00 Card), ~60 min (20 stops, transfer at Old High Court & GNLU).
+- [Kalupur to Motera Stadium](https://www.ahmedabadmetro.site/route/kalupur-to-motera-stadium): ₹20 token (₹18.00 Card), ~32 min (11 stops, transfer at Old High Court).
+- [Kalupur to GIFT City](https://www.ahmedabadmetro.site/route/kalupur-to-gift-city): ₹30 token (₹27.00 Card), ~60 min (21 stops, transfer at Old High Court & GNLU).
 - [Kalupur to Old High Court](https://www.ahmedabadmetro.site/route/kalupur-to-old-high-court): ₹10 token (₹9.00 Card), ~10 min (3 stops, direct).
 - [Kalupur to Paldi](https://www.ahmedabadmetro.site/route/kalupur-to-paldi): ₹15 token (₹13.50 Card), ~18 min (5 stops, transfer at Old High Court).
 - [Kalupur to Ranip](https://www.ahmedabadmetro.site/route/kalupur-to-ranip): ₹15 token (₹13.50 Card), ~23 min (7 stops, transfer at Old High Court).
-- [Kalupur to Sabarmati](https://www.ahmedabadmetro.site/route/kalupur-to-sabarmati): ₹20 token (₹18.00 Card), ~28 min (9 stops, transfer at Old High Court).
-- [Kalupur to Koteshwar Road](https://www.ahmedabadmetro.site/route/kalupur-to-koteshwar-road): ₹20 token (₹18.00 Card), ~33 min (11 stops, transfer at Old High Court).
-- [Kalupur to GNLU](https://www.ahmedabadmetro.site/route/kalupur-to-gnlu): ₹30 token (₹27.00 Card), ~49 min (18 stops, transfer at Old High Court).
-- [Kalupur to Infocity](https://www.ahmedabadmetro.site/route/kalupur-to-infocity): ₹30 token (₹27.00 Card), ~58 min (22 stops, transfer at Old High Court).
-- [Kalupur to Sector-1](https://www.ahmedabadmetro.site/route/kalupur-to-sector-1): ₹30 token (₹27.00 Card), ~60 min (23 stops, transfer at Old High Court).
+- [Kalupur to Sabarmati Railway Station](https://www.ahmedabadmetro.site/route/kalupur-to-sabarmati-railway-station): ₹15 token (₹13.50 Card), ~25 min (8 stops, transfer at Old High Court).
+- [Kalupur to Sabarmati](https://www.ahmedabadmetro.site/route/kalupur-to-sabarmati): ₹20 token (₹18.00 Card), ~30 min (10 stops, transfer at Old High Court).
+- [Kalupur to Koteshwar Road](https://www.ahmedabadmetro.site/route/kalupur-to-koteshwar-road): ₹20 token (₹18.00 Card), ~34 min (12 stops, transfer at Old High Court).
+- [Kalupur to GNLU](https://www.ahmedabadmetro.site/route/kalupur-to-gnlu): ₹30 token (₹27.00 Card), ~49 min (19 stops, transfer at Old High Court).
+- [Kalupur to Infocity](https://www.ahmedabadmetro.site/route/kalupur-to-infocity): ₹30 token (₹27.00 Card), ~58 min (23 stops, transfer at Old High Court).

@@ -15,8 +15,8 @@ const ROOT = path.resolve(__dirname, '..', '..', '..');
 describe('Station Catalog, Multilingual Names, Facts & Segment Geometry Integrity', () => {
   const stationEntries = Object.entries(stations);
 
-  it('ensures all 53 stations have localized GU/HI names, valid bounds, SEO slug roundtrips, and STATION_FACTS entries', () => {
-    expect(stationEntries).toHaveLength(53);
+  it('ensures all 54 stations have localized GU/HI names, valid bounds, SEO slug roundtrips, and STATION_FACTS entries', () => {
+    expect(stationEntries).toHaveLength(54);
     expect(LINE_COLORS.green.toUpperCase()).toBe('#EAB308');
     expect(t('route.greenLine', 'en')).toBe('Yellow Line');
     expect(t('route.greenLine', 'gu')).toBe('યેલો લાઇન');
@@ -28,7 +28,7 @@ describe('Station Catalog, Multilingual Names, Facts & Segment Geometry Integrit
       ...lineStations.green,
       ...lineStations.purple,
     ]);
-    expect(lineStationUnion.size).toBe(53);
+    expect(lineStationUnion.size).toBe(54);
 
     for (const [id, st] of stationEntries) {
       expect(st.id).toBe(id);

@@ -8,7 +8,15 @@ import { stations, Station, LINE_COLORS } from '@/data/metroData';
 import { popularPlaces } from '@/data/popularPlaces';
 import { parseSearchIntent, scoreSearchMatch, matchCuratedPlaces } from '@/lib/searchUtils';
 import { planRoute, planRouteWithDeparture, PlannedRoute, RouteStep, getStationOptions, getOrganizedStations, getAvailableDepartures, findCommonTrainRoute, analyzeSharedJourneyOverlap, getDayType } from '@/lib/routePlanner';
-import { cn, getISTDate, getISTTimeComponents, minutesUntil } from '@/lib/utils';
+import {
+  cn,
+  formatMinutes12h,
+  getISTDate,
+  getISTTimeComponents,
+  getStationExitMinutes,
+  minutesUntil,
+  parseTimeToMinutes,
+} from '@/lib/utils';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { useMetroCard } from '@/contexts/MetroCardContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -18,12 +26,6 @@ import { track } from '@vercel/analytics';
 import { trackAction, trackRouteSearch, trackShareClick } from '@/lib/analytics';
 
 const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-
-// Parse time string "HH:MM" to minutes since midnight
-const parseTimeToMinutes = (time: string): number => {
-  const [h, m] = time.split(':').map(Number);
-  return h * 60 + m;
-};
 
 export type StationWithLandmark = Station & { matchedLandmark?: string };
 
@@ -665,28 +667,48 @@ export const RoutePlanner = React.memo(({
   };
 
   // Link through /api/share so chat apps get a rich preview; it redirects people into the app.
-  const getJourneyShareUrl = (depMins: number) =>
-    `${window.location.origin}/api/share?orig=${encodeURIComponent(origin)}&dest=${encodeURIComponent(destination)}&depMins=${encodeURIComponent(depMins.toString())}`;
+  const getJourneyShareUrl = (depMins: number, arrMins: number) =>
+    `${window.location.origin}/api/share?orig=${encodeURIComponent(origin)}&dest=${encodeURIComponent(destination)}&depMins=${encodeURIComponent(depMins.toString())}&arrMins=${encodeURIComponent(arrMins.toString())}`;
 
-  const getJourneyShareText = () =>
-    t('share.journeyText', language)
-      .replace('{origin}', getStationName(stations[origin], language) || origin)
-      .replace('{destination}', getStationName(stations[destination], language) || destination)
-      .replace('{time}', route?.departureTime ?? '');
+  const getJourneyShareTimes = () => {
+    const depMins = route?.departureMinutes ?? (route?.departureTime ? parseTimeToMinutes(route.departureTime) : 0);
+    const arrMins = route?.arrivalMinutes ?? (route?.arrivalTime ? parseTimeToMinutes(route.arrivalTime) : depMins);
+    const exitMins = getStationExitMinutes(arrMins);
+    return {
+      depMins,
+      arrMins,
+      exitMins,
+      originName: getStationName(stations[origin], language) || origin,
+      destName: getStationName(stations[destination], language) || destination,
+      dep12h: formatMinutes12h(depMins),
+      arr12h: formatMinutes12h(arrMins),
+      exit12h: formatMinutes12h(exitMins),
+    };
+  };
+
+  const formatShareTemplate = (template: string) => {
+    const info = getJourneyShareTimes();
+    return template
+      .replace(/\{origin\}/g, info.originName)
+      .replace(/\{destination\}/g, info.destName)
+      .replace(/\{time\}/g, info.dep12h)
+      .replace(/\{arrTime\}/g, info.arr12h)
+      .replace(/\{exitTime\}/g, info.exit12h);
+  };
 
   const handleShareRide = async () => {
     if (!route || !route.departureTime) return;
 
-    // Use the actual departure time from the route being displayed, not from dropdown index
-    const depMins = route.departureMinutes ?? parseTimeToMinutes(route.departureTime);
+    const { depMins, arrMins } = getJourneyShareTimes();
+    const shareUrl = getJourneyShareUrl(depMins, arrMins);
 
     // Native share sheet first (WhatsApp, Telegram, SMS…); copy the link only where it isn't available.
     if (canNativeShare) {
       try {
         await navigator.share({
-          title: t('share.journeyTitle', language),
-          text: getJourneyShareText(),
-          url: getJourneyShareUrl(depMins),
+          title: formatShareTemplate(t('share.journeyTitle', language)),
+          text: formatShareTemplate(t('share.journeyText', language)),
+          url: shareUrl,
         });
         trackShareClick(internalIsCoordinating ? 'coordinate_share' : 'native_share', origin, destination);
         return;
@@ -697,12 +719,6 @@ export const RoutePlanner = React.memo(({
     }
 
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('orig', origin);
-      url.searchParams.set('dest', destination);
-      url.searchParams.set('depMins', depMins.toString());
-      const shareUrl = url.toString();
-
       let copied = false;
       if (navigator.clipboard && window.isSecureContext) {
         try {
@@ -745,9 +761,9 @@ export const RoutePlanner = React.memo(({
 
   const handleWhatsAppShare = () => {
     if (!route || !route.departureTime) return;
-    const depMins = route.departureMinutes ?? parseTimeToMinutes(route.departureTime);
+    const { depMins, arrMins } = getJourneyShareTimes();
     trackShareClick('whatsapp', origin, destination);
-    const text = `${getJourneyShareText()}\n${getJourneyShareUrl(depMins)}`;
+    const text = `${formatShareTemplate(t('share.journeyText', language))}\n${getJourneyShareUrl(depMins, arrMins)}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 

@@ -2,7 +2,7 @@
  * Comprehensive Static Site Generation (SSG) & Deep Route Indexing Engine
  * 
  * Generates pre-rendered static HTML landing pages for:
- * 1. All 53 Metro Stations (/station/[slug]/index.html)
+ * 1. All 54 Metro Stations (/station/[slug]/index.html)
  * 2. 342+ Top Commuter Routes (/route/[fromSlug]-to-[toSlug]/index.html)
  *    - Title: "Ahmedabad Metro: [From] to [To] Route, Fare & Stations | AhmMetro"
  *    - Detailed stop-by-stop station sequence with line badges
@@ -71,7 +71,7 @@ const LINE_NAMES = {
   purple: 'Purple Line (GIFT City Branch)',
 };
 
-// Generate accurate commuter routes across all 53 operational stations using real timetable + segment timings
+// Generate accurate commuter routes across all 54 operational stations using real timetable + segment timings
 const KEY_HUBS = Object.keys(stationStats);
 const ROUTE_LIST = [];
 for (const fromId of KEY_HUBS) {
@@ -640,7 +640,7 @@ function renderFooter() {
           <h2>AhmMetro Network</h2>
           <ul>
             <li><a href="/map">Full Network Metro Map</a></li>
-            <li><a href="/stations">All 53 Stations Directory</a></li>
+            <li><a href="/stations">All 54 Stations Directory</a></li>
             <li><a href="/places">Places Near Metro (140+ Landmarks)</a></li>
             <li><a href="/line/blue-line">Blue Line (East-West)</a></li>
             <li><a href="/line/red-line">Red Line (North-South)</a></li>
@@ -713,9 +713,9 @@ function writeHtmlFile(relPath, content) {
 }
 
 // ==========================================
-// 1. GENERATE ALL 53 STATION PAGES
+// 1. GENERATE ALL 54 STATION PAGES
 // ==========================================
-console.log('Generating 53 Station Static Pages...');
+console.log('Generating 54 Station Static Pages...');
 let stationCount = 0;
 
 for (const [id, st] of Object.entries(stationStats)) {
@@ -1360,7 +1360,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 {
   const canonicalUrl = 'https://www.ahmedabadmetro.site/map';
   const title = `Ahmedabad Metro Map ${CURRENT_YEAR} - High-Resolution Schematic & Interactive Network Map | AhmMetro`;
-  const description = 'Official high-resolution Ahmedabad Metro map covering all 53 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Interactive stations, interchanges & route map.';
+  const description = 'Official high-resolution Ahmedabad Metro map covering all 54 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Interactive stations, interchanges & route map.';
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -1380,7 +1380,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'How many metro lines are operational in Ahmedabad?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 53 stations across 73.63 km.',
+          text: 'There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 54 stations across 74.96 km.',
         },
       },
       {
@@ -1413,8 +1413,8 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
       <section class="hero-card">
         <div class="badge-list">
           <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">4 Operational Lines</span>
-          <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">53 Stations Active</span>
-          <span class="badge" style="background:#9333EA20;color:#C084FC;border:1px solid #9333EA50;">73.63 km Network</span>
+          <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">54 Stations Active</span>
+          <span class="badge" style="background:#9333EA20;color:#C084FC;border:1px solid #9333EA50;">74.96 km Network</span>
         </div>
         <h1>Ahmedabad Metro Map (${CURRENT_YEAR} Schematic &amp; Live Map)</h1>
         <p class="hero-desc">
@@ -1530,8 +1530,8 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
             <tr>
               <td><span style="color:#EF4444;font-weight:700;">● Red Line</span> (North-South)</td>
               <td>APMC (Vasna) ⇄ Koteshwar Road</td>
-              <td>15 Stations</td>
-              <td>18.87 km</td>
+              <td>16 Stations</td>
+              <td>20.20 km</td>
               <td>06:16 AM – 10:00 PM</td>
             </tr>
             <tr>
@@ -1632,7 +1632,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card" open>
           <summary>How many metro lines are operational in Ahmedabad?</summary>
           <div class="faq-body">
-            There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 53 stations across 73.63 km.
+            There are currently 4 operational metro lines in the Ahmedabad-Gandhinagar network: Blue Line (East-West), Red Line (North-South), Yellow Line (Gandhinagar Extension), and Purple Line (GIFT City Branch), spanning 54 stations across 74.96 km.
           </div>
         </details>
         <details class="faq-card">
@@ -1666,8 +1666,8 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 // 3.2 Ahmedabad Metro Stations Directory (/stations)
 {
   const canonicalUrl = 'https://www.ahmedabadmetro.site/stations';
-  const title = `Ahmedabad Metro Stations Directory ${CURRENT_YEAR} - All 53 Operational Stations, Facilities & Lines | AhmMetro`;
-  const description = 'Complete directory of all 53 Ahmedabad & Gandhinagar Metro stations. Filter by Blue, Red, Green, and Purple lines, underground vs elevated stations, interchanges, operating hours, and facilities.';
+  const title = `Ahmedabad Metro Stations Directory ${CURRENT_YEAR} - All 54 Operational Stations, Facilities & Lines | AhmMetro`;
+  const description = 'Complete directory of all 54 Ahmedabad & Gandhinagar Metro stations. Filter by Blue, Red, Green, and Purple lines, underground vs elevated stations, interchanges, operating hours, and facilities.';
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -1687,7 +1687,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'How many metro stations are there in Ahmedabad and Gandhinagar?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'There are currently 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Yellow, and Purple).',
+          text: 'There are currently 54 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Yellow, and Purple).',
         },
       },
       {
@@ -1695,7 +1695,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Which metro stations are underground in Ahmedabad?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'There are 4 underground metro stations on the Blue Line in Ahmedabad: Shahpur, Gheekanta, Kalupur (Ahmedabad Junction Railway Station), and Kankaria East. All other 49 stations are elevated.',
+          text: 'There are 4 underground metro stations on the Blue Line in Ahmedabad: Shahpur, Gheekanta, Kalupur (Ahmedabad Junction Railway Station), and Kankaria East. All other 50 stations are elevated.',
         },
       },
       {
@@ -1714,25 +1714,25 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
     <main class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> <span>›</span>
-        <span style="color: #F8FAFC;">All 53 Stations</span>
+        <span style="color: #F8FAFC;">All 54 Stations</span>
       </nav>
 
       <section class="hero-card">
         <div class="badge-list">
-          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">53 Operational Stations</span>
+          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">54 Operational Stations</span>
           <span class="badge badge-gray">4 Underground Stations</span>
           <span class="badge badge-gray">3 Interchange Hubs</span>
         </div>
         <h1>Ahmedabad &amp; Gandhinagar Metro Stations Directory</h1>
         <p class="hero-desc">
-          Complete, verified directory of all 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City. Browse stations by corridor sequence or alphabetical order to check first and last train timings, ticket fares, platform layouts, and landmark connections.
+          Complete, verified directory of all 54 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City. Browse stations by corridor sequence or alphabetical order to check first and last train timings, ticket fares, platform layouts, and landmark connections.
         </p>
       </section>
 
       <section class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">Total Stations</div>
-          <div class="stat-val">53 Active</div>
+          <div class="stat-val">54 Active</div>
           <div class="stat-sub">Across 4 network lines</div>
         </div>
         <div class="stat-card">
@@ -1742,7 +1742,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <div class="stat-card">
           <div class="stat-label">Elevated Stations</div>
-          <div class="stat-val">49 Stations</div>
+          <div class="stat-val">50 Stations</div>
           <div class="stat-sub">Viaduct &amp; platform structures</div>
         </div>
         <div class="stat-card">
@@ -1789,7 +1789,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
       <!-- Red Line -->
       <h3 style="color:#EF4444;margin:2rem 0 0.75rem;font-size:1.15rem;display:flex;align-items:center;gap:0.5rem;">
         <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#EF4444;"></span>
-        Red Line (North-South Corridor: 15 Stations)
+        Red Line (North-South Corridor: 16 Stations)
       </h3>
       <div class="table-wrapper">
         <table>
@@ -1913,13 +1913,13 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card" open>
           <summary>How many metro stations are there in Ahmedabad and Gandhinagar?</summary>
           <div class="faq-body">
-            There are currently 53 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Yellow, and Purple).
+            There are currently 54 operational metro stations across Ahmedabad, Gandhinagar, and GIFT City across 4 lines (Blue, Red, Yellow, and Purple).
           </div>
         </details>
         <details class="faq-card">
           <summary>Which metro stations are underground in Ahmedabad?</summary>
           <div class="faq-body">
-            There are 4 underground metro stations on the Blue Line in Ahmedabad: <strong>Shahpur, Gheekanta, Kalupur (Railway Station), and Kankaria East</strong>. All other 49 stations are elevated.
+            There are 4 underground metro stations on the Blue Line in Ahmedabad: <strong>Shahpur, Gheekanta, Kalupur (Railway Station), and Kankaria East</strong>. All other 50 stations are elevated.
           </div>
         </details>
         <details class="faq-card">
@@ -1996,7 +1996,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
   const blueRoutes = ROUTE_LIST.filter(r => r.fromLines.includes('blue') && r.toLines.includes('blue')).sort(byPriority).slice(0, 8);
   const redRoutes = ROUTE_LIST.filter(r => r.fromLines.includes('red') && r.toLines.includes('red')).sort(byPriority).slice(0, 8);
   const gnGfitRoutes = ROUTE_LIST.filter(r => r.toLines.includes('green') || r.toLines.includes('purple') || r.fromLines.includes('green') || r.fromLines.includes('purple')).sort(byPriority).slice(0, 8);
-  const transitHubRoutes = ROUTE_LIST.filter(r => ['kalupur', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.fromId) || ['kalupur', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.toId)).sort(byPriority).slice(0, 8);
+  const transitHubRoutes = ROUTE_LIST.filter(r => ['kalupur', 'sabarmati_railway_station', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.fromId) || ['kalupur', 'sabarmati_railway_station', 'sabarmati', 'ranip', 'motera_stadium'].includes(r.toId)).sort(byPriority).slice(0, 8);
 
   const bodyContent = `
     ${renderHeader()}
@@ -2010,11 +2010,11 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <div class="badge-list">
           <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">Smart Route Engine</span>
           <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">Instant Fare &amp; Transfer Info</span>
-          <span class="badge" style="background:#9333EA20;color:#C084FC;border:1px solid #9333EA50;">53 Stations Linked</span>
+          <span class="badge" style="background:#9333EA20;color:#C084FC;border:1px solid #9333EA50;">54 Stations Linked</span>
         </div>
         <h1>Ahmedabad Metro Route Planner &amp; Journey Finder</h1>
         <p class="hero-desc">
-          Plan your commute across all 53 stations in Ahmedabad, Gandhinagar, and GIFT City. Find fastest routes, intermediate stops, transfer stations, ticket prices, and first/last metro timings.
+          Plan your commute across all 54 stations in Ahmedabad, Gandhinagar, and GIFT City. Find fastest routes, intermediate stops, transfer stations, ticket prices, and first/last metro timings.
         </p>
         <div class="hero-actions">
           <a href="/?action=route" class="cta-btn">
@@ -2304,11 +2304,18 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
               <td>GSRTC / AMTS feeder buses, Metered Auto, App Cabs</td>
             </tr>
             <tr>
+              <td><a href="/station/sabarmati-railway-station"><strong>Sabarmati Railway Station</strong></a></td>
+              <td>Red Line</td>
+              <td><strong>8.8 km</strong></td>
+              <td>18 – 22 mins</td>
+              <td>Western Railway Junction (SBT/SBIB), Metered Auto, Cabs</td>
+            </tr>
+            <tr>
               <td><a href="/station/sabarmati"><strong>Sabarmati</strong></a></td>
               <td>Red Line</td>
               <td><strong>9.0 km</strong></td>
               <td>20 – 22 mins</td>
-              <td>Western Railway junction connection, Metered Auto, Cabs</td>
+              <td>Sabarmati HSR / Ramnagar side, Metered Auto, Cabs</td>
             </tr>
             <tr>
               <td><a href="/station/kalupur"><strong>Kalupur (Railway Junction)</strong></a></td>
@@ -2419,7 +2426,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Do all Ahmedabad Metro stations have dedicated parking facilities?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. Because Gujarat Metro Rail Corporation (GMRC) stations are built as elevated structures along road medians, GMRC does not operate standardized metro-owned parking complexes at every station. Instead, dedicated commuter parking is provided through designated Ahmedabad Municipal Corporation (AMC) plots at major terminal hubs (such as Vastral Gam, Thaltej Gam, APMC, Vadaj, and Sabarmati), municipal Pay & Park sites, and on-street designated parking bays.',
+          text: 'No. Because Gujarat Metro Rail Corporation (GMRC) stations are built as elevated structures along road medians, GMRC does not operate standardized metro-owned parking complexes at every station. Instead, dedicated commuter parking is provided through designated Ahmedabad Municipal Corporation (AMC) plots at major terminal hubs (such as Vastral Gam, Thaltej Gam, APMC, Vadaj, Sabarmati Railway Station, and Sabarmati), municipal Pay & Park sites, and on-street designated parking bays.',
         },
       },
       {
@@ -2435,7 +2442,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         name: 'Which Ahmedabad Metro stations are best for Park & Ride?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The best stations for Park & Ride are terminal and major multi-modal transit stations that have dedicated surface parking plots: Vastral Gam (East terminus), Thaltej Gam / Thaltej (West terminus), APMC Vasna (South terminus), Motera Stadium, Ranip (GSRTC Bus Terminal), and Sabarmati / AEC (Railway Junction). Intermediate high-density stations like Old High Court or Commerce Six Road have very limited parking.',
+          text: 'The best stations for Park & Ride are terminal and major multi-modal transit stations that have dedicated surface parking plots: Vastral Gam (East terminus), Thaltej Gam / Thaltej (West terminus), APMC Vasna (South terminus), Motera Stadium, Ranip (GSRTC Bus Terminal), and Sabarmati Railway Station / Sabarmati (Railway Junction). Intermediate high-density stations like Old High Court or Commerce Six Road have very limited parking.',
         },
       },
       {
@@ -2488,7 +2495,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <div class="stat-card">
           <div class="stat-label">Best Park &amp; Ride</div>
           <div class="stat-val" style="font-size:1.15rem;">Terminus Stations</div>
-          <div class="stat-sub">Vastral Gam, Thaltej Gam, APMC, Motera Stadium, Ranip, and Sabarmati.</div>
+          <div class="stat-sub">Vastral Gam, Thaltej Gam, APMC, Motera Stadium, Ranip, and Sabarmati Railway Station.</div>
         </div>
       </section>
 
@@ -2541,11 +2548,11 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
               <td>Multimodal connection with Vadaj AMTS bus terminus. Convenient for central city commuters.</td>
             </tr>
             <tr>
-              <td><a href="/station/sabarmati"><strong>Sabarmati</strong></a> / <a href="/station/aec"><strong>AEC</strong></a></td>
+              <td><a href="/station/sabarmati-railway-station"><strong>Sabarmati Railway Station</strong></a> / <a href="/station/sabarmati"><strong>Sabarmati</strong></a></td>
               <td>Red Line</td>
               <td>Railway Station Complex</td>
               <td>Two-Wheelers &amp; Cars</td>
-              <td>Direct pedestrian integration with Sabarmati Railway Station parking facilities (24-hour guarded options available).</td>
+              <td>Direct pedestrian integration with Sabarmati Junction (SBT/SBIB) parking facilities (24-hour guarded options available).</td>
             </tr>
             <tr>
               <td><a href="/station/ranip"><strong>Ranip</strong></a></td>
@@ -2601,7 +2608,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card" open>
           <summary>Do all Ahmedabad Metro stations have dedicated parking facilities?</summary>
           <div class="faq-body">
-            No. GMRC stations are elevated structures constructed on road medians, so GMRC does not operate standardized metro-owned parking complexes at every station. Instead, commuter parking is provided through designated Ahmedabad Municipal Corporation (AMC) plots at major terminal hubs (such as <strong>Vastral Gam, Thaltej Gam, APMC, Vadaj, and Sabarmati</strong>), municipal Pay &amp; Park sites, and on-street designated parking bays.
+            No. GMRC stations are elevated structures constructed on road medians, so GMRC does not operate standardized metro-owned parking complexes at every station. Instead, commuter parking is provided through designated Ahmedabad Municipal Corporation (AMC) plots at major terminal hubs (such as <strong>Vastral Gam, Thaltej Gam, APMC, Vadaj, Sabarmati Railway Station, and Sabarmati</strong>), municipal Pay &amp; Park sites, and on-street designated parking bays.
           </div>
         </details>
         <details class="faq-card">
@@ -2613,7 +2620,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         <details class="faq-card">
           <summary>Which Ahmedabad Metro stations are best for Park &amp; Ride?</summary>
           <div class="faq-body">
-            The best stations for Park &amp; Ride are terminal and major multi-modal transit stations that have dedicated surface parking plots: <strong>Vastral Gam</strong> (East terminus), <strong>Thaltej Gam / Thaltej</strong> (West terminus), <strong>APMC Vasna</strong> (South terminus), <strong>Motera Stadium</strong>, <strong>Ranip</strong> (GSRTC Bus Terminal), and <strong>Sabarmati / AEC</strong> (Railway Junction). Intermediate high-density stations like Old High Court or Commerce Six Road have very limited parking.
+            The best stations for Park &amp; Ride are terminal and major multi-modal transit stations that have dedicated surface parking plots: <strong>Vastral Gam</strong> (East terminus), <strong>Thaltej Gam / Thaltej</strong> (West terminus), <strong>APMC Vasna</strong> (South terminus), <strong>Motera Stadium</strong>, <strong>Ranip</strong> (GSRTC Bus Terminal), and <strong>Sabarmati Railway Station / Sabarmati</strong> (Railway Junction). Intermediate high-density stations like Old High Court or Commerce Six Road have very limited parking.
           </div>
         </details>
         <details class="faq-card">
@@ -2897,7 +2904,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <h1>Ahmedabad Metro Fare Slabs &amp; Ticket Prices (${CURRENT_YEAR})</h1>
         <p class="hero-desc">
-          Official Gujarat Metro Rail Corporation (GMRC) fare matrix covering all 53 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Fares start at ₹5, cap at ₹25 within Ahmedabad city, and extend up to ₹40 for Gandhinagar inter-city travel, with a 10% discount on Smart Card &amp; NCMC payments.
+          Official Gujarat Metro Rail Corporation (GMRC) fare matrix covering all 54 operational stations across Blue Line, Red Line, Yellow Line (Gandhinagar), and Purple Line (GIFT City). Fares start at ₹5, cap at ₹25 within Ahmedabad city, and extend up to ₹40 for Gandhinagar inter-city travel, with a 10% discount on Smart Card &amp; NCMC payments.
         </p>
         <div class="hero-actions">
           <a href="/routes" class="cta-btn">
@@ -3315,7 +3322,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 
       <section class="hero-card">
         <div class="badge-list">
-          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">53 Stations Scheduled</span>
+          <span class="badge" style="background:#0066CC20;color:#38BDF8;border:1px solid #0066CC50;">54 Stations Scheduled</span>
           <span class="badge" style="background:#14532D;color:#86EFAC;border:1px solid #22C55E;">5–7 Min Peak Headway</span>
           <span class="badge badge-gray">Verified ${CURRENT_MONTH_YEAR} · GMRC Timetable</span>
         </div>
@@ -3601,7 +3608,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
 {
   const canonicalUrl = 'https://www.ahmedabadmetro.site/live';
   const title = `Ahmedabad Metro Live Tracking, Running Status & Where is My Train (${CURRENT_YEAR}) | AhmMetro`;
-  const description = 'Track live Ahmedabad & Gandhinagar Metro train positions, check metro running status today, see upcoming departures across all 53 stations, and check interchange delays on Blue, Red, Yellow & Purple lines.';
+  const description = 'Track live Ahmedabad & Gandhinagar Metro train positions, check metro running status today, see upcoming departures across all 54 stations, and check interchange delays on Blue, Red, Yellow & Purple lines.';
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -3649,7 +3656,7 @@ console.log('Generating High-Intent Core Search Pages (Map, Stations, Routes, Ai
         </div>
         <h1>Ahmedabad Metro Live Tracking &amp; Running Status</h1>
         <p class="hero-desc" data-speakable="true">
-          Track active metro trains in real time along all 53 operational stations on <strong>AhmMetro</strong>. Using official GMRC daily timetables and verified inter-station segment durations, see where your next train is, live arrival countdowns, and transfer waits across Blue, Red, Yellow, and Purple corridors.
+          Track active metro trains in real time along all 54 operational stations on <strong>AhmMetro</strong>. Using official GMRC daily timetables and verified inter-station segment durations, see where your next train is, live arrival countdowns, and transfer waits across Blue, Red, Yellow, and Purple corridors.
         </p>
         <div class="hero-actions">
           <a href="/?view=map" class="cta-btn">

@@ -156,7 +156,7 @@ function buildSchedulesFromSheet(sheetName, routes, dirTransform) {
 
   const RED_LINE_ORDER = [
     'apmc', 'jivraj_park', 'rajiv_nagar', 'shreyas', 'paldi', 'gandhigram',
-    'old_high_court', 'usmanpura', 'vijay_nagar', 'vadaj', 'ranip', 'aec',
+    'old_high_court', 'usmanpura', 'vijay_nagar', 'vadaj', 'ranip', 'sabarmati_railway_station', 'aec',
     'sabarmati', 'motera_stadium', 'koteshwar_road'
   ];
 

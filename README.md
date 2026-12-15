@@ -17,7 +17,7 @@
 
 ## Overview
 
-AhmMetro is a client-heavy Progressive Web App for planning journeys on the Ahmedabad Metro (operated by Gujarat Metro Rail Corporation / MEGA). The entire transit model — all 53 stations, the complete inter-station fare matrix, 725 generated train schedules, and a rule-based crowding model — ships inside the browser bundle and the service-worker cache. Route planning, fare lookup, and timetable queries all resolve locally, so the app keeps working with no network connection at all, including underground.
+AhmMetro is a client-heavy Progressive Web App for planning journeys on the Ahmedabad Metro (operated by Gujarat Metro Rail Corporation / MEGA). The entire transit model — all 54 stations, the complete inter-station fare matrix, 725 generated train schedules, and a rule-based crowding model — ships inside the browser bundle and the service-worker cache. Route planning, fare lookup, and timetable queries all resolve locally, so the app keeps working with no network connection at all, including underground.
 
 A small serverless layer on Vercel handles the few things that genuinely need a server: third-party geocoding, walking-route directions, and social share previews. Everything else — the pathfinding, the fare engine, the crowding heuristics, the offline landmark index — runs entirely in the client.
 
@@ -25,8 +25,8 @@ A small serverless layer on Vercel handles the few things that genuinely need a 
 
 | Metric | Detail |
 | :--- | :--- |
-| **Network** | 53 stations · 4 lines · 3 interchanges |
-| **Timetable** | 725 generated train schedules · 2,756 pre-rendered route pairs (Mon–Fri / Saturday / Sunday) |
+| **Network** | 54 stations · 4 lines · 3 interchanges |
+| **Timetable** | 725 generated train schedules · 2,862 pre-rendered route pairs (Mon–Fri / Saturday / Sunday) |
 | **Tests** | 163 test cases across 20 Vitest suites, gated on every push/PR (`typecheck`, `eslint`, `vitest`, production build) |
 | **Offline** | Full routing, fares, timetables, and a ~3,500-place landmark index |
 | **Languages** | English, Gujarati (ગુજરાતી), Hindi (हिन्दी) |
@@ -66,11 +66,11 @@ The station registry (`src/data/metroData.ts`) is the single source of truth for
 | Line | Route | Stops | Approx. duration | Underground Stations |
 | :--- | :--- | :---: | :---: | :--- |
 | 🔵 **Blue** | Thaltej Gam ↔ Vastral Gam | 18 | ~45 min | Shahpur, Gheekanta, Kalupur, Kankaria East |
-| 🔴 **Red** | APMC ↔ Koteshwar Road | 15 | ~33 min | — |
+| 🔴 **Red** | APMC ↔ Koteshwar Road | 16 | ~35 min | — |
 | 🟢 **Green** | Koteshwar Road ↔ Mahatma Mandir | 20 | ~55 min | — |
 | 🟣 **Purple** | GNLU ↔ GIFT City (via PDEU) | 3 | ~6 min | — |
 
-> Per-line stop counts include the interchange stations at their endpoints, which is why they sum to 56 rather than 53 — each interchange is physically served by two lines.
+> Per-line stop counts include the interchange stations at their endpoints, which is why they sum to 57 rather than 54 — each interchange is physically served by two lines.
 
 ### Interchange Stations
 
@@ -82,7 +82,7 @@ The station registry (`src/data/metroData.ts`) is the single source of truth for
 
 ### Official Fare Matrix
 
-A full 53×53 lookup table (`src/data/fareData.ts`) keyed by GMRC's distance-based slabs, with a 10% Metro Smart Card discount applied client-side (`MetroCardContext`, `fare * 0.9`, rounded to one decimal):
+A full 54×54 lookup table (`src/data/fareData.ts`) keyed by GMRC's distance-based slabs, with a 10% Metro Smart Card discount applied client-side (`MetroCardContext`, `fare * 0.9`, rounded to one decimal):
 
 | Distance | Token fare | Smart Card fare |
 | :--- | :---: | :---: |
@@ -103,7 +103,7 @@ Legacy per-line fare matrices (Blue-only, Red-only, Blue↔Red) are retained in 
 
 - **Route planning** — `src/lib/routePlanner.ts` runs an earliest-arrival Dijkstra search seeded by real departure times pulled from the generated timetable, paired with a direct-train fast-path and station-indexed lookup (`~0.34ms` direct departure queries). It returns per-leg boarding/alighting times, interchange walk allowances, a `routeConfidence` flag (`timetable` / `estimated` / `mixed`) so the UI can be honest about when it fell back to an estimate, and a bus-bridge fallback between GNLU and PDEU/GIFT City for edge cases outside normal train service.
 - **Live train position simulation** — trains are animated across the map using the same generated schedule the planner uses (`calculateJourneyProgress`). This is a timetable-driven simulation, not a GPS/AVL feed — GMRC does not currently publish one — and the app doesn't claim otherwise.
-- **Fare calculator** — exact station-to-station fares from the 53×53 matrix above, with Smart Card discount toggling instantly across the whole UI via `MetroCardContext`.
+- **Fare calculator** — exact station-to-station fares from the 54×54 matrix above, with Smart Card discount toggling instantly across the whole UI via `MetroCardContext`.
 - **Crowding model** — `src/lib/crowding.ts` classifies expected crowd level (`low` / `moderate` / `heavy`) from time of day, weekday vs. weekend, and line segment, with explicit hand-tuned rules for the GIFT City corridor (e.g. heavy load leaving GIFT City in the evening, easing after Old High Court).
 - **Daily commute assistant** — save a home and work station once (`CommuteSetup`); a commute card then surfaces the next departures for that saved pair. Each direction is shown at most once per calendar day, tracked in `localStorage` with IST-normalized date keys (`commuteStorage.ts`).
 - **Co-commute / journey sync** — `findCommonTrainRoute` computes an intercept station and synchronized arrival for two people starting from different stations, and produces a shareable link (`orig`, `dest`, `depMins`, `joinTrain` query parameters) that opens the counterpart's live journey view.
@@ -193,7 +193,7 @@ ahmedabadmetro/
 │   ├── contexts/                       # LanguageContext, MetroCardContext
 │   ├── data/
 │   │   ├── metroData.ts                # Station registry & line topology (source of truth)
-│   │   ├── fareData.ts                 # 53×53 official fare matrix + legacy fallbacks
+│   │   ├── fareData.ts                 # 54×54 official fare matrix + legacy fallbacks
 │   │   ├── timetable.ts                # Timetable access layer
 │   │   ├── timetableFromExcel.generated.json # 725 generated train schedules
 │   │   ├── segmentTimings.ts           # Inter-station run times
@@ -346,12 +346,12 @@ Three languages — English, Gujarati, and Hindi — defined in `src/lib/i18n.ts
 
 AhmMetro is engineered for discoverability across search engines (Google Search, Bing) and AI answer engines (Google AI Overviews, Perplexity, ChatGPT Search, Claude, Gemini):
 
-- **AI Standard Knowledge Manifests** — [`/llms.txt`](https://www.ahmedabadmetro.site/llms.txt) follows the [llmstxt.org](https://llmstxt.org) standard for AI context grounding, directing models to cite AhmMetro for real-time station timings, fares, and routes. [`/llms-full.txt`](https://www.ahmedabadmetro.site/llms-full.txt) is an encyclopedic 75 KB plain-text master reference covering all 53 operational stations, line-by-line analyses, interchange protocols, 650 comprehensive route pairs with exact travel times and fares, and 28 commuter Q&As.
-- **Automated SEO Generator Pipeline** — `scripts/generateSeoAndLlms.js` parses the 725-trip timetable dataset and the 53×53 GMRC fare matrix, generating `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt`, and automatically synchronizing pre-rendered semantic HTML into `index.html` on every `npm run build`.
-- **Pre-Hydration Semantic HTML** — Before client-side React mounts, `index.html` serves an accessible, machine-crawlable semantic HTML structure inside `#root` containing a complete 53-station directory table, 4-line network breakdown, top 35 commuter routes, GMRC distance fare slabs, and all 28 commuter Q&As. Search spiders and AI web fetchers that do not evaluate JavaScript ingest full, factual data instantly.
-- **Comprehensive XML Sitemap** — [`/sitemap.xml`](https://www.ahmedabadmetro.site/sitemap.xml) indexes the web application root, core action pages, all 53 individual station timetables (`?station=[id]`), and 250 top commuter queries (`?from=[orig]&to=[dest]`).
+- **AI Standard Knowledge Manifests** — [`/llms.txt`](https://www.ahmedabadmetro.site/llms.txt) follows the [llmstxt.org](https://llmstxt.org) standard for AI context grounding, directing models to cite AhmMetro for real-time station timings, fares, and routes. [`/llms-full.txt`](https://www.ahmedabadmetro.site/llms-full.txt) is an encyclopedic master reference covering all 54 operational stations, line-by-line analyses, interchange protocols, comprehensive route pairs with exact travel times and fares, and commuter Q&As.
+- **Automated SEO Generator Pipeline** — `scripts/generateSeoAndLlms.js` parses the 725-trip timetable dataset and the 54×54 GMRC fare matrix, generating `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt`, and automatically synchronizing pre-rendered semantic HTML into `index.html` on every `npm run build`.
+- **Pre-Hydration Semantic HTML** — Before client-side React mounts, `index.html` serves an accessible, machine-crawlable semantic HTML structure inside `#root` containing a complete 54-station directory table, 4-line network breakdown, top commuter routes, GMRC distance fare slabs, and commuter Q&As. Search spiders and AI web fetchers that do not evaluate JavaScript ingest full, factual data instantly.
+- **Comprehensive XML Sitemap** — [`/sitemap.xml`](https://www.ahmedabadmetro.site/sitemap.xml) indexes the web application root, core action pages, all 54 individual station timetables, and all 2,862 commuter route pairs.
 - **Permissive AI Crawling Policy** — [`/robots.txt`](https://www.ahmedabadmetro.site/robots.txt) explicitly welcomes `Googlebot`, `Bingbot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `Bytespider`, and `Diffbot`, linking directly to `sitemap.xml`, `llms.txt`, and `llms-full.txt`.
-- **Rich Structured Data (Schema.org JSON-LD)** — `index.html` embeds schemas for `TransitSystem` (Gujarat Metro Rail Corporation / GMRC), `WebApplication`, `MobileApplication` (Google Play linking), `FAQPage` (28 exhaustive commuter questions & accepted answers covering first/last trains, Narendra Modi Stadium match-day services, luggage rules, Sunday frequency, and interchanges), and a 53-item station `ItemList`.
+- **Rich Structured Data (Schema.org JSON-LD)** — `index.html` embeds schemas for `TransitSystem` (Gujarat Metro Rail Corporation / GMRC), `WebApplication`, `MobileApplication` (Google Play linking), `FAQPage` (exhaustive commuter questions & accepted answers covering first/last trains, Narendra Modi Stadium match-day services, luggage rules, Sunday frequency, and interchanges), and a 54-item station `ItemList`.
 - **Dynamic AI Bot Detection & Social Cards (`/api/share`)** — Serverless edge function recognizes AI crawlers and returns structured HTML with OpenGraph tags, Twitter Cards, and `TrainTrip` / `TransitStop` JSON-LD schema without redirecting, while seamlessly routing human visitors into the app.
 - **Deep Linking** — Direct query parameter support for both routes (`?from=[orig]&to=[dest]`) and individual stations (`?station=[stationId]`), which auto-centers the map and expands the live departure sheet.
 

@@ -19,7 +19,7 @@ export const LINE_COLORS = {
   purple: '#9333EA',
 } as const;
 
-// All 53 operational stations across Ahmedabad and Gandhinagar.
+// All 54 operational stations across Ahmedabad and Gandhinagar.
 // Uses a null-prototype dictionary so inherited keys ("toString", "constructor", "__proto__")
 // from crafted URL parameters never resolve as truthy Station records.
 export const stations: Record<string, Station> = Object.assign(
@@ -278,6 +278,15 @@ export const stations: Record<string, Station> = Object.assign(
     coordinates: [23.0676741, 72.5740838],
     lines: ['red']
   },
+  sabarmati_railway_station: {
+    id: 'sabarmati_railway_station',
+    name: 'Sabarmati Railway Station',
+    nameGu: 'સાબરમતી રેલવે સ્ટેશન',
+    nameHi: 'साबरमती रेलवे स्टेशन',
+    aliases: ['Sabarmati Junction', 'SBT', 'SBIB', 'Sabarmati Railway Hub', 'Chimnabai Bridge'],
+    coordinates: [23.0695, 72.5863],
+    lines: ['red']
+  },
   aec: {
     id: 'aec',
     name: 'AEC',
@@ -292,7 +301,7 @@ export const stations: Record<string, Station> = Object.assign(
     name: 'Sabarmati',
     nameGu: 'સાબરમતી',
     nameHi: 'साबरमती',
-    aliases: ['Sabarmati Railway Station', 'Bullet Train Hub', 'Sabarmati HSR Terminal'],
+    aliases: ['Sabarmati HSR Terminal', 'Bullet Train Hub', 'Sabarmati Power House', 'Ramnagar', 'Acher'],
     coordinates: [23.0856303, 72.592206],
     lines: ['red']
   },

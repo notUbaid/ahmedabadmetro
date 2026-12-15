@@ -34,9 +34,9 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
     });
   });
 
-  // Gate 2: Static Page Generator for 53 Stations
-  describe('Gate 2: 53 Station Landing Pages', () => {
-    it('should have pre-rendered static HTML files for all 53 stations in dist/ and public/', () => {
+  // Gate 2: Static Page Generator for 54 Stations
+  describe('Gate 2: 54 Station Landing Pages', () => {
+    it('should have pre-rendered static HTML files for all 54 stations in dist/ and public/', () => {
       let verifiedCount = 0;
       const hasDist = fs.existsSync(DIST_DIR);
 
@@ -68,7 +68,13 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
 
         verifiedCount++;
       }
-      expect(verifiedCount).toBe(53);
+      expect(verifiedCount).toBe(54);
+      const srsHtml = fs.readFileSync(
+        path.join(PUBLIC_DIR, 'station', 'sabarmati-railway-station', 'index.html'),
+        'utf8'
+      );
+      expect(srsHtml).toContain('Sabarmati Railway Station Metro Station');
+      expect(srsHtml).toContain('https://www.ahmedabadmetro.site/station/sabarmati-railway-station');
     });
   });
 
@@ -94,6 +100,7 @@ describe('Pillar 1 SSG & Deep Route Indexing Pipeline Verification', () => {
         'gnlu-to-gift-city',
         'old-high-court-to-motera-stadium',
         'apmc-to-motera-stadium',
+        'paldi-to-sabarmati-railway-station',
         'sector-1-to-thaltej',
         'sector-16-to-thaltej',
         'sector-24-to-tapovan-circle',

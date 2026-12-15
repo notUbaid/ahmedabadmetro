@@ -6,7 +6,32 @@ describe('Route Segments Integrity & Alignment Verification', () => {
   const segments = staticRouteSegments as unknown as Record<string, { geometry: [number, number][]; dists: number[]; totalDist: number }>;
 
   it('contains precomputed segments for all adjacent station pairs in both directions', () => {
-    expect(Object.keys(segments).length).toBe(104);
+    expect(Object.keys(segments).length).toBe(106);
+  });
+
+  it('guarantees Red Line segments around Sabarmati Railway Station (Ranip <-> Sabarmati Railway Station <-> AEC) exist and align without detour', () => {
+    const srsPairs: [string, string][] = [
+      ['ranip', 'sabarmati_railway_station'],
+      ['sabarmati_railway_station', 'aec'],
+    ];
+
+    for (const [st1Id, st2Id] of srsPairs) {
+      const fwd = segments[`${st1Id}-${st2Id}`];
+      const rev = segments[`${st2Id}-${st1Id}`];
+      expect(fwd, `Forward segment ${st1Id}-${st2Id} should exist`).toBeDefined();
+      expect(rev, `Reverse segment ${st2Id}-${st1Id} should exist`).toBeDefined();
+      expect(fwd.geometry.length).toBeGreaterThanOrEqual(2);
+      expect(rev.geometry.length).toBeGreaterThanOrEqual(2);
+
+      const st1 = stations[st1Id];
+      const st2 = stations[st2Id];
+      const straightDist = Math.hypot(
+        st1.coordinates[0] - st2.coordinates[0],
+        st1.coordinates[1] - st2.coordinates[1]
+      );
+      expect(fwd.totalDist / straightDist).toBeLessThanOrEqual(1.4);
+      expect(rev.totalDist / straightDist).toBeLessThanOrEqual(1.4);
+    }
   });
 
   it('guarantees Gandhinagar segments (Green Line north of Sector-1) follow track viaduct without detouring to Sector-1', () => {

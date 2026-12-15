@@ -17,6 +17,7 @@ const HUB_ORIGINS = [
   'paldi',
   'apmc',
   'motera_stadium',
+  'sabarmati_railway_station',
   'sabarmati',
   'sector_1',
 ];

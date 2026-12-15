@@ -46,11 +46,11 @@ import {
 import { registerSW } from 'virtual:pwa-register';
 import { formatCrowdLevel, getCrowdAtStation, getCrowdLevel, isCorridorService } from '../crowding';
 
-describe('Full 2,756-Pair Routing Matrix, Midnight & Boundary Torture', () => {
+describe('Full 2,862-Pair Routing Matrix, Midnight & Boundary Torture', () => {
   const allIds = Object.keys(stations);
 
-  it('resolves every single 53 x 52 directed station pair cleanly on Weekday & Sunday without null, NaN, or invalid fares', () => {
-    expect(allIds).toHaveLength(53);
+  it('resolves every single 54 x 53 directed station pair cleanly on Weekday & Sunday without null, NaN, or invalid fares', () => {
+    expect(allIds).toHaveLength(54);
 
     // Find one active morning departure minute (~09:00 AM, when Blue/Red/Green/Purple all operate) per origin+day
     const getMorningDep = (stationId: string, dayType: string): number | null => {
@@ -88,7 +88,7 @@ describe('Full 2,756-Pair Routing Matrix, Midnight & Boundary Torture', () => {
       }
     }
 
-    expect(pairCount).toBe(53 * 52 * 2);
+    expect(pairCount).toBe(54 * 53 * 2);
   }, 60000);
 
   it('handles degenerate inputs, same-station requests, and out-of-hours midnight boundary timestamps gracefully', () => {

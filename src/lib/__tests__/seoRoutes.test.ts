@@ -18,9 +18,9 @@ import {
 } from '../seoRoutes';
 
 describe('SEO & SSG Route Engine (Gate 1)', () => {
-  it('bidirectionally resolves all 53 stations to slugs and back', () => {
+  it('bidirectionally resolves all 54 stations to slugs and back', () => {
     const stationIds = Object.keys(stations);
-    expect(stationIds.length).toBe(53);
+    expect(stationIds.length).toBe(54);
 
     for (const id of stationIds) {
       const slug = stationToSlug(id);
@@ -71,7 +71,8 @@ describe('SEO & SSG Route Engine (Gate 1)', () => {
 
     expect(Object.keys(METRO_LINES).length).toBe(4);
     expect(METRO_LINES.blue.stationCount).toBe(18);
-    expect(METRO_LINES.red.stationCount).toBe(14);
+    expect(METRO_LINES.red.stationCount).toBe(16);
+    expect(METRO_LINES.red.distanceKm).toBe(20.2);
     expect(METRO_LINES.green.stationCount).toBe(20);
     expect(METRO_LINES.purple.stationCount).toBe(3);
   });
@@ -198,5 +199,23 @@ describe('SEO & SSG Route Engine (Gate 1)', () => {
     expect(PRIORITY_TRAVEL_CORRIDORS.length).toBeGreaterThanOrEqual(80);
     expect(getPriorityRouteDestinations('sector_16', 5)).toContain('thaltej');
     expect(getPriorityRouteDestinations('doordarshan_kendra', 5)).toContain('stadium');
+  });
+
+  it('resolves sabarmati_railway_station distinctly from sabarmati across slugs and SEO paths', () => {
+    expect(stationToSlug('sabarmati_railway_station')).toBe('sabarmati-railway-station');
+    expect(slugToStationId('sabarmati-railway-station')).toBe('sabarmati_railway_station');
+    expect(stationToSlug('sabarmati')).toBe('sabarmati');
+    expect(slugToStationId('sabarmati')).toBe('sabarmati');
+
+    expect(resolveSeoPathname('/station/sabarmati-railway-station')).toMatchObject({
+      lang: 'en',
+      stationId: 'sabarmati_railway_station',
+      isDeepLinkPath: true,
+    });
+    expect(resolveSeoPathname('/gu/station/sabarmati-railway-station')).toMatchObject({
+      lang: 'gu',
+      stationId: 'sabarmati_railway_station',
+      isDeepLinkPath: true,
+    });
   });
 });

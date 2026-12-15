@@ -167,7 +167,7 @@ async function run() {
     await mobileCtx.close();
 
     // =========================================================================
-    // SUITE B: Daytime Live Trains, 53 Station Markers, Vector Layers & Tile Fallback
+    // SUITE B: Daytime Live Trains, 54 Station Markers, Vector Layers & Tile Fallback
     // =========================================================================
     console.log('\n[Suite B] Daytime Live Trains, 107+ Vector Paths & OSM Tile Fallback');
     const daytimeCtx = await browser.newContext({ viewport: { width: 412, height: 915 } });
@@ -214,7 +214,7 @@ async function run() {
     }));
 
     assert(domStats.mainCount === 1, 'Exactly one <main> landmark present', errors);
-    assert(domStats.stationCount === 53 && domStats.namedStations === 53, `All 53 stations mounted with aria-label (${domStats.namedStations}/53)`, errors);
+    assert(domStats.stationCount === 54 && domStats.namedStations === 54, `All 54 stations mounted with aria-label (${domStats.namedStations}/54)`, errors);
     assert(domStats.vectorLayers >= 100, `Leaflet SVG vector route paths intact (${domStats.vectorLayers})`, errors);
     assert(domStats.trainCount >= 10, `Daytime active live trains rendered (${domStats.trainCount})`, errors);
     assert(fallbackTileHit, 'OSM 503 failed tiles switched cleanly to HOT provider fallback', errors);
@@ -301,6 +301,19 @@ async function run() {
     const swappedOrigin = await originInput.inputValue();
     const swappedDest = await destInput.inputValue();
     assert(swappedOrigin.includes('Thaltej') && swappedDest.includes('Sector-1'), `Swap reversed route cleanly (${swappedOrigin} -> ${swappedDest})`, errors);
+
+    // Plan route to newly operational Sabarmati Railway Station
+    await originInput.click();
+    await originInput.fill('Paldi');
+    await pageC.clock.runFor(250);
+    await pageC.locator('.glass-panel .z-10 button:has(span:text-is("Paldi"))').first().click();
+
+    await destInput.click();
+    await destInput.fill('Sabarmati Railway');
+    await pageC.clock.runFor(250);
+    await pageC.locator('.glass-panel .z-10 button:has(span:text-is("Sabarmati Railway Station"))').first().click();
+    await pageC.clock.runFor(600);
+    assert(await pageC.locator('text=/₹15/').first().isVisible(), 'Route planner resolves Paldi -> Sabarmati Railway Station with ₹15 fare', errors);
     await plannerCtx.close();
 
     // =========================================================================
@@ -410,6 +423,7 @@ async function run() {
       { path: '/gift-city', canonical: 'https://www.ahmedabadmetro.site/gift-city', selector: 'aside:has-text("07:36–10:18 AM")' },
       { path: '/line/yellow-line', canonical: 'https://www.ahmedabadmetro.site/line/yellow-line', selector: 'aside h2:has-text("Yellow Line")' },
       { path: '/station/kalupur', canonical: 'https://www.ahmedabadmetro.site/station/kalupur', selector: 'text=/Kalupur/i' },
+      { path: '/station/sabarmati-railway-station', canonical: 'https://www.ahmedabadmetro.site/station/sabarmati-railway-station', selector: 'text=/Sabarmati Railway Station/i' },
       { path: '/gu/stadium', canonical: 'https://www.ahmedabadmetro.site/gu/stadium', selector: 'aside button:has-text("સ્ટેડિયમ")' },
       { path: '/hi/gift-city', canonical: 'https://www.ahmedabadmetro.site/hi/gift-city', selector: 'aside button:has-text("GIFT सिटी")' },
       { path: '/live', canonical: 'https://www.ahmedabadmetro.site/live', selector: '.leaflet-container' },

@@ -6,8 +6,8 @@ import { getServiceWindow, getCurrentTrainPositions, trainSchedules } from '@/da
 describe('Network Reliability & Timetable Verification', () => {
   const allStationIds = Object.keys(stations);
 
-  it('verifies all 53 operational stations exist and have valid coordinates', () => {
-    expect(allStationIds.length).toBe(53);
+  it('verifies all 54 operational stations exist and have valid coordinates', () => {
+    expect(allStationIds.length).toBe(54);
     for (const id of allStationIds) {
       const s = stations[id];
       expect(s).toBeDefined();
@@ -90,6 +90,52 @@ describe('Network Reliability & Timetable Verification', () => {
       expect(d.departureTime).toMatch(/^\d{2}:\d{2}$/);
       expect(d.arrivalTime).toMatch(/^\d{2}:\d{2}$/);
       expect(d.arrivalMinutes).toBeGreaterThanOrEqual(d.departureMinutes);
+    }
+  });
+
+  it('routes, prices, and orders schedules monotonically through Sabarmati Railway Station', () => {
+    const srsSchedules = trainSchedules.filter(
+      (s) => s.stations.includes('ranip') && s.stations.includes('aec')
+    );
+    expect(srsSchedules.length).toBeGreaterThan(0);
+
+    for (const sched of srsSchedules) {
+      const ranipIdx = sched.stations.indexOf('ranip');
+      const srsIdx = sched.stations.indexOf('sabarmati_railway_station');
+      const aecIdx = sched.stations.indexOf('aec');
+      expect(srsIdx, `Schedule ${sched.id} missing sabarmati_railway_station`).not.toBe(-1);
+
+      if (ranipIdx < aecIdx) {
+        expect(srsIdx).toBe(ranipIdx + 1);
+        expect(aecIdx).toBe(srsIdx + 1);
+        expect(sched.stationTimes[ranipIdx]).toBeLessThan(sched.stationTimes[srsIdx]);
+        expect(sched.stationTimes[srsIdx]).toBeLessThan(sched.stationTimes[aecIdx]);
+      } else {
+        expect(srsIdx).toBe(aecIdx + 1);
+        expect(ranipIdx).toBe(srsIdx + 1);
+        expect(sched.stationTimes[aecIdx]).toBeLessThan(sched.stationTimes[srsIdx]);
+        expect(sched.stationTimes[srsIdx]).toBeLessThan(sched.stationTimes[ranipIdx]);
+      }
+    }
+
+    expect(calculateFare('ranip', 'sabarmati_railway_station')).toBe(5);
+    expect(calculateFare('aec', 'sabarmati_railway_station')).toBe(5);
+    expect(calculateFare('old_high_court', 'sabarmati_railway_station')).toBe(10);
+    expect(calculateFare('paldi', 'sabarmati_railway_station')).toBe(15);
+    expect(calculateFare('motera_stadium', 'sabarmati_railway_station')).toBe(10);
+    expect(calculateFare('kalupur', 'sabarmati_railway_station')).toBe(
+      calculateFare('sabarmati_railway_station', 'kalupur')
+    );
+
+    for (const [from, to] of [
+      ['paldi', 'sabarmati_railway_station'],
+      ['sabarmati_railway_station', 'kalupur'],
+      ['sabarmati_railway_station', 'motera_stadium'],
+    ]) {
+      const r = planRoute(from, to);
+      expect(r, `Expected route for ${from} -> ${to}`).not.toBeNull();
+      expect(r!.totalTime).toBeGreaterThan(0);
+      expect(r!.steps.length).toBeGreaterThan(0);
     }
   });
 });

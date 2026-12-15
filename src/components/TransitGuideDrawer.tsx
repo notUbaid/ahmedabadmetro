@@ -47,7 +47,8 @@ const PARKING_HUBS = [
   { id: 'thaltej_gam', name: 'Thaltej Gam', line: 'blue' as const, type: 'AMC Plot & Service Bays' },
   { id: 'apmc', name: 'APMC (Vasna)', line: 'red' as const, type: 'Dedicated Surface Parking' },
   { id: 'motera_stadium', name: 'Motera Stadium', line: 'red' as const, type: 'Stadium Plot (Match Restrictions)' },
-  { id: 'sabarmati', name: 'Sabarmati', line: 'red' as const, type: 'Railway Station 24h Complex' },
+  { id: 'sabarmati_railway_station', name: 'Sabarmati Railway Station', line: 'red' as const, type: 'Western Railway 24h Complex' },
+  { id: 'sabarmati', name: 'Sabarmati', line: 'red' as const, type: 'Power House & HSR North Approach' },
   { id: 'ranip', name: 'Ranip', line: 'red' as const, type: 'GSRTC Bus Port Pay & Park' },
   { id: 'vadaj', name: 'Vadaj', line: 'red' as const, type: 'AMC Plot (Two-Wheelers & Autos)' },
 ] as const;
@@ -56,7 +57,8 @@ const AIRPORT_STATIONS = [
   { id: 'koteshwar_road', dist: '6.8 km', drive: '12–15 min', note: 'Closest operational stop · Red & Yellow Lines' },
   { id: 'motera_stadium', dist: '7.5 km', drive: '15–18 min', note: 'High cab & auto-rickshaw availability' },
   { id: 'ranip', dist: '8.5 km', drive: '18–20 min', note: 'GSRTC Bus Terminal + auto feeder' },
-  { id: 'sabarmati', dist: '9.0 km', drive: '20–22 min', note: 'Railway Junction & HSR Bullet Train hub' },
+  { id: 'sabarmati_railway_station', dist: '8.8 km', drive: '18–22 min', note: 'Direct Western Railway Junction (SBT) & HSR hub' },
+  { id: 'sabarmati', dist: '9.0 km', drive: '20–22 min', note: 'Ramnagar / HSR Bullet Train North approach' },
   { id: 'kalupur', dist: '9.2 km', drive: '22–25 min', note: 'AMTS Bus Route 15 direct airport link' },
 ] as const;
 
@@ -150,7 +152,7 @@ export const TransitGuideDrawer: React.FC<TransitGuideDrawerProps> = ({
                 ? 'Park & Ride Locations'
                 : activeGuide === 'interchange'
                   ? 'Interchange Transfer Guide'
-                  : 'All 53 Metro Stations';
+                  : 'All 54 Metro Stations';
 
   const activeLineColor = activeLineKey ? LINE_COLORS[activeLineKey] : '#0066CC';
   const activeLineStations = activeLineKey ? (lineStations[activeLineKey] || []).map(id => stations[id]).filter(Boolean) : [];

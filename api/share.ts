@@ -32,19 +32,28 @@ async function recordShareEventSafe(origSlug: string | null, destSlug: string | 
   ]).catch(() => undefined);
 }
 
+const STATION_ACRONYMS: Record<string, string> = {
+  apmc: 'APMC',
+  aec: 'AEC',
+  gnlu: 'GNLU',
+  pdpu: 'PDPU',
+  '10a': '10A',
+};
+
 function formatStationName(id: string): string {
   if (!id) return '';
   return id
     .split(/[-_]/)
-    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w) => STATION_ACRONYMS[w] ?? (w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ');
 }
 
 function formatMinutes(mins: string): string {
   const num = parseInt(mins, 10);
   if (isNaN(num)) return '';
-  const h = Math.floor(num / 60) % 24;
-  const m = num % 60;
+  const clamped = ((num % 1440) + 1440) % 1440;
+  const h = Math.floor(clamped / 60) % 24;
+  const m = clamped % 60;
   const period = h >= 12 ? 'PM' : 'AM';
   const displayH = h % 12 || 12;
   const displayM = m.toString().padStart(2, '0');
@@ -66,7 +75,7 @@ const VALID_STATION_SLUGS = new Set([
   'kankaria_east', 'apparel_park', 'amraiwadi', 'rabari_colony', 'vastral',
   'nirant_cross_roads', 'vastral_gam',
   'apmc', 'jivraj_park', 'rajiv_nagar', 'shreyas', 'paldi', 'gandhigram',
-  'usmanpura', 'vijay_nagar', 'vadaj', 'ranip', 'aec', 'sabarmati',
+  'usmanpura', 'vijay_nagar', 'vadaj', 'ranip', 'sabarmati_railway_station', 'aec', 'sabarmati',
   'motera_stadium', 'koteshwar_road', 'vishwakarma_college', 'tapovan_circle',
   'narmada_canal', 'koba_circle', 'juna_koba', 'koba_gam', 'gnlu', 'raysan',
   'randesan', 'dholakuva_circle', 'infocity', 'sector_1', 'sector_10a',
@@ -97,6 +106,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const rawDest = firstQueryValue(query.dest) || firstQueryValue(query.to);
   const rawStation = firstQueryValue(query.station) || firstQueryValue(query.st);
   const rawDepMins = firstQueryValue(query.depMins);
+  const rawArrMins = firstQueryValue(query.arrMins);
   const rawJoinTrain = firstQueryValue(query.joinTrain);
 
   const origSlug = normalizeStationSlug(rawOrig);
@@ -111,17 +121,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const validDepMins = !isNaN(depMinsNum) && depMinsNum >= 0 && depMinsNum < 1440 ? depMinsNum : null;
   const depTime = validDepMins !== null ? formatMinutes(validDepMins.toString()) : '';
 
+  const arrMinsNum = parseInt(rawArrMins, 10);
+  const validArrMins = !isNaN(arrMinsNum) && arrMinsNum >= 0 && arrMinsNum < 1440 ? arrMinsNum : null;
+  const arrTime = validArrMins !== null ? formatMinutes(validArrMins.toString()) : '';
+  const exitTime = validArrMins !== null ? formatMinutes(((validArrMins + 1) % 1440).toString()) : '';
+
   const validJoinTrain = /^[a-zA-Z0-9_-]{1,32}$/.test(rawJoinTrain) ? rawJoinTrain : '';
 
   let title = 'AhmMetro — Live Ahmedabad Metro Route & Tracking';
-  let description = 'Real-time metro timetable, route planner, active train animation, and fares for all 53 stations of Ahmedabad Metro.';
+  let description = 'Real-time metro timetable, route planner, active train animation, and fares for all 54 stations of Ahmedabad Metro.';
   let jsonLd: Record<string, unknown> | null = null;
 
   if (originStation && destStation) {
-    title = `🚆 ${originStation} ➔ ${destStation} | Ahmedabad Metro Route, Timings & Fare`;
-    description = depTime
-      ? `Departing at ${depTime}. View real-time route, interchanges, arrival times, fare, and track metro live.`
-      : `View real-time route, interchanges, official GMRC fares, first/last trains, and track metro live between ${originStation} and ${destStation}.`;
+    title = exitTime
+      ? `📍 I'll be at ${destStation} around ${exitTime} | AhmMetro`
+      : `📍 Heading to ${destStation} (${originStation} ➔ ${destStation}) | AhmMetro`;
+    description = exitTime
+      ? `Reaching ${destStation} around ${exitTime} (metro arrives ${arrTime} + 1 min exit · ${originStation} ➔ ${destStation}${depTime ? `, dep ${depTime}` : ''}). Track live on AhmMetro.`
+      : depTime
+        ? `Heading to ${destStation} (from ${originStation} departing ${depTime}). Check exact arrival time & track live metro.`
+        : `Heading to ${destStation} from ${originStation}. Check exact arrival time, interchanges, and live metro tracking.`;
     
     jsonLd = {
       "@context": "https://schema.org",
@@ -172,6 +191,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (destSlug) appUrl.searchParams.set(isSharedJourney ? 'dest' : 'to', destSlug);
   if (singleSlug && !origSlug && !destSlug) appUrl.searchParams.set('station', singleSlug);
   if (validDepMins !== null) appUrl.searchParams.set('depMins', validDepMins.toString());
+  if (validArrMins !== null) appUrl.searchParams.set('arrMins', validArrMins.toString());
   if (validJoinTrain) appUrl.searchParams.set('joinTrain', validJoinTrain);
 
   const rawUserAgent = firstQueryValue(req.headers['user-agent']).toLowerCase();

@@ -27,7 +27,15 @@ import {
   PlannedRoute,
 } from '@/lib/routePlanner';
 import { parseSearchIntent, scoreSearchMatch } from '@/lib/searchUtils';
-import { cn, getISTDate, minutesUntil } from '@/lib/utils';
+import {
+  cn,
+  formatMinutes12h,
+  formatMinutes24h,
+  getISTDate,
+  getStationExitMinutes,
+  minutesUntil,
+  parseTimeToMinutes,
+} from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useMetroCard } from '@/contexts/MetroCardContext';
 import { t, getStationName } from '@/lib/i18n';
@@ -46,18 +54,6 @@ interface FriendsJourneyViewerProps {
   nearestStation?: Station | null;
   onCoordinate: (customDest?: string, customOrigin?: string) => void;
 }
-
-const formatMinutesToTime = (minutes: number): string => {
-  const clamped = ((Math.floor(minutes) % 1440) + 1440) % 1440;
-  const h = Math.floor(clamped / 60);
-  const m = clamped % 60;
-  return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
-};
-
-const parseTimeToMinutes = (time: string): number => {
-  const [h, m] = time.split(':').map(Number);
-  return h * 60 + m;
-};
 
 const getLineShortLabel = (line: string | undefined, language: Parameters<typeof t>[1]): string => {
   if (!line) return '';
@@ -277,6 +273,13 @@ export const FriendsJourneyViewer = ({
   })();
 
   const isDifferentDayType = Boolean(data.dayType && data.dayType !== getDayType());
+  const destName = getStationName(stations[data.dest], language);
+  const originName = getStationName(stations[data.origin], language);
+  const rawArrivalMins = route?.arrivalMinutes ?? (route?.arrivalTime ? parseTimeToMinutes(route.arrivalTime) : null);
+  const exitArrivalMins = rawArrivalMins !== null ? getStationExitMinutes(rawArrivalMins) : null;
+  const exitTime12h = exitArrivalMins !== null ? formatMinutes12h(exitArrivalMins) : null;
+  const rawArrTime12h = rawArrivalMins !== null ? formatMinutes12h(rawArrivalMins) : null;
+  const exitTime24h = exitArrivalMins !== null ? formatMinutes24h(exitArrivalMins) : null;
 
   const handleSelectOrigin = (id: string) => {
     setUserOrigin(id);
@@ -314,15 +317,17 @@ export const FriendsJourneyViewer = ({
             >
               <Share2 className="w-5 h-5" />
             </div>
-            <div className="min-w-0">
+              <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 id="friends-journey-title" className="text-base sm:text-lg font-bold leading-tight truncate">
-                  {t('friendsJourney.title', language)}
+                  {destName}
                 </h2>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  {t('common.estimated', language)}
-                </span>
+                {exitTime12h && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 tabular-nums">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    {exitTime12h}
+                  </span>
+                )}
                 {isDifferentDayType && (
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
                     {data.dayType}
@@ -330,7 +335,7 @@ export const FriendsJourneyViewer = ({
                 )}
               </div>
               <p className="text-xs text-muted-foreground truncate">
-                {getStationName(stations[data.origin], language)} → {getStationName(stations[data.dest], language)}
+                {t('friendsJourney.title', language)} · {originName} → {destName}
               </p>
             </div>
           </div>
@@ -390,8 +395,24 @@ export const FriendsJourneyViewer = ({
                 )}
               </div>
 
+              {exitTime12h && rawArrTime12h && (
+                <div className="rounded-xl border border-border/80 bg-background/70 px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-foreground truncate">
+                      {t('friendsJourney.atDestAt', language)
+                        .replace('{dest}', destName)
+                        .replace('{time}', exitTime12h)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground tabular-nums">
+                      {t('friendsJourney.reachesBuffer', language).replace('{arrTime}', rawArrTime12h)}
+                    </p>
+                  </div>
+                  <MapPin className="w-4 h-4 flex-shrink-0" style={{ color: accentColor }} />
+                </div>
+              )}
+
               <div>
-                <p className="text-lg font-bold text-foreground leading-snug">
+                <p className="text-base font-bold text-foreground leading-snug">
                   {journeyProgress.statusText}
                 </p>
                 {journeyProgress.subStatusText && (
@@ -414,7 +435,7 @@ export const FriendsJourneyViewer = ({
                 </div>
                 <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
                   <span className="text-foreground">
-                    {formatMinutesToTime(data.depMins)}
+                    {formatMinutes24h(data.depMins)}
                     <span className="text-[10px] font-medium text-muted-foreground ml-1 uppercase">
                       {t('friendsJourney.depart', language)}
                     </span>
@@ -426,7 +447,7 @@ export const FriendsJourneyViewer = ({
                     <span className="text-[10px] font-medium text-muted-foreground mr-1 uppercase">
                       {t('friendsJourney.arrive', language)}
                     </span>
-                    {route?.arrivalTime || '--:--'}
+                    {exitTime24h || route?.arrivalTime || '--:--'}
                   </span>
                 </div>
               </div>

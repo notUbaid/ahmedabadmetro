@@ -176,8 +176,8 @@ export const popularPlaces: PopularPlace[] = [
   // ── Transport Hubs ──────────────────────────────────────────────────────
   { n: 'Sardar Vallabhbhai Patel International Airport (SVPIA)', t: 'transport', c: [23.0780, 72.6256], k: 'ahmedabad airport svpi hansol domestic international terminal 1 terminal 2 flight', s: 'koteshwar_road' },
   { n: 'Ahmedabad Junction Railway Station (Kalupur)', t: 'transport', c: [23.0259, 72.6009], k: 'kalupur railway station adI junction train station platform' },
-  { n: 'Sabarmati Bullet Train Terminal (HSR)', t: 'transport', c: [23.0780, 72.5850], k: 'bullet train high speed rail terminal sabarmati multimodal transport hub mahsr' , s: 'sabarmati' },
-  { n: 'Sabarmati Railway Station', t: 'transport', c: [23.0700, 72.5820], k: 'sabarmati station train junction' },
+  { n: 'Sabarmati Bullet Train Terminal (HSR)', t: 'transport', c: [23.0780, 72.5850], k: 'bullet train high speed rail terminal sabarmati multimodal transport hub mahsr' , s: 'sabarmati_railway_station' },
+  { n: 'Sabarmati Railway Station', t: 'transport', c: [23.0714, 72.5872], k: 'sabarmati station train junction sbt sbib' , s: 'sabarmati_railway_station' },
   { n: 'Gandhinagar Capital Railway Station (The Leela)', t: 'transport', c: [23.2345, 72.6430], k: 'gnc gandhinagar capital station train the leela hotel station five star' },
   { n: 'Geeta Mandir Bus Stand (GSRTC Central)', t: 'transport', c: [23.0105, 72.5725], k: 'central bus station gsrtc geeta mandir st depot bus terminal' },
   { n: 'Ranip Bus Terminal (GSRTC Sub-Terminal)', t: 'transport', c: [23.0680, 72.5750], k: 'ranip bus stand gsrtc terminal rto circle' },

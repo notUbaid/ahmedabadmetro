@@ -62,6 +62,53 @@ export const minutesUntil = (targetMinutes: number, nowMinutes: number): number 
   return targetMinutes - nowMinutes;
 };
 
+export const STATION_EXIT_BUFFER_MINS = 1;
+
+/**
+ * Adds a walking/exit buffer (default 1 min to alight & exit the station gate)
+ * and normalizes within a 24h day (0..1439).
+ */
+export const getStationExitMinutes = (
+  arrivalMinutes: number,
+  bufferMins: number = STATION_EXIT_BUFFER_MINS
+): number => {
+  return (((Math.round(arrivalMinutes) + bufferMins) % 1440) + 1440) % 1440;
+};
+
+/**
+ * Parses an "HH:MM" clock string into total minutes since midnight.
+ */
+export const parseTimeToMinutes = (time: string): number => {
+  const parts = String(time || '').split(':');
+  if (parts.length !== 2) return 0;
+  const h = Number(parts[0]);
+  const m = Number(parts[1]);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return 0;
+  return (((h * 60 + m) % 1440) + 1440) % 1440;
+};
+
+/**
+ * Formats minutes since midnight cleanly in 24-hour HH:MM notation.
+ */
+export const formatMinutes24h = (totalMinutes: number): string => {
+  const clamped = ((Math.floor(totalMinutes) % 1440) + 1440) % 1440;
+  const h = Math.floor(clamped / 60);
+  const m = clamped % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+};
+
+/**
+ * Formats minutes since midnight into friendly 12-hour commuter display (e.g. "9:08 AM").
+ */
+export const formatMinutes12h = (totalMinutes: number): string => {
+  const clamped = ((Math.floor(totalMinutes) % 1440) + 1440) % 1440;
+  const h = Math.floor(clamped / 60);
+  const m = clamped % 60;
+  const period = h >= 12 ? 'PM' : 'AM';
+  const displayH = h % 12 || 12;
+  return `${displayH}:${String(m).padStart(2, '0')} ${period}`;
+};
+
 /**
  * Great-circle distance between two coordinates in meters using the Haversine formula.
  */

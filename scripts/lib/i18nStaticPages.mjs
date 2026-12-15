@@ -274,7 +274,7 @@ export function generateGrowthAndLocalizedPages({
   writeDistOnly,
   writePublicAndDist,
 }) {
-  const highDemandOriginList = ['kalupur', 'old_high_court', 'thaltej', 'apmc', 'sabarmati', 'koteshwar_road', 'gnlu', 'mahatma_mandir'];
+  const highDemandOriginList = ['kalupur', 'old_high_court', 'thaltej', 'apmc', 'sabarmati_railway_station', 'sabarmati', 'koteshwar_road', 'gnlu', 'mahatma_mandir'];
 
   // ------------------------------------------
   // A. NEW ENGLISH HIGH-INTENT GUIDES: /stadium & /gift-city
@@ -587,7 +587,7 @@ export function generateGrowthAndLocalizedPages({
         </div>
         <h1>Ahmedabad Metro Live Tracking, Running Status &amp; Where Is My Train (${currentYear})</h1>
         <p class="hero-desc" data-speakable="true">
-          Track active Ahmedabad &amp; Gandhinagar Metro trains live along every corridor, check platform next-departure countdowns across all 53 stations, and verify weekday or Sunday running status in real time.
+          Track active Ahmedabad &amp; Gandhinagar Metro trains live along every corridor, check platform next-departure countdowns across all 54 stations, and verify weekday or Sunday running status in real time.
         </p>
         <div class="hero-actions">
           <a href="/" class="cta-btn"><span>Open Live Metro Map</span><span>→</span></a>
@@ -598,7 +598,7 @@ export function generateGrowthAndLocalizedPages({
         <div class="stat-card"><div class="stat-label">Blue &amp; Red Lines</div><div class="stat-val" style="font-size:1.15rem;">06:16 AM – 10:00 PM</div><div class="stat-sub">Mid-route trains up to ~11:00 PM</div></div>
         <div class="stat-card"><div class="stat-label">Yellow Line (Gandhinagar)</div><div class="stat-val" style="font-size:1.15rem;">06:40 AM – 10:03 PM</div><div class="stat-sub">Every 15–25 min · Through-trains on Red Line</div></div>
         <div class="stat-card"><div class="stat-label">Purple Line (GIFT City)</div><div class="stat-val" style="font-size:1.15rem;">Morning &amp; Evening Shifts</div><div class="stat-sub">07:36–10:18 AM · 04:06–07:15 PM</div></div>
-        <div class="stat-card"><div class="stat-label">Stations Tracked</div><div class="stat-val">53 Stations</div><div class="stat-sub">4 underground · 3 interchanges</div></div>
+        <div class="stat-card"><div class="stat-label">Stations Tracked</div><div class="stat-val">54 Stations</div><div class="stat-sub">4 underground · 3 interchanges</div></div>
       </section>
       <h2 class="section-title">Live Tracking FAQs</h2>
       <div class="faq-list">
@@ -620,7 +620,7 @@ export function generateGrowthAndLocalizedPages({
         cleanPath: '/live',
         title: `Ahmedabad Metro Live Tracking, Running Status & Where is My Train (${currentYear}) | AhmMetro`,
         description:
-          'Track live Ahmedabad & Gandhinagar Metro train positions, check metro running status today, see upcoming departures across all 53 stations, and check interchange delays on Blue, Red, Yellow & Purple lines.',
+          'Track live Ahmedabad & Gandhinagar Metro train positions, check metro running status today, see upcoming departures across all 54 stations, and check interchange delays on Blue, Red, Yellow & Purple lines.',
         canonicalUrl,
         jsonLdArray: [
           {
@@ -774,8 +774,8 @@ export function generateGrowthAndLocalizedPages({
           ? `અમદાવાદ મેટ્રો રૂટ પ્લાનર, સમય અને ભાડું (${currentYear}) | AhmMetro`
           : `अहमदाबाद मेट्रो रूट प्लानर, समय और किराया (${currentYear}) | AhmMetro`,
         desc: isGu
-          ? 'અમદાવાદ અને ગાંધીનગર મેટ્રોના 53 સ્ટેશન, લાઇવ ટ્રેન ટ્રેકિંગ, સમયપત્રક, ટિકિટ ભાડું અને રૂટ પ્લાનર.'
-          : 'अहमदाबाद और गांधीनगर मेट्रो के 53 स्टेशन, लाइव ट्रेन ट्रैकिंग, समय-सारणी, टिकट किराया और रूट प्लानर।',
+          ? 'અમદાવાદ અને ગાંધીનગર મેટ્રોના 54 સ્ટેશન, લાઇવ ટ્રેન ટ્રેકિંગ, સમયપત્રક, ટિકિટ ભાડું અને રૂટ પ્લાનર.'
+          : 'अहमदाबाद और गांधीनगर मेट्रो के 54 स्टेशन, लाइव ट्रेन ट्रैकिंग, समय-सारणी, टिकट किराया और रूट प्लानर।',
         h1: isGu ? 'અમદાવાદ મેટ્રો — રૂટ, સમય અને ભાડું પ્લાનર' : 'अहमदाबाद मेट्रो — रूट, समय और किराया प्लानर',
       },
       {
@@ -802,8 +802,8 @@ export function generateGrowthAndLocalizedPages({
       {
         cleanPath: '/stations',
         outPath: `${lang}/stations/index.html`,
-        title: isGu ? `અમદાવાદ મેટ્રોના તમામ 53 સ્ટેશનની યાદી | AhmMetro` : `अहमदाबाद मेट्रो के सभी 53 स्टेशनों की सूची | AhmMetro`,
-        desc: isGu ? 'અમદાવાદ અને ગાંધીનગર મેટ્રોના તમામ 53 સ્ટેશન, સમય અને ગેટ માહિતી.' : 'अहमदाबाद और गांधीनगर मेट्रो के सभी 53 स्टेशन, समय और गेट जानकारी।',
+        title: isGu ? `અમદાવાદ મેટ્રોના તમામ 54 સ્ટેશનની યાદી | AhmMetro` : `अहमदाबाद मेट्रो के सभी 54 स्टेशनों की सूची | AhmMetro`,
+        desc: isGu ? 'અમદાવાદ અને ગાંધીનગર મેટ્રોના તમામ 54 સ્ટેશન, સમય અને ગેટ માહિતી.' : 'अहमदाबाद और गांधीनगर मेट्रो के सभी 54 स्टेशन, समय और गेट जानकारी।',
         h1: u.stations,
       },
       {
@@ -911,7 +911,7 @@ export function generateGrowthAndLocalizedPages({
         <section class="stats-grid">
           <div class="stat-card">
             <div class="stat-label">${u.stations}</div>
-            <div class="stat-val">53</div>
+            <div class="stat-val">54</div>
             <div class="stat-sub">Blue · Red · Yellow · Purple</div>
           </div>
           <div class="stat-card">
@@ -1021,7 +1021,7 @@ export function generateGrowthAndLocalizedPages({
       localizedCount++;
     }
 
-    // 3) All 53 Localized Station Pages
+    // 3) All 54 Localized Station Pages
     for (const [id, st] of Object.entries(stationStats)) {
       const localName = getLocalizedStationName(st, lang);
       const canonicalUrl = `${BASE_URL}${prefix}/station/${st.slug}`;

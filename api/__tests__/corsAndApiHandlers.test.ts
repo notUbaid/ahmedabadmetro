@@ -579,6 +579,46 @@ describe('/api/share XSS, Host Header Open Redirect & Bot/Human routing', () => 
     expect(html).toContain('9:05 AM');
   });
 
+  it('highlights destination and +1 min exit buffer in bot OG cards when arrMins is provided', async () => {
+    const bot = createMockReqRes({
+      headers: { 'user-agent': 'WhatsApp/2.23.20.0' },
+      query: { orig: 'paldi', dest: 'gnlu', depMins: '515', arrMins: '547' },
+    });
+    await shareHandler(bot.req, bot.res);
+    expect(bot.state.statusCode).toBe(200);
+    const html = String(bot.state.body);
+    expect(html).toContain('I&#039;ll be at GNLU around 9:08 AM | AhmMetro');
+    expect(html).toContain('Reaching GNLU around 9:08 AM (metro arrives 9:07 AM + 1 min exit');
+  });
+
+  it('wraps midnight exit time cleanly (11:59 PM -> 12:00 AM) and preserves optional arrMins on 302 redirect', async () => {
+    const midnightBot = createMockReqRes({
+      headers: { 'user-agent': 'WhatsApp/2.23.20.0' },
+      query: { orig: 'paldi', dest: 'gnlu', depMins: '1410', arrMins: '1439' },
+    });
+    await shareHandler(midnightBot.req, midnightBot.res);
+    expect(midnightBot.state.statusCode).toBe(200);
+    const midnightHtml = String(midnightBot.state.body);
+    expect(midnightHtml).toContain('I&#039;ll be at GNLU around 12:00 AM | AhmMetro');
+    expect(midnightHtml).toContain('metro arrives 11:59 PM + 1 min exit');
+
+    const withArr = createMockReqRes({
+      headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14) Chrome/122.0' },
+      query: { orig: 'paldi', dest: 'gnlu', depMins: '515', arrMins: '547' },
+    });
+    await shareHandler(withArr.req, withArr.res);
+    expect(withArr.state.statusCode).toBe(302);
+    expect(String(withArr.state.headers.location)).toContain('orig=paldi&dest=gnlu&depMins=515&arrMins=547');
+
+    const legacyWithoutArr = createMockReqRes({
+      headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14) Chrome/122.0' },
+      query: { orig: 'old-high-court', dest: 'gift-city', depMins: '545' },
+    });
+    await shareHandler(legacyWithoutArr.req, legacyWithoutArr.res);
+    expect(legacyWithoutArr.state.statusCode).toBe(302);
+    expect(String(legacyWithoutArr.state.headers.location)).not.toContain('arrMins=');
+  });
+
   it('prevents human/bot CDN cache poisoning and binds per-response SHA-256 CSP on /api/share', async () => {
     const human = createMockReqRes({
       headers: { host: 'www.ahmedabadmetro.site', 'user-agent': 'Mozilla/5.0' },
@@ -615,5 +655,36 @@ describe('/api/share XSS, Host Header Open Redirect & Bot/Human routing', () => 
     expect(explicitPreview.state.statusCode).toBe(200);
     expect(explicitPreview.state.headers['cache-control']).toContain('s-maxage=86400');
     expect(explicitPreview.state.headers['content-security-policy']).toContain("'sha256-");
+  });
+
+  it('handles sabarmati_railway_station across /api/geocode and /api/share', async () => {
+    const geoReq = createMockReqRes({
+      headers: { origin: 'https://www.ahmedabadmetro.site' },
+      query: { q: 'Sabarmati Railway Station', format: 'nominatim' },
+    });
+    await geocodeHandler(geoReq.req, geoReq.res);
+    expect(geoReq.state.statusCode).toBe(200);
+    const items = geoReq.state.body as Array<{ name: string; lat: string; lon: string }>;
+    expect(items[0].name).toBe('Sabarmati Railway Station');
+    expect(Number(items[0].lat)).toBeCloseTo(23.0695, 3);
+    expect(Number(items[0].lon)).toBeCloseTo(72.5863, 3);
+
+    const botShare = createMockReqRes({
+      headers: { 'user-agent': 'WhatsApp/2.24' },
+      query: { orig: 'paldi', dest: 'sabarmati_railway_station', depMins: '540', arrMins: '566' },
+    });
+    await shareHandler(botShare.req, botShare.res);
+    expect(botShare.state.statusCode).toBe(200);
+    const html = String(botShare.state.body);
+    expect(html).toContain('Sabarmati Railway Station');
+    expect(html).toContain('9:27 AM');
+
+    const humanShare = createMockReqRes({
+      headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14)' },
+      query: { orig: 'paldi', dest: 'sabarmati_railway_station', depMins: '540', arrMins: '566' },
+    });
+    await shareHandler(humanShare.req, humanShare.res);
+    expect(humanShare.state.statusCode).toBe(302);
+    expect(String(humanShare.state.headers.location)).toContain('dest=sabarmati_railway_station');
   });
 });

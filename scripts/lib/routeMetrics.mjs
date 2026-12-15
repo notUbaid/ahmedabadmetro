@@ -50,6 +50,7 @@ export const HIGH_DEMAND_HUBS = new Set([
   'apmc',
   'paldi',
   'ranip',
+  'sabarmati_railway_station',
   'sabarmati',
   'motera_stadium',
   'koteshwar_road',
@@ -95,7 +96,7 @@ export function loadTimetable() {
 }
 
 /**
- * Aggregates weekday/Sunday first/last train & trip counts for all 53 stations,
+ * Aggregates weekday/Sunday first/last train & trip counts for all 54 stations,
  * and pre-indexes direct scheduled segments from timetableFromExcel.generated.json.
  */
 export function buildNetworkStats(timetable = loadTimetable()) {

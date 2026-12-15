@@ -1,6 +1,6 @@
 /**
  * Verified station gates, nearby civic landmarks, and multimodal transfer notes
- * for all 53 operational Ahmedabad & Gandhinagar Metro stations.
+ * for all 54 operational Ahmedabad & Gandhinagar Metro stations.
  */
 
 export interface StationFact {
@@ -136,14 +136,21 @@ export const STATION_FACTS: Record<string, StationFact> = {
     landmarks: 'Ranip GSRTC Central Bus Port, RTO Ahmedabad, Subhash Bridge, Sabarmati Ashram North',
     parking: 'GSRTC Bus Port multi-modal Pay & Park access',
   },
+  sabarmati_railway_station: {
+    gates: [
+      'Gate 1: Sabarmati Junction Railway Station (SBT / SBIB Foot Overbridge Walkway)',
+      'Gate 2: Chimnabai Patel Bridge & High-Speed Rail (Bullet Train) Connector',
+    ],
+    landmarks: 'Sabarmati Junction Railway Station (SBT / SBIB), Mumbai–Ahmedabad HSR Bullet Train Terminal, Chimnabai Bridge',
+    parking: '24-hour Western Railway complex parking connected via pedestrian walkway',
+  },
   aec: {
     gates: ['Gate 1: Torrent Power (AEC) Substation', 'Gate 2: Naranpura Railway Crossing'],
     landmarks: 'AEC Cross Road, Sola / Akhbarnagar feeder, Pragatinagar',
   },
   sabarmati: {
-    gates: ['Gate 1: Sabarmati Junction & High-Speed Rail (Bullet Train) Terminal', 'Gate 2: Dharmanagar / Chandkheda South'],
-    landmarks: 'Sabarmati Railway Junction (SBI), Mumbai–Ahmedabad HSR Bullet Train Terminal, Power House',
-    parking: '24-hour Western Railway complex parking connected to station',
+    gates: ['Gate 1: Sabarmati Power House & Ramnagar Main Road', 'Gate 2: Dharmanagar / Chandkheda South'],
+    landmarks: 'Sabarmati Power House, Ramnagar, Acher, Manav Mitra Convention Centre, Sabarmati HSR North Approach',
   },
   motera_stadium: {
     gates: ['Gate 1: Narendra Modi Stadium Main VIP Concourse', 'Gate 2: Koteshwar Road & Janmarg BRTS Feeder'],

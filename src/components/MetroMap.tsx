@@ -20,7 +20,7 @@ import type { PlannedRoute } from '@/lib/routePlanner';
 import { resolveSeoPathname, slugToLineKey, MetroLineKey } from '@/lib/seoRoutes';
 import { getCrowdLevel } from '@/lib/crowding';
 import { getCommuteSettings, shouldShowCommuteCard, markCommuteCardShown } from '@/lib/commuteStorage';
-import { cn } from '@/lib/utils';
+import { cn, formatMinutes12h, getStationExitMinutes, parseTimeToMinutes } from '@/lib/utils';
 import SearchBar from './SearchBar';
 import BottomPanel from './BottomPanel';
 // Route planner UI is only needed once the user opens it: keep it out of the startup bundle.
@@ -1578,7 +1578,7 @@ longPressTimer = setTimeout(() => {
         });
       }
 
-      // Yield after GeoJSON vector layers before mounting 53 station + hub label DOM markers
+      // Yield after GeoJSON vector layers before mounting 54 station + hub label DOM markers
       markersTimerId = setTimeout(() => {
       if (overlaysDisposed || !mapRef.current) return;
 
@@ -2056,8 +2056,10 @@ longPressTimer = setTimeout(() => {
             <Share2 className="w-4 h-4 text-primary flex-shrink-0" />
             <span className="text-xs font-bold text-foreground truncate">
               {t('friendsJourney.viewFriendPill', language)}:{' '}
-              {getStationName(stations[friendsJourneyData.origin], language)} →{' '}
               {getStationName(stations[friendsJourneyData.dest], language)}
+              {friendsJourneyData.arrivalTime
+                ? ` · ~${formatMinutes12h(getStationExitMinutes(parseTimeToMinutes(friendsJourneyData.arrivalTime)))}`
+                : ''}
             </span>
           </button>
           <button

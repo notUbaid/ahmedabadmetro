@@ -82,7 +82,7 @@ import {
 
 // Fare calculation (based on exact GMRC network fare matrix, with fallbacks)
 export const calculateFare = (originId: string, destId: string, stationCount?: number): number => {
-  // 1. Check exact official GMRC network fare matrix across all 53 stations
+  // 1. Check exact official GMRC network fare matrix across all 54 stations
   const origIdx = ALL_STATIONS_INDEX[originId];
   const destIdx = ALL_STATIONS_INDEX[destId];
 

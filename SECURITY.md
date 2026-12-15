@@ -49,7 +49,7 @@ Security controls implemented in this repository include:
 - **Explicit CORS Origin Allowlist**: `api/geocode.ts` and `api/walking-route.ts` restrict `Access-Control-Allow-Origin` to `https://www.ahmedabadmetro.site`, `https://ahmedabadmetro.site`, `http://localhost:5173`, and `http://localhost:4173`, and permit only `GET` and `OPTIONS` methods.
 - **Input & Geographic Bounding-Box Validation**:
   - `api/walking-route.ts` enforces strict numeric regex validation on coordinates (`/^-?\d+(\.\d+)?$/`) and restricts queries to the Ahmedabad–Gandhinagar bounding box (`72.40–72.78° E`, `22.90–23.30° N`) to mitigate upstream quota abuse.
-  - `api/share.ts` validates station slugs against a 53-station allowlist, constrains `depMins` (`0–1439`) and `joinTrain` (`/^[a-zA-Z0-9_-]{1,32}$/`), and HTML-escapes dynamic OpenGraph/HTML fields (`escapeHtml`).
+  - `api/share.ts` validates station slugs against a 54-station allowlist, constrains `depMins` (`0–1439`) and `joinTrain` (`/^[a-zA-Z0-9_-]{1,32}$/`), and HTML-escapes dynamic OpenGraph/HTML fields (`escapeHtml`).
 - **HTTP Security Headers (`vercel.json`)**: Production responses include `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: geolocation=(self), camera=(), microphone=()`.
 - **Data Minimization**: AhmMetro requires no user accounts and collects or stores no PII or server-side GPS location history (see `public/privacy.html`). Geolocation and offline caches stay on the user's device.
 

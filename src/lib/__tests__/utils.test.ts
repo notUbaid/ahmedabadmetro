@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { minutesUntil, getISTDate, cn } from '../utils';
+import {
+  minutesUntil,
+  getISTDate,
+  cn,
+  STATION_EXIT_BUFFER_MINS,
+  getStationExitMinutes,
+  parseTimeToMinutes,
+  formatMinutes24h,
+  formatMinutes12h,
+} from '../utils';
 
 describe('cn utility', () => {
   it('combines and resolves conflicting Tailwind class names', () => {
@@ -40,5 +49,31 @@ describe('getISTDate', () => {
     expect(d).toBeInstanceOf(Date);
     // Minutes are preserved; only hours shift.
     expect(d.getSeconds()).toBe(new Date().getSeconds());
+  });
+});
+
+describe('station exit time & clock helpers', () => {
+  it('defaults to a 1-minute exit buffer and handles 9:07 -> 9:08 and midnight rollover', () => {
+    expect(STATION_EXIT_BUFFER_MINS).toBe(1);
+    const arrive907 = 9 * 60 + 7; // 547 mins
+    expect(getStationExitMinutes(arrive907)).toBe(9 * 60 + 8); // 9:08
+    expect(formatMinutes24h(getStationExitMinutes(arrive907))).toBe('09:08');
+    expect(formatMinutes12h(getStationExitMinutes(arrive907))).toBe('9:08 AM');
+
+    const arrive2359 = 23 * 60 + 59; // 1439 mins
+    expect(getStationExitMinutes(arrive2359)).toBe(0);
+    expect(formatMinutes24h(getStationExitMinutes(arrive2359))).toBe('00:00');
+    expect(formatMinutes12h(getStationExitMinutes(arrive2359))).toBe('12:00 AM');
+  });
+
+  it('parses HH:MM strings and formats wrapped 24h/12h clocks consistently', () => {
+    expect(parseTimeToMinutes('09:07')).toBe(547);
+    expect(parseTimeToMinutes('00:00')).toBe(0);
+    expect(parseTimeToMinutes('23:59')).toBe(1439);
+
+    expect(formatMinutes24h(720)).toBe('12:00');
+    expect(formatMinutes12h(720)).toBe('12:00 PM');
+    expect(formatMinutes24h(1445)).toBe('00:05');
+    expect(formatMinutes12h(1445)).toBe('12:05 AM');
   });
 });

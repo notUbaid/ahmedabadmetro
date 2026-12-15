@@ -112,7 +112,7 @@ function CanonicalHead() {
     if (!from && !to && canonicalSuffix === '/') {
       const defaultTitle = 'AhmMetro — Ahmedabad Metro Live Tracking, Route Planner, Timings & Fare';
       const defaultDesc =
-        'Track Ahmedabad Metro trains live with official GMRC timetables, route planner, real-time station arrivals, interactive metro map, and fare calculator across all 53 stations.';
+        'Track Ahmedabad Metro trains live with official GMRC timetables, route planner, real-time station arrivals, interactive metro map, and fare calculator across all 54 stations.';
       document.title = defaultTitle;
       upsertMeta('name', 'title', defaultTitle);
       upsertMeta('name', 'description', defaultDesc);

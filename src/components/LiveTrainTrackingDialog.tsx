@@ -4,7 +4,7 @@ import { stations, LINE_COLORS } from '@/data/metroData';
 import { trainSchedules } from '@/data/timetable';
 import L from 'leaflet';
 import { addBaseTileLayer } from '@/lib/mapTiles';
-import { cn, getISTDate } from '@/lib/utils';
+import { cn, formatMinutes12h, formatMinutes24h, getISTDate, getStationExitMinutes } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { t, getStationName } from '@/lib/i18n';
 import { trackShareClick } from '@/lib/analytics';
@@ -296,15 +296,19 @@ export const LiveTrainTrackingDialog = ({
   const getShareUrl = () => {
     const orig = originStationId || schedule.stations[0];
     const dest = destStationId || schedule.stations[schedule.stations.length - 1];
-    return `${window.location.origin}/api/share?orig=${encodeURIComponent(orig)}&dest=${encodeURIComponent(dest)}&depMins=${encodeURIComponent(fromDepMins.toString())}`;
+    return `${window.location.origin}/api/share?orig=${encodeURIComponent(orig)}&dest=${encodeURIComponent(dest)}&depMins=${encodeURIComponent(fromDepMins.toString())}&arrMins=${encodeURIComponent(toArrMins.toString())}`;
   };
+
+  const exitMins = getStationExitMinutes(toArrMins);
 
   const fillShareTemplate = (template: string) =>
     template
-      .replace('{line}', lineTitle)
-      .replace('{origin}', originName)
-      .replace('{destination}', destName)
-      .replace('{time}', minutesToTime(fromDepMins));
+      .replace(/\{line\}/g, lineTitle)
+      .replace(/\{origin\}/g, originName)
+      .replace(/\{destination\}/g, destName)
+      .replace(/\{time\}/g, formatMinutes12h(fromDepMins))
+      .replace(/\{arrTime\}/g, formatMinutes12h(toArrMins))
+      .replace(/\{exitTime\}/g, formatMinutes12h(exitMins));
 
   const handleShare = async () => {
     const shareUrl = getShareUrl();
@@ -314,7 +318,7 @@ export const LiveTrainTrackingDialog = ({
     if (navigator.share) {
       trackShareClick('native_share', orig, dest);
       navigator.share({
-        title: t('share.journeyTitle', language),
+        title: fillShareTemplate(t('share.journeyTitle', language)),
         text: fillShareTemplate(t('share.rideText', language)),
         url: shareUrl
       }).catch(() => {});
@@ -423,8 +427,8 @@ export const LiveTrainTrackingDialog = ({
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-rose-500/20" />
                   {t('common.to', language).replace('...', '')}
                 </span>
-                <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
-                  Arr {minutesToTime(toArrMins)}
+                <span className="text-xs font-bold text-rose-600 dark:text-rose-400 tabular-nums">
+                  {minutesToTime(toArrMins)} · Gate ~{formatMinutes24h(exitMins)}
                 </span>
               </div>
               <div className="relative">
