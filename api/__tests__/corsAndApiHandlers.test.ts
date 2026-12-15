@@ -687,4 +687,17 @@ describe('/api/share XSS, Host Header Open Redirect & Bot/Human routing', () => 
     expect(humanShare.state.statusCode).toBe(302);
     expect(String(humanShare.state.headers.location)).toContain('dest=sabarmati_railway_station');
   });
+
+  it('returns accurate Atal Pedestrian Bridge and Ellis Bridge coordinates from /api/geocode', async () => {
+    const atalReq = createMockReqRes({
+      headers: { origin: 'https://www.ahmedabadmetro.site' },
+      query: { q: 'Atal Bridge' },
+    });
+    await geocodeHandler(atalReq.req, atalReq.res);
+    expect(atalReq.state.statusCode).toBe(200);
+    const atalBody = atalReq.state.body as { features: Array<{ properties: { name: string }; geometry: { coordinates: [number, number] } }> };
+    expect(atalBody.features[0].properties.name).toBe('Atal Pedestrian Bridge');
+    expect(atalBody.features[0].geometry.coordinates[1]).toBeCloseTo(23.0165, 3);
+    expect(atalBody.features[0].geometry.coordinates[0]).toBeCloseTo(72.5754, 3);
+  });
 });

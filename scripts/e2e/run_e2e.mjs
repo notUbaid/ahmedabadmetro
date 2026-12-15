@@ -119,7 +119,16 @@ async function run() {
     });
     const pageA = await mobileCtx.newPage();
     attachStrictListeners(pageA, 'SuiteA', errors, {
-      ignoreHttpPatterns: [/tile\.openstreetmap\./, /openstreetmap\.fr/, /\/api\/nominatim/],
+      ignoreHttpPatterns: [/tile\.openstreetmap\./, /openstreetmap\.fr/, /\/api\/nominatim/, /\/api\/geocode/],
+    });
+
+    await pageA.route('**/api/geocode*', async (route) => {
+      await sleep(1800);
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ features: [] }),
+      });
     });
 
     // Mock /api/nominatim with intentional out-of-order latency so delayed query #1 settles after query #2
@@ -164,6 +173,45 @@ async function run() {
     await kalupurResult.click();
     await sleep(400);
     assert(await pageA.locator('text=/Upcoming Metros|પેસેન્જર|आने वाली/i').first().isVisible(), 'BottomPanel displays upcoming metros on station selection', errors);
+
+    // Spinner regression & category search test:
+    // 1) Selecting Atal Pedestrian Bridge opens card with zero spinner left behind
+    await searchInput.click();
+    await searchInput.fill('Atal Pedestrian');
+    await sleep(320);
+    const atalResult = pageA.locator('[role="option"]:has-text("Atal Pedestrian Bridge")').first();
+    assert(await atalResult.isVisible(), 'SearchBar resolves Atal Pedestrian Bridge instantaneously', errors);
+    await atalResult.click();
+    await sleep(150);
+    const stuckSpinners = await pageA.locator('[role="combobox"]').locator('..').locator('.animate-spin').count();
+    assert(stuckSpinners === 0, `SearchBar stops loading spinner immediately after selecting result (spinners=${stuckSpinners})`, errors);
+    const clearBtn = pageA.locator('[role="combobox"]').locator('..').locator('button');
+    assert(await clearBtn.isVisible(), 'Clear (X) button remains available after selecting a place', errors);
+
+    // 2) While an unlisted online query keeps /api/geocode pending, Clear (X) must still be visible and clicking it must stop the spinner
+    await clearBtn.click();
+    await sleep(100);
+    await searchInput.fill('SlowUnlistedCoffeeShop99');
+    await sleep(320); // Debounce fires, /api/geocode is now pending for 1800ms
+    assert(await clearBtn.isVisible(), 'Clear (X) button stays visible even while remote geocode is loading', errors);
+    await clearBtn.click();
+    await sleep(120);
+    const spinnersAfterClear = await pageA.locator('[role="combobox"]').locator('..').locator('.animate-spin').count();
+    assert(spinnersAfterClear === 0, `Clicking Clear (X) during pending search cancels spinner immediately (${spinnersAfterClear})`, errors);
+
+    // 3) Quick-category search via chip or typing "cafe" returns rich local cafes
+    await searchInput.fill('cafe');
+    await sleep(350);
+    const cafeOptionsCount = await pageA.locator('[role="option"]').count();
+    assert(cafeOptionsCount >= 4, `Searching "cafe" returns multiple cafe results (${cafeOptionsCount})`, errors);
+
+    // 4) Typo / mispronunciation tolerance ("ellis brudge" -> Ellis Bridge) with instant local resolution
+    await clearBtn.click();
+    await sleep(80);
+    await searchInput.fill('ellis brudge');
+    await sleep(140);
+    const ellisFuzzy = pageA.locator('[role="option"]:has-text("Ellis Bridge")').first();
+    assert(await ellisFuzzy.isVisible(), 'SearchBar resolves misspelled "ellis brudge" to Ellis Bridge instantaneously', errors);
     await mobileCtx.close();
 
     // =========================================================================

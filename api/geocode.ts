@@ -87,34 +87,49 @@ const LOCAL_TRANSIT_POINTS: LocalTransitPoint[] = [
   { id: 'sector_24', name: 'Sector 24', aliases: ['sector 24 gandhinagar'], lat: 23.2385, lng: 72.6415, type: 'station' },
   { id: 'kankaria_east', name: 'Kankaria East', aliases: ['kankaria lake', 'kankaria zoo', 'nagina wadi'], lat: 23.0084, lng: 72.6038, type: 'station' },
 
-  // Prominent Gandhinagar & Ahmedabad Landmarks
-  { id: 'helipad_exhibition', name: 'Helipad Exhibition Centre', aliases: ['helipad ground', 'vibrant gujarat venue'], lat: 23.2285, lng: 72.6385, type: 'landmark' },
-  { id: 'iit_gandhinagar', name: 'IIT Gandhinagar', aliases: ['iitgn', 'palaj campus'], lat: 23.2118, lng: 72.6842, type: 'landmark' },
-  { id: 'svpia_airport', name: 'Sardar Vallabhbhai Patel International Airport', aliases: ['ahmedabad airport', 'svpia', 'terminal 1', 'terminal 2', 't1', 't2'], lat: 23.0734, lng: 72.6266, type: 'landmark' },
-  { id: 'science_city', name: 'Gujarat Science City', aliases: ['science city ahmedabad', 'science city road'], lat: 23.0789, lng: 72.4965, type: 'landmark' },
-  { id: 'law_garden', name: 'Law Garden', aliases: ['law garden night market', 'ellisbridge'], lat: 23.0248, lng: 72.5574, type: 'landmark' },
-  { id: 'sabarmati_ashram', name: 'Sabarmati Ashram', aliases: ['gandhi ashram', 'satyagraha ashram'], lat: 23.0605, lng: 72.5802, type: 'landmark' },
-  { id: 'iscon_mall', name: 'Iscon Mega Mall', aliases: ['iscon circle', 'sg road iscon'], lat: 23.0298, lng: 72.5074, type: 'landmark' },
-  { id: 'vaishnodevi_circle', name: 'Vaishnodevi Circle', aliases: ['sg highway vaishnodevi', 'nirma university'], lat: 23.1322, lng: 72.5441, type: 'landmark' },
+  // Prominent Gandhinagar & Ahmedabad Landmarks, Bridges & Dining
+  { id: 'helipad_exhibition', name: 'Helipad Exhibition Centre', aliases: ['helipad ground', 'vibrant gujarat venue'], lat: 23.2378, lng: 72.6395, type: 'landmark' },
+  { id: 'iit_gandhinagar', name: 'IIT Gandhinagar', aliases: ['iitgn', 'palaj campus'], lat: 23.2114, lng: 72.6841, type: 'landmark' },
+  { id: 'svpia_airport', name: 'Sardar Vallabhbhai Patel International Airport', aliases: ['ahmedabad airport', 'svpia', 'terminal 1', 'terminal 2', 't1', 't2'], lat: 23.0780, lng: 72.6256, type: 'landmark' },
+  { id: 'science_city', name: 'Gujarat Science City', aliases: ['science city ahmedabad', 'science city road'], lat: 23.0777, lng: 72.4944, type: 'landmark' },
+  { id: 'law_garden', name: 'Law Garden', aliases: ['law garden night market', 'ellisbridge'], lat: 23.0256, lng: 72.5589, type: 'landmark' },
+  { id: 'sabarmati_ashram', name: 'Sabarmati Ashram', aliases: ['gandhi ashram', 'satyagraha ashram'], lat: 23.0607, lng: 72.5809, type: 'landmark' },
+  { id: 'atal_bridge', name: 'Atal Pedestrian Bridge', aliases: ['atal bridge', 'atal foot over bridge', 'flower park bridge'], lat: 23.0165, lng: 72.5754, type: 'landmark' },
+  { id: 'ellis_bridge', name: 'Ellis Bridge', aliases: ['ellis bridge ahmedabad', 'swami vivekananda bridge'], lat: 23.0222, lng: 72.5758, type: 'landmark' },
+  { id: 'nehru_bridge', name: 'Nehru Bridge', aliases: ['nehru bridge ashram road'], lat: 23.0267, lng: 72.5740, type: 'landmark' },
+  { id: 'sardar_bridge', name: 'Sardar Bridge', aliases: ['sardar bridge jamalpur', 'sardar patel bridge'], lat: 23.0110, lng: 72.5750, type: 'landmark' },
+  { id: 'manek_chowk', name: 'Manek Chowk', aliases: ['manek chowk night food market', 'khau gali old city'], lat: 23.0232, lng: 72.5890, type: 'landmark' },
+  { id: 'palladium_mall', name: 'Palladium Mall Ahmedabad', aliases: ['palladium mall', 'phoenix marketcity'], lat: 23.0581, lng: 72.5209, type: 'landmark' },
+  { id: 'acropolis_mall', name: 'Acropolis Mall', aliases: ['acropolis mall thaltej', 'pvr acropolis'], lat: 23.0491, lng: 72.5161, type: 'landmark' },
+  { id: 'iscon_mall', name: 'Iscon Mega Mall', aliases: ['iscon circle', 'sg road iscon'], lat: 23.0305, lng: 72.5071, type: 'landmark' },
+  { id: 'sindhu_bhavan', name: 'Sindhu Bhavan Road (SBR)', aliases: ['sbr', 'sindhu bhavan', 'cafes sindhu bhavan'], lat: 23.0405, lng: 72.5039, type: 'landmark' },
+  { id: 'agashiye', name: 'Agashiye Restaurant', aliases: ['house of mg', 'agashiye thali'], lat: 23.0270, lng: 72.5816, type: 'landmark' },
+  { id: 'swati_snacks', name: 'Swati Snacks', aliases: ['swati snacks law garden'], lat: 23.0244, lng: 72.5590, type: 'landmark' },
+  { id: 'vaishnodevi_circle', name: 'Vaishnodevi Circle', aliases: ['sg highway vaishnodevi', 'nirma university'], lat: 23.1377, lng: 72.5438, type: 'landmark' },
   { id: 'swarnim_park', name: 'Swarnim Park Gandhinagar', aliases: ['central park gandhinagar', 'vidhan sabha park'], lat: 23.2201, lng: 72.6514, type: 'landmark' },
 ];
 
-function findLocalMatch(query: string): LocalTransitPoint | null {
+function findLocalMatches(query: string, limit = 6): LocalTransitPoint[] {
   const q = query.toLowerCase().trim();
-  if (!q) return null;
+  if (!q) return [];
+
+  const exact: LocalTransitPoint[] = [];
+  const partial: LocalTransitPoint[] = [];
 
   for (const pt of LOCAL_TRANSIT_POINTS) {
-    if (pt.name.toLowerCase() === q) return pt;
-    if (pt.aliases.some(a => a.toLowerCase() === q)) return pt;
+    const nameLower = pt.name.toLowerCase();
+    if (nameLower === q || pt.aliases.some(a => a.toLowerCase() === q)) {
+      exact.push(pt);
+    } else if (
+      nameLower.includes(q) ||
+      q.includes(nameLower) ||
+      pt.aliases.some(a => a.toLowerCase().includes(q) || q.includes(a.toLowerCase()))
+    ) {
+      partial.push(pt);
+    }
   }
 
-  // Substring match
-  for (const pt of LOCAL_TRANSIT_POINTS) {
-    if (pt.name.toLowerCase().includes(q) || q.includes(pt.name.toLowerCase())) return pt;
-    if (pt.aliases.some(a => a.toLowerCase().includes(q) || q.includes(a.toLowerCase()))) return pt;
-  }
-
-  return null;
+  return [...exact, ...partial].slice(0, limit);
 }
 
 // In-memory cache for warm instances
@@ -197,27 +212,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   // 2. High-confidence local station and landmark matching (Instant, 0 upstream cost)
-  const localMatch = findLocalMatch(queryStr);
-  if (localMatch) {
+  const localMatches = findLocalMatches(queryStr);
+  if (localMatches.length > 0) {
     const localResult = {
       type: 'FeatureCollection',
-      features: [
-        {
-          type: 'Feature',
-          geometry: {
-            type: 'Point',
-            coordinates: [localMatch.lng, localMatch.lat],
-          },
-          properties: {
-            id: localMatch.id,
-            label: localMatch.name,
-            name: localMatch.name,
-            source: 'local_transit_matcher',
-            confidence: 1.0,
-            type: localMatch.type,
-          },
+      features: localMatches.map((m) => ({
+        type: 'Feature',
+        geometry: {
+          type: 'Point',
+          coordinates: [m.lng, m.lat],
         },
-      ],
+        properties: {
+          id: m.id,
+          label: m.name,
+          name: m.name,
+          source: 'local_transit_matcher',
+          confidence: 1.0,
+          type: m.type,
+        },
+      })),
     };
 
     setBoundedCache(cacheKey, localResult);

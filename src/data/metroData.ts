@@ -94,7 +94,7 @@ export const stations: Record<string, Station> = Object.assign(
     name: 'Old High Court',
     nameGu: 'જૂની હાઇ કોર્ટ',
     nameHi: 'ओल्ड हाई कोर्ट',
-    aliases: ['Income Tax', 'Ashram Road', 'Riverfront West', 'Atal Bridge'],
+    aliases: ['Income Tax', 'Ashram Road', 'Riverfront West'],
     coordinates: [23.0372892, 72.5672065],
     lines: ['blue', 'red'],
     isInterchange: true
@@ -230,7 +230,7 @@ export const stations: Record<string, Station> = Object.assign(
     name: 'Paldi',
     nameGu: 'પાલડી',
     nameHi: 'पालडी',
-    aliases: ['NID', 'National Institute of Design', 'Riverfront Flower Park', 'Sanskar Kendra'],
+    aliases: ['NID', 'National Institute of Design', 'Riverfront Flower Park', 'Atal Bridge', 'Atal Pedestrian Bridge', 'Sanskar Kendra'],
     coordinates: [23.0185053, 72.5624076],
     lines: ['red']
   },

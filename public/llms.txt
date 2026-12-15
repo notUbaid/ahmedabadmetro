@@ -38,24 +38,24 @@ AhmMetro covers all 54 operational metro stations across 4 corridors: Blue Line 
 
 ## Popular Nearest-Station Landmark Guides
 
-- [Sabarmati Ashram](https://www.ahmedabadmetro.site/near/sabarmati-ashram): Nearest station Ranip (1.2 km, ~4 min auto).
-- [Sabarmati Riverfront](https://www.ahmedabadmetro.site/near/sabarmati-riverfront): Nearest station Usmanpura (0.5 km, ~8 min walk).
-- [Atal Pedestrian Bridge](https://www.ahmedabadmetro.site/near/atal-pedestrian-bridge): Nearest station Gandhigram (0.6 km, ~9 min walk).
-- [Riverfront Flower Park & Event Centre](https://www.ahmedabadmetro.site/near/riverfront-flower-park-and-event-centre): Nearest station Paldi (0.8 km, ~12 min walk).
-- [Manek Chowk](https://www.ahmedabadmetro.site/near/manek-chowk): Nearest station Gheekanta (1.7 km, ~6 min auto).
+- [Sabarmati Ashram](https://www.ahmedabadmetro.site/near/sabarmati-ashram): Nearest station Ranip (1 km, ~4 min auto).
+- [Sabarmati Riverfront](https://www.ahmedabadmetro.site/near/sabarmati-riverfront): Nearest station Gandhigram (1 km, ~4 min auto).
+- [Atal Pedestrian Bridge](https://www.ahmedabadmetro.site/near/atal-pedestrian-bridge): Nearest station Paldi (1.3 km, ~5 min auto).
+- [Riverfront Flower Park & Event Centre](https://www.ahmedabadmetro.site/near/riverfront-flower-park-and-event-centre): Nearest station Paldi (1.2 km, ~4 min auto).
+- [Manek Chowk](https://www.ahmedabadmetro.site/near/manek-chowk): Nearest station Gheekanta (0.7 km, ~11 min walk).
 - [Rani no Hajiro](https://www.ahmedabadmetro.site/near/rani-no-hajiro): Nearest station Gheekanta (0.7 km, ~11 min walk).
 - [Jama Masjid](https://www.ahmedabadmetro.site/near/jama-masjid): Nearest station Gheekanta (0.7 km, ~11 min walk).
 - [Teen Darwaja](https://www.ahmedabadmetro.site/near/teen-darwaja): Nearest station Gheekanta (0.6 km, ~9 min walk).
 - [Bhadra Fort](https://www.ahmedabadmetro.site/near/bhadra-fort): Nearest station Gheekanta (0.5 km, ~8 min walk).
 - [Sidi Saiyyed Mosque](https://www.ahmedabadmetro.site/near/sidi-saiyyed-mosque): Nearest station Gheekanta (0.7 km, ~11 min walk).
 - [Hutheesing Jain Temple](https://www.ahmedabadmetro.site/near/hutheesing-jain-temple): Nearest station Shahpur (1.3 km, ~5 min auto).
-- [Dada Hari ni Vav](https://www.ahmedabadmetro.site/near/dada-hari-ni-vav): Nearest station Kalupur (1.7 km, ~6 min auto).
-- [Sidi Bashir Mosque (Shaking Minarets)](https://www.ahmedabadmetro.site/near/shaking-minarets-sidi-bashir): Nearest station Kankaria East (2 km, ~7 min auto).
-- [Sarkhej Roza](https://www.ahmedabadmetro.site/near/sarkhej-roza): Nearest station Jivraj Park (2.9 km, ~10 min auto).
+- [Dada Hari ni Vav](https://www.ahmedabadmetro.site/near/dada-hari-ni-vav): Nearest station Kalupur (1.8 km, ~6 min auto).
+- [Sidi Bashir Mosque (Shaking Minarets)](https://www.ahmedabadmetro.site/near/shaking-minarets-sidi-bashir): Nearest station Kalupur (0.4 km, ~6 min walk).
+- [Sarkhej Roza](https://www.ahmedabadmetro.site/near/sarkhej-roza): Nearest station Jivraj Park (3.2 km, ~11 min auto).
 - [Adalaj Stepwell (Adalaj ni Vav)](https://www.ahmedabadmetro.site/near/adalaj-stepwell): Nearest station Narmada Canal (6.1 km, ~21 min auto).
-- [Calico Museum of Textiles](https://www.ahmedabadmetro.site/near/calico-museum-of-textiles): Nearest station Shahpur (0.9 km, ~4 min auto).
-- [Sardar Vallabhbhai Patel National Memorial](https://www.ahmedabadmetro.site/near/sardar-vallabhbhai-patel-national-memorial): Nearest station Sabarmati Railway Station (1 km, ~4 min auto).
-- [Lalbhai Dalpatbhai Museum](https://www.ahmedabadmetro.site/near/lalbhai-dalpatbhai-museum): Nearest station Gujarat University (0.9 km, ~4 min auto).
+- [Amdavad ni Gufa (Hussain-Doshi Gufa)](https://www.ahmedabadmetro.site/near/amdavad-ni-gufa-hussain-doshi-gufa): Nearest station Commerce Six Road (0.6 km, ~9 min walk).
+- [Auto World Vintage Car Museum](https://www.ahmedabadmetro.site/near/auto-world-vintage-car-museum): Nearest station Nirant Cross Roads (7 km, ~25 min auto).
+- [Calico Museum of Textiles](https://www.ahmedabadmetro.site/near/calico-museum-of-textiles): Nearest station Sabarmati Railway Station (1.8 km, ~6 min auto).
 
 ## Top Searched & Commuter Travel Routes
 
